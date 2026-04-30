@@ -1,0 +1,466 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+%----------------------------------------------------------------------------------------
+%    LOCAL TIKZ HELPERS
+%----------------------------------------------------------------------------------------
+
+% \tapecell{x position}{symbol}
+\newcommand{\tapecell}[2]{%
+  \draw[thick] (#1,0) rectangle (#1+1,1);
+  \node[font=\large\ttfamily] at (#1+0.5,0.5) {#2};%
+}
+% \tapehead{x position}{label}, draws the yellow scanner pointing down at the cell
+\newcommand{\tapehead}[2]{%
+  \draw[fill=yellow, thick]
+    (#1+0.2,2.4) -- (#1+0.8,2.4) -- (#1+0.8,1.7) -- (#1+0.5,1.05) -- (#1+0.2,1.7) -- cycle;
+  \node[font=\scriptsize] at (#1+0.5,2.05) {#2};%
+}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Máquina de Turing}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Motivação}
+%------------------------------------------------
+
+\begin{frame}{Modelos computacionais até aqui}
+    Vimos alguns modelos de dispositivos de computação:
+    \begin{itemize}
+        \item \alert{Autômatos finitos}
+        \begin{itemize}
+            \item Sem acesso à memória, apenas o estado atual.
+            \item Robusto* à adição de não determinismo.
+            \item Não reconhece linguagens que necessitem de memória, por exemplo $0^{n}1^{n}$.
+        \end{itemize}
+        \item \alert{Autômatos de pilha}
+        \begin{itemize}
+            \item Acesso a memória infinita com restrição LIFO (\textbf{L}ast \textbf{I}n \textbf{F}irst \textbf{O}ut).
+            \item Robusto* à adição de não determinismo.
+            \item \alert{Não} é robusto* à adição de uma segunda pilha.
+            \item Não reconhece linguagens que necessitem de acesso aleatório à memória, por exemplo $0^{n}1^{n}2^{n}$.
+        \end{itemize}
+        \item Ambos os modelos têm \alert{limitações computacionais}.
+    \end{itemize}
+    \vspace{0.4em}
+    {\tiny *Um modelo computacional é robusto a uma modificação se o seu poder computacional não muda ao realizar tal modificação.}
+\end{frame}
+
+\begin{frame}{Em busca de um modelo universal}
+    \begin{itemize}
+        \item Em \textbf{1936}, \alert{Alan Turing} propôs a máquina de computação universal.
+        \begin{itemize}
+            \item Atualmente conhecida como \textcolor{blue}{Máquina de Turing} (MT).
+        \end{itemize}
+        \item É um modelo computacional de um \textbf{computador de propósito geral}.
+        \item Mesmo assim, existem problemas que uma MT \alert{não consegue} resolver.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Máquina de Turing}
+%------------------------------------------------
+
+\begin{frame}{Máquina de Turing}
+    \begin{itemize}
+        \item Utiliza uma \alert{fita infinita} como memória.
+        \begin{itemize}
+            \item A cadeia de caracteres de entrada inicia gravada na fita.
+        \end{itemize}
+        \item Possui uma \textcolor{blue}{cabeça} que pode se mover para ambos os lados, ler um símbolo e escrever um símbolo na fita.
+        \item Aceita ou rejeita uma cadeia no momento em que entra em um estado de aceitação ou rejeição.
+        \item Caso ela não entre nem em aceitação nem em rejeição, permanece em \alert{loop}.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{$\cdots$}\tapecell{1}{a}\tapecell{2}{a}\tapecell{3}{b}\tapecell{4}{b}\tapecell{5}{c}\tapecell{6}{c}\tapecell{7}{$\cdots$}
+            \tapehead{1}{}
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Diferenças entre autômato finito e MT}
+    \begin{itemize}
+        \item Tanto a cadeia de entrada quanto a memória da MT ficam na \textbf{fita}.
+        \item Uma MT pode tanto \textcolor{blue}{escrever} sobre a fita quanto \textcolor{blue}{ler} dela.
+        \item A cabeça de leitura e escrita pode se mover tanto para a esquerda quanto para a direita.
+        \item A fita é \alert{infinita}.
+        \item Os estados especiais para \textbf{rejeitar} e \textbf{aceitar} têm efeito imediato.
+    \end{itemize}
+    \vspace{0.5em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{$\cdots$}\tapecell{1}{a}\tapecell{2}{a}\tapecell{3}{b}\tapecell{4}{b}\tapecell{5}{c}\tapecell{6}{c}\tapecell{7}{$\cdots$}
+            \tapehead{1}{}
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{MT: definição formal}
+    \begin{block}{Definição}
+        Uma \alert{Máquina de Turing} é uma 7-upla $(Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q_{\text{reject}})$.
+    \end{block}
+    \begin{itemize}
+        \item $Q$, conjunto finito de \alert{estados}.
+        \item $\Sigma$, alfabeto da cadeia de entrada (\alert{não contém} o símbolo em branco $\sqcup$).
+        \item $\Gamma$, alfabeto da fita (\textcolor{blue}{contém} o símbolo em branco $\sqcup$).
+        \item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{L, R\}$, \alert{função de transição}.
+        \item $q_0 \in Q$, estado inicial.
+        \item $q_{\text{accept}} \in Q$, estado de aceite.
+        \item $q_{\text{reject}} \in Q$, estado de rejeição, com $q_{\text{accept}} \neq q_{\text{reject}}$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Como uma MT computa uma entrada}
+    \begin{itemize}
+        \item Inicialmente $M$ recebe a cadeia $w = w_1 w_2 \ldots w_n \in \Sigma^{*}$ nas células mais à esquerda da fita; o restante está preenchido com símbolos $\sqcup$ (em branco).
+        \item A cabeça de leitura começa na posição mais à esquerda da fita.
+        \item $M$ processa a entrada conforme a função de transição $\delta$.
+        \item Se a cabeça tentar se mover para a esquerda do início da fita, ela não se move.
+        \item O processamento continua até chegar em um estado de aceite ou de rejeição; caso contrário continua indefinidamente.
+    \end{itemize}
+    \vspace{0.3em}
+    \textbf{Em cada passo de computação, uma MT pode:}
+    \begin{itemize}
+        \item Mudar de estado.
+        \item Gravar na fita.
+        \item Mover a cabeça para a direita ou esquerda.
+    \end{itemize}
+    \vspace{0.3em}
+    {\tiny Como o símbolo $\sqcup$ não faz parte da cadeia de entrada, a presença de um $\sqcup$ indica o final da fita.}
+\end{frame}
+
+\begin{frame}{Configuração}
+    \begin{itemize}
+        \item Chamamos de \alert{configuração} a situação descrita por:
+        \begin{itemize}
+            \item \textcolor{blue}{Conteúdo da fita}.
+            \item \textcolor{blue}{Estado atual}.
+            \item \textcolor{blue}{Posição} da cabeça de leitura.
+        \end{itemize}
+        \item Notação: o estado aparece imediatamente antes do símbolo sob a cabeça.
+    \end{itemize}
+    \vspace{0.7em}
+    \textbf{Exemplo:} a MT está no estado $q_7$, a fita contém $0101110$ e a cabeça está sobre o segundo $1$.
+    \[ 010\,q_7\,1110 \]
+\end{frame}
+
+%------------------------------------------------
+\section{Exemplo informal: $\mathit{MT}_1$ para $B = \{w\#w\}$}
+%------------------------------------------------
+
+\begin{frame}{Reconhecendo $B = \{w\#w \mid w \in \{0,1\}^{*}\}$}
+    \begin{itemize}
+        \item Vamos projetar $\mathit{MT}_1$ para reconhecer $B$.
+        \item Imagine que você está sobre uma entrada de $100$\,m de comprimento, com milhares de símbolos.
+        \item Seu objetivo é determinar se a entrada é membro de $B$, ou seja, se compreende duas cadeias idênticas separadas por um símbolo $\#$.
+        \item A entrada é muito longa para você memorizar, mas você pode andar de frente para trás e de trás para frente sobre ela e deixar \textcolor{blue}{marcas} na fita.
+        \item A estratégia óbvia é \alert{ziguezaguear} entre as posições correspondentes nos dois lados do $\#$ e determinar se elas casam.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\mathit{MT}_1$, descrição informal}
+    \begin{enumerate}
+        \item Faça ziguezague entre as posições à esquerda do $\#$ e as primeiras posições à direita do $\#$, assegurando que elas contêm o mesmo símbolo. Caso contrário, \alert{rejeite}. Marque os símbolos correspondentes substituindo $0$ ou $1$ por $x$ à medida que são verificados.
+        \item Quando todos os símbolos à esquerda do $\#$ estiverem marcados, verifique se sobrou algum símbolo à direita do $\#$. Se sobrou, \alert{rejeite}; caso contrário, \alert{aceite}.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{$\mathit{MT}_1$ executando em \texttt{1001\#1001}}
+    \begin{center}
+        \only<1>{\begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{1}\tapecell{1}{0}\tapecell{2}{0}\tapecell{3}{1}\tapecell{4}{\#}\tapecell{5}{1}\tapecell{6}{0}\tapecell{7}{0}\tapecell{8}{1}\tapecell{9}{$\sqcup$}
+            \tapehead{0}{}
+        \end{tikzpicture}}%
+        \only<2>{\begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{x}\tapecell{1}{0}\tapecell{2}{0}\tapecell{3}{1}\tapecell{4}{\#}\tapecell{5}{1}\tapecell{6}{0}\tapecell{7}{0}\tapecell{8}{1}\tapecell{9}{$\sqcup$}
+            \tapehead{4}{\#}
+        \end{tikzpicture}}%
+        \only<3>{\begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{x}\tapecell{1}{0}\tapecell{2}{0}\tapecell{3}{1}\tapecell{4}{\#}\tapecell{5}{x}\tapecell{6}{0}\tapecell{7}{0}\tapecell{8}{1}\tapecell{9}{$\sqcup$}
+            \tapehead{0}{x}
+        \end{tikzpicture}}%
+        \only<4>{\begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{x}\tapecell{1}{x}\tapecell{2}{0}\tapecell{3}{1}\tapecell{4}{\#}\tapecell{5}{x}\tapecell{6}{x}\tapecell{7}{0}\tapecell{8}{1}\tapecell{9}{$\sqcup$}
+            \tapehead{1}{x}
+        \end{tikzpicture}}%
+        \only<5>{\begin{tikzpicture}[scale=0.5]
+            \tapecell{0}{x}\tapecell{1}{x}\tapecell{2}{x}\tapecell{3}{x}\tapecell{4}{\#}\tapecell{5}{x}\tapecell{6}{x}\tapecell{7}{x}\tapecell{8}{x}\tapecell{9}{$\sqcup$}
+            \tapehead{9}{$q_a$}
+        \end{tikzpicture}}%
+    \end{center}
+    \vspace{1.2em}
+    \begin{itemize}
+        \item<1> Estado inicial: cabeça sobre o primeiro símbolo da fita.
+        \item<2> Após ler $1$ na primeira posição (escrita como $x$), a cabeça avançou até o $\#$ procurando o símbolo correspondente.
+        \item<3> Após casar o $1$ na primeira posição depois do $\#$, a cabeça volta para a primeira posição não marcada à esquerda.
+        \item<4> Após casar o segundo símbolo nas duas metades, segunda posição marcada de cada lado.
+        \item<5> Todos os símbolos foram marcados; a cabeça atinge $\sqcup$ à direita e a transição leva a $q_{\text{accept}}$.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Definição formal de $\mathit{MT}_1$}
+%------------------------------------------------
+
+\begin{frame}{$\mathit{MT}_1$: definição formal}
+    \begin{columns}[T]
+        \column{0.38\textwidth}
+        \begin{align*}
+            \mathit{MT}_1 &= (Q, \Sigma, \Gamma, \delta, q_1, q_{a}, q_{r}) \\
+            Q &= \{q_1, \ldots, q_8, q_a, q_r\} \\
+            \Sigma &= \{0, 1, \#\} \\
+            \Gamma &= \{0, 1, \#, x, \sqcup\}
+        \end{align*}
+        \vspace{0.4em}
+        $\delta$ representado pelo diagrama; $q_r$ ocultado para simplificar.
+        \column{0.62\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\tiny}, scale=0.95, transform shape]
+                \node[circle, draw, minimum size=7mm] (q1) at (0, 4) {$q_1$};
+                \node[circle, draw, minimum size=7mm] (q2) at (-2.6, 2.4) {$q_2$};
+                \node[circle, draw, minimum size=7mm] (q8) at (0, 2.4) {$q_8$};
+                \node[circle, draw, minimum size=7mm] (q3) at (2.6, 2.4) {$q_3$};
+                \node[circle, draw, minimum size=7mm] (q4) at (-2.6, 0.6) {$q_4$};
+                \node[circle, draw, double, double distance=1pt, minimum size=7mm] (qa) at (0, 0.6) {$q_a$};
+                \node[circle, draw, minimum size=7mm] (q5) at (2.6, 0.6) {$q_5$};
+                \node[circle, draw, minimum size=7mm] (q6) at (0, -1.0) {$q_6$};
+                \node[circle, draw, minimum size=7mm] (q7) at (-3.6, -1.0) {$q_7$};
+                \draw[->] ($(q1.north)+(0,0.5)$) -- (q1.north);
+                \path
+                    (q1) edge node[above left=-2pt] {$0\!\to\! x,R$} (q2)
+                    (q1) edge node[right] {$\#\!\to\! R$} (q8)
+                    (q1) edge node[above right=-2pt] {$1\!\to\! x,R$} (q3)
+                    (q2) edge[loop left] node {$0,1\!\to\! R$} (q2)
+                    (q2) edge node[left] {$\#\!\to\! R$} (q4)
+                    (q3) edge[loop right] node {$0,1\!\to\! R$} (q3)
+                    (q3) edge node[right] {$\#\!\to\! R$} (q5)
+                    (q8) edge[loop right] node {$x\!\to\! R$} (q8)
+                    (q8) edge node[right] {$\sqcup\!\to\! R$} (qa)
+                    (q4) edge[loop left] node {$x\!\to\! R$} (q4)
+                    (q4) edge node[above] {$0\!\to\! x,L$} (q6)
+                    (q5) edge[loop right] node {$x\!\to\! R$} (q5)
+                    (q5) edge node[above] {$1\!\to\! x,L$} (q6)
+                    (q6) edge[loop right] node {$0,1,x\!\to\! L$} (q6)
+                    (q6) edge node[below] {$\#\!\to\! L$} (q7)
+                    (q7) edge[loop below] node {$0,1\!\to\! L$} (q7)
+                    (q7) edge[bend left=70] node[left, pos=0.18] {$x\!\to\! R$} (q1);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{$\mathit{MT}_1$ em \texttt{01\#01}: sequência de configurações}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{align*}
+            &q_1\,01\#01 \\
+            &x\,q_2\,1\#01 \\
+            &x1\,q_2\,\#01 \\
+            &x1\#\,q_4\,01 \\
+            &x1\,q_6\,\#x1 \\
+            &x\,q_7\,1\#x1 \\
+            &q_7\,x1\#x1 \\
+            &x\,q_1\,1\#x1 \\
+            &xx\,q_3\,\#x1
+        \end{align*}
+        \column{0.5\textwidth}
+        \begin{align*}
+            &xx\#\,q_5\,x1 \\
+            &xx\#x\,q_5\,1 \\
+            &xx\#\,q_6\,xx \\
+            &xx\,q_6\,\#xx \\
+            &x\,q_7\,x\#xx \\
+            &xx\,q_1\,\#xx \\
+            &xx\#\,q_8\,xx \\
+            &xx\#xx\,q_8\,\sqcup \\
+            &xx\#xx\sqcup\,q_{\text{accept}}
+        \end{align*}
+    \end{columns}
+\end{frame}
+
+%------------------------------------------------
+\section{Linguagens Turing-reconhecíveis e Turing-decidíveis}
+%------------------------------------------------
+
+\begin{frame}{Linguagem Turing-reconhecível}
+    \begin{block}{Definição}
+        Uma linguagem que é reconhecida por uma MT é chamada de \alert{Turing-reconhecível}.
+    \end{block}
+    \vspace{0.7em}
+    {\small Também chamada de \textit{recursivamente enumerável}.}
+\end{frame}
+
+\begin{frame}{Três resultados possíveis}
+    Quando uma cadeia é processada por uma MT, \textcolor{blue}{três resultados} são possíveis:
+    \begin{itemize}
+        \item A MT \alert{para} em estado de aceite.
+        \item A MT \alert{para} em estado de rejeição.
+        \item A MT permanece em \alert{loop}.
+    \end{itemize}
+    \vspace{0.5em}
+    Repare que uma MT pode falhar em aceitar uma cadeia ou entrando em rejeição ou permanecendo em loop.
+    \begin{itemize}
+        \item Pode não ser possível diferenciar uma MT em loop de uma MT que apenas está demorando.
+        \item Preferimos MTs que \textit{parem} em todas as entradas; tais MTs são chamadas de \alert{decisores}.
+        \begin{itemize}
+            \item Outra terminologia: a MT \textbf{decide} uma linguagem.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Linguagem Turing-decidível}
+    \begin{block}{Definição}
+        Uma linguagem é chamada \alert{Turing-decidível} se uma MT a decide.
+    \end{block}
+    \vspace{0.6em}
+    Toda linguagem \textit{Turing-decidível} é \textit{Turing-reconhecível}, mas algumas linguagens \textit{Turing-reconhecíveis} não são decidíveis.
+    \vspace{0.5em}
+    {\small Também chamada de \textit{recursiva}.}
+\end{frame}
+
+%------------------------------------------------
+\section{Exemplo: $\mathit{MT}_2$ decide $A = \{0^{2^{n}}\}$}
+%------------------------------------------------
+
+\begin{frame}{Decidindo $A = \{0^{2^{n}} \mid n \geq 0\}$}
+    Vamos ver uma MT que \alert{decide} a linguagem
+    \[ A = \{0^{2^{n}} \mid n \geq 0\}, \]
+    formada por cadeias de $0$ cujo tamanho é uma potência de $2$.
+    \vspace{0.5em}
+
+    \textbf{Descrição informal de $\mathit{MT}_2$:}
+    \begin{enumerate}
+        \item Faça uma varredura em toda a fita, marcando um $0$ sim e um $0$ não, alternadamente.
+        \item Caso, no Passo 1, a fita tenha apenas um $0$, \alert{aceite}.
+        \item Caso, no Passo 1, a fita tenha mais de um $0$ e o número de $0$s seja ímpar, \alert{rejeite}.
+        \item Volte a cabeça de leitura para a esquerda.
+        \item Vá para o Passo 1.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{$\mathit{MT}_2$: definição formal}
+    \begin{columns}[T]
+        \column{0.32\textwidth}
+        \begin{align*}
+            Q &= \{q_1, q_2, q_3, q_4, q_5,\\
+              & \quad q_a, q_r\} \\
+            \Sigma &= \{0\} \\
+            \Gamma &= \{0, x, \sqcup\}
+        \end{align*}
+        \vspace{0.3em}
+        $q_a$ e $q_r$ são os estados de aceite e rejeição.
+        \column{0.68\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\tiny}, scale=0.95, transform shape]
+                \node[circle, draw, minimum size=7mm] (q1) at (-3.8, 0) {$q_1$};
+                \node[circle, draw, minimum size=7mm] (q2) at (-1.4, 0) {$q_2$};
+                \node[circle, draw, minimum size=7mm] (q3) at (1.0, 0) {$q_3$};
+                \node[circle, draw, minimum size=7mm] (q4) at (3.4, 0) {$q_4$};
+                \node[circle, draw, minimum size=7mm] (q5) at (-0.2, 2.2) {$q_5$};
+                \node[circle, draw, minimum size=7mm] (qr) at (-2.6, -2.2) {$q_r$};
+                \node[circle, draw, double, double distance=1pt, minimum size=7mm] (qa) at (0.0, -2.2) {$q_a$};
+                \draw[->] ($(q1.west)+(-0.4,0)$) -- (q1.west);
+                \path
+                    (q1) edge node[above] {$0\!\to\!\sqcup,R$} (q2)
+                    (q1) edge node[sloped, above] {$\sqcup,x\!\to\!R$} (qr)
+                    (q2) edge[loop above] node {$x\!\to\!R$} (q2)
+                    (q2) edge node[above] {$0\!\to\!x,R$} (q3)
+                    (q2) edge node[sloped, above] {$\sqcup\!\to\!R$} (qa)
+                    (q3) edge[bend left=18] node[above] {$0\!\to\!R$} (q4)
+                    (q4) edge[bend left=18] node[below] {$0\!\to\!x,R$} (q3)
+                    (q3) edge node[sloped, above] {$\sqcup\!\to\!L$} (q5)
+                    (q4) edge[loop below] node {$x\!\to\!R$} (q4)
+                    (q4) edge[bend left=45] node[sloped, above, pos=0.7] {$\sqcup\!\to\!R$} (qr)
+                    (q5) edge[loop above] node {$0,x\!\to\!L$} (q5)
+                    (q5) edge node[sloped, above] {$\sqcup\!\to\!R$} (q2);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{$\mathit{MT}_2$ em \texttt{0000}: sequência de configurações}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{align*}
+            &q_1\,0000 \\
+            &\sqcup\,q_2\,000 \\
+            &\sqcup x\,q_3\,00 \\
+            &\sqcup x0\,q_4\,0 \\
+            &\sqcup x0x\,q_3\,\sqcup \\
+            &\sqcup x0\,q_5\,x \\
+            &\sqcup x\,q_5\,0x \\
+            &\sqcup\,q_5\,x0x \\
+            &q_5\,\sqcup x0x
+        \end{align*}
+        \column{0.5\textwidth}
+        \begin{align*}
+            &\sqcup\,q_2\,x0x \\
+            &\sqcup x\,q_2\,0x \\
+            &\sqcup xx\,q_3\,x \\
+            &\sqcup xxx\,q_3\,\sqcup \\
+            &\text{\small (volta com $q_5$ até a esquerda)} \\
+            &\sqcup\,q_2\,xxx \\
+            &\sqcup xxx\,q_2\,\sqcup \\
+            &\sqcup xxx\sqcup\,q_{\text{accept}}
+        \end{align*}
+    \end{columns}
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{Resumo}
+    \begin{itemize}
+        \item A \alert{Máquina de Turing} é um modelo computacional com fita infinita, cabeça de leitura e escrita bidirecional, e estados especiais de aceite e rejeição.
+        \item Definida formalmente por uma 7-upla $(Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q_{\text{reject}})$.
+        \item \textcolor{blue}{Turing-reconhecível}: existe uma MT que aceita as cadeias da linguagem (pode entrar em loop nas demais).
+        \item \textcolor{blue}{Turing-decidível}: existe uma MT que para em todas as entradas (\alert{decisor}).
+        \item Toda linguagem Turing-decidível é Turing-reconhecível; o inverso não vale.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 3, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Material baseado nas aulas de Teoria da Computação ministradas por Michael Sipser no MIT.
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}
