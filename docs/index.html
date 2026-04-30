@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Material didático do curso de Teoria da Computação, slides, listas de exercícios e provas em PDF de acesso livre." />
+  <meta property="og:title" content="Teoria da Computação" />
+  <meta property="og:description" content="Slides, listas e provas do curso de Teoria da Computação." />
+  <meta property="og:type" content="website" />
+  <title>Teoria da Computação</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <span class="nav-brand">Teoria da Computação</span>
+    <ul class="nav-links">
+      <li><a href="#aulas">Aulas</a></li>
+      <li><a href="#provas">Provas</a></li>
+      <li><a href="https://github.com/lucaskup/computing-theory-course" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="course-hero">
+        <h1 class="course-title">Teoria da <span>Computação</span></h1>
+        <p class="course-subtitle">Curso de Teoria da Computação</p>
+        <p class="course-author">Autor: Dr. Lucas S. Kupssinskü</p>
+        <p class="course-desc">
+          Material didático do curso, slides das aulas, listas de exercícios e modelos de prova
+          disponíveis como PDF.
+        </p>
+        <a class="btn btn-github" href="https://github.com/lucaskup/computing-theory-course" target="_blank" rel="noopener">
+          Ver no GitHub ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aulas -->
+  <section id="aulas">
+    <div class="container">
+      <h2 class="section-title">Aulas</h2>
+      <div class="lecture-list">
+
+        <div class="unit-header">
+          <span class="unit-num">Unidade 0</span>
+          <span class="unit-name">Introdução</span>
+        </div>
+
+        <div class="unit-header">
+          <span class="unit-num">Unidade 1</span>
+          <span class="unit-name">Linguagens e Autômatos</span>
+        </div>
+
+        <div class="unit-header">
+          <span class="unit-num">Unidade 2</span>
+          <span class="unit-name">Teoria da Computação</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Provas -->
+  <section id="provas">
+    <div class="container">
+      <h2 class="section-title">Provas</h2>
+      <div class="lecture-list">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© <span id="year"></span> <span>Lucas S. Kupssinskü</span> · CC BY 4.0</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
