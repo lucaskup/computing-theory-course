@@ -66,6 +66,16 @@ Notes: `Open(file, ReadOnly, Untitled, WithWindow)` with `WithWindow=$false` kee
 
 The legacy `.pptx` decks (each lecture's original source) live under `slides/ppt/<unit>/`. Authoring tasks frequently start by inspecting one of those decks visually before producing a Beamer rewrite under `slides/<unit>/`.
 
+### Mandatory visual inspection after authoring TikZ
+
+After authoring or editing any slide that contains non-trivial TikZ (Venn diagrams, graphs, custom node layouts, multi-panel figures, anything where coordinates were chosen by hand), the conversion is **not done** until you have:
+
+1. Recompiled the deck with `latexmk -lualatex slides/<unit>/<file>.tex`.
+2. Rendered the affected page(s) to PNG with `pdftoppm -png -r 140 -f N -l N build/<file>.pdf build/preview/<name>` and read the PNG.
+3. Compared the result against the corresponding pptx slide rendered under `build/preview/aulaXX/slideNN.png`.
+
+LaTeX will compile syntactically valid TikZ that is visually broken (overlapping labels, nodes outside the expected region, illegible font sizes). Compiler success is not evidence of correctness for diagrams, only the rendered PNG is. Rule of thumb: if a slide was worth drawing in TikZ, it is worth one extra render+read cycle before marking the conversion complete.
+
 ## CI behaviour worth knowing
 
 - The compile loop in `latex-ci.yml` finds candidates with `find … -name '*.tex' | xargs grep -l '\documentclass'`, then **excludes** `slides/deprecated/`, `slides/teste.tex`, `slides/testetikz.tex`, and any `*_gabarito.tex`. New scratch files matching those patterns won't be built; new top-level `.tex` files anywhere else will.
