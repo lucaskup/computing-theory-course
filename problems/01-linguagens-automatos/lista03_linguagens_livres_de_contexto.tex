@@ -1,0 +1,536 @@
+\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
+               headinclude,footinclude,BCOR=5mm,%
+               numbers=noenddot,cleardoublepage=empty,%
+               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
+
+\input{problems/style/custom_basic}
+\usepackage{emoji}
+\usepackage{tikz}
+\usetikzlibrary{automata, arrows.meta, calc, positioning}
+\usepackage{booktabs}
+
+\begin{document}
+
+\chapter*{Linguagens Livres de Contexto}
+\section*{Lista de Exercícios 03}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Easy (validity of a derivation)
+% ------------------------------------------------------------------
+\item Considere a CFG $G = (\{S\}, \{0, 1\}, R, S)$ com produções $S \to 0S1 \mid \epsilon$. Qual das opções abaixo é uma derivação válida da cadeia $0011$ a partir da variável inicial?
+
+\begin{enumerate}[a)]
+    \item $S \Rightarrow 0S1 \Rightarrow 00S11 \Rightarrow 0011$
+    \item $S \Rightarrow \epsilon \Rightarrow 0S1 \Rightarrow 00S11 \Rightarrow 0011$
+    \item $S \Rightarrow 0S1 \Rightarrow 00S11 \Rightarrow 000S111 \Rightarrow 0011$
+    \item $S \Rightarrow 00S11 \Rightarrow 0011$
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q2 — Easy (language of a CFG)
+% ------------------------------------------------------------------
+\item Considere a gramática $G = (\{S\}, \{0\}, R, S)$ com produção $S \to 0S \mid 0$. Qual é a linguagem $L(G)$?
+
+\begin{enumerate}[a)]
+    \item $\{0^n \mid n \geq 0\}$
+    \item $\{0^n \mid n \geq 1\}$
+    \item $\{0\}$
+    \item $\{0, 00, 000, 0000\}$
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q3 — Medium (leftmost derivation identification)
+% ------------------------------------------------------------------
+\item Considere a CFG com produções $S \to AB$, $A \to a \mid aA$, $B \to b \mid bB$, e variável inicial $S$. Considere as duas derivações da cadeia $aabb$:
+
+\begin{itemize}
+    \item Derivação 1: $S \Rightarrow AB \Rightarrow aAB \Rightarrow aaB \Rightarrow aabB \Rightarrow aabb$
+    \item Derivação 2: $S \Rightarrow AB \Rightarrow aAB \Rightarrow aAbB \Rightarrow aabB \Rightarrow aabb$
+\end{itemize}
+
+Qual(is) corresponde(m) a uma derivação \emph{à esquerda}?
+
+\begin{enumerate}[a)]
+    \item Apenas a Derivação 1.
+    \item Apenas a Derivação 2.
+    \item Ambas as derivações.
+    \item Nenhuma das derivações.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q4 — Medium (PDA stack content during execution)
+% ------------------------------------------------------------------
+\item Considere o AP $M_1$ apresentado em aula que reconhece $\{0^n 1^n \mid n \geq 0\}$, com transições:
+\begin{itemize}
+    \item $\delta(q_1, \epsilon, \epsilon) = \{(q_2, \$)\}$
+    \item $\delta(q_2, 0, \epsilon) = \{(q_2, 0)\}$
+    \item $\delta(q_2, 1, 0) = \{(q_3, \epsilon)\}$
+    \item $\delta(q_3, 1, 0) = \{(q_3, \epsilon)\}$
+    \item $\delta(q_3, \epsilon, \$) = \{(q_4, \epsilon)\}$
+\end{itemize}
+
+Após $M_1$ processar o prefixo $0001$ da entrada (lendo todos esses símbolos, com símbolos restantes), qual é o conteúdo da pilha (do topo à base)?
+
+\begin{enumerate}[a)]
+    \item $\$$
+    \item $0\$$
+    \item $00\$$
+    \item $000\$$
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q5 — Medium (CFL but not regular classification)
+% ------------------------------------------------------------------
+\item Considere as linguagens sobre $\Sigma = \{0, 1\}$:
+\begin{itemize}
+    \item $L_1 = \{0^n 1^n \mid n \geq 0\}$
+    \item $L_2 = \{w w^R \mid w \in \{0, 1\}^*\}$
+    \item $L_3 = \{0^n 1^m \mid n, m \geq 0\}$
+    \item $L_4 = (0 \cup 1)^*$
+\end{itemize}
+
+Qual subconjunto contém exatamente as linguagens livres de contexto que \emph{não} são regulares?
+
+\begin{enumerate}[a)]
+    \item $\{L_1, L_2, L_3, L_4\}$
+    \item $\{L_1, L_2, L_3\}$
+    \item $\{L_1, L_2, L_4\}$
+    \item $\{L_1, L_2\}$
+\end{enumerate}
+% R: d
+
+% ------------------------------------------------------------------
+% Q6 — Medium (subset relation between two grammars)
+% ------------------------------------------------------------------
+\item Considere as gramáticas com variável inicial $S$:
+\begin{itemize}
+    \item $G_a$: $S \to aSb \mid \epsilon$
+    \item $G_b$: $S \to aSb \mid SS \mid \epsilon$
+\end{itemize}
+
+Qual relação é correta entre $L(G_a)$ e $L(G_b)$?
+
+\begin{enumerate}[a)]
+    \item $L(G_a) = L(G_b)$.
+    \item $L(G_b) \subsetneq L(G_a)$.
+    \item $L(G_a) \subsetneq L(G_b)$.
+    \item $L(G_a) \cap L(G_b) = \emptyset$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q7 — Medium (inherent ambiguity property)
+% ------------------------------------------------------------------
+\item Suponha que uma gramática livre de contexto $G$ ambígua para uma linguagem $L$ foi exibida. Qual afirmação a respeito de $L$ é sempre verdadeira?
+
+\begin{enumerate}[a)]
+    \item Existe sempre uma gramática $G'$ não-ambígua com $L(G') = L$.
+    \item Nunca existe uma gramática $G'$ não-ambígua com $L(G') = L$.
+    \item Pode ou não existir uma gramática $G'$ não-ambígua com $L(G') = L$.
+    \item Existe $G'$ não-ambígua se e somente se $L$ for regular.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q8 — Medium (PDA non-determinism for ww^R)
+% ------------------------------------------------------------------
+\item No AP visto em aula que reconhece $L = \{w w^R \mid w \in \{0, 1\}^*\}$, qual aspecto do modelo é \emph{essencial} para que a linguagem seja reconhecida?
+
+\begin{enumerate}[a)]
+    \item O determinismo nas transições, com cada movimento unicamente determinado pelo símbolo lido e pelo topo da pilha.
+    \item O não-determinismo, que permite ao AP escolher quando começar a desempilhar os símbolos memorizados.
+    \item A capacidade do AP de ler dois símbolos da entrada simultaneamente em uma transição.
+    \item O uso simultâneo de duas pilhas independentes para comparar os dois lados da cadeia.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q9 — Hard (count CNF violations)
+% ------------------------------------------------------------------
+\item A Forma Normal de Chomsky (CNF) restringe as produções de uma CFG a três formas:
+\begin{itemize}
+    \item $A \to BC$, com $B$ e $C$ variáveis (não-terminais);
+    \item $A \to a$, com $a$ terminal;
+    \item $S \to \epsilon$, exclusivamente quando $S$ for a variável inicial.
+\end{itemize}
+
+Considere a gramática $G$ com variável inicial $S$ e produções:
+\begin{enumerate}[1)]
+    \item $S \to AB$
+    \item $A \to BC$
+    \item $A \to a$
+    \item $A \to aB$
+    \item $C \to \epsilon$
+\end{enumerate}
+
+Quantas dessas produções violam a CNF?
+
+\begin{enumerate}[a)]
+    \item 1
+    \item 2
+    \item 3
+    \item 4
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q10 — Hard (string with unique parse tree in G_4)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Considere a gramática ambígua $G_4$ com produção $E \to E + E \mid E \times E \mid (E) \mid a$. Qual cadeia abaixo possui \emph{exatamente uma} árvore de parse em $G_4$?
+
+\begin{enumerate}[a)]
+    \item $a + a + a$
+    \item $a + a \times a$
+    \item $a \times a \times a$
+    \item $(a + a) \times a$
+\end{enumerate}
+% R: d
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito - Objetivas}
+% ============================================================
+
+\begin{enumerate}[I)]
+    \item (a). A derivação correta aplica $S \to 0S1$ duas vezes seguidas e finaliza com $S \to \epsilon$. Em (b), $\epsilon$ não é uma variável e não pode aparecer no lado esquerdo de $\Rightarrow$ após uma derivação que produziu apenas terminais. Em (c), o último passo $000S111 \Rightarrow 0011$ não corresponde a nenhuma produção da gramática (deveria gerar $0000S1111$ ou $000111$). Em (d), o primeiro passo aplica $S \to 0S1$ duas vezes em uma única derivação, o que viola a definição (cada passo aplica exatamente uma produção).
+
+    \item (b). Toda derivação termina aplicando $S \to 0$, ou seja, todo terminal final é gerado por essa regra, garantindo pelo menos um $0$. O número de aplicações de $S \to 0S$ antes da regra final pode ser qualquer $k \geq 0$, gerando cadeias $0^{k+1}$, ou seja, $\{0^n \mid n \geq 1\}$. (a) inclui $\epsilon$, mas não há produção $S \to \epsilon$. (c) e (d) restringem incorretamente a linguagem a um conjunto finito.
+
+    \item (a). Em uma derivação à esquerda, cada passo deve substituir a variável \emph{mais à esquerda} da forma sentencial corrente. Na Derivação 1, isso é respeitado em todos os passos. Na Derivação 2, o passo $aAB \Rightarrow aAbB$ aplica $B \to bB$, mas a variável mais à esquerda em $aAB$ é $A$, e não $B$. Logo, a Derivação 2 é uma derivação válida (todas as produções existem), mas não é uma derivação \emph{à esquerda}.
+
+    \item (c). Ao processar $000$, o AP empilha três $0$s sobre o $\$$, resultando em $000\$$. Ao ler o $1$ seguinte, transita para $q_3$ e desempilha um $0$, ficando com $00\$$. (a) ignora todos os \textit{pushes}; (b) erra a contagem de \textit{pushes} ou \textit{pops}; (d) esquece que a leitura do $1$ desempilha um $0$.
+
+    \item (d). $L_1$ e $L_2$ são livres de contexto e não regulares (vistas em aula com gramáticas e APs próprios; a não-regularidade de $L_1$ é demonstrada pelo lema do bombeamento). $L_3 = \{0^n 1^m\}$ corresponde à expressão regular $0^*\,1^*$, portanto é regular. $L_4 = (0 \cup 1)^*$ é trivialmente regular. Logo, apenas $\{L_1, L_2\}$ contém linguagens livres de contexto não regulares.
+
+    \item (c). $L(G_a) = \{a^n b^n \mid n \geq 0\}$. Já $L(G_b)$ permite, por exemplo, derivar $abab$ via $S \Rightarrow SS \Rightarrow aSb\,aSb \Rightarrow ab\,ab$. Toda cadeia em $L(G_a)$ também está em $L(G_b)$ (basta não usar a produção $SS$), portanto $L(G_a) \subseteq L(G_b)$. Como $abab \in L(G_b) \setminus L(G_a)$, a inclusão é estrita. $L(G_b)$ é a linguagem dos parênteses balanceados (com $a$ no papel de \texttt{(} e $b$ no papel de \texttt{)}).
+
+    \item (c). A propriedade de admitir uma gramática não-ambígua é uma característica da \emph{linguagem} $L$, não da gramática $G$ exibida. Algumas linguagens (como $\{a^n b^n \mid n \geq 0\}$) admitem gramáticas não-ambíguas mesmo que existam apresentações ambíguas; outras (linguagens \emph{inerentemente ambíguas}, como $\{a^i b^j c^k \mid i = j$ ou $j = k\}$ vista em aula) não admitem nenhuma gramática não-ambígua. (d) é falsa porque $\{a^n b^n\}$ admite gramática não-ambígua sem ser regular.
+
+    \item (b). Para reconhecer $w w^R$, o AP precisa empilhar os símbolos durante a leitura de $w$ e compará-los na leitura de $w^R$. Como o AP não consegue medir o comprimento da entrada, ele \emph{escolhe} não-deterministicamente o ponto em que troca a fase de empilhar pela fase de desempilhar (via uma transição $\epsilon$ que muda de estado). (a) impossibilita esse palpite e levaria a um modelo determinístico estritamente mais fraco. (c) e (d) descrevem capacidades que o modelo de AP padrão não possui.
+
+    \item (b). As produções $1$ ($S \to AB$), $2$ ($A \to BC$) e $3$ ($A \to a$) estão na CNF. A produção $4$ ($A \to aB$) viola a CNF porque mistura terminal e variável no lado direito. A produção $5$ ($C \to \epsilon$) viola a CNF porque $C$ não é a variável inicial. Total: 2 violações.
+
+    \item (d). A cadeia $(a + a) \times a$ tem estrutura forçada pelos parênteses: a única forma de produzir os terminais \texttt{(} e \texttt{)} é através da regra $E \to (E)$, e essa subárvore precisa se encaixar como operando esquerdo da multiplicação externa. Já $a + a + a$ admite as estruturas $((a+a)+a)$ e $(a+(a+a))$, $a + a \times a$ admite $(a+(a\times a))$ e $((a+a)\times a)$, e $a \times a \times a$ admite $((a\times a)\times a)$ e $(a\times(a\times a))$. Todos esses casos têm mais de uma árvore de parse.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Construct CFGs for several languages
+% ------------------------------------------------------------------
+\item Construa uma CFG (apresentando o conjunto de produções e indicando a variável inicial) para cada uma das linguagens abaixo.
+
+\begin{enumerate}[(a)]
+    \item $L_1 = \{a^n b^{2n} \mid n \geq 0\}$ sobre $\Sigma = \{a, b\}$.
+    \item $L_2 = \{a^n b^m c^{n+m} \mid n, m \geq 0\}$ sobre $\Sigma = \{a, b, c\}$.
+    \item \emoji{skull-and-crossbones} $L_3 = \{w \in \{a, b\}^* \mid w$ tem o mesmo número de $a$s e de $b$s$\}$.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-II — Leftmost derivation and parse tree
+% ------------------------------------------------------------------
+\item Considere a CFG $G_3$ apresentada em aula:
+\begin{itemize}
+    \item $\langle E \rangle \to \langle E \rangle + \langle T \rangle \mid \langle T \rangle$
+    \item $\langle T \rangle \to \langle T \rangle \times \langle F \rangle \mid \langle F \rangle$
+    \item $\langle F \rangle \to (\langle E \rangle) \mid a$
+\end{itemize}
+
+\begin{enumerate}[(a)]
+    \item Apresente a derivação à esquerda da cadeia $a + a \times a$ a partir de $\langle E \rangle$, listando cada forma sentencial.
+    \item Desenhe a árvore de parse correspondente.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-III — Ambiguity and disambiguation
+% ------------------------------------------------------------------
+\item Considere a gramática ambígua $G_4$ vista em aula: $E \to E + E \mid E \times E \mid (E) \mid a$.
+
+\begin{enumerate}[(a)]
+    \item Exiba duas derivações à esquerda \emph{distintas} para a cadeia $a + a \times a$ e desenhe as duas árvores de parse correspondentes.
+    \item Apresente uma gramática $G'$ não-ambígua que gere exatamente $L(G_4)$ e que reflita a precedência usual ($\times$ liga mais forte que $+$) com associatividade à esquerda. Justifique brevemente por que $G'$ é não-ambígua.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-IV — PDA construction
+% ------------------------------------------------------------------
+\item Construa um autômato de pilha $M$ que reconheça a linguagem $L = \{a^n b^{2n} \mid n \geq 0\}$.
+
+\begin{enumerate}[(a)]
+    \item Apresente a 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$.
+    \item Desenhe o diagrama de estados no formato dos slides, com transições rotuladas como $\text{lê}, \text{topo} \to \text{push}$.
+    \item Mostre, passo a passo, a sequência de configurações de $M$ ao processar a cadeia $aabbbb$ (use o formato $(\text{estado}, \text{entrada\ restante}, \text{pilha})$, com a pilha lida do topo para a base).
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-V — CNF conversion (skull)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Considere a gramática $G$ com variável inicial $S$ e produções $S \to aSa \mid bSb \mid \epsilon$.
+
+\begin{enumerate}[(a)]
+    \item Descreva $L(G)$ em uma frase.
+    \item Converta $G$ para a Forma Normal de Chomsky (CNF). Apresente cada etapa: introdução de uma nova variável inicial $S_0$; eliminação das produções $\epsilon$ (exceto possivelmente em $S_0$); eliminação de produções unitárias; e introdução de variáveis para terminais que aparecem em produções com mais de um símbolo no lado direito, junto à quebra de produções com mais de dois símbolos no lado direito.
+\end{enumerate}
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito}
+% ============================================================
+\color{blue}
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item Várias formulações equivalentes são aceitas. Exemplos:
+
+\begin{enumerate}[(a)]
+    \item Variável inicial $S$:
+    \[
+        S \to a S b b \mid \epsilon.
+    \]
+    Cada aplicação de $S \to a S b b$ acrescenta um $a$ à esquerda e dois $b$s à direita; $S \to \epsilon$ encerra a derivação. Por indução em $n$, $L(G) = \{a^n b^{2n} \mid n \geq 0\}$.
+
+    \item Variáveis $\{S, T\}$, variável inicial $S$:
+    \[
+        S \to a S c \mid T, \qquad T \to b T c \mid \epsilon.
+    \]
+    A primeira regra empilha $a$s à esquerda casando-os com $c$s à direita; ao encerrar a fase $a$, transitamos para $T$, que casa $b$s com os $c$s restantes. A regra final $T \to \epsilon$ encerra quando todos os $b$s e $c$s remanescentes foram emparelhados.
+
+    \item Variável inicial $S$:
+    \[
+        S \to a S b \mid b S a \mid S S \mid \epsilon.
+    \]
+    Argumento informal: as três produções recursivas preservam o invariante $\#_a(w) = \#_b(w)$, e qualquer cadeia balanceada não vazia ou começa com $a$ que casa com algum $b$ posterior (caso $aSb$, com $S$ balanceado entre eles), ou começa com $b$ que casa com algum $a$ posterior, ou pode ser dividida em duas subcadeias balanceadas (caso $SS$).
+\end{enumerate}
+
+% --- Diss-II ---
+\item
+\begin{enumerate}[(a)]
+    \item Derivação à esquerda da cadeia $a + a \times a$:
+    \begin{align*}
+        \langle E \rangle &\Rightarrow \langle E \rangle + \langle T \rangle \\
+                          &\Rightarrow \langle T \rangle + \langle T \rangle \\
+                          &\Rightarrow \langle F \rangle + \langle T \rangle \\
+                          &\Rightarrow a + \langle T \rangle \\
+                          &\Rightarrow a + \langle T \rangle \times \langle F \rangle \\
+                          &\Rightarrow a + \langle F \rangle \times \langle F \rangle \\
+                          &\Rightarrow a + a \times \langle F \rangle \\
+                          &\Rightarrow a + a \times a.
+    \end{align*}
+
+    \item Árvore de parse correspondente:
+    \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\scriptsize, inner sep=2pt}, level distance=10mm, sibling distance=14mm]
+        \node {$\langle E \rangle$}
+            child {node {$\langle E \rangle$}
+                child {node {$\langle T \rangle$}
+                    child {node {$\langle F \rangle$}
+                        child {node {$a$}}
+                    }
+                }
+            }
+            child {node {$+$}}
+            child {node {$\langle T \rangle$}
+                child {node {$\langle T \rangle$}
+                    child {node {$\langle F \rangle$}
+                        child {node {$a$}}
+                    }
+                }
+                child {node {$\times$}}
+                child {node {$\langle F \rangle$}
+                    child {node {$a$}}
+                }
+            };
+    \end{tikzpicture}
+    \end{center}
+    A estrutura mostra que $\times$ liga mais forte que $+$, propriedade característica de $G_3$.
+\end{enumerate}
+
+% --- Diss-III ---
+\item
+\begin{enumerate}[(a)]
+    \item Duas derivações à esquerda distintas para $a + a \times a$:
+
+    \emph{Derivação 1} (estrutura $a + (a \times a)$):
+    \[
+        E \Rightarrow E + E \Rightarrow a + E \Rightarrow a + E \times E \Rightarrow a + a \times E \Rightarrow a + a \times a.
+    \]
+
+    \emph{Derivação 2} (estrutura $(a + a) \times a$):
+    \[
+        E \Rightarrow E \times E \Rightarrow E + E \times E \Rightarrow a + E \times E \Rightarrow a + a \times E \Rightarrow a + a \times a.
+    \]
+
+    Árvores correspondentes:
+    \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\scriptsize, inner sep=2pt}, level distance=8mm, sibling distance=12mm]
+        \node {$E$}
+            child {node {$E$} child {node {$a$}}}
+            child {node {$+$}}
+            child {node {$E$}
+                child {node {$E$} child {node {$a$}}}
+                child {node {$\times$}}
+                child {node {$E$} child {node {$a$}}}
+            };
+    \end{tikzpicture}
+    \hspace{1.0cm}
+    \begin{tikzpicture}[every node/.style={font=\scriptsize, inner sep=2pt}, level distance=8mm, sibling distance=12mm]
+        \node {$E$}
+            child {node {$E$}
+                child {node {$E$} child {node {$a$}}}
+                child {node {$+$}}
+                child {node {$E$} child {node {$a$}}}
+            }
+            child {node {$\times$}}
+            child {node {$E$} child {node {$a$}}};
+    \end{tikzpicture}
+    \end{center}
+
+    \item Uma gramática $G'$ não-ambígua que gera a mesma linguagem é exatamente $G_3$:
+    \[
+        \langle E \rangle \to \langle E \rangle + \langle T \rangle \mid \langle T \rangle, \quad
+        \langle T \rangle \to \langle T \rangle \times \langle F \rangle \mid \langle F \rangle, \quad
+        \langle F \rangle \to (\langle E \rangle) \mid a.
+    \]
+    A estratificação em três níveis ($\langle E \rangle$, $\langle T \rangle$, $\langle F \rangle$) força que toda soma seja a operação mais externa em cada $\langle E \rangle$ e que toda multiplicação ocupe o nível imediatamente abaixo, refletindo a precedência. A recursão à esquerda em $\langle E \rangle$ e $\langle T \rangle$ fixa a associatividade à esquerda. Como cada cadeia possui uma única decomposição compatível com essa estratificação, $G'$ é não-ambígua.
+\end{enumerate}
+
+% --- Diss-IV ---
+\item Uma possível solução.
+\begin{enumerate}[(a)]
+    \item $M = (Q, \Sigma, \Gamma, \delta, q_1, F)$ com:
+    \begin{itemize}
+        \item $Q = \{q_1, q_2, q_3, q_4, q_5\}$
+        \item $\Sigma = \{a, b\}$
+        \item $\Gamma = \{a, \$\}$
+        \item $F = \{q_1, q_5\}$
+        \item Transições:
+        \begin{align*}
+            \delta(q_1, \epsilon, \epsilon) &= \{(q_2, \$)\} \\
+            \delta(q_2, a, \epsilon) &= \{(q_3, a)\} \\
+            \delta(q_3, \epsilon, \epsilon) &= \{(q_2, a)\} \\
+            \delta(q_2, \epsilon, \epsilon) &= \{(q_4, \epsilon)\} \\
+            \delta(q_4, b, a) &= \{(q_4, \epsilon)\} \\
+            \delta(q_4, \epsilon, \$) &= \{(q_5, \epsilon)\}
+        \end{align*}
+    \end{itemize}
+    Cada $a$ lido provoca dois \textit{pushes} de $a$ na pilha (passando por $q_3$ para empilhar o segundo). Após a fase de leituras de $a$, o AP transita por $\epsilon$ para $q_4$ e desempilha um $a$ por cada $b$ lido. Ao final, a transição $\epsilon, \$ \to \epsilon$ leva a $q_5 \in F$.
+
+    \item Diagrama de estados:
+    \begin{center}
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        node distance=2.4cm,
+        every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, accepting, initial, initial text=] (q1) {$q_1$};
+        \node[state, right=of q1] (q2) {$q_2$};
+        \node[state, right=of q2] (q3) {$q_3$};
+        \node[state, below=of q2] (q4) {$q_4$};
+        \node[state, accepting, left=of q4] (q5) {$q_5$};
+
+        \path
+            (q1) edge node[above] {$\varepsilon, \varepsilon \to \$$} (q2)
+            (q2) edge[bend left=20] node[above] {$a, \varepsilon \to a$} (q3)
+            (q3) edge[bend left=20] node[below] {$\varepsilon, \varepsilon \to a$} (q2)
+            (q2) edge node[right] {$\varepsilon, \varepsilon \to \varepsilon$} (q4)
+            (q4) edge[loop right] node {$b, a \to \varepsilon$} (q4)
+            (q4) edge node[above] {$\varepsilon, \$ \to \varepsilon$} (q5);
+    \end{tikzpicture}%
+    }
+    \end{center}
+
+    \item Sequência de configurações que aceita $aabbbb$ (pilha do topo para a base):
+    \begin{align*}
+        & (q_1,\ aabbbb,\ \,) \\
+        & \to (q_2,\ aabbbb,\ \$) && [\varepsilon, \varepsilon \to \$] \\
+        & \to (q_3,\ abbbb,\ a\$) && [a, \varepsilon \to a] \\
+        & \to (q_2,\ abbbb,\ aa\$) && [\varepsilon, \varepsilon \to a] \\
+        & \to (q_3,\ bbbb,\ aaa\$) && [a, \varepsilon \to a] \\
+        & \to (q_2,\ bbbb,\ aaaa\$) && [\varepsilon, \varepsilon \to a] \\
+        & \to (q_4,\ bbbb,\ aaaa\$) && [\varepsilon, \varepsilon \to \varepsilon] \\
+        & \to (q_4,\ bbb,\ aaa\$) && [b, a \to \varepsilon] \\
+        & \to (q_4,\ bb,\ aa\$) && [b, a \to \varepsilon] \\
+        & \to (q_4,\ b,\ a\$) && [b, a \to \varepsilon] \\
+        & \to (q_4,\ \,,\ \$) && [b, a \to \varepsilon] \\
+        & \to (q_5,\ \,,\ \,) && [\varepsilon, \$ \to \varepsilon]
+    \end{align*}
+    Como $q_5 \in F$ e a entrada foi inteiramente consumida, $aabbbb$ é aceita.
+\end{enumerate}
+
+% --- Diss-V ---
+\item
+\begin{enumerate}[(a)]
+    \item $L(G)$ é o conjunto dos palíndromos de comprimento par sobre $\{a, b\}$, ou seja, $\{w w^R \mid w \in \{a, b\}^*\}$.
+
+    \item Conversão para CNF, etapa por etapa.
+
+    \emph{Passo 1 (nova variável inicial).} Introduzimos $S_0$ e a regra $S_0 \to S$:
+    \begin{itemize}
+        \item $S_0 \to S$
+        \item $S \to a S a \mid b S b \mid \epsilon$
+    \end{itemize}
+
+    \emph{Passo 2 (eliminar produções $\epsilon$).} A única produção $\epsilon$ é $S \to \epsilon$. Para cada ocorrência de $S$ no lado direito de outra produção, criamos uma versão sem essa ocorrência:
+    \begin{itemize}
+        \item De $S_0 \to S$: adicionamos $S_0 \to \epsilon$ (preservada porque $S_0$ é a variável inicial).
+        \item De $S \to a S a$: adicionamos $S \to a a$.
+        \item De $S \to b S b$: adicionamos $S \to b b$.
+    \end{itemize}
+    Removemos $S \to \epsilon$. Resulta:
+    \begin{itemize}
+        \item $S_0 \to S \mid \epsilon$
+        \item $S \to a S a \mid b S b \mid a a \mid b b$
+    \end{itemize}
+
+    \emph{Passo 3 (eliminar produções unitárias).} A única produção unitária é $S_0 \to S$. Substituímos por todas as produções de $S$:
+    \begin{itemize}
+        \item $S_0 \to a S a \mid b S b \mid a a \mid b b \mid \epsilon$
+        \item $S \to a S a \mid b S b \mid a a \mid b b$
+    \end{itemize}
+
+    \emph{Passo 4 (extrair terminais).} Introduzimos $A \to a$ e $B \to b$ e substituímos os terminais que aparecem em produções com mais de um símbolo no lado direito:
+    \begin{itemize}
+        \item $S_0 \to A S A \mid B S B \mid A A \mid B B \mid \epsilon$
+        \item $S \to A S A \mid B S B \mid A A \mid B B$
+        \item $A \to a$
+        \item $B \to b$
+    \end{itemize}
+
+    \emph{Passo 5 (quebrar produções longas).} As produções $A S A$ e $B S B$ têm três variáveis no lado direito. Introduzimos $X \to S A$ e $Y \to S B$ para quebrá-las em pares:
+    \begin{itemize}
+        \item $S_0 \to A X \mid B Y \mid A A \mid B B \mid \epsilon$
+        \item $S \to A X \mid B Y \mid A A \mid B B$
+        \item $A \to a$
+        \item $B \to b$
+        \item $X \to S A$
+        \item $Y \to S B$
+    \end{itemize}
+    Todas as produções estão agora em CNF. Verifica-se, por exemplo, que $abba$ é derivada por $S_0 \Rightarrow A X \Rightarrow a X \Rightarrow a S A \Rightarrow a B B A \Rightarrow a b B A \Rightarrow a b b A \Rightarrow a b b a$.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
