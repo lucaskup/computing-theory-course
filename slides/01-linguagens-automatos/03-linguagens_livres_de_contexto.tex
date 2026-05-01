@@ -1,0 +1,774 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+\usetikzlibrary{automata, shapes.geometric, decorations.pathreplacing}
+
+%------------------------------------------------------------------------
+%   EXTRA LECTURE-LOCAL COLORS
+%------------------------------------------------------------------------
+\definecolor{StackBlue}{HTML}{4DB6FF}
+\definecolor{StackBorder}{HTML}{2BB6A8}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Linguagens Livres de Contexto}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Visão Geral}
+    \tableofcontents
+\end{frame}
+
+%======================================================================
+% SECTION 1: INTRODUÇÃO
+%======================================================================
+\section{Introdução}
+
+%--- Slide: agenda da aula ---
+\begin{frame}{Agenda}
+    \begin{itemize}
+        \item Gramáticas Livres de Contexto
+        \item Autômato de Pilha
+    \end{itemize}
+\end{frame}
+
+%--- Slide: motivação para CFGs e PDAs ---
+\begin{frame}{Introdução}
+    \begin{itemize}
+        \item Diversas linguagens relativamente simples não são regulares
+            \begin{itemize}
+                \item Um exemplo é a seguinte linguagem $\{0^n\#1^n \mid n \geq 0\}$
+            \end{itemize}
+        \item Vamos introduzir agora {\color{MediumRed}\textbf{Gramáticas Livres de Contexto}} (GLC) e {\color{PastelBlue2}\textbf{Autômatos de Pilha}} (AP)
+            \begin{itemize}
+                \item GLCs e APs são métodos mais poderosos, eles podem descrever algumas linguagens não-regulares
+            \end{itemize}
+        \item Aplicações na construção de \textit{interpretadores}, \textit{parsers} e \textit{compiladores} para linguagens de programação
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% SECTION 2: GRAMÁTICAS LIVRES DE CONTEXTO
+%======================================================================
+\section{Gramáticas Livres de Contexto}
+
+%--- Slide: definição informal de GLC com produções ---
+\begin{frame}{GLC}
+    \begin{itemize}
+        \item Uma CFG consiste em uma série de {\color{MediumRed}\textbf{regras de substituição}}, também chamadas de {\color{PastelOrange}\textbf{produções}}
+        \item As produções abaixo definem a CFG $G_1$:
+            \begin{itemize}
+                \item $A \to 0A1$
+                \item $A \to B$
+                \item $B \to \#$
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: variáveis, terminais e variável inicial ---
+\begin{frame}{GLC, variáveis e terminais}
+    \begin{columns}[T]
+        \begin{column}{0.4\textwidth}
+            \begin{itemize}
+                \item As produções abaixo definem a CFG $G_1$:
+                    \begin{itemize}
+                        \item $\colorbox{PastelOrange}{$A$} \to \colorbox{PastelBlue}{$0$}\colorbox{PastelOrange}{$A$}\colorbox{PastelBlue}{$1$}$
+                        \item $\colorbox{PastelOrange}{$A$} \to \colorbox{PastelOrange}{$B$}$
+                        \item $\colorbox{PastelOrange}{$B$} \to \colorbox{PastelBlue}{$\#$}$
+                    \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.58\textwidth}
+            \begin{block}{\textcolor{white}{Variáveis}}
+                São \textit{placeholders} para aplicação de produções que eventualmente resultarão em terminais. Nesse exemplo $A$ e $B$ são variáveis.
+            \end{block}
+            \begin{block}{\textcolor{white}{Terminais}}
+                São \textit{símbolos} do alfabeto, eles não aparecem ao lado esquerdo da seta ($\to$) das produções. Nesse exemplo $0$, $1$ e $\#$ são terminais.
+            \end{block}
+        \end{column}
+    \end{columns}
+    \vspace{0.4em}
+    Existe uma \textit{variável inicial}, toda a derivação de uma cadeia deve iniciar a partir da \textit{variável inicial}.
+\end{frame}
+
+%--- Slide: derivação da cadeia 000#111 em G_1 ---
+\begin{frame}{GLC, exemplo de derivação}
+    \begin{itemize}
+        \item As produções abaixo definem a CFG $G_1$:
+            \begin{itemize}
+                \item $A \to 0A1$
+                \item $A \to B$
+                \item $B \to \#$
+            \end{itemize}
+        \item $G_1$ produz a cadeia $000\#111$, podemos representar essa produção assim:
+    \end{itemize}
+    \vspace{0.4em}
+    \[
+        A \Rightarrow 0A1 \Rightarrow 00A11 \Rightarrow 000A111 \Rightarrow 000B111 \Rightarrow 000\#111
+    \]
+\end{frame}
+
+%--- Slide: árvore de parse para 000#111 (TikZ) ---
+\begin{frame}{GLC, Árvore de Parse}
+    \begin{columns}[T]
+        \begin{column}{0.42\textwidth}
+            \begin{itemize}
+                \item $G_1$:
+                    \begin{itemize}
+                        \item $A \to 0A1$
+                        \item $A \to B$
+                        \item $B \to \#$
+                    \end{itemize}
+                \item Outra forma de mostrar como $G_1$ produz a cadeia $000\#111$ é usando uma {\color{MediumRed}\textbf{árvore de parse}}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.55\textwidth}
+            \centering
+            \resizebox{0.95\linewidth}{!}{%
+            \begin{tikzpicture}[
+                node distance=0.55cm,
+                every node/.style={font=\normalsize}
+            ]
+                % Folhas (terminais), espaçadas uniformemente
+                \node (l1) at (0, 0) {$0$};
+                \node (l2) at (1, 0) {$0$};
+                \node (l3) at (2, 0) {$0$};
+                \node (l4) at (3, 0) {$\#$};
+                \node (l5) at (4, 0) {$1$};
+                \node (l6) at (5, 0) {$1$};
+                \node (l7) at (6, 0) {$1$};
+
+                % Variáveis acima
+                \node (B)  at (3, 0.9) {$B$};
+                \node (A4) at (3, 1.7) {$A$};
+                \node (A3) at (3, 2.5) {$A$};
+                \node (A2) at (3, 3.3) {$A$};
+                \node (A1) at (3, 4.1) {$A$};
+
+                % Linhas curvas estilo Sipser, ligando A1 às folhas exteriores e ao A2 central
+                \draw (A1) to[out=180, in=90] (l1);
+                \draw (A1) to[out=0, in=90] (l7);
+                \draw[dashed] (A1) -- (A2);
+
+                \draw (A2) to[out=180, in=90] (l2);
+                \draw (A2) to[out=0, in=90] (l6);
+                \draw[dashed] (A2) -- (A3);
+
+                \draw (A3) to[out=180, in=90] (l3);
+                \draw (A3) to[out=0, in=90] (l5);
+                \draw[dashed] (A3) -- (A4);
+
+                \draw[dashed] (A4) -- (B);
+                \draw (B) -- (l4);
+            \end{tikzpicture}%
+            }
+            \vspace{0.3em}
+
+            {\footnotesize Árvore de parse para $000\#111$ em $G_1$.}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: linguagem da gramática e abreviação com | ---
+\begin{frame}{GLC, linguagem e notação}
+    \begin{itemize}
+        \item $G_1$:
+            \begin{itemize}
+                \item $A \to 0A1$
+                \item $A \to B$
+                \item $B \to \#$
+            \end{itemize}
+        \item Dizemos que o conjunto de todas as cadeias produzidas por uma gramática é a linguagem dessa gramática $L(G_1) = \{0^n\#1^n \mid n \geq 0\}$
+        \item Podemos abreviar produções que possuem o mesmo lado esquerdo usando o símbolo $|$ com a função de ``ou''
+            \begin{itemize}
+                \item $A \to 0A1 \mid B$
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: definição formal de GLC como 4-upla ---
+\begin{frame}{GLC, Representação Formal}
+    \begin{itemize}
+        \item Formalmente, uma gramática é uma 4-upla $(V, \Sigma, R, S)$, sendo:
+            \begin{itemize}
+                \item $V$ um conjunto finito de variáveis
+                \item $\Sigma$ um conjunto finito de terminais disjunto de $V$
+                \item $R$ um conjunto de pares ordenados, sendo o elemento à esquerda uma variável e o elemento à direita uma cadeia formada por variáveis e/ou terminais ou pela cadeia vazia $\epsilon$
+                \item $S \in V$, a variável inicial
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo G_2, cadeias balanceadas ---
+\begin{frame}{GLC, Exemplos}
+    \begin{itemize}
+        \item Considere a gramática $G_2 = (\{S\}, \{a, b\}, R, S)$, sendo que $R$:
+            \begin{itemize}
+                \item $S \to aSb \mid SS \mid \epsilon$
+            \end{itemize}
+        \item Essa gramática gera cadeias de caractere como $abab$ e $aabb$
+        \item Repare que essa linguagem é muito semelhante à linguagem de expressões com parênteses balanceados
+            \begin{itemize}
+                \item $a = ($ e $b = )$
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo G_3, gramática de expressões aritméticas ---
+\begin{frame}{GLC, Exemplos}
+    \begin{itemize}
+        \item Considere a gramática:
+    \end{itemize}
+    \[
+        G_3 = (\{\langle \text{EXPR} \rangle, \langle \text{TERM} \rangle, \langle \text{FACTOR} \rangle\}, \{a, +, \times, (, )\}, R, \langle \text{EXPR} \rangle)
+    \]
+    sendo que $R$:
+    \begin{itemize}
+        \item $\langle \text{EXPR} \rangle \to \langle \text{EXPR} \rangle + \langle \text{TERM} \rangle \mid \langle \text{TERM} \rangle$
+        \item $\langle \text{TERM} \rangle \to \langle \text{TERM} \rangle \times \langle \text{FACTOR} \rangle \mid \langle \text{FACTOR} \rangle$
+        \item $\langle \text{FACTOR} \rangle \to ( \langle \text{EXPR} \rangle ) \mid a$
+    \end{itemize}
+    \vspace{0.4em}
+    Repare que essa gramática gera expressões como $a + a \times a$ e $(a + a) \times a$.
+\end{frame}
+
+%--- Slide: árvores de parse para a+axa e (a+a)xa em G_3 (TikZ) ---
+\begin{frame}{GLC, Árvores de Parse de $G_3$}
+    \centering
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tikzpicture}[
+        every node/.style={font=\scriptsize, inner sep=1pt},
+        edge from parent/.style={draw, thin},
+        yscale=0.7
+    ]
+        % ===== Árvore esquerda: a + a x a =====
+        \begin{scope}
+            \node (a1)  at (0, 0)   {$a$};
+            \node (op1) at (1, 0)   {$+$};
+            \node (a2)  at (2, 0)   {$a$};
+            \node (op2) at (3, 0)   {$\times$};
+            \node (a3)  at (4, 0)   {$a$};
+            \node (F1)  at (0, 1)   {$\langle \text{FACTOR} \rangle$};
+            \node (T1)  at (0, 2)   {$\langle \text{TERM} \rangle$};
+            \node (E1)  at (0.7, 3) {$\langle \text{EXPR} \rangle$};
+            \node (F2)  at (2, 1)   {$\langle \text{FACTOR} \rangle$};
+            \node (T2a) at (2, 2)   {$\langle \text{TERM} \rangle$};
+            \node (F3)  at (4, 2)   {$\langle \text{FACTOR} \rangle$};
+            \node (T2)  at (3, 3)   {$\langle \text{TERM} \rangle$};
+            \node (E)   at (2, 4)   {$\langle \text{EXPR} \rangle$};
+            \draw (a1) -- (F1) -- (T1) -- (E1);
+            \draw (E1) -- (E);
+            \draw (op1) -- (E);
+            \draw (a2) -- (F2) -- (T2a) -- (T2);
+            \draw (op2) -- (T2);
+            \draw (a3) -- (F3) -- (T2);
+            \draw (T2) -- (E);
+        \end{scope}
+
+        % ===== Árvore direita: (a + a) x a =====
+        \begin{scope}[xshift=6.5cm]
+            \node (lp)  at (0, 0)   {$($};
+            \node (a1)  at (1, 0)   {$a$};
+            \node (op1) at (2, 0)   {$+$};
+            \node (a2)  at (3, 0)   {$a$};
+            \node (rp)  at (4, 0)   {$)$};
+            \node (op2) at (5, 0)   {$\times$};
+            \node (a3)  at (6, 0)   {$a$};
+            \node (F1)  at (1, 1)   {$\langle \text{FACTOR} \rangle$};
+            \node (T1a) at (1, 2)   {$\langle \text{TERM} \rangle$};
+            \node (E1l) at (1, 3)   {$\langle \text{EXPR} \rangle$};
+            \node (F2)  at (3, 1)   {$\langle \text{FACTOR} \rangle$};
+            \node (T2a) at (3, 2)   {$\langle \text{TERM} \rangle$};
+            \node (E1r) at (3, 3)   {$\langle \text{EXPR} \rangle$};
+            \node (Eint) at (2, 4)  {$\langle \text{EXPR} \rangle$};
+            \node (Fp)  at (2, 5)   {$\langle \text{FACTOR} \rangle$};
+            \node (F4)  at (6, 1)   {$\langle \text{FACTOR} \rangle$};
+            \node (Tt)  at (2, 6)   {$\langle \text{TERM} \rangle$};
+            \node (T)   at (4, 7)   {$\langle \text{TERM} \rangle$};
+            \node (E)   at (3, 8)   {$\langle \text{EXPR} \rangle$};
+            \draw (a1) -- (F1) -- (T1a) -- (E1l);
+            \draw (a2) -- (F2) -- (T2a) -- (E1r);
+            \draw (E1l) -- (Eint);
+            \draw (op1) -- (Eint);
+            \draw (E1r) -- (Eint);
+            \draw (Eint) -- (Fp);
+            \draw (lp) -- (Fp);
+            \draw (rp) -- (Fp);
+            \draw (Fp) -- (Tt) -- (T);
+            \draw (op2) -- (T);
+            \draw (a3) -- (F4) -- (T);
+            \draw (T) -- (E);
+        \end{scope}
+    \end{tikzpicture}%
+    }
+
+    {\scriptsize Árvores de parse para as cadeias $a + a \times a$ e $(a + a) \times a$ em $G_3$.}
+\end{frame}
+
+%--- Slide: exercício, CFG para união de duas linguagens ---
+\begin{frame}{GLC, Exercício}
+    \begin{itemize}
+        \item Crie uma CFG que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: solução do exercício anterior ---
+\begin{frame}{GLC, Exercício, possível solução}
+    \begin{itemize}
+        \item Crie uma CFG que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
+        \item $(\{A, B, C\}, \{0, 1\}, R, A)$
+        \item $R$:
+            \begin{itemize}
+                \item $A \to B \mid C$
+                \item $B \to 0B1 \mid \epsilon$
+                \item $C \to 1C0 \mid \epsilon$
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% SECTION 3: AMBIGUIDADE
+%======================================================================
+\section{Ambiguidade}
+
+%--- Slide: G_4 ambígua, duas árvores de parse para a+axa ---
+\begin{frame}{GLC, Ambiguidade}
+    $G_4 = (\{\langle \text{EXPR} \rangle\}, \{a, +, \times, (, )\}, R, \langle \text{EXPR} \rangle)$
+    \vspace{0.2em}
+
+    sendo que $R$:
+    \begin{itemize}
+        \item $\langle \text{EXPR} \rangle \to \langle \text{EXPR} \rangle + \langle \text{EXPR} \rangle \mid \langle \text{EXPR} \rangle \times \langle \text{EXPR} \rangle \mid (\langle \text{EXPR} \rangle) \mid a$
+    \end{itemize}
+    \vspace{0.2em}
+
+    Essa gramática é {\color{MediumRed}\textbf{ambígua}}, pois ela gera certas cadeias com mais de uma {\color{MediumRed}\textbf{árvore de parse}}, por exemplo $a + a \times a$.
+    \vspace{0.4em}
+
+    \centering
+    \resizebox{0.85\linewidth}{!}{%
+    \begin{tikzpicture}[
+        every node/.style={font=\scriptsize, inner sep=1pt},
+    ]
+        % Árvore 1: (a + a) x a interpretation
+        \begin{scope}
+            \node (R)  at (2, 4) {$\langle \text{EXPR} \rangle$};
+            \node (L1) at (1, 3) {$\langle \text{EXPR} \rangle$};
+            \node (R1) at (3, 3) {$\langle \text{EXPR} \rangle$};
+            \node (LL) at (0, 2) {$\langle \text{EXPR} \rangle$};
+            \node (LR) at (2, 2) {$\langle \text{EXPR} \rangle$};
+            \node (a1) at (0, 1) {$a$};
+            \node (p)  at (1, 1) {$+$};
+            \node (a2) at (2, 1) {$a$};
+            \node (t)  at (3, 1) {$\times$};
+            \node (a3) at (4, 1) {$a$};
+
+            \draw (R) -- (L1);
+            \draw (R) -- (R1);
+            \draw (L1) -- (LL);
+            \draw (L1) -- (LR);
+            \draw (L1) to[out=-90, in=90] (p);
+            \draw (R) to[out=-90, in=90] (t);
+            \draw (LL) -- (a1);
+            \draw (LR) -- (a2);
+            \draw (R1) -- (a3);
+        \end{scope}
+
+        % Árvore 2: a + (a x a) interpretation
+        \begin{scope}[xshift=7cm]
+            \node (R)  at (2, 4) {$\langle \text{EXPR} \rangle$};
+            \node (L1) at (1, 3) {$\langle \text{EXPR} \rangle$};
+            \node (R1) at (3, 3) {$\langle \text{EXPR} \rangle$};
+            \node (RL) at (2, 2) {$\langle \text{EXPR} \rangle$};
+            \node (RR) at (4, 2) {$\langle \text{EXPR} \rangle$};
+            \node (a1) at (0, 1) {$a$};
+            \node (p)  at (1, 1) {$+$};
+            \node (a2) at (2, 1) {$a$};
+            \node (t)  at (3, 1) {$\times$};
+            \node (a3) at (4, 1) {$a$};
+
+            \draw (R) -- (L1);
+            \draw (R) -- (R1);
+            \draw (R1) -- (RL);
+            \draw (R1) -- (RR);
+            \draw (R) to[out=-90, in=90] (p);
+            \draw (R1) to[out=-90, in=90] (t);
+            \draw (L1) -- (a1);
+            \draw (RL) -- (a2);
+            \draw (RR) -- (a3);
+        \end{scope}
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+%--- Slide: G_3 não-ambígua para a mesma linguagem ---
+\begin{frame}{GLC, Ambiguidade}
+    \begin{itemize}
+        \item A gramática abaixo gera a mesma linguagem mas sem {\color{MediumRed}\textbf{árvores de parse}} ambíguas
+    \end{itemize}
+    \[
+        G_3 = (\{\langle \text{EXPR} \rangle, \langle \text{TERM} \rangle, \langle \text{FACTOR} \rangle\}, \{a, +, \times, (, )\}, R, \langle \text{EXPR} \rangle)
+    \]
+    sendo que $R$:
+    \begin{itemize}
+        \item $\langle \text{EXPR} \rangle \to \langle \text{EXPR} \rangle + \langle \text{TERM} \rangle \mid \langle \text{TERM} \rangle$
+        \item $\langle \text{TERM} \rangle \to \langle \text{TERM} \rangle \times \langle \text{FACTOR} \rangle \mid \langle \text{FACTOR} \rangle$
+        \item $\langle \text{FACTOR} \rangle \to (\langle \text{EXPR} \rangle) \mid a$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: definição formal de derivação ambígua e linguagens inerentemente ambíguas ---
+\begin{frame}{GLC, Ambiguidade}
+    \begin{itemize}
+        \item Uma cadeia $w$ é derivada de maneira {\color{MediumRed}\textbf{ambígua}} por uma CFG se ela possui duas ou mais {\color{PastelBlue2}\textbf{derivações à esquerda}} diferentes
+        \item Uma gramática é {\color{PastelOrange}\textbf{ambígua}} se ela gera alguma cadeia de maneira {\color{PastelOrange}\textbf{ambígua}}
+        \item Para algumas linguagens conseguimos remover a ambiguidade, outras são {\color{MediumRed}\textbf{inerentemente ambíguas}}
+            \begin{itemize}
+                \item A linguagem $\{a^i b^j c^k \mid i = j \text{ ou } j = k\}$ é um exemplo de linguagem livre de contexto {\color{MediumRed}\textbf{inerentemente ambígua}}
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% SECTION 4: AUTÔMATO DE PILHA
+%======================================================================
+\section{Autômato de Pilha}
+
+%--- Slide: introdução ao Autômato de Pilha (AP) ---
+\begin{frame}{AP}
+    \begin{itemize}
+        \item O Autômato de Pilha (AP) é um modelo computacional similar ao AFN mas com acesso a um componente extra de memória chamado {\color{PastelOrange}\textbf{pilha}}
+        \item A {\color{PastelOrange}\textbf{pilha}} provê ao autômato uma memória arbitrariamente grande, contudo possui restrições de acesso \textit{Last In, First Out} (LIFO)
+            \begin{itemize}
+                \item {\color{PastelBlue2}\textbf{Escrever}} um símbolo na pilha é chamado de {\color{PastelBlue2}\textbf{push}}
+                \item {\color{PastelBlue2}\textbf{Remover}} (Ler) um símbolo da pilha é chamado de {\color{PastelBlue2}\textbf{pop}}
+            \end{itemize}
+        \item Ambas operações podem ser realizadas apenas no topo da pilha
+    \end{itemize}
+\end{frame}
+
+%--- Slide: ilustração das operações na pilha (TikZ) ---
+\begin{frame}{AP, Ilustrando as operações na pilha}
+    \centering
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tikzpicture}[
+        every node/.style={font=\small},
+        stackbox/.style={draw=StackBorder, line width=1.6pt},
+        cell/.style={draw=StackBorder, fill=StackBlue, line width=1pt, rounded corners=2pt,
+                     minimum width=0.9cm, minimum height=0.7cm, text=white, font=\bfseries},
+        arr/.style={->, thick, gray!70, line width=1pt}
+    ]
+        % stack 1: empty
+        \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
+        \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
+        \draw[stackbox] (0, 0) -- (2.4, 0);
+        \node at (1.2, -0.5) {\textbf{empty}};
+        \node at (1.2, -0.95) {\textbf{stack}};
+
+        % stack 2: push 1
+        \begin{scope}[xshift=3.2cm]
+            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
+            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
+            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \node[cell] at (1.2, 1.2) {1};
+            \draw[arr] (1.2, 2.6) to[out=-90, in=90] (1.2, 1.7);
+            \node at (1.2, -0.7) {\textbf{push}};
+        \end{scope}
+
+        % stack 3: push 2 (1 below, 2 on top)
+        \begin{scope}[xshift=6.4cm]
+            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
+            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
+            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \node[cell] at (1.2, 0.45) {1};
+            \node[cell] at (1.2, 1.2) {2};
+            \draw[arr] (1.2, 2.6) to[out=-90, in=90] (1.2, 1.7);
+            \node at (1.2, -0.7) {\textbf{push}};
+        \end{scope}
+
+        % stack 4: push 3
+        \begin{scope}[xshift=9.6cm]
+            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
+            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
+            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \node[cell] at (1.2, 0.45) {1};
+            \node[cell] at (1.2, 1.2) {2};
+            \node[cell] at (1.2, 1.95) {3};
+            \draw[arr] (0.4, 3.0) to[out=-30, in=120] (1.0, 2.4);
+            \node at (1.2, -0.7) {\textbf{push}};
+        \end{scope}
+
+        % stack 5: pop 3
+        \begin{scope}[xshift=12.8cm]
+            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
+            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
+            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \node[cell] at (1.2, 0.45) {1};
+            \node[cell] at (1.2, 1.2) {2};
+            \node[cell] at (1.2, 2.7) {3};
+            \draw[arr] (1.4, 2.4) to[out=60, in=-150] (2.0, 3.0);
+            \node at (1.2, -0.7) {\textbf{pop}};
+        \end{scope}
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+%--- Slide: definição formal do AP ---
+\begin{frame}{AP, Definição Formal}
+    \begin{itemize}
+        \item Um AP é uma 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$, sendo que $Q, \Sigma, \Gamma, \delta$ e $F$ são conjuntos finitos e:
+            \begin{itemize}
+                \item $Q$: é o conjunto de estados
+                \item $\Sigma$: é o alfabeto da cadeia de entrada
+                \item $\Gamma$: é o alfabeto da pilha
+                \item $\delta : Q \times \Sigma_\epsilon \times \Gamma_\epsilon \to P(Q \times \Gamma_\epsilon)$: é a função de transição
+                \item $q_0$: é o estado inicial
+                \item $F \subseteq Q$: é o conjunto de estados de aceite
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: definição formal com observações sobre não-determinismo e épsilon-transições ---
+\begin{frame}{AP, Definição Formal}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \small
+            Um AP é uma 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$, sendo:
+            \begin{itemize}
+                \item $Q$: conjunto de estados
+                \item $\Sigma$: alfabeto da cadeia de entrada
+                \item $\Gamma$: alfabeto da pilha
+                \item $\delta : Q \times \Sigma_\epsilon \times \Gamma_\epsilon \to P(Q \times \Gamma_\epsilon)$
+                \item $q_0$: estado inicial
+                \item $F \subseteq Q$: conjunto de estados de aceite
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \begin{block}{\textcolor{white}{Observações}}
+                \scriptsize
+                \begin{enumerate}
+                    \item AP possui não-determinismo. Repare que o contradomínio de $\delta$ é um conjunto das partes
+                    \item Transições espontâneas $\epsilon$ podem ser realizadas tanto na entrada quanto na pilha
+                    \item Repare que os alfabetos da entrada e da pilha podem ser diferentes
+                    \item Não há nenhuma exigência sobre o estado da pilha para o AP aceitar ou rejeitar uma cadeia. Aceitar ou recusar uma cadeia depende apenas do estado final
+                \end{enumerate}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: AP que reconhece 0^n 1^n, definição e diagrama de estados ---
+\begin{frame}{AP, Exemplo}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \small
+            O AP abaixo reconhece a linguagem $\{0^n 1^n \mid n \geq 0\}$.
+            \begin{itemize}
+                \item $M_1 = (Q, \Sigma, \Gamma, \delta, q_1, F)$
+                \item $Q = \{q_1, q_2, q_3, q_4\}$
+                \item $\Sigma = \{0, 1\}$
+                \item $\Gamma = \{\$, 0\}$
+                \item $F = \{q_1, q_4\}$
+            \end{itemize}
+            \scriptsize
+            $\delta = \{((q_1, \epsilon, \epsilon), (q_2, \$)),$
+                     $((q_2, 0, \epsilon), (q_2, 0)),$
+                     $((q_2, 1, 0), (q_3, \epsilon)),$
+                     $((q_3, 1, 0), (q_3, \epsilon)),$
+                     $((q_3, \epsilon, \$), (q_4, \epsilon))\}$
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[
+                ->, >={Latex[length=2mm]},
+                node distance=2.4cm,
+                every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
+                every node/.style={font=\scriptsize}
+            ]
+                \node[state, accepting, initial, initial text=] (q1) {$q_1$};
+                \node[state, right=of q1] (q2) {$q_2$};
+                \node[state, below=of q2] (q3) {$q_3$};
+                \node[state, accepting, left=of q3] (q4) {$q_4$};
+
+                \path
+                    (q1) edge node[above] {$\varepsilon, \varepsilon \to \$$} (q2)
+                    (q2) edge[loop above] node {$0, \varepsilon \to 0$} (q2)
+                    (q2) edge node[right] {$1, 0 \to \varepsilon$} (q3)
+                    (q3) edge[loop right] node {$1, 0 \to \varepsilon$} (q3)
+                    (q3) edge node[below] {$\varepsilon, \$ \to \varepsilon$} (q4);
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: traço de execução do AP para 0011 ---
+\begin{frame}{AP, Exemplo}
+    \begin{columns}[T]
+        \begin{column}{0.55\textwidth}
+            \scriptsize
+            Traço de execução para a cadeia $0011$:
+            \[
+                \begin{aligned}
+                    &[(q_1, \,), (q_2, \$)]\,0011 \\
+                    &\quad \to 0[(q_2, 0\$)]\,011 \\
+                    &\quad \to 00[(q_2, 00\$)]\,11 \\
+                    &\quad \to 001[(q_3, 0\$)]\,1 \\
+                    &\quad \to 0011[(q_3, \$), (q_4, \,)]
+                \end{aligned}
+            \]
+        \end{column}
+        \begin{column}{0.43\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[
+                ->, >={Latex[length=2mm]},
+                node distance=2.4cm,
+                every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
+                every node/.style={font=\scriptsize}
+            ]
+                \node[state, accepting, initial, initial text=] (q1) {$q_1$};
+                \node[state, right=of q1] (q2) {$q_2$};
+                \node[state, below=of q2] (q3) {$q_3$};
+                \node[state, accepting, left=of q3] (q4) {$q_4$};
+
+                \path
+                    (q1) edge node[above] {$\varepsilon, \varepsilon \to \$$} (q2)
+                    (q2) edge[loop above] node {$0, \varepsilon \to 0$} (q2)
+                    (q2) edge node[right] {$1, 0 \to \varepsilon$} (q3)
+                    (q3) edge[loop right] node {$1, 0 \to \varepsilon$} (q3)
+                    (q3) edge node[below] {$\varepsilon, \$ \to \varepsilon$} (q4);
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: exercício, AP para a^i b^j c^k com i=j ou i=k ---
+\begin{frame}{AP, Exercício}
+    \begin{itemize}
+        \item Crie um AP que reconhece a seguinte linguagem:
+        \item $L = \{a^i b^j c^k \mid i, j, k \geq 0 \text{ e } (i = j \text{ ou } i = k)\}$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: solução, diagrama de estados (TikZ) ---
+\begin{frame}{AP, Exercício, possível solução}
+    \begin{itemize}
+        \item $L = \{a^i b^j c^k \mid i, j, k \geq 0 \text{ e } (i = j \text{ ou } i = k)\}$
+    \end{itemize}
+    \vspace{0.2em}
+
+    \centering
+    \resizebox{0.92\linewidth}{!}{%
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        node distance=1.8cm and 2.0cm,
+        every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) {$q_1$};
+        \node[state, below right=of q1] (q2) {$q_2$};
+        \node[state, above right=of q2] (q3) {$q_3$};
+        \node[state, accepting, right=of q3] (q4) {$q_4$};
+        \node[state, right=of q2] (q5) {$q_5$};
+        \node[state, right=of q5] (q6) {$q_6$};
+        \node[state, accepting, right=of q6] (q7) {$q_7$};
+
+        \path
+            (q1) edge node[left] {$\varepsilon, \varepsilon \to \$$} (q2)
+            (q2) edge[loop below] node[below] {$a, \varepsilon \to a$} (q2)
+            (q2) edge node[above, sloped] {$\varepsilon, \varepsilon \to \varepsilon$} (q3)
+            (q2) edge node[above] {$\varepsilon, \varepsilon \to \varepsilon$} (q5)
+            (q3) edge[loop above] node {$b, a \to \varepsilon$} (q3)
+            (q3) edge node[above] {$\varepsilon, \$ \to \varepsilon$} (q4)
+            (q4) edge[loop above] node {$c, \varepsilon \to \varepsilon$} (q4)
+            (q5) edge[loop below] node[below] {$b, \varepsilon \to \varepsilon$} (q5)
+            (q5) edge node[above] {$\varepsilon, \varepsilon \to \varepsilon$} (q6)
+            (q6) edge[loop below] node[below] {$c, a \to \varepsilon$} (q6)
+            (q6) edge node[above] {$\varepsilon, \$ \to \varepsilon$} (q7);
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+%--- Slide: exercício ww^R ---
+\begin{frame}{AP, Exercício}
+    \begin{itemize}
+        \item Crie um AP que reconhece a seguinte linguagem:
+        \item $L = \{w w^R \mid w \in \{0, 1\}^*\}$
+            \begin{itemize}
+                \item Observação: $w^R$ significa que $w$ foi escrito ao contrário, por exemplo se $w = 001$ então $w^R = 100$
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: solução, diagrama de estados para ww^R ---
+\begin{frame}{AP, Exercício, possível solução}
+    \begin{itemize}
+        \item $L = \{w w^R \mid w \in \{0, 1\}^*\}$
+    \end{itemize}
+    \vspace{0.4em}
+
+    \centering
+    \resizebox{0.95\linewidth}{!}{%
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        node distance=2.4cm,
+        every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) {$q_1$};
+        \node[state, right=of q1] (q2) {$q_2$};
+        \node[state, right=of q2] (q3) {$q_3$};
+        \node[state, accepting, right=of q3] (q4) {$q_4$};
+
+        \path
+            (q1) edge node[above] {$\varepsilon, \varepsilon \to \$$} (q2)
+            (q2) edge[loop above] node[align=center] {$0, \varepsilon \to 0$ \\ $1, \varepsilon \to 1$} (q2)
+            (q2) edge node[above] {$\varepsilon, \varepsilon \to \varepsilon$} (q3)
+            (q3) edge[loop above] node[align=center] {$0, 0 \to \varepsilon$ \\ $1, 1 \to \varepsilon$} (q3)
+            (q3) edge node[above] {$\varepsilon, \$ \to \varepsilon$} (q4);
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+%======================================================================
+% LEITURAS RECOMENDADAS
+%======================================================================
+\section*{Leituras Recomendadas}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 2, Sipser, Michael. \textit{Introduction to the Theory of Computation}. Third Edition, 2013.
+        \item Material baseado na aula de Teoria da Computação do Michael Sipser no MIT.
+    \end{itemize}
+\end{frame}
+
+\end{document}
