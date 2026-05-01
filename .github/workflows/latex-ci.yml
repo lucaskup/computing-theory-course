@@ -152,6 +152,12 @@ jobs:
 
           # Copy the static website into the deployment staging area.
           cp docs/index.html docs/style.css deploy/
+          if [ -d docs/assets ]; then
+            mkdir -p deploy/assets
+            # Site assets only; skip generator scripts.
+            find docs/assets -maxdepth 1 -type f ! -name '*.py' \
+              -exec cp {} deploy/assets/ \;
+          fi
 
       # Parse every .log file produced by latexmk and surface semantic LaTeX
       # issues as GitHub Actions annotations.  Runs even when compilation fails
