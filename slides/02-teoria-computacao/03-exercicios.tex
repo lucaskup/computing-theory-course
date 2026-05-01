@@ -1,0 +1,125 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+\usetikzlibrary{automata, shapes.geometric, decorations.pathreplacing}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Exercício, Máquina de Turing}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+%======================================================================
+% SECTION 1: EXERCÍCIO
+%======================================================================
+\section{Exercício}
+
+%--- Slide: enunciado do exercício, diagrama da MT ---
+\begin{frame}{MT, Exercício}
+    \begin{itemize}
+        \item Considere a Máquina de Turing $M$ definida pelo diagrama abaixo. Qual é a linguagem $L(M)$ reconhecida por $M$?
+    \end{itemize}
+    \vspace{0.3em}
+
+    \centering
+    \resizebox{0.85\linewidth}{!}{%
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+        \node[state] (q4) at (3.5, 1.6) {$q_4$};
+        \node[state] (qa) at (8.0, 1.6) {$q_{\text{accept}}$};
+        \node[state] (qr) at (3.5, -1.6) {$q_{\text{reject}}$};
+
+        \path
+            (q1) edge[loop above] node[align=center, above] {$0 \to 0, R$ \\ $1 \to 1, R$} (q1)
+            (q1) edge[bend left=15] node[above, sloped] {$\sqcup \to \sqcup, L$} (q4)
+            (q4) edge node[right, align=center] {$1 \to 1, R$ \\ $\sqcup \to \sqcup, R$} (qr)
+            (q4) edge[red, thick] node[above] {$0 \to 0, R$} (qa);
+    \end{tikzpicture}%
+    }
+\end{frame}
+
+%--- Slide: possível solução, descrição da linguagem e justificativa ---
+\begin{frame}{MT, Exercício, possível solução}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \small
+            A linguagem reconhecida por $M$ é o conjunto das cadeias binárias não vazias que terminam em $0$:
+            \[
+                L(M) = \{w0 \mid w \in \{0, 1\}^*\}
+            \]
+            \vspace{0.2em}
+
+            \footnotesize
+            Justificativa, traçando o comportamento de $M$:
+            \begin{enumerate}
+                \item Em $q_1$, a máquina percorre toda a entrada para a direita sem alterá-la, até encontrar o símbolo branco $\sqcup$.
+                \item Ao ler $\sqcup$, transita para $q_4$ movendo a cabeça uma posição à esquerda, posicionando-a sobre o último símbolo da entrada.
+                \item Em $q_4$, se o símbolo é $0$, a máquina aceita. Se é $1$ ou $\sqcup$ (cadeia vazia), rejeita.
+            \end{enumerate}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tikzpicture}[
+                ->, >={Latex[length=2mm]},
+                every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+                every node/.style={font=\scriptsize}
+            ]
+                \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+                \node[state] (q4) at (3.0, 1.6) {$q_4$};
+                \node[state] (qa) at (6.5, 1.6) {$q_{\text{accept}}$};
+                \node[state] (qr) at (3.0, -1.6) {$q_{\text{reject}}$};
+
+                \path
+                    (q1) edge[loop above] node[align=center, above] {$0 \to 0, R$ \\ $1 \to 1, R$} (q1)
+                    (q1) edge[bend left=15] node[above, sloped] {$\sqcup \to \sqcup, L$} (q4)
+                    (q4) edge node[right, align=center] {$1 \to 1, R$ \\ $\sqcup \to \sqcup, R$} (qr)
+                    (q4) edge[red, thick] node[above] {$0 \to 0, R$} (qa);
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%======================================================================
+% LEITURAS RECOMENDADAS
+%======================================================================
+\section*{Leituras Recomendadas}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 3, Sipser, Michael. \textit{Introduction to the Theory of Computation}. Third Edition, 2013.
+    \end{itemize}
+\end{frame}
+
+\end{document}
