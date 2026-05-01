@@ -1,0 +1,418 @@
+\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
+               headinclude,footinclude,BCOR=5mm,%
+               numbers=noenddot,cleardoublepage=empty,%
+               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
+
+\input{problems/style/custom_basic}
+\usepackage{emoji}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{booktabs}
+
+\begin{document}
+
+\chapter*{Introdução à Teoria da Computação}
+\section*{Lista de Exercícios 01}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem cálculo, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Easy (cardinality with duplicates and nested sets)
+% ------------------------------------------------------------------
+\item Considere o conjunto $A = \{1,\ 2,\ 2,\ \{1, 2\},\ \emptyset,\ \{\emptyset\}\}$. Qual a cardinalidade de $A$?
+
+\begin{enumerate}[a)]
+    \item $3$.
+    \item $4$.
+    \item $5$.
+    \item $6$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q2 — Easy (power set listing)
+% ------------------------------------------------------------------
+\item Considere $A = \{x, y\}$. Qual conjunto representa o conjunto das partes $\mathcal{P}(A)$?
+
+\begin{enumerate}[a)]
+    \item $\{x, y\}$.
+    \item $\{\{x\}, \{y\}\}$.
+    \item $\{\emptyset, \{x\}, \{y\}\}$.
+    \item $\{\emptyset, \{x\}, \{y\}, \{x, y\}\}$.
+\end{enumerate}
+% R: d
+
+% ------------------------------------------------------------------
+% Q3 — Easy/Medium (three pillars classification)
+% ------------------------------------------------------------------
+\item Considere as seguintes perguntas relacionadas à Teoria da Computação:
+\begin{enumerate}[(I)]
+    \item Quais são os modelos matemáticos mais simples de computadores?
+    \item Existe algum problema que nenhum computador é capaz de resolver?
+    \item Qual o tempo assintótico mínimo para resolver um problema dado?
+\end{enumerate}
+A qual pilar cada pergunta está principalmente associada?
+
+\begin{enumerate}[a)]
+    \item (I) Autômatos, (II) Computabilidade, (III) Complexidade.
+    \item (I) Computabilidade, (II) Autômatos, (III) Complexidade.
+    \item (I) Complexidade, (II) Autômatos, (III) Computabilidade.
+    \item (I) Autômatos, (II) Complexidade, (III) Computabilidade.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q4 — Medium (cartesian product, order matters)
+% ------------------------------------------------------------------
+\item Sejam $A = \{0, 1\}$ e $B = \{a, b, c\}$. Qual conjunto é igual a $B \times A$?
+
+\begin{enumerate}[a)]
+    \item $\{(0, a),\ (0, b),\ (0, c),\ (1, a),\ (1, b),\ (1, c)\}$.
+    \item $\{(a, 0),\ (a, 1),\ (b, 0),\ (b, 1),\ (c, 0),\ (c, 1)\}$.
+    \item $\{(a, 0),\ (b, 1),\ (c, 0)\}$.
+    \item $\{(0, a),\ (1, b),\ (0, c),\ (1, a)\}$.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q5 — Medium (string length with concatenation and exponent)
+% ------------------------------------------------------------------
+\item Considere as strings $w = ab$ e $z = cd$ sobre o alfabeto $\Sigma = \{a, b, c, d\}$. Qual o valor de $|(wz)^{2}|$?
+
+\begin{enumerate}[a)]
+    \item $4$.
+    \item $6$.
+    \item $8$.
+    \item $16$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q6 — Medium (function image vs codomain vs domain)
+% ------------------------------------------------------------------
+\item Considere a função $f: A \to B$ com $A = \{1, 2, 3\}$ e $B = \{p, q, r, s\}$, definida por $f = \{(1, p),\ (2, p),\ (3, r)\}$. Qual afirmação é \textbf{correta}?
+
+\begin{enumerate}[a)]
+    \item A imagem de $f$ é $\{p, q, r, s\}$.
+    \item A imagem de $f$ é $\{p, r\}$.
+    \item O codomínio de $f$ é $\{1, 2, 3\}$.
+    \item $f$ não é uma função, pois dois elementos do domínio são associados ao mesmo elemento do codomínio.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q7 — Medium (graph degree sequence / handshake)
+% ------------------------------------------------------------------
+\item Considere as seguintes sequências de graus, em ordem não crescente, propostas para um grafo não direcionado simples com $5$ vértices. Qual sequência \textbf{não pode} ser realizada por nenhum grafo simples?
+
+\begin{enumerate}[a)]
+    \item $(4, 4, 4, 4, 4)$.
+    \item $(2, 2, 2, 2, 2)$.
+    \item $(3, 3, 2, 2, 1)$.
+    \item $(1, 1, 1, 1, 0)$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q8 — Medium (count distinct prefixes)
+% ------------------------------------------------------------------
+\item Quantos prefixos distintos a string $w = abba$ possui (incluindo $\varepsilon$)?
+
+\begin{enumerate}[a)]
+    \item $3$.
+    \item $4$.
+    \item $5$.
+    \item $9$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q9 — Medium (induction: identify the term added in the inductive step)
+% ------------------------------------------------------------------
+\item Para provar por indução matemática que $1 + 3 + 5 + \cdots + (2n - 1) = n^{2}$ para todo inteiro $n \geq 1$, no passo da indução assume-se $P(k)$ verdadeiro. Qual termo deve ser somado a ambos os lados da igualdade $P(k)$ para obter o lado esquerdo de $P(k + 1)$?
+
+\begin{enumerate}[a)]
+    \item $2k - 1$.
+    \item $2k + 1$.
+    \item $k + 1$.
+    \item $2(k + 1) + 1$.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q10 — Hard (∅ ∈ vs ∅ ⊂ for a specific set)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Sobre o conjunto $A = \{\emptyset,\ \{a, b\},\ c\}$, qual afirmação é \textbf{correta}?
+
+\begin{enumerate}[a)]
+    \item $\emptyset \in A$ e $\emptyset \subset A$.
+    \item $\emptyset \in A$ mas $\emptyset \not\subset A$.
+    \item $\emptyset \notin A$ mas $\emptyset \subset A$.
+    \item $\emptyset \notin A$ e $\emptyset \not\subset A$.
+\end{enumerate}
+% R: a
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito - Objetivas}
+% ============================================================
+
+\begin{enumerate}[I)]
+    \item (c). Repetições e ordem são irrelevantes em conjuntos, portanto o $2$ duplicado conta uma única vez. Os elementos distintos de $A$ são $1$, $2$, $\{1, 2\}$, $\emptyset$ e $\{\emptyset\}$. Note que $\emptyset \neq \{\emptyset\}$, pois o primeiro tem cardinalidade $0$ e o segundo tem cardinalidade $1$. Logo $|A| = 5$. As alternativas (a) e (b) confundem $\emptyset$ com $\{\emptyset\}$ ou ignoram um dos elementos; (d) conta o $2$ duas vezes.
+
+    \item (d). Por definição, $\mathcal{P}(A)$ contém todos os subconjuntos de $A$, incluindo $\emptyset$ e o próprio $A$. Para $A = \{x, y\}$, os subconjuntos são $\emptyset$, $\{x\}$, $\{y\}$ e $\{x, y\}$. (a) é o próprio $A$, não o conjunto das partes. (b) ignora $\emptyset$ e $\{x, y\}$. (c) ignora $A$ inteiro como subconjunto.
+
+    \item (a). (I) trata de modelos formais de computação (autômatos finitos, autômatos com pilha, máquinas de Turing), objeto da teoria de Autômatos. (II) é a pergunta central de Computabilidade, respondida no início do século XX por Gödel, Turing e Church (existem problemas que nenhum computador resolve). (III) refere-se a custo computacional assintótico, objeto de Complexidade. As demais alternativas trocam ao menos uma das associações.
+
+    \item (b). Por definição, $B \times A = \{(b, a) \mid b \in B \text{ e } a \in A\}$, portanto o primeiro componente vem de $B$ e o segundo de $A$. (a) corresponde a $A \times B$ e tem a ordem dos componentes invertida. (c) tem cardinalidade $3$, menor que $|B \times A| = |B| \cdot |A| = 6$. (d) tem cardinalidade $4$ e contém pares com componentes na ordem trocada.
+
+    \item (c). A concatenação $wz = abcd$ tem $|wz| = 4$. Logo $(wz)^{2} = (abcd)(abcd) = abcdabcd$, com $|(wz)^{2}| = 8$. (a) ignora a operação $(\cdot)^{2}$ e devolve apenas $|wz|$. (b) confunde $(wz)^{2}$ com $w \cdot z^{2} = ab \cdot cdcd = abcdcd$, de tamanho $6$. (d) eleva o comprimento ao quadrado em vez de duplicá-lo.
+
+    \item (b). A imagem de $f$ é o conjunto dos valores efetivamente assumidos: $\mathit{Im}(f) = \{f(1), f(2), f(3)\} = \{p, p, r\} = \{p, r\}$. (a) confunde imagem com codomínio (que é $B$). (c) confunde codomínio com domínio. (d) é falsa, pois a definição de função permite que dois elementos do domínio sejam associados ao mesmo elemento do codomínio. O que não é permitido é o oposto, um elemento do domínio associado a dois elementos distintos do codomínio.
+
+    \item (c). Em todo grafo não direcionado simples, a soma dos graus dos vértices é igual a $2|E|$ e portanto par (resultado demonstrado em aula). A sequência $(3, 3, 2, 2, 1)$ tem soma $11$, ímpar, logo nenhum grafo simples a realiza. As demais sequências têm somas pares e são realizáveis: (a) soma $20$, realizada por $K_5$; (b) soma $10$, realizada pelo ciclo $C_5$; (d) soma $4$, realizada por dois pares de arestas e um vértice isolado.
+
+    \item (c). Os prefixos de $w$ são as strings $x$ tais que existe $y$ com $xy = w$. Para $w = abba$, os prefixos são $\varepsilon$, $a$, $ab$, $abb$ e $abba$, totalizando $5$. Em geral, uma string de tamanho $n$ tem exatamente $n + 1$ prefixos. (a) exclui $\varepsilon$ e $abba$. (b) exclui apenas $\varepsilon$. (d) corresponde ao número de substrings distintas de $abba$, que é maior que o número de prefixos.
+
+    \item (b). $P(k+1)$ é a igualdade $1 + 3 + \cdots + (2(k+1) - 1) = (k+1)^{2}$. O último termo dessa soma é $2(k+1) - 1 = 2k + 1$, portanto basta somar $2k + 1$ a $P(k)$ para obter o lado esquerdo de $P(k+1)$. (a) é o último termo de $P(k)$, não de $P(k+1)$. (c) ignora a estrutura de números ímpares. (d) é o termo correspondente a $P(k+2)$.
+
+    \item (a). Por inspeção, $\emptyset$ aparece como elemento de $A$, logo $\emptyset \in A$. Além disso, o conjunto vazio é subconjunto de \emph{qualquer} conjunto: a afirmação ``todo elemento de $\emptyset$ pertence a $A$'' é vacuamente verdadeira porque $\emptyset$ não tem elementos. Portanto $\emptyset \subset A$. As alternativas (b), (c) e (d) negam um ou ambos desses fatos, confundindo as relações de pertinência $\in$ e contenção $\subset$.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Set operations
+% ------------------------------------------------------------------
+\item Sejam $A = \{1, 2, 3, 4, 5\}$, $B = \{2, 4, 6, 8, 10\}$ e $C = \{x \in \mathbb{N} \mid x \leq 6 \text{ e } x \text{ é primo}\}$.
+
+\begin{enumerate}[(a)]
+    \item Liste explicitamente os elementos de $C$.
+    \item Determine $A \cup B$ e $A \cap B$.
+    \item Calcule $|\mathcal{P}(A \cap B)|$ e liste todos os subconjuntos de $A \cap B$.
+    \item Determine o produto cartesiano $C \times \{0, 1\}$, listando todos os seus elementos.
+    \item Verifique se $C \subset A$, justificando a partir da definição de contenção.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-II — Functions and predicates
+% ------------------------------------------------------------------
+\item Considere a função $g: \{0, 1, 2, 3, 4\} \to \{0, 1, 2\}$ definida por $g(x) = x \bmod 3$ (resto da divisão de $x$ por $3$).
+
+\begin{enumerate}[(a)]
+    \item Apresente $g$ como tabela.
+    \item Apresente $g$ como conjunto de pares ordenados.
+    \item Determine o domínio, o codomínio e a imagem de $g$. Em seguida, indique se $g$ é sobrejetora, justificando.
+    \item Considere o predicado $P: \{0, 1, 2, 3, 4\} \times \{0, 1, 2, 3, 4\} \to \{T, F\}$ definido por $P(x, y) = T$ se e somente se $g(x) = g(y)$. Apresente $P$ como tabela $5 \times 5$.
+    \item $P$ é simétrico, isto é, $P(x, y) = P(y, x)$ para todos $x, y \in \{0, 1, 2, 3, 4\}$? Justifique a partir da definição de $P$.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-III — Graph notation, degrees, paths and cycles
+% ------------------------------------------------------------------
+\item Considere o grafo não direcionado $G = (V, E)$, com $V = \{1, 2, 3, 4, 5, 6\}$ e
+\[
+    E = \{(1, 2),\ (1, 3),\ (2, 3),\ (3, 4),\ (4, 5),\ (4, 6),\ (5, 6)\}.
+\]
+
+\begin{enumerate}[(a)]
+    \item Desenhe $G$.
+    \item Determine o grau de cada vértice de $G$.
+    \item Calcule a soma dos graus de $G$ e verifique que ela é igual a $2|E|$.
+    \item Apresente um caminho de $1$ até $6$ em $G$, listando a sequência de vértices.
+    \item Liste todos os ciclos de comprimento $3$ em $G$ (triângulos), apresentando cada um como sequência de vértices.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-IV — Induction proof: sum of squares
+% ------------------------------------------------------------------
+\item Use o princípio da indução matemática para provar que, para todo inteiro $n \geq 1$,
+\[
+    1^{2} + 2^{2} + 3^{2} + \cdots + n^{2} = \frac{n(n+1)(2n+1)}{6}.
+\]
+Estruture sua demonstração indicando: enunciado $P(n)$, base da indução, hipótese de indução e passo da indução. Apresente também a manipulação algébrica que conclui o passo.
+
+% ------------------------------------------------------------------
+% Diss-V — Contradiction proof: infinitely many primes (skull)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Use uma prova por contradição para demonstrar que existem infinitos números primos. Você pode utilizar, sem demonstrar, o seguinte fato: \emph{todo inteiro maior que $1$ possui pelo menos um divisor primo}.
+
+Estruture a demonstração nos seguintes passos:
+\begin{enumerate}[(a)]
+    \item Hipótese inicial: assuma, com o intuito de obter uma contradição, que existem apenas finitos primos. Liste-os como $p_1, p_2, \ldots, p_k$.
+    \item A partir desses primos, construa um número $N$ que produzirá a contradição.
+    \item Argumente, a partir da construção de $N$, que nenhum dos primos $p_i$ divide $N$.
+    \item Aplique o fato sugerido a $N$ e derive a contradição.
+    \item Conclua a demonstração.
+\end{enumerate}
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito}
+% ============================================================
+\color{blue}
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item Resolução.
+
+\begin{enumerate}[(a)]
+    \item $C = \{2, 3, 5\}$. Os números naturais menores ou iguais a $6$ são $0, 1, 2, 3, 4, 5, 6$. Entre eles, são primos exatamente $2$, $3$ e $5$. Lembre que, por convenção, $0$ e $1$ não são primos, e $4 = 2 \cdot 2$ e $6 = 2 \cdot 3$ não são primos por terem divisores além de $1$ e deles próprios.
+
+    \item $A \cup B = \{1, 2, 3, 4, 5, 6, 8, 10\}$ e $A \cap B = \{2, 4\}$.
+
+    \item $A \cap B = \{2, 4\}$ tem cardinalidade $2$, portanto $|\mathcal{P}(A \cap B)| = 2^{2} = 4$. Os subconjuntos são $\emptyset$, $\{2\}$, $\{4\}$ e $\{2, 4\}$.
+
+    \item $C \times \{0, 1\} = \{(2, 0),\ (2, 1),\ (3, 0),\ (3, 1),\ (5, 0),\ (5, 1)\}$. A cardinalidade é $|C| \cdot |\{0, 1\}| = 3 \cdot 2 = 6$.
+
+    \item Sim, $C \subset A$. Pela definição de contenção, basta verificar que todo elemento de $C$ pertence a $A$. Os elementos de $C$ são $2$, $3$ e $5$; todos pertencem a $A = \{1, 2, 3, 4, 5\}$. Logo $C \subset A$.
+\end{enumerate}
+
+% --- Diss-II ---
+\item Resolução.
+
+\begin{enumerate}[(a)]
+    \item Tabela de $g$:
+    \begin{center}
+    \begin{tabular}{c|c}
+        \toprule
+        $x$ & $g(x)$ \\
+        \midrule
+        $0$ & $0$ \\
+        $1$ & $1$ \\
+        $2$ & $2$ \\
+        $3$ & $0$ \\
+        $4$ & $1$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \item Como conjunto de pares ordenados:
+    \[
+        g = \{(0, 0),\ (1, 1),\ (2, 2),\ (3, 0),\ (4, 1)\}.
+    \]
+
+    \item $\mathit{dom}(g) = \{0, 1, 2, 3, 4\}$, $\mathit{codom}(g) = \{0, 1, 2\}$ e $\mathit{Im}(g) = \{0, 1, 2\}$. Como $\mathit{Im}(g) = \mathit{codom}(g)$, $g$ é sobrejetora.
+
+    \item Como $g(0) = g(3) = 0$, $g(1) = g(4) = 1$ e $g(2) = 2$, os pares $(x, y)$ tais que $P(x, y) = T$ são exatamente os pares dentro de cada classe $\{0, 3\}$, $\{1, 4\}$ e $\{2\}$. A tabela:
+    \begin{center}
+    \begin{tabular}{c|ccccc}
+        \toprule
+        $P$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+        \midrule
+        $0$ & $T$ & $F$ & $F$ & $T$ & $F$ \\
+        $1$ & $F$ & $T$ & $F$ & $F$ & $T$ \\
+        $2$ & $F$ & $F$ & $T$ & $F$ & $F$ \\
+        $3$ & $T$ & $F$ & $F$ & $T$ & $F$ \\
+        $4$ & $F$ & $T$ & $F$ & $F$ & $T$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \item Sim, $P$ é simétrico. Pela definição, $P(x, y) = T$ se e somente se $g(x) = g(y)$. Como a igualdade entre dois valores é uma relação simétrica, $g(x) = g(y)$ vale exatamente quando $g(y) = g(x)$, ou seja, quando $P(y, x) = T$. Em particular, a tabela é simétrica em relação à diagonal principal.
+\end{enumerate}
+
+% --- Diss-III ---
+\item Resolução.
+
+\begin{enumerate}[(a)]
+    \item Desenho de $G$:
+    \begin{center}
+    \begin{tikzpicture}[every node/.style={circle, draw, fill=cyan!30, minimum size=8mm, inner sep=0pt, font=\small}]
+        \node (v1) at (-3, 1)  {$1$};
+        \node (v2) at (-3, -1) {$2$};
+        \node (v3) at (-1, 0)  {$3$};
+        \node (v4) at ( 1, 0)  {$4$};
+        \node (v5) at ( 3, 1)  {$5$};
+        \node (v6) at ( 3, -1) {$6$};
+        \draw (v1) -- (v2);
+        \draw (v1) -- (v3);
+        \draw (v2) -- (v3);
+        \draw (v3) -- (v4);
+        \draw (v4) -- (v5);
+        \draw (v4) -- (v6);
+        \draw (v5) -- (v6);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Graus: $\deg(1) = 2$, $\deg(2) = 2$, $\deg(3) = 3$, $\deg(4) = 3$, $\deg(5) = 2$ e $\deg(6) = 2$.
+
+    \item Soma dos graus: $2 + 2 + 3 + 3 + 2 + 2 = 14$. Como $|E| = 7$, vale $2|E| = 14$, confirmando a igualdade.
+
+    \item Um caminho possível é $1, 3, 4, 6$, que utiliza as arestas $(1, 3)$, $(3, 4)$ e $(4, 6)$.
+
+    \item Existem dois triângulos:
+    \begin{itemize}
+        \item $1, 2, 3, 1$, formado pelas arestas $(1, 2)$, $(2, 3)$ e $(1, 3)$.
+        \item $4, 5, 6, 4$, formado pelas arestas $(4, 5)$, $(5, 6)$ e $(4, 6)$.
+    \end{itemize}
+\end{enumerate}
+
+% --- Diss-IV ---
+\item Seja $P(n)$ a asserção
+\[
+    1^{2} + 2^{2} + \cdots + n^{2} = \frac{n(n+1)(2n+1)}{6}.
+\]
+
+\textbf{Base da indução} ($n = 1$). $1^{2} = 1$ e $\dfrac{1 \cdot 2 \cdot 3}{6} = 1$. Logo $P(1)$ é verdadeiro.
+
+\textbf{Hipótese de indução.} Suponha $P(k)$ verdadeiro para algum inteiro $k \geq 1$, isto é,
+\[
+    1^{2} + 2^{2} + \cdots + k^{2} = \frac{k(k+1)(2k+1)}{6}.
+\]
+
+\textbf{Passo da indução.} Vamos provar $P(k + 1)$. Some $(k+1)^{2}$ a ambos os lados de $P(k)$:
+\begin{align*}
+    1^{2} + 2^{2} + \cdots + k^{2} + (k+1)^{2}
+        &= \frac{k(k+1)(2k+1)}{6} + (k+1)^{2} \\
+        &= \frac{k(k+1)(2k+1) + 6(k+1)^{2}}{6} \\
+        &= \frac{(k+1)\bigl[k(2k+1) + 6(k+1)\bigr]}{6} \\
+        &= \frac{(k+1)(2k^{2} + 7k + 6)}{6} \\
+        &= \frac{(k+1)(k+2)(2k+3)}{6} \\
+        &= \frac{(k+1)\bigl((k+1) + 1\bigr)\bigl(2(k+1) + 1\bigr)}{6}.
+\end{align*}
+A última expressão é exatamente o lado direito de $P(k+1)$. Logo, $P(k) \to P(k+1)$.
+
+Pelo princípio da indução matemática, $P(n)$ é verdadeiro para todo inteiro $n \geq 1$. \hfill $\square$
+
+% --- Diss-V ---
+\item Prova por contradição.
+
+\begin{enumerate}[(a)]
+    \item \textbf{Hipótese inicial.} Suponha, com o intuito de obter uma contradição, que existem apenas finitos números primos. Liste-os como $p_1, p_2, \ldots, p_k$, com $k \geq 1$.
+
+    \item \textbf{Construção de $N$.} Defina
+    \[
+        N = p_1 \cdot p_2 \cdot \ldots \cdot p_k + 1.
+    \]
+    Como cada $p_i \geq 2$, segue que $N > 1$, portanto $N$ é um inteiro maior que $1$.
+
+    \item \textbf{Nenhum $p_i$ divide $N$.} Para qualquer $i \in \{1, 2, \ldots, k\}$, podemos reescrever $N$ explicitando o fator $p_i$:
+    \[
+        N = p_i \cdot \bigl(p_1 \cdot \ldots \cdot p_{i-1} \cdot p_{i+1} \cdot \ldots \cdot p_k\bigr) + 1,
+    \]
+    ou seja, na divisão de $N$ por $p_i$ obtemos quociente $p_1 \cdot \ldots \cdot p_{i-1} \cdot p_{i+1} \cdot \ldots \cdot p_k$ e resto $1$. Como o resto é diferente de $0$, $p_i$ não divide $N$.
+
+    \item \textbf{Contradição.} Pelo fato sugerido, $N$ possui pelo menos um divisor primo $q$. Pela hipótese inicial, $q$ deve ser igual a algum $p_i$, pois $p_1, \ldots, p_k$ são, por suposição, todos os primos existentes. Mas o item (c) mostrou que nenhum $p_i$ divide $N$, contradizendo o fato de $q = p_i$ dividir $N$.
+
+    \item \textbf{Conclusão.} A contradição mostra que a hipótese inicial é falsa. Portanto, não existe uma quantidade finita de primos, ou seja, existem infinitos números primos. \hfill $\square$
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
