@@ -356,7 +356,12 @@ Quais dessas modificações \textbf{não alteram} a classe das linguagens Turing
         \item Se ao mover uma cabeça virtual o ponto cair sobre um $\#$ (final do bloco), $M$ desloca todo o conteúdo à direita uma posição e escreve $\dot{\sqcup}$ na nova posição livre, simulando uma fita virtualmente infinita à direita.
     \end{enumerate}
 
-    \item \textbf{Justificativa do teorema.} Cada passo de $N$ é simulado por uma sequência finita e determinística de passos de $M$, e a fita única de $M$ codifica fielmente as $k$ fitas de $N$ a cada instante. Consequentemente, $N$ atinge o estado de aceite após processar $w$ se e somente se $M$ atinge o estado de aceite após processar $w$, ou seja, $L(N) = L(M)$. Logo, toda linguagem reconhecida por uma MT de $k$ fitas também é reconhecida por uma MT de uma única fita.
+    \item \textbf{Justificativa do teorema.} Define-se o invariante: após simular os primeiros $t$ passos de $N$ sobre $w$, o estado de controle de $M$ codifica o estado de $N$ no instante $t$, e os $k$ blocos da fita de $M$ contêm exatamente o conteúdo das $k$ fitas de $N$ nesse instante, com cada cabeça virtual representada por um símbolo pontuado na posição correta. Por indução em $t$:
+    \begin{itemize}
+        \item \emph{Base} ($t = 0$). A configuração inicial de $M$, descrita em (a), codifica $w$ na fita 1 de $N$ e $\sqcup$ nas demais, com cada cabeça sobre o primeiro símbolo, refletindo a configuração inicial de $N$.
+        \item \emph{Passo}. Se o invariante vale após $t$ passos de $N$, o procedimento descrito em (b) lê os $k$ símbolos pontuados, consulta $\delta_N$ e atualiza cada bloco para refletir o $(t+1)$-ésimo passo de $N$, preservando o invariante.
+    \end{itemize}
+    Em particular, $M$ atinge um estado de aceite se e somente se $N$ atinge um estado de aceite no mesmo instante; logo, $L(N) = L(M)$. Como $w$ foi arbitrário, conclui-se que toda linguagem reconhecida por uma MT de $k$ fitas também é reconhecida por uma MT de uma única fita.
 \end{enumerate}
 
 % --- Diss-IV ---
