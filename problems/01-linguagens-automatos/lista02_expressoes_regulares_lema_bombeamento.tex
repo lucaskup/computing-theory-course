@@ -1,0 +1,356 @@
+\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
+               headinclude,footinclude,BCOR=5mm,%
+               numbers=noenddot,cleardoublepage=empty,%
+               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
+
+\input{problems/style/custom_basic}
+\usepackage{emoji}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{booktabs}
+
+\begin{document}
+
+\chapter*{Expressões Regulares e Lema do Bombeamento}
+\section*{Lista de Exercícios 02}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Easy (interpretation of regex)
+% ------------------------------------------------------------------
+\item Considere a expressão regular $r = 0^*\,1\,(0 \cup 1)^*$ sobre o alfabeto $\Sigma = \{0, 1\}$. Qual linguagem $r$ descreve?
+
+\begin{enumerate}[a)]
+    \item Strings que terminam com $\mathtt{1}$.
+    \item Strings que contêm pelo menos um $\mathtt{1}$.
+    \item Strings que começam com $\mathtt{1}$.
+    \item Strings que contêm exatamente um $\mathtt{1}$.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q2 — Easy (regex construction: ends with 1)
+% ------------------------------------------------------------------
+\item Qual expressão regular descreve a linguagem $L = \{w \in \{0,1\}^* \mid w \text{ termina com } \mathtt{1}\}$?
+
+\begin{enumerate}[a)]
+    \item $1\,(0 \cup 1)^*$
+    \item $(0 \cup 1)^*\,1$
+    \item $(0 \cup 1)^*\,1\,0$
+    \item $0^*\,1^*$
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q3 — Medium (containment between two regex languages)
+% ------------------------------------------------------------------
+\item Considere as expressões regulares $r_1 = 0^*\,1^*$ e $r_2 = (0 \cup 1)^*$ sobre $\Sigma = \{0, 1\}$. Qual afirmação sobre $L(r_1)$ e $L(r_2)$ é correta?
+
+\begin{enumerate}[a)]
+    \item $L(r_1) = L(r_2)$.
+    \item $L(r_1) \subsetneq L(r_2)$.
+    \item $L(r_2) \subsetneq L(r_1)$.
+    \item $L(r_1)$ e $L(r_2)$ são incomparáveis.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q4 — Medium (validity of pumping lemma decomposition)
+% ------------------------------------------------------------------
+\item Considere a aplicação do lema do bombeamento à linguagem $A = \{0^n 1^n \mid n \geq 0\}$, com tamanho de bombeamento $p$. Tomando $w = 0^p 1^p$, qual decomposição $w = xyz$ \emph{não} satisfaz simultaneamente $|xy| \leq p$ e $|y| \geq 1$?
+
+\begin{enumerate}[a)]
+    \item $x = 0^{p-1},\ y = 0,\ z = 1^p$.
+    \item $x = \varepsilon,\ y = 0^p,\ z = 1^p$.
+    \item $x = 0^{p-2},\ y = 0^2,\ z = 1^p$.
+    \item $x = 0^{p-1},\ y = 01,\ z = 1^{p-1}$.
+\end{enumerate}
+% R: d
+
+% ------------------------------------------------------------------
+% Q5 — Medium (pumping lemma: necessary, not sufficient)
+% ------------------------------------------------------------------
+\item Sobre a aplicação do lema do bombeamento, qual afirmação é correta?
+
+\begin{enumerate}[a)]
+    \item Uma linguagem que satisfaz a propriedade do lema é regular.
+    \item Uma linguagem não regular sempre viola a propriedade do lema.
+    \item Uma linguagem que viola a propriedade do lema não é regular.
+    \item O lema só se aplica a linguagens com infinitas strings.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q6 — Medium (subtle distinction between two similar languages)
+% ------------------------------------------------------------------
+\item Considere as linguagens sobre $\Sigma = \{0, 1\}$:
+\begin{itemize}
+    \item $C = \{w \mid w \text{ tem o mesmo número de } \mathtt{0}\text{s e } \mathtt{1}\text{s}\}$.
+    \item $D = \{w \mid w \text{ tem o mesmo número de ocorrências de } \mathtt{01} \text{ e de } \mathtt{10}\}$.
+\end{itemize}
+Qual classificação é correta?
+
+\begin{enumerate}[a)]
+    \item $C$ é regular e $D$ é regular.
+    \item $C$ não é regular e $D$ não é regular.
+    \item $C$ é regular e $D$ não é regular.
+    \item $C$ não é regular e $D$ é regular.
+\end{enumerate}
+% R: d
+
+% ------------------------------------------------------------------
+% Q7 — Medium (regex construction: forbidden substring)
+% ------------------------------------------------------------------
+\item Qual expressão regular descreve a linguagem $L = \{w \in \{0,1\}^* \mid w \text{ não contém a substring } \mathtt{11}\}$?
+
+\begin{enumerate}[a)]
+    \item $(0 \cup 10)^*$
+    \item $(0 \cup 10)^*\,(\varepsilon \cup 1)$
+    \item $(00 \cup 11)^*$
+    \item $(01 \cup 10)^*$
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q8 — Easy (role of |xy| <= p)
+% ------------------------------------------------------------------
+\item No lema do bombeamento, a condição $|xy| \leq p$ garante que:
+
+\begin{enumerate}[a)]
+    \item o fator $y$ está contido nos primeiros $p$ símbolos de $w$.
+    \item a decomposição $w = xyz$ proposta é a única possível.
+    \item o fator $y$ tem comprimento igual a $p$.
+    \item o tamanho de bombeamento $p$ depende da escolha de $w$.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q9 — Medium (Thompson construction: state count)
+% ------------------------------------------------------------------
+\item Aplicando a construção apresentada nos slides para converter expressões regulares em AFNs (Thompson), quantos estados o AFN resultante para $0^*\,1$ possui?
+
+\begin{enumerate}[a)]
+    \item 3
+    \item 4
+    \item 5
+    \item 6
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q10 — Hard (pumping lemma applied to {a^n b^n c^n})
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Para provar que $L = \{a^n b^n c^n \mid n \geq 0\}$ não é regular pelo lema do bombeamento, considera-se a string $w = a^p b^p c^p$, em que $p$ é o tamanho de bombeamento. Qual conclusão decorre da decomposição $w = xyz$ exigida pelo lema?
+
+\begin{enumerate}[a)]
+    \item O fator $y$ contém somente o símbolo $a$, levando a uma contradição quando $y$ é bombeado.
+    \item O fator $y$ pode conter $a$s, $b$s ou $c$s, o que invalida o argumento de bombeamento.
+    \item O fator $y$ contém os três símbolos em proporções iguais, mantendo a string em $L$.
+    \item Não há contradição possível, pois o lema é incompatível com alfabetos de três símbolos.
+\end{enumerate}
+% R: a
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito - Objetivas}
+% ============================================================
+
+\begin{enumerate}[I)]
+    \item (b). A subexpressão $0^*$ permite zero ou mais $\mathtt{0}$s antes do $\mathtt{1}$ obrigatório, e $(0 \cup 1)^*$ permite qualquer sufixo. Logo, $r$ casa exatamente as strings em que aparece pelo menos um $\mathtt{1}$.
+    \item (b). $(0 \cup 1)^*\,1$ produz qualquer prefixo seguido de $\mathtt{1}$; $1(0 \cup 1)^*$ exige começar com $\mathtt{1}$; $(0 \cup 1)^*\,1\,0$ termina com $\mathtt{10}$; $0^*1^*$ permite, por exemplo, $\varepsilon$, que não termina com $\mathtt{1}$.
+    \item (b). $L(r_1)$ contém apenas strings com todos os $\mathtt{0}$s antes dos $\mathtt{1}$s, enquanto $L(r_2) = \{0,1\}^*$ contém qualquer string. Toda string de $L(r_1)$ está em $L(r_2)$, mas $\mathtt{10} \in L(r_2) \setminus L(r_1)$.
+    \item (d). Em (a), (b) e (c) temos $|xy| = p$ e $|y| \geq 1$. Em (d), $|xy| = p+1 > p$, violando a primeira condição.
+    \item (c). O lema é uma condição necessária para regularidade (regular implica a propriedade), portanto se a propriedade falha, a linguagem não é regular. As alternativas (a) e (b) afirmam a recíproca ou negação errada; (d) é falsa, o lema vale também para linguagens finitas (de forma trivial).
+    \item (d). Como discutido em aula, $C$ exige memória ilimitada para contar $\mathtt{0}$s e $\mathtt{1}$s, enquanto $D$ pode ser reconhecida por um AFD que rastreia apenas o último símbolo lido.
+    \item (b). $(0 \cup 10)^*$ exige que toda string termine em $\mathtt{0}$, deixando de fora, por exemplo, a string $\mathtt{1}$. O fator $(\varepsilon \cup 1)$ adiciona um $\mathtt{1}$ final opcional. As alternativas (c) e (d) geram apenas pares específicos.
+    \item (a). A condição força que $y$ esteja entre os primeiros $p$ símbolos de $w$, o que é fundamental ao escolher $w$ de modo que esse trecho contenha apenas um tipo de símbolo (estratégia padrão das demonstrações de não regularidade).
+    \item (c). A construção produz 2 estados para $\mathtt{0}$, +1 estado para o fechamento ($0^*$, totalizando 3) e 2 estados para $\mathtt{1}$. Na concatenação não se acrescentam estados, apenas $\varepsilon$-transições. Total: $3 + 2 = 5$.
+    \item (a). Como $|xy| \leq p$ e os primeiros $p$ símbolos de $w$ são todos $a$, o fator $y$ é da forma $a^k$ com $k \geq 1$. Bombear ($i = 2$) gera $a^{p+k} b^p c^p$, que possui mais $a$s do que $b$s, fora de $L$.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Build regex for several languages
+% ------------------------------------------------------------------
+\item Construa expressões regulares (sobre $\Sigma = \{0, 1\}$) para cada uma das linguagens abaixo.
+
+\begin{enumerate}[(a)]
+    \item $L_1 = \{w \mid w \text{ começa com } \mathtt{0} \text{ e termina com } \mathtt{1}\}$.
+    \item $L_2 = \{w \mid w \text{ contém exatamente duas ocorrências de } \mathtt{1}\}$.
+    \item $L_3 = \{w \mid w \text{ contém pelo menos três ocorrências de } \mathtt{1}\}$.
+    \item \emoji{skull-and-crossbones} $L_4 = \{w \mid w \text{ tem um número par de } \mathtt{0}\text{s}\}$.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-II — Thompson construction
+% ------------------------------------------------------------------
+\item Construa, passo a passo, um AFN equivalente à expressão regular $0^*\,1$ utilizando a construção de Thompson apresentada nos slides. Apresente os AFNs intermediários (para os fragmentos $\mathtt{0}$, $\mathtt{0}^*$ e $\mathtt{1}$) e o AFN final, indicando claramente o estado inicial, os estados de aceite e as $\varepsilon$-transições.
+
+% ------------------------------------------------------------------
+% Diss-III — AFD to regex via state elimination
+% ------------------------------------------------------------------
+\item Considere o AFD $M = (\{q_0, q_1\}, \{0, 1\}, \delta, q_0, \{q_1\})$ representado abaixo.
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=3cm]
+    \node[circle, draw, fill=gray!10, minimum size=11mm] (q0) {$q_0$};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=11mm, right=of q0] (q1) {$q_1$};
+    \draw[->] ($(q0.west)+(-0.5,0)$) -- (q0.west);
+    \path (q0) edge[loop above] node {$0$} ()
+          (q0) edge[bend left] node[above] {$1$} (q1)
+          (q1) edge[bend left] node[below] {$0$} (q0)
+          (q1) edge[loop above] node {$1$} ();
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[(a)]
+    \item Descreva informalmente $L(M)$.
+    \item Determine, pelo método de eliminação de estados, uma expressão regular equivalente a $L(M)$. Apresente os autômatos generalizados intermediários.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-IV — Pumping lemma proof: {0^n 1^{2n}}
+% ------------------------------------------------------------------
+\item Use o lema do bombeamento para provar que a linguagem $L = \{0^n 1^{2n} \mid n \geq 0\}$ não é regular. Estruture a demonstração indicando: hipótese de regularidade, escolha da string $w$, restrições sobre a decomposição $w = xyz$, valor de $i$ que produz a contradição e conclusão.
+
+% ------------------------------------------------------------------
+% Diss-V — Pumping lemma proof: {0^n 1^n 0^n} (skull)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Use o lema do bombeamento para provar que a linguagem $L = \{0^n 1^n 0^n \mid n \geq 0\}$ não é regular. Justifique cuidadosamente por que o fator $y$ deve ser composto exclusivamente pelo primeiro símbolo do alfabeto.
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito}
+% ============================================================
+\color{blue}
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item Expressões regulares possíveis (várias formulações equivalentes são aceitas).
+\begin{enumerate}[(a)]
+    \item $0\,(0 \cup 1)^*\,1$.
+    \item $0^*\,1\,0^*\,1\,0^*$.
+    \item $0^*\,1\,0^*\,1\,0^*\,1\,(0 \cup 1)^*$.
+    \item $(1^*\,0\,1^*\,0)^*\,1^*$. Cada bloco $(1^*\,0\,1^*\,0)$ contribui com exatamente dois $\mathtt{0}$s; o fator final $1^*$ permite quaisquer $\mathtt{1}$s ao fim. Como cada bloco contribui com dois $\mathtt{0}$s, o número total é par.
+\end{enumerate}
+
+% --- Diss-II ---
+\item Construção passo a passo.
+
+\textbf{Passo 1.} AFN para $\mathtt{0}$ (estado inicial à esquerda; estado de aceite duplo à direita):
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.2cm]
+    \node[circle, draw, fill=gray!10, minimum size=8mm] (a) {};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=8mm, right=of a] (b) {};
+    \draw[->] ($(a.west)+(-0.4,0)$) -- (a.west);
+    \path (a) edge node[above] {$0$} (b);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Passo 2.} AFN para $\mathtt{0}^*$ aplicando o fechamento de Kleene ao AFN do Passo 1. Adiciona-se um novo estado inicial (também de aceite, para reconhecer $\varepsilon$) com $\varepsilon$-transição ao antigo início; o antigo estado de aceite recebe $\varepsilon$-transição de volta ao antigo início:
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.2cm]
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=8mm] (p) {};
+    \node[circle, draw, fill=gray!10, minimum size=8mm, right=of p] (a) {};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=8mm, right=of a] (b) {};
+    \draw[->] ($(p.west)+(-0.4,0)$) -- (p.west);
+    \path (p) edge node[above] {$\varepsilon$} (a)
+          (a) edge node[above] {$0$} (b)
+          (b) edge[bend left=45] node[below] {$\varepsilon$} (a);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Passo 3.} AFN para $\mathtt{1}$:
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.2cm]
+    \node[circle, draw, fill=gray!10, minimum size=8mm] (c) {};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=8mm, right=of c] (d) {};
+    \draw[->] ($(c.west)+(-0.4,0)$) -- (c.west);
+    \path (c) edge node[above] {$1$} (d);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Passo 4.} Concatenação $\mathtt{0}^*\cdot\mathtt{1}$. Os antigos estados de aceite do AFN de $\mathtt{0}^*$ (ambos os estados duplos) perdem o estatuto de aceite e ganham $\varepsilon$-transições para o estado inicial do AFN de $\mathtt{1}$. O estado de aceite final é apenas o aceite do AFN de $\mathtt{1}$:
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.2cm]
+    \node[circle, draw, fill=gray!10, minimum size=8mm] (p) {};
+    \node[circle, draw, fill=gray!10, minimum size=8mm, right=of p] (a) {};
+    \node[circle, draw, fill=gray!10, minimum size=8mm, right=of a] (b) {};
+    \node[circle, draw, fill=gray!10, minimum size=8mm, right=of b] (c) {};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=8mm, right=of c] (d) {};
+    \draw[->] ($(p.west)+(-0.4,0)$) -- (p.west);
+    \path (p) edge node[above] {$\varepsilon$} (a)
+          (a) edge node[above] {$0$} (b)
+          (b) edge node[above] {$\varepsilon$} (c)
+          (c) edge node[above] {$1$} (d)
+          (b) edge[bend left=45] node[below] {$\varepsilon$} (a)
+          (p) edge[bend right=35] node[below] {$\varepsilon$} (c);
+\end{tikzpicture}
+\end{center}
+
+O AFN final possui 5 estados, estado inicial à esquerda e único estado de aceite à direita.
+
+% --- Diss-III ---
+\item
+\begin{enumerate}[(a)]
+    \item $L(M) = \{w \in \{0,1\}^* \mid w \text{ termina com } \mathtt{1}\}$. Em $q_0$ o último símbolo lido foi $\mathtt{0}$ ou a string ainda é vazia; em $q_1$ o último símbolo lido foi $\mathtt{1}$. Como $q_1$ é o único estado de aceite, aceitam-se exatamente as strings cujo último símbolo é $\mathtt{1}$.
+
+    \item Adiciona-se um novo estado inicial $s$ com $\varepsilon$-transição para $q_0$ e um novo estado final $f$ com $\varepsilon$-transição saindo de $q_1$.
+
+    \emph{Eliminação de $q_0$.} O estado $q_0$ tem auto-laço com rótulo $0$, transição de entrada de $s$ (rótulo $\varepsilon$) e de $q_1$ (rótulo $0$), e transição de saída para $q_1$ (rótulo $1$). Para cada par (entrada, saída), substitui-se o caminho por uma nova transição com rótulo (entrada) $\cdot\, 0^*\, \cdot$ (saída):
+    \begin{itemize}
+        \item $s \to q_1$ com rótulo $\varepsilon\,0^*\,1 = 0^*\,1$.
+        \item $q_1 \to q_1$ com rótulo $0\,0^*\,1 = 0\,0^*\,1$. Combinando com o auto-laço original $1$, o novo rótulo de $q_1 \to q_1$ é $1 \cup 0\,0^*\,1$, que se simplifica como $0^*\,1$.
+    \end{itemize}
+
+    \emph{Eliminação de $q_1$.} Resta um caminho $s \xrightarrow{\,0^*\,1\,} q_1 \xrightarrow{\,(0^*\,1)^*\,} q_1 \xrightarrow{\,\varepsilon\,} f$. O rótulo final em $s \to f$ é
+    \[
+        (0^*\,1)\,(0^*\,1)^* = (0^*\,1)^+,
+    \]
+    equivalente a $(0 \cup 1)^*\,1$.
+
+    Portanto, $L(M)$ é descrita pela expressão $(0 \cup 1)^*\,1$, confirmando a descrição informal do item (a).
+\end{enumerate}
+
+% --- Diss-IV ---
+\item Suponha, com o intuito de obter uma contradição, que $L = \{0^n 1^{2n} \mid n \geq 0\}$ é regular. Pelo lema do bombeamento, existe um tamanho de bombeamento $p \geq 1$. Considere $w = 0^p\,1^{2p}$. Como $|w| = 3p \geq p$ e $w \in L$, podemos escrever $w = xyz$ satisfazendo $|xy| \leq p$, $|y| \geq 1$ e $xy^iz \in L$ para todo $i \geq 0$.
+
+Como $|xy| \leq p$ e os primeiros $p$ símbolos de $w$ são todos $\mathtt{0}$, segue que $y = 0^k$ com $1 \leq k \leq p$.
+
+Tomando $i = 2$, obtemos $xy^2z = 0^{p+k}\,1^{2p}$. Para essa string pertencer a $L$ precisaríamos que o número de $\mathtt{1}$s fosse o dobro do número de $\mathtt{0}$s, ou seja, $2(p+k) = 2p$, o que implicaria $k = 0$. Como $k \geq 1$, obtemos uma contradição.
+
+Portanto, $L$ não é regular.
+
+% --- Diss-V ---
+\item Suponha, com o intuito de obter uma contradição, que $L = \{0^n 1^n 0^n \mid n \geq 0\}$ é regular. Pelo lema do bombeamento, existe um tamanho de bombeamento $p \geq 1$. Considere $w = 0^p\,1^p\,0^p$. Como $|w| = 3p \geq p$ e $w \in L$, podemos escrever $w = xyz$ satisfazendo $|xy| \leq p$, $|y| \geq 1$ e $xy^iz \in L$ para todo $i \geq 0$.
+
+A condição $|xy| \leq p$ implica que tanto $x$ quanto $y$ estão contidos no prefixo formado pelos primeiros $p$ símbolos de $w$, que são todos $\mathtt{0}$. Logo, $y = 0^k$ com $1 \leq k \leq p$. Esse é o ponto central da escolha de $w$: o prefixo $0^p$ tem comprimento exatamente $p$ e impede que $y$ contenha qualquer $\mathtt{1}$ ou qualquer $\mathtt{0}$ do bloco final.
+
+Tomando $i = 2$, obtemos $xy^2z = 0^{p+k}\,1^p\,0^p$. Para essa string pertencer a $L$ precisaríamos que o número de $\mathtt{0}$s do primeiro bloco fosse igual ao dos demais, ou seja, $p+k = p$, o que implicaria $k = 0$. Como $k \geq 1$, obtemos uma contradição.
+
+Portanto, $L$ não é regular.
+
+\end{enumerate}
+
+\end{document}
