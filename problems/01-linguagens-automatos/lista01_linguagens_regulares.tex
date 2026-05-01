@@ -1,0 +1,658 @@
+\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
+               headinclude,footinclude,BCOR=5mm,%
+               numbers=noenddot,cleardoublepage=empty,%
+               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
+
+\input{problems/style/custom_basic}
+\usepackage{emoji}
+\usepackage{tikz}
+\usetikzlibrary{automata, arrows.meta, calc, positioning, shapes.geometric}
+\usepackage{booktabs}
+
+\begin{document}
+
+\chapter*{Linguagens Regulares}
+\section*{Lista de Exercícios 01}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Easy (AFD tracing on a specific string)
+% ------------------------------------------------------------------
+\item Considere o AFD $M = (\{q_0, q_1, q_2\}, \{0, 1\}, \delta, q_0, \{q_1\})$ com função de transição:
+\begin{align*}
+    \delta(q_0, 0) &= q_0, & \delta(q_0, 1) &= q_1, \\
+    \delta(q_1, 0) &= q_2, & \delta(q_1, 1) &= q_1, \\
+    \delta(q_2, 0) &= q_2, & \delta(q_2, 1) &= q_2.
+\end{align*}
+Em qual estado $M$ termina ao processar a string $\mathtt{00110}$?
+
+\begin{enumerate}[a)]
+    \item $q_0$.
+    \item $q_1$.
+    \item $q_2$.
+    \item Não termina, pois $\delta$ é parcial em $\mathtt{00110}$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q2 — Easy (identify AFD language)
+% ------------------------------------------------------------------
+\item Considere o AFD $M = (\{p_0, p_1\}, \{0, 1\}, \delta, p_0, \{p_0\})$ com transições $\delta(p_0, 0) = p_1$, $\delta(p_0, 1) = p_0$, $\delta(p_1, 0) = p_0$ e $\delta(p_1, 1) = p_1$. Qual é a linguagem $L(M)$?
+
+\begin{enumerate}[a)]
+    \item $\{w \in \{0,1\}^* \mid w \text{ tem um número par de } \mathtt{0}\text{s}\}$.
+    \item $\{w \in \{0,1\}^* \mid w \text{ tem um número par de } \mathtt{1}\text{s}\}$.
+    \item $\{w \in \{0,1\}^* \mid w \text{ termina com } \mathtt{0}\}$.
+    \item $\{w \in \{0,1\}^* \mid w \text{ contém pelo menos um } \mathtt{0}\}$.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q3 — Easy (concatenation of two small languages)
+% ------------------------------------------------------------------
+\item Sejam $A = \{\mathtt{ab},\ \mathtt{ba}\}$ e $B = \{\mathtt{0},\ \mathtt{1}\}$ sobre o alfabeto $\Sigma = \{a, b, 0, 1\}$. Qual conjunto representa $A \circ B$?
+
+\begin{enumerate}[a)]
+    \item $\{\mathtt{ab},\ \mathtt{ba},\ \mathtt{0},\ \mathtt{1}\}$.
+    \item $\{\mathtt{ab0},\ \mathtt{ab1},\ \mathtt{ba0},\ \mathtt{ba1}\}$.
+    \item $\{\mathtt{0ab},\ \mathtt{0ba},\ \mathtt{1ab},\ \mathtt{1ba}\}$.
+    \item $\{\mathtt{ab0},\ \mathtt{ba1}\}$.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q4 — Medium (Kleene star of a singleton)
+% ------------------------------------------------------------------
+\item Seja $A = \{\mathtt{ab}\}$ sobre $\Sigma = \{a, b\}$. Qual conjunto representa $A^{*}$?
+
+\begin{enumerate}[a)]
+    \item $\{\mathtt{ab},\ \mathtt{abab},\ \mathtt{ababab},\ \ldots\}$.
+    \item $\{\varepsilon,\ \mathtt{ab}\}$.
+    \item $\{(\mathtt{ab})^n \mid n \geq 0\}$.
+    \item $\{a^n b^n \mid n \geq 0\}$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q5 — Medium (AFN tracing: which set of states is reachable)
+% ------------------------------------------------------------------
+\item Considere o AFN $N$ com estados $\{q_1, q_2, q_3\}$, alfabeto $\{0, 1\}$, estado inicial $q_1$, conjunto de aceite $F = \{q_3\}$ e função de transição
+\begin{align*}
+    \delta(q_1, 0) &= \{q_1, q_2\}, & \delta(q_1, 1) &= \{q_1\}, & \delta(q_2, 1) &= \{q_3\}, \\
+    \delta(q_3, 0) &= \{q_3\}, & \delta(q_3, 1) &= \{q_3\}. & &
+\end{align*}
+As demais transições são vazias.
+Qual é o conjunto de estados em que $N$ pode estar após processar a string $\mathtt{001}$?
+
+\begin{enumerate}[a)]
+    \item $\{q_1\}$.
+    \item $\{q_1, q_2\}$.
+    \item $\{q_1, q_3\}$.
+    \item $\{q_1, q_2, q_3\}$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q6 — Medium (subset construction upper bound)
+% ------------------------------------------------------------------
+\item Seja $N$ um AFN com $n$ estados (incluindo possíveis $\varepsilon$-transições). Aplicando a construção de subconjuntos vista em aula para obter um AFD $M$ equivalente, qual é o número máximo de estados que $M$ pode ter?
+
+\begin{enumerate}[a)]
+    \item $n$.
+    \item $2n$.
+    \item $n^{2}$.
+    \item $2^{n}$.
+\end{enumerate}
+% R: d
+
+% ------------------------------------------------------------------
+% Q7 — Medium (product construction state count)
+% ------------------------------------------------------------------
+\item Sejam $M_1$ e $M_2$ AFDs com $n_1$ e $n_2$ estados, respectivamente. Aplicando a construção produto vista em aula para obter um AFD $M$ que reconhece $L(M_1) \cup L(M_2)$, quantos estados $M$ possui?
+
+\begin{enumerate}[a)]
+    \item $n_1 + n_2$.
+    \item $n_1 \cdot n_2$.
+    \item $\max(n_1, n_2)$.
+    \item $2^{n_1 + n_2}$.
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q8 — Medium (identify which closure construction implements which op)
+% ------------------------------------------------------------------
+\item Considere as três construções abaixo, em que $N_1$ e $N_2$ são AFNs que reconhecem, respectivamente, $A_1$ e $A_2$:
+\begin{enumerate}[(I)]
+    \item Adiciona-se um novo estado inicial com $\varepsilon$-transições para os antigos estados iniciais de $N_1$ e $N_2$. Os estados de aceite passam a ser a união dos antigos.
+    \item Os antigos estados de aceite de $N_1$ deixam de ser aceites e ganham $\varepsilon$-transições para o estado inicial de $N_2$. Os estados de aceite passam a ser os antigos de $N_2$.
+    \item Adiciona-se um novo estado inicial, também aceitante, com $\varepsilon$-transição ao antigo estado inicial. Cada antigo estado de aceite recebe uma $\varepsilon$-transição de volta ao antigo estado inicial.
+\end{enumerate}
+A qual operação regular cada construção corresponde?
+
+\begin{enumerate}[a)]
+    \item (I) união, (II) concatenação, (III) estrela.
+    \item (I) concatenação, (II) estrela, (III) união.
+    \item (I) união, (II) estrela, (III) concatenação.
+    \item (I) concatenação, (II) união, (III) estrela.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q9 — Medium (identify AFN language with epsilon-transition)
+% ------------------------------------------------------------------
+\item Considere o AFN $N$ representado abaixo, com alfabeto $\Sigma = \{0, 1\}$, estado inicial $q_1$ e $F = \{q_2\}$.
+
+\begin{center}
+\begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.8cm]
+    \node[circle, draw, fill=gray!10, minimum size=11mm] (q1) {$q_1$};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=11mm, right=of q1] (q2) {$q_2$};
+    \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+    \path (q1) edge[loop above] node {$0$} ()
+          (q1) edge node[above] {$\varepsilon$} (q2)
+          (q2) edge[loop above] node {$1$} ();
+\end{tikzpicture}
+\end{center}
+
+Qual é a linguagem $L(N)$?
+
+\begin{enumerate}[a)]
+    \item $\{0^n 1^m \mid n, m \geq 0\}$.
+    \item $\{0^n 1^n \mid n \geq 0\}$.
+    \item $\{(01)^n \mid n \geq 0\}$.
+    \item $\{w \in \{0, 1\}^* \mid w \text{ contém pelo menos um } \mathtt{0} \text{ e um } \mathtt{1}\}$.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q10 — Hard (subset construction: initial AFD state with epsilon-closure)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Considere o AFN $N$ representado abaixo, com alfabeto $\Sigma = \{a, b\}$, estado inicial $1$ e $F = \{2\}$.
+
+\begin{center}
+\begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+    \node[circle, draw, fill=gray!10, minimum size=11mm] (n1) {$1$};
+    \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=11mm, right=of n1] (n2) {$2$};
+    \node[circle, draw, fill=gray!10, minimum size=11mm, right=of n2] (n3) {$3$};
+    \draw[->] ($(n1.west)+(-0.5,0)$) -- (n1.west);
+    \path (n1) edge node[above] {$a$} (n2)
+          (n1) edge[bend right=35] node[below] {$\varepsilon$} (n3)
+          (n2) edge[bend left=25] node[above] {$b$} (n3)
+          (n3) edge[bend left=25] node[below] {$a$} (n2)
+          (n3) edge[loop above] node {$b$} ();
+\end{tikzpicture}
+\end{center}
+
+Aplicando a construção de subconjuntos para obter um AFD $M$ equivalente a $N$, qual é o estado inicial de $M$?
+
+\begin{enumerate}[a)]
+    \item $\{1\}$.
+    \item $\{1, 3\}$.
+    \item $\{1, 2\}$.
+    \item $\{1, 2, 3\}$.
+\end{enumerate}
+% R: b
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito - Objetivas}
+% ============================================================
+
+\begin{enumerate}[I)]
+    \item (c). Aplicando $\delta$ passo a passo a partir de $q_0$: $q_0 \xrightarrow{0} q_0 \xrightarrow{0} q_0 \xrightarrow{1} q_1 \xrightarrow{1} q_1 \xrightarrow{0} q_2$. Como em um AFD a função de transição é total ($\delta : Q \times \Sigma \to Q$), todas as transições estão definidas, descartando (d). Em $q_2$ as transições $\delta(q_2, 0) = \delta(q_2, 1) = q_2$ formam um \emph{trap state}, portanto, uma vez alcançado, $M$ permanece em $q_2$, descartando (a) e (b).
+
+    \item (a). Note que $p_0$ é o único estado de aceite e que cada $\mathtt{0}$ alterna o estado entre $p_0$ e $p_1$, enquanto $\mathtt{1}$ não muda o estado. Logo, $M$ aceita $w$ se e somente se o número de $\mathtt{0}$s de $w$ é par. (b) está incorreta porque $\mathtt{1}$ é absorvido por auto-laços, não rastreado. (c) é falsa, por exemplo, $\mathtt{00}$ termina em $\mathtt{0}$ e é rejeitada (após $\mathtt{0}$ vai para $p_1$, após o segundo $\mathtt{0}$ volta a $p_0$, então é aceita)... na verdade, $\mathtt{00}$ é aceita e $\mathtt{0}$ é rejeitada, mostrando que o critério não depende do último símbolo. (d) é falsa, pois a string vazia, sem nenhum $\mathtt{0}$, é aceita ($p_0 \in F$).
+
+    \item (b). Por definição, $A \circ B = \{xy \mid x \in A, y \in B\}$, ou seja, anexa-se cada elemento de $B$ ao final de cada elemento de $A$. Combinando $\{\mathtt{ab}, \mathtt{ba}\}$ com $\{\mathtt{0}, \mathtt{1}\}$ obtêm-se quatro strings: $\mathtt{ab0}$, $\mathtt{ab1}$, $\mathtt{ba0}$ e $\mathtt{ba1}$. (a) corresponde à união $A \cup B$. (c) corresponde a $B \circ A$, com a ordem trocada. (d) lista apenas dois pares, ignorando duas das quatro combinações.
+
+    \item (c). Por definição, $A^{*} = \{x_1 x_2 \ldots x_k \mid k \geq 0,\ \text{cada } x_i \in A\}$. Como $A$ tem um único elemento $\mathtt{ab}$, cada $x_i$ é $\mathtt{ab}$, gerando $(\mathtt{ab})^k$ para $k \geq 0$. Em particular, $k = 0$ produz $\varepsilon$. (a) e (b) são corretas em parte, mas não capturam, respectivamente, $\varepsilon$ e a recursão completa. (d) descreve uma linguagem não regular, $\{a^n b^n\}$, que difere de $A^{*}$ porque $aabb \in \{a^n b^n\}$ mas $aabb \notin A^{*}$.
+
+    \item (c). Trace o conjunto de estados após cada símbolo, partindo de $\{q_1\}$:
+    \begin{itemize}
+        \item Após o primeiro $\mathtt{0}$: $\delta(q_1, 0) = \{q_1, q_2\}$.
+        \item Após o segundo $\mathtt{0}$: a partir de $q_1$ vai para $\{q_1, q_2\}$, a partir de $q_2$ não há transição em $\mathtt{0}$. União: $\{q_1, q_2\}$.
+        \item Após $\mathtt{1}$: a partir de $q_1$ vai para $\{q_1\}$, a partir de $q_2$ vai para $\{q_3\}$. União: $\{q_1, q_3\}$.
+    \end{itemize}
+    Como $q_3 \in F$, a string é aceita. As demais alternativas correspondem a estados em pontos intermediários ou ignoram a contribuição não determinística de $q_2$.
+
+    \item (d). A construção de subconjuntos toma $Q' = \mathcal{P}(Q)$, em que $Q$ é o conjunto de estados de $N$. Como $|\mathcal{P}(Q)| = 2^{|Q|} = 2^n$, esse é o número máximo de estados de $M$. As demais alternativas subestimam o crescimento exponencial.
+
+    \item (b). A construção produto define $Q = Q_1 \times Q_2$, ou seja, cada estado de $M$ é um par $(q, r)$ com $q \in Q_1$ e $r \in Q_2$, totalizando $|Q_1| \cdot |Q_2| = n_1 \cdot n_2$ estados. (a) corresponde à construção via AFN com novo estado inicial e $\varepsilon$-transições, vista em aula como construção alternativa para a união. (c) e (d) descrevem grandezas que não correspondem à construção produto.
+
+    \item (a). A construção (I) é a construção via $\varepsilon$-transição para a união, em que o novo estado inicial dispara não deterministicamente para $N_1$ ou $N_2$. A construção (II) é a concatenação, em que $N_1$ e $N_2$ são encadeados via $\varepsilon$-transições dos antigos estados de aceite de $N_1$ ao estado inicial de $N_2$. A construção (III) é a estrela de Kleene, com novo estado inicial aceitante (para reconhecer $\varepsilon$) e $\varepsilon$-transições de retorno dos estados de aceite ao estado inicial. As demais alternativas trocam pelo menos uma das associações.
+
+    \item (a). De $q_1$, qualquer número de $\mathtt{0}$s pode ser lido pelo auto-laço; em algum momento, a $\varepsilon$-transição leva a $q_2$, em que qualquer número de $\mathtt{1}$s é lido pelo auto-laço. Como $q_2 \in F$, são aceitas exatamente as strings da forma $\mathtt{0}^n \mathtt{1}^m$ com $n, m \geq 0$. (b) restringe a $n = m$, mas o AFN não compara as duas contagens. (c) gera apenas alternâncias estritas $\mathtt{010101}\ldots$, fora da linguagem reconhecida. (d) exclui $\varepsilon$, $\mathtt{0}$ e $\mathtt{1}$, que estão em $L(N)$.
+
+    \item (b). O estado inicial do AFD construído é o $\varepsilon$-fecho do estado inicial de $N$, ou seja, o conjunto de estados alcançáveis a partir de $1$ usando apenas $\varepsilon$-transições. A partir de $1$, a $\varepsilon$-transição leva a $3$, que não tem outras $\varepsilon$-transições. Portanto, $\varepsilon\text{-fecho}(\{1\}) = \{1, 3\}$. (a) ignora a $\varepsilon$-transição de $1$ para $3$. (c) inclui $2$, que só é alcançável via símbolo $a$. (d) inclui ambos os erros, somando $2$ ao subconjunto.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Construct AFDs for several languages (progressive difficulty)
+% ------------------------------------------------------------------
+\item Construa um AFD que reconheça cada uma das linguagens abaixo, sobre $\Sigma = \{0, 1\}$. Apresente, para cada item, o diagrama de estados e a 5-tupla $(Q, \Sigma, \delta, q_0, F)$.
+
+\begin{enumerate}[(a)]
+    \item $L_1 = \{w \mid w \text{ termina com } \mathtt{0}\}$.
+    \item $L_2 = \{w \mid |w| \text{ é múltiplo de } 3\}$.
+    \item $L_3 = \{w \mid w \text{ contém a substring } \mathtt{010}\}$.
+    \item \emoji{skull-and-crossbones} $L_4 = \{w \mid w \text{ tem um número par de } \mathtt{0}\text{s e termina com } \mathtt{1}\}$.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-II — Apply subset construction to a specific AFN
+% ------------------------------------------------------------------
+\item Considere o AFN $N$ com estados $\{q_1, q_2, q_3, q_4\}$, alfabeto $\{a, b\}$, estado inicial $q_1$, $F = \{q_4\}$ e função de transição:
+\[
+    \delta(q_1, a) = \{q_1, q_2\}, \quad \delta(q_1, b) = \{q_1\}, \quad \delta(q_2, \varepsilon) = \{q_3\},
+\]
+\[
+    \delta(q_3, b) = \{q_4\}, \quad \delta(q_4, a) = \{q_4\}, \quad \delta(q_4, b) = \{q_4\}.
+\]
+As transições não listadas são vazias.
+
+\begin{enumerate}[(a)]
+    \item Apresente o diagrama de $N$.
+    \item Descreva, em uma frase, a linguagem $L(N)$.
+    \item Aplique a construção de subconjuntos para obter um AFD $M$ equivalente a $N$. Apresente:
+    \begin{itemize}
+        \item o $\varepsilon$-fecho dos subconjuntos relevantes;
+        \item a tabela de transição do AFD com os subconjuntos alcançáveis;
+        \item o estado inicial e o conjunto de aceite.
+    \end{itemize}
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-III — Use non-determinism for "k-th from end"
+% ------------------------------------------------------------------
+\item Considere a linguagem $L = \{w \in \{0, 1\}^* \mid \text{o segundo símbolo a partir do final de } w \text{ é } \mathtt{1}\}$.
+
+\begin{enumerate}[(a)]
+    \item Construa um AFN $N$ com exatamente $3$ estados que reconheça $L$. Explore o não determinismo para escolher o instante em que faltam exatamente dois símbolos para o final.
+    \item Apresente o diagrama de $N$.
+    \item Aplique a construção de subconjuntos para obter um AFD $M$ equivalente. Apresente os subconjuntos alcançáveis, a tabela de transição e o conjunto de aceite.
+    \item Compare informalmente o número de estados do AFN $N$ com o do AFD $M$, comentando o ganho de concisão obtido com o não determinismo.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-IV — Closure under union via product construction (concrete)
+% ------------------------------------------------------------------
+\item Sejam $A_1 = \{w \in \{0, 1\}^* \mid w \text{ tem um número par de } \mathtt{0}\text{s}\}$ e $A_2 = \{w \in \{0, 1\}^* \mid w \text{ termina com } \mathtt{1}\}$.
+
+\begin{enumerate}[(a)]
+    \item Apresente AFDs $M_1$ e $M_2$ que reconheçam $A_1$ e $A_2$, respectivamente. Para cada um, indique a 5-tupla e desenhe o diagrama.
+    \item Aplique a construção produto vista em aula para obter um AFD $M$ que reconhece $A_1 \cup A_2$. Apresente:
+    \begin{itemize}
+        \item o conjunto de estados $Q$;
+        \item o estado inicial $q_0$;
+        \item a função de transição $\delta$ (em forma de tabela);
+        \item o conjunto de aceite $F$ (lembre que $F = (F_1 \times Q_2) \cup (Q_1 \times F_2)$);
+        \item o diagrama de estados.
+    \end{itemize}
+    \item Verifique a aceitação ou rejeição das strings $\mathtt{001}$, $\mathtt{10}$ e $\mathtt{0}$ em $M$, indicando o estado final atingido em cada caso.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-V — Closure under reverse (skull): construction + correctness sketch
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Para uma linguagem $L$ sobre $\Sigma$, define-se a \textbf{linguagem reversa}
+\[
+    L^{R} = \{w^{R} \mid w \in L\},
+\]
+em que $w^{R}$ é a string $w$ lida de trás para frente. Demonstre que se $L$ é regular, então $L^{R}$ também é regular.
+
+Estruture sua resposta nos seguintes passos:
+
+\begin{enumerate}[(a)]
+    \item Dado um AFD $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $L$, descreva a construção de um AFN $N$ que reconhece $L^{R}$. Indique o conjunto de estados, a função de transição, o estado inicial e o conjunto de aceite.
+    \item Justifique por que o uso de não determinismo (um novo estado inicial com $\varepsilon$-transições para todos os antigos estados de aceite) é necessário, em geral, para essa construção.
+    \item Esboce a demonstração de que $L(N) = L^{R}$, descrevendo a correspondência entre uma computação aceitante de $N$ sobre $w^{R}$ e uma computação aceitante de $M$ sobre $w$.
+    \item Aplique sua construção ao AFD $M$ que reconhece $L = \{w \in \{0, 1\}^* \mid w \text{ termina com } \mathtt{0}\}$, com $Q = \{q_0, q_1\}$, $F = \{q_1\}$ e transições $\delta(q_0, 0) = q_1$, $\delta(q_0, 1) = q_0$, $\delta(q_1, 0) = q_1$, $\delta(q_1, 1) = q_0$. Apresente o AFN $N$ e descreva $L(N)$ em uma frase.
+\end{enumerate}
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito}
+% ============================================================
+\color{blue}
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item Várias soluções equivalentes são aceitas. Apresentamos uma para cada item.
+
+\begin{enumerate}[(a)]
+    \item $M_1 = (\{p_0, p_1\}, \{0, 1\}, \delta, p_0, \{p_1\})$. O estado $p_0$ marca ``último símbolo lido foi $\mathtt{1}$ ou string vazia'' e $p_1$ marca ``último símbolo lido foi $\mathtt{0}$''.
+    \[
+        \delta(p_0, 0) = p_1, \quad \delta(p_0, 1) = p_0, \quad \delta(p_1, 0) = p_1, \quad \delta(p_1, 1) = p_0.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+        \node[circle, draw, fill=gray!10, minimum size=10mm] (p0) {$p_0$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of p0] (p1) {$p_1$};
+        \draw[->] ($(p0.west)+(-0.5,0)$) -- (p0.west);
+        \path (p0) edge[bend left=25] node[above] {$0$} (p1)
+              (p1) edge[bend left=25] node[below] {$1$} (p0)
+              (p0) edge[loop above] node {$1$} ()
+              (p1) edge[loop above] node {$0$} ();
+    \end{tikzpicture}
+    \end{center}
+
+    \item $M_2 = (\{r_0, r_1, r_2\}, \{0, 1\}, \delta, r_0, \{r_0\})$. O estado $r_i$ marca ``$|w| \equiv i \pmod 3$''. Como cada símbolo lido incrementa o comprimento em 1, a transição é a mesma para $\mathtt{0}$ e $\mathtt{1}$.
+    \[
+        \delta(r_i, 0) = \delta(r_i, 1) = r_{(i+1) \bmod 3}, \quad i \in \{0, 1, 2\}.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm] (r0) {$r_0$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of r0] (r1) {$r_1$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of r1] (r2) {$r_2$};
+        \draw[->] ($(r0.west)+(-0.5,0)$) -- (r0.west);
+        \path (r0) edge node[above] {$0, 1$} (r1)
+              (r1) edge node[above] {$0, 1$} (r2)
+              (r2) edge[bend left=45] node[below] {$0, 1$} (r0);
+    \end{tikzpicture}
+    \end{center}
+
+    \item $M_3 = (\{s_0, s_1, s_2, s_3\}, \{0, 1\}, \delta, s_0, \{s_3\})$. O estado $s_i$ marca o maior prefixo de $\mathtt{010}$ já reconhecido nos últimos símbolos, com $s_0$ correspondendo a nenhum prefixo, $s_1$ a $\mathtt{0}$, $s_2$ a $\mathtt{01}$ e $s_3$ a $\mathtt{010}$ (\emph{trap state} de aceite).
+    \[
+        \delta(s_0, 0) = s_1, \quad \delta(s_0, 1) = s_0, \quad
+        \delta(s_1, 0) = s_1, \quad \delta(s_1, 1) = s_2,
+    \]
+    \[
+        \delta(s_2, 0) = s_3, \quad \delta(s_2, 1) = s_0, \quad
+        \delta(s_3, 0) = s_3, \quad \delta(s_3, 1) = s_3.
+    \]
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.4cm]
+        \node[circle, draw, fill=gray!10, minimum size=10mm] (s0) {$s_0$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of s0] (s1) {$s_1$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of s1] (s2) {$s_2$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of s2] (s3) {$s_3$};
+        \draw[->] ($(s0.west)+(-0.5,0)$) -- (s0.west);
+        \path (s0) edge node[above] {$0$} (s1)
+              (s0) edge[loop above] node {$1$} ()
+              (s1) edge node[above] {$1$} (s2)
+              (s1) edge[loop above] node {$0$} ()
+              (s2) edge node[above] {$0$} (s3)
+              (s2) edge[bend left=55] node[below] {$1$} (s0)
+              (s3) edge[loop above] node {$0, 1$} ();
+    \end{tikzpicture}
+    \end{center}
+
+    \item Construção produto. Marque cada estado por um par $(p, t)$ em que $p \in \{\text{par}, \text{ímpar}\}$ rastreia a paridade do número de $\mathtt{0}$s e $t \in \{\mathtt{0}, \mathtt{1}\}$ rastreia o último símbolo lido (com $\mathtt{0}$ usado também para a string vazia, que não termina com $\mathtt{1}$). Resulta em quatro estados, com aceitação apenas em $(\text{par}, \mathtt{1})$.
+    \[
+        Q = \{(\text{par}, \mathtt{0}),\ (\text{par}, \mathtt{1}),\ (\text{ímp}, \mathtt{0}),\ (\text{ímp}, \mathtt{1})\}, \qquad q_0 = (\text{par}, \mathtt{0}), \qquad F = \{(\text{par}, \mathtt{1})\}.
+    \]
+    Transições:
+    \begin{align*}
+        \delta((\text{par}, \mathtt{0}), 0) &= (\text{ímp}, \mathtt{0}), & \delta((\text{par}, \mathtt{0}), 1) &= (\text{par}, \mathtt{1}), \\
+        \delta((\text{par}, \mathtt{1}), 0) &= (\text{ímp}, \mathtt{0}), & \delta((\text{par}, \mathtt{1}), 1) &= (\text{par}, \mathtt{1}), \\
+        \delta((\text{ímp}, \mathtt{0}), 0) &= (\text{par}, \mathtt{0}), & \delta((\text{ímp}, \mathtt{0}), 1) &= (\text{ímp}, \mathtt{1}), \\
+        \delta((\text{ímp}, \mathtt{1}), 0) &= (\text{par}, \mathtt{0}), & \delta((\text{ímp}, \mathtt{1}), 1) &= (\text{ímp}, \mathtt{1}).
+    \end{align*}
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\scriptsize}, node distance=3cm]
+        \node[ellipse, draw, fill=gray!10, minimum width=18mm, minimum height=8mm] (p0) {$(\text{par}, \mathtt{0})$};
+        \node[ellipse, draw, double, double distance=1pt, fill=gray!10, minimum width=18mm, minimum height=8mm, right=of p0] (p1) {$(\text{par}, \mathtt{1})$};
+        \node[ellipse, draw, fill=gray!10, minimum width=18mm, minimum height=8mm, below=1.6cm of p0] (i0) {$(\text{ímp}, \mathtt{0})$};
+        \node[ellipse, draw, fill=gray!10, minimum width=18mm, minimum height=8mm, below=1.6cm of p1] (i1) {$(\text{ímp}, \mathtt{1})$};
+        \draw[->] ($(p0.west)+(-0.5,0)$) -- (p0.west);
+        \path (p0) edge[bend left=15] node[above] {$1$} (p1)
+              (p1) edge[loop above] node {$1$} ()
+              (p0) edge node[left] {$0$} (i0)
+              (p1) edge node[right, pos=0.4] {$0$} (i0)
+              (i0) edge[bend left=15] node[below] {$1$} (i1)
+              (i1) edge[loop below] node {$1$} ()
+              (i0) edge[bend left=15] node[left, pos=0.6] {$0$} (p0)
+              (i1) edge node[left, pos=0.6] {$0$} (p0);
+    \end{tikzpicture}
+    \end{center}
+\end{enumerate}
+
+% --- Diss-II ---
+\item
+
+\begin{enumerate}[(a)]
+    \item Diagrama de $N$:
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.4cm]
+        \node[circle, draw, fill=gray!10, minimum size=10mm] (q1) {$q_1$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of q1] (q2) {$q_2$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of q2] (q3) {$q_3$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of q3] (q4) {$q_4$};
+        \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+        \path (q1) edge[loop above] node {$a, b$} ()
+              (q1) edge[bend left=25] node[above] {$a$} (q2)
+              (q2) edge node[above] {$\varepsilon$} (q3)
+              (q3) edge node[above] {$b$} (q4)
+              (q4) edge[loop above] node {$a, b$} ();
+    \end{tikzpicture}
+    \end{center}
+    Observação: o auto-laço sobre $q_1$ representa as duas transições $\delta(q_1, a) \ni q_1$ e $\delta(q_1, b) = \{q_1\}$. A aresta $q_1 \xrightarrow{a} q_2$ representa a outra escolha não determinística para o símbolo $a$ a partir de $q_1$.
+
+    \item $L(N) = \{w \in \{a, b\}^* \mid w \text{ contém a substring } \mathtt{ab}\}$. Em $q_1$ o AFN ``espera'' o início da substring $\mathtt{ab}$, em $q_2$ acabou de ler um $a$ candidato, em $q_3$ está pronto para confirmar com $b$ (alcançado por $\varepsilon$), e $q_4$ é o estado em que a substring já foi observada.
+
+    \item Construção de subconjuntos.
+
+    \emph{$\varepsilon$-fechos relevantes:} a única $\varepsilon$-transição é $q_2 \to q_3$. Logo,
+    \[
+        \varepsilon\text{-fecho}(\{q_1\}) = \{q_1\}, \qquad
+        \varepsilon\text{-fecho}(\{q_2\}) = \{q_2, q_3\}, \qquad
+        \varepsilon\text{-fecho}(\{q_3\}) = \{q_3\}, \qquad
+        \varepsilon\text{-fecho}(\{q_4\}) = \{q_4\}.
+    \]
+
+    \emph{Estado inicial do AFD:} $\varepsilon\text{-fecho}(\{q_1\}) = \{q_1\}$.
+
+    \emph{Subconjuntos alcançáveis e tabela de transição:} aplicamos $\delta'(R, \sigma) = \varepsilon\text{-fecho}\bigl(\bigcup_{r \in R} \delta(r, \sigma)\bigr)$.
+    \begin{center}
+    \begin{tabular}{l|cc}
+        \toprule
+        $\delta'$ & $a$ & $b$ \\
+        \midrule
+        $\{q_1\}$                & $\{q_1, q_2, q_3\}$       & $\{q_1\}$ \\
+        $\{q_1, q_2, q_3\}$      & $\{q_1, q_2, q_3\}$       & $\{q_1, q_4\}$ \\
+        $\{q_1, q_4\}$           & $\{q_1, q_2, q_3, q_4\}$  & $\{q_1, q_4\}$ \\
+        $\{q_1, q_2, q_3, q_4\}$ & $\{q_1, q_2, q_3, q_4\}$  & $\{q_1, q_4\}$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \emph{Justificativa de uma linha:} para $\{q_1\}$ em $a$, $\delta(q_1, a) = \{q_1, q_2\}$, e $\varepsilon\text{-fecho}(\{q_1, q_2\}) = \{q_1, q_2, q_3\}$. Para $\{q_1, q_2, q_3\}$ em $b$, somando contribuições, $\delta(q_1, b) \cup \delta(q_3, b) = \{q_1\} \cup \{q_4\} = \{q_1, q_4\}$, sem novos $\varepsilon$.
+
+    \emph{Conjunto de aceite:} todo subconjunto que contém $q_4$, ou seja, $F' = \{\{q_1, q_4\},\ \{q_1, q_2, q_3, q_4\}\}$. O AFD $M$ tem 4 estados, é equivalente a $N$ e reconhece a mesma linguagem ``contém $\mathtt{ab}$''.
+\end{enumerate}
+
+% --- Diss-III ---
+\item
+
+\begin{enumerate}[(a)]
+    \item AFN $N = (\{q_0, q_1, q_2\}, \{0, 1\}, \delta, q_0, \{q_2\})$ com transições:
+    \[
+        \delta(q_0, 0) = \{q_0\}, \quad \delta(q_0, 1) = \{q_0, q_1\}, \quad
+        \delta(q_1, 0) = \{q_2\}, \quad \delta(q_1, 1) = \{q_2\}.
+    \]
+    Em $q_0$, $N$ ``decide'' não deterministicamente, a cada $\mathtt{1}$ lido, se aquele $\mathtt{1}$ é o segundo símbolo a partir do final. Caso sim, vai a $q_1$ e exige exatamente um símbolo seguinte para alcançar $q_2$.
+
+    \item Diagrama de $N$:
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+        \node[circle, draw, fill=gray!10, minimum size=10mm] (q0) {$q_0$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of q0] (q1) {$q_1$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of q1] (q2) {$q_2$};
+        \draw[->] ($(q0.west)+(-0.5,0)$) -- (q0.west);
+        \path (q0) edge[loop above] node {$0, 1$} ()
+              (q0) edge node[above] {$1$} (q1)
+              (q1) edge node[above] {$0, 1$} (q2);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Construção de subconjuntos partindo de $\{q_0\}$:
+    \begin{center}
+    \begin{tabular}{l|cc}
+        \toprule
+        $\delta'$ & $0$ & $1$ \\
+        \midrule
+        $\{q_0\}$           & $\{q_0\}$           & $\{q_0, q_1\}$ \\
+        $\{q_0, q_1\}$      & $\{q_0, q_2\}$      & $\{q_0, q_1, q_2\}$ \\
+        $\{q_0, q_2\}$      & $\{q_0\}$           & $\{q_0, q_1\}$ \\
+        $\{q_0, q_1, q_2\}$ & $\{q_0, q_2\}$      & $\{q_0, q_1, q_2\}$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    Conjunto de aceite (subconjuntos que contêm $q_2$): $F' = \{\{q_0, q_2\},\ \{q_0, q_1, q_2\}\}$.
+
+    \item O AFN tem 3 estados; o AFD obtido tem 4 estados ($2^2$, pois é necessário rastrear os dois últimos símbolos lidos). Generalizando, ``o $k$-ésimo símbolo a partir do final é $\mathtt{1}$'' admite um AFN com $k + 1$ estados, mas qualquer AFD que reconheça essa linguagem precisa de pelo menos $2^{k}$ estados para distinguir todas as combinações dos últimos $k$ símbolos. O não determinismo evita esse blow-up exponencial no número de estados.
+\end{enumerate}
+
+% --- Diss-IV ---
+\item
+
+\begin{enumerate}[(a)]
+    \item $M_1 = (\{p_0, p_1\}, \{0, 1\}, \delta_1, p_0, \{p_0\})$, com $p_0$ marcando ``número par de $\mathtt{0}$s lidos'' e $p_1$ ``número ímpar''. Transições:
+    \[
+        \delta_1(p_0, 0) = p_1, \quad \delta_1(p_0, 1) = p_0, \quad \delta_1(p_1, 0) = p_0, \quad \delta_1(p_1, 1) = p_1.
+    \]
+
+    $M_2 = (\{r_0, r_1\}, \{0, 1\}, \delta_2, r_0, \{r_1\})$, com $r_0$ marcando ``string vazia ou último símbolo $\mathtt{0}$'' e $r_1$ ``último símbolo $\mathtt{1}$''. Transições:
+    \[
+        \delta_2(r_0, 0) = r_0, \quad \delta_2(r_0, 1) = r_1, \quad \delta_2(r_1, 0) = r_0, \quad \delta_2(r_1, 1) = r_1.
+    \]
+
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm] (p0) {$p_0$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of p0] (p1) {$p_1$};
+        \node[left=0.4cm of p0] {$M_1$};
+        \draw[->] ($(p0.west)+(-0.5,0)$) -- (p0.west);
+        \path (p0) edge[bend left=25] node[above] {$0$} (p1)
+              (p1) edge[bend left=25] node[below] {$0$} (p0)
+              (p0) edge[loop above] node {$1$} ()
+              (p1) edge[loop above] node {$1$} ();
+
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=2.6cm of p1] (r0) {$r_0$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of r0] (r1) {$r_1$};
+        \node[left=0.4cm of r0] {$M_2$};
+        \draw[->] ($(r0.west)+(-0.5,0)$) -- (r0.west);
+        \path (r0) edge[bend left=25] node[above] {$1$} (r1)
+              (r1) edge[bend left=25] node[below] {$0$} (r0)
+              (r0) edge[loop above] node {$0$} ()
+              (r1) edge[loop above] node {$1$} ();
+    \end{tikzpicture}
+    \end{center}
+
+    \item Construção produto. Estados $Q = \{p_0, p_1\} \times \{r_0, r_1\}$, com 4 elementos. Estado inicial $q_0 = (p_0, r_0)$. Conjunto de aceite (união, por isso $F = (F_1 \times Q_2) \cup (Q_1 \times F_2)$):
+    \[
+        F = (\{p_0\} \times \{r_0, r_1\}) \cup (\{p_0, p_1\} \times \{r_1\}) = \{(p_0, r_0),\ (p_0, r_1),\ (p_1, r_1)\}.
+    \]
+    Apenas $(p_1, r_0)$ não é de aceite, pois corresponde a ``número ímpar de $\mathtt{0}$s e não termina com $\mathtt{1}$''.
+
+    Função de transição:
+    \begin{center}
+    \begin{tabular}{l|cc}
+        \toprule
+        $\delta$ & $0$ & $1$ \\
+        \midrule
+        $(p_0, r_0)$ & $(p_1, r_0)$ & $(p_0, r_1)$ \\
+        $(p_0, r_1)$ & $(p_1, r_0)$ & $(p_0, r_1)$ \\
+        $(p_1, r_0)$ & $(p_0, r_0)$ & $(p_1, r_1)$ \\
+        $(p_1, r_1)$ & $(p_0, r_0)$ & $(p_1, r_1)$ \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    Diagrama:
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\scriptsize}, node distance=3cm]
+        \node[ellipse, draw, double, double distance=1pt, fill=gray!10, minimum width=14mm, minimum height=8mm] (00) {$(p_0, r_0)$};
+        \node[ellipse, draw, double, double distance=1pt, fill=gray!10, minimum width=14mm, minimum height=8mm, right=of 00] (01) {$(p_0, r_1)$};
+        \node[ellipse, draw, fill=gray!10, minimum width=14mm, minimum height=8mm, below=1.4cm of 00] (10) {$(p_1, r_0)$};
+        \node[ellipse, draw, double, double distance=1pt, fill=gray!10, minimum width=14mm, minimum height=8mm, below=1.4cm of 01] (11) {$(p_1, r_1)$};
+        \draw[->] ($(00.west)+(-0.5,0)$) -- (00.west);
+        \path (00) edge[bend left=15] node[above] {$1$} (01)
+              (01) edge[loop right] node {$1$} ()
+              (00) edge node[left] {$0$} (10)
+              (01) edge node[right, pos=0.4] {$0$} (10)
+              (10) edge[bend left=15] node[above, pos=0.4] {$1$} (11)
+              (11) edge[loop right] node {$1$} ()
+              (10) edge[bend left=15] node[left, pos=0.4] {$0$} (00)
+              (11) edge node[above, pos=0.6] {$0$} (00);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Verificação:
+    \begin{itemize}
+        \item \textbf{$\mathtt{001}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \xrightarrow{0} (p_0, r_0) \xrightarrow{1} (p_0, r_1) \in F$. \textcolor{webbrown}{Aceita.} A string tem 2 zeros (par) e termina com $\mathtt{1}$, satisfazendo as duas condições.
+        \item \textbf{$\mathtt{10}$:} $(p_0, r_0) \xrightarrow{1} (p_0, r_1) \xrightarrow{0} (p_1, r_0) \notin F$. \textcolor{webbrown}{Rejeita.} A string tem 1 zero (ímpar) e termina com $\mathtt{0}$, falhando ambas.
+        \item \textbf{$\mathtt{0}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \notin F$. \textcolor{webbrown}{Rejeita.} 1 zero (ímpar) e termina com $\mathtt{0}$.
+    \end{itemize}
+\end{enumerate}
+
+% --- Diss-V ---
+\item
+
+\begin{enumerate}[(a)]
+    \item \textbf{Construção.} A partir de $M = (Q, \Sigma, \delta, q_0, F)$, defina o AFN $N = (Q', \Sigma, \delta', q_{\text{novo}}, F')$ com:
+    \begin{itemize}
+        \item $Q' = Q \cup \{q_{\text{novo}}\}$, em que $q_{\text{novo}}$ é um estado fresco.
+        \item $F' = \{q_0\}$ (o antigo estado inicial de $M$ vira o único estado de aceite de $N$).
+        \item $\delta'$ definida assim:
+        \begin{itemize}
+            \item $\delta'(q_{\text{novo}}, \varepsilon) = F$, ou seja, $q_{\text{novo}}$ tem $\varepsilon$-transições para cada antigo estado de aceite de $M$.
+            \item $\delta'(q_{\text{novo}}, \sigma) = \emptyset$ para todo $\sigma \in \Sigma$.
+            \item Para cada transição $\delta(p, \sigma) = q$ de $M$, adicione $q$ a $\delta'(q, \sigma) \ni p$, ou seja, ``inverta'' a aresta. Em fórmula:
+            \[
+                \delta'(q, \sigma) = \{p \in Q \mid \delta(p, \sigma) = q\}, \qquad q \in Q,\ \sigma \in \Sigma.
+            \]
+        \end{itemize}
+    \end{itemize}
+
+    \item \textbf{Por que precisamos de não determinismo.} Em $M$, o estado inicial é único, mas pode haver vários estados de aceite. Ao inverter as arestas, esses vários estados de aceite passam a ser candidatos a estado inicial de $N$, e $\varepsilon$-transições a partir de um único $q_{\text{novo}}$ permitem que $N$ ``escolha'' não deterministicamente qual deles. Além disso, a inversão pode produzir mais de uma transição rotulada com o mesmo símbolo a partir de um mesmo estado, quando o AFD original tinha duas transições distintas entrando nele, o que viola a determinismo da função $\delta$ original. Por isso, a construção produz um AFN, não um AFD.
+
+    \item \textbf{Esboço de $L(N) = L^{R}$.} Considere uma string $w = w_1 w_2 \ldots w_n \in L$, com $w \in L(M)$. Existe uma sequência aceitante de estados $r_0, r_1, \ldots, r_n$ em $M$ com $r_0 = q_0$, $r_i = \delta(r_{i-1}, w_i)$ e $r_n \in F$. Em $N$, considere a sequência inversa $r_n, r_{n-1}, \ldots, r_0$, precedida pela $\varepsilon$-transição $q_{\text{novo}} \to r_n$. Como $\delta(r_{i-1}, w_i) = r_i$, a aresta invertida $r_i \xrightarrow{w_i} r_{i-1}$ existe em $\delta'$, portanto $N$ pode ler $w_n w_{n-1} \ldots w_1 = w^{R}$ percorrendo essa sequência. O último estado é $r_0 = q_0 \in F'$, logo $N$ aceita $w^{R}$. A direção contrária é simétrica: toda computação aceitante de $N$ sobre $w^{R}$ corresponde, ao reverter a sequência, a uma computação aceitante de $M$ sobre $w$. Conclui-se $L(N) = L^{R}$.
+
+    \item \textbf{Aplicação ao exemplo.} Com $M$ dado, temos $F = \{q_1\}$. O AFN $N$ tem estados $\{q_{\text{novo}}, q_0, q_1\}$, estado inicial $q_{\text{novo}}$, $F' = \{q_0\}$, e função de transição construída invertendo cada aresta de $M$:
+    \begin{align*}
+        \delta'(q_{\text{novo}}, \varepsilon) &= \{q_1\}, \\
+        \delta'(q_0, 0) &= \emptyset, & \delta'(q_0, 1) &= \{q_0, q_1\}, \\
+        \delta'(q_1, 0) &= \{q_0, q_1\}, & \delta'(q_1, 1) &= \emptyset.
+    \end{align*}
+    Para verificar: a aresta $\delta(q_0, 0) = q_1$ de $M$ vira $q_1 \xrightarrow{0} q_0$ em $N$; a aresta $\delta(q_1, 0) = q_1$ vira $q_1 \xrightarrow{0} q_1$; a aresta $\delta(q_0, 1) = q_0$ vira $q_0 \xrightarrow{1} q_0$; a aresta $\delta(q_1, 1) = q_0$ vira $q_0 \xrightarrow{1} q_1$. Note que tanto $\delta'(q_0, 1)$ quanto $\delta'(q_1, 0)$ contêm dois estados, característica do não determinismo introduzido pela inversão.
+
+    Diagrama de $N$:
+    \begin{center}
+    \begin{tikzpicture}[->, >={Latex[length=2mm]}, shorten >=1pt, every node/.style={font=\small}, node distance=2.6cm]
+        \node[circle, draw, fill=gray!10, minimum size=10mm] (qn) {$q_{\text{novo}}$};
+        \node[circle, draw, fill=gray!10, minimum size=10mm, right=of qn] (q1) {$q_1$};
+        \node[circle, draw, double, double distance=1pt, fill=gray!10, minimum size=10mm, right=of q1] (q0) {$q_0$};
+        \draw[->] ($(qn.west)+(-0.5,0)$) -- (qn.west);
+        \path (qn) edge node[above] {$\varepsilon$} (q1)
+              (q1) edge[bend left=25] node[above] {$0$} (q0)
+              (q0) edge[bend left=25] node[below] {$1$} (q1)
+              (q1) edge[loop above] node {$0$} ()
+              (q0) edge[loop above] node {$1$} ();
+    \end{tikzpicture}
+    \end{center}
+
+    \emph{Descrição de $L(N)$.} Como $L = \{w \mid w \text{ termina com } \mathtt{0}\}$, segue $L^{R} = \{w \mid w \text{ começa com } \mathtt{0}\}$. Verifica-se diretamente: $N$ pode aceitar uma string $w$ se e somente se ela começa com $\mathtt{0}$, pois a única forma de alcançar $q_0$ a partir de $q_1$ é via aresta $q_1 \xrightarrow{0} q_0$, exigindo $\mathtt{0}$ no primeiro símbolo lido após a $\varepsilon$-transição inicial.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
