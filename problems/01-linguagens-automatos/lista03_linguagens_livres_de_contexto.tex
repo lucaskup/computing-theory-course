@@ -211,7 +211,15 @@ Quantas dessas produções violam a CNF?
 
     \item (a). Em uma derivação à esquerda, cada passo deve substituir a variável \emph{mais à esquerda} da forma sentencial corrente. Na Derivação 1, isso é respeitado em todos os passos. Na Derivação 2, o passo $aAB \Rightarrow aAbB$ aplica $B \to bB$, mas a variável mais à esquerda em $aAB$ é $A$, e não $B$. Logo, a Derivação 2 é uma derivação válida (todas as produções existem), mas não é uma derivação \emph{à esquerda}.
 
-    \item (c). Ao processar $000$, o AP empilha três $0$s sobre o $\$$, resultando em $000\$$. Ao ler o $1$ seguinte, transita para $q_3$ e desempilha um $0$, ficando com $00\$$. (a) ignora todos os \textit{pushes}; (b) erra a contagem de \textit{pushes} ou \textit{pops}; (d) esquece que a leitura do $1$ desempilha um $0$.
+    \item (c). Trace dos passos do AP, com configurações $(\text{estado}, \text{entrada restante}, \text{pilha})$:
+    \begin{align*}
+        & (q_1,\ 0001\ldots,\ \,) \to (q_2,\ 0001\ldots,\ \$) && [\varepsilon, \varepsilon \to \$] \\
+        & \to (q_2,\ 001\ldots,\ 0\$) && [0, \varepsilon \to 0] \\
+        & \to (q_2,\ 01\ldots,\ 00\$) && [0, \varepsilon \to 0] \\
+        & \to (q_2,\ 1\ldots,\ 000\$) && [0, \varepsilon \to 0] \\
+        & \to (q_3,\ \ldots,\ 00\$) && [1, 0 \to \varepsilon]
+    \end{align*}
+    Após processar o prefixo $0001$, a pilha tem conteúdo $00\$$ (do topo à base). (a) ignora todos os \textit{pushes}; (b) erra a contagem de \textit{pushes} ou \textit{pops}; (d) esquece que a leitura do $1$ desempilha um $0$.
 
     \item (d). $L_1$ e $L_2$ são livres de contexto e não regulares (vistas em aula com gramáticas e APs próprios; a não-regularidade de $L_1$ é demonstrada pelo lema do bombeamento). $L_3 = \{0^n 1^m\}$ corresponde à expressão regular $0^*\,1^*$, portanto é regular. $L_4 = (0 \cup 1)^*$ é trivialmente regular. Logo, apenas $\{L_1, L_2\}$ contém linguagens livres de contexto não regulares.
 
@@ -320,7 +328,11 @@ Quantas dessas produções violam a CNF?
     \[
         S \to a S b \mid b S a \mid S S \mid \epsilon.
     \]
-    Argumento informal: as três produções recursivas preservam o invariante $\#_a(w) = \#_b(w)$, e qualquer cadeia balanceada não vazia ou começa com $a$ que casa com algum $b$ posterior (caso $aSb$, com $S$ balanceado entre eles), ou começa com $b$ que casa com algum $a$ posterior, ou pode ser dividida em duas subcadeias balanceadas (caso $SS$).
+    Esboço de correção (em duas direções).
+
+    \emph{Soundness} ($L(G) \subseteq L_3$): as quatro produções preservam o invariante $\#_a(w) = \#_b(w)$. A produção $S \to \epsilon$ produz a cadeia vazia, que satisfaz o invariante; as produções $S \to aSb$ e $S \to bSa$ adicionam exatamente um $a$ e um $b$ ao redor de uma forma que, por hipótese de indução, é balanceada; e $S \to SS$ concatena duas formas balanceadas. Por indução no número de passos da derivação, toda cadeia derivável é balanceada.
+
+    \emph{Completude} ($L_3 \subseteq L(G)$): por indução no comprimento de $w \in L_3$. Se $|w| = 0$, então $w = \epsilon$ é derivável por $S \to \epsilon$. Caso contrário, $|w| \geq 2$ (pois $w$ tem o mesmo número de $a$s e $b$s). Considere o menor prefixo não vazio $u$ de $w$ tal que $\#_a(u) = \#_b(u)$. Escreva $w = uv$. Se $u = w$ (todo o $w$ é o menor prefixo balanceado), então $w$ começa com $a$ ou $b$, e o último símbolo é o oposto, levando a $w = aw'b$ ou $w = bw'a$ com $w'$ balanceado e mais curto; aplicamos $S \to aSb$ ou $S \to bSa$ e recorremos à hipótese sobre $w'$. Se $u \neq w$, então $u$ e $v$ são ambas cadeias balanceadas mais curtas que $w$, e aplicamos $S \to SS$ recorrendo à hipótese sobre $u$ e $v$. Em qualquer caso, $w$ é derivável.
 \end{enumerate}
 
 % --- Diss-II ---
