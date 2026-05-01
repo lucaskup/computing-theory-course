@@ -1,0 +1,684 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+%----------------------------------------------------------------------------------------
+%    LOCAL TIKZ HELPERS
+%----------------------------------------------------------------------------------------
+
+% \tapecell{x position}{symbol}
+\newcommand{\tapecell}[2]{%
+  \draw[thick] (#1,0) rectangle (#1+1,1);
+  \node[font=\large\ttfamily] at (#1+0.5,0.5) {#2};%
+}
+% Mini tape cell for the multi-tape illustration
+\newcommand{\minitapecell}[3]{%
+  \draw[thick] (#1,#2) rectangle (#1+0.5,#2+0.5);
+  \node[font=\scriptsize\ttfamily] at (#1+0.25,#2+0.25) {#3};%
+}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Tese de Church-Turing e Decidibilidade}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Variantes da Máquina de Turing}
+%------------------------------------------------
+
+\begin{frame}{Robustez a modificações}
+    \begin{itemize}
+        \item Máquinas de Turing são bastante \alert{robustas} a modificações.
+        \item A modificação mais simples que podemos pensar é permitir que a cabeça \textbf{fique parada} sobre a fita.
+        \begin{itemize}
+            \item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{E, D, P\}$
+        \end{itemize}
+        \item Será que essa modificação aumenta o poder computacional da MT?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Variante: cabeça parada}
+    \begin{itemize}
+        \item \alert{Não}, conseguimos simular esse comportamento com duas transições, uma movendo para a esquerda e outra para a direita.
+    \end{itemize}
+    \vspace{0.8em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+            % Left diagram (with P)
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q2a) at (0,0) {$q_2$};
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3a) at (3.2,0) {$q_3$};
+            \draw[->] (q2a) to[bend left=30] node[above, font=\scriptsize] {$Q \to \Gamma, P$} (q3a);
+
+            % Separator
+            \node at (5.0,0) {\Large $\Longleftrightarrow$};
+
+            % Right diagram (with E + self-loop D)
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q2b) at (7.0,0) {$q_2$};
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3b) at (10.2,0) {$q_3$};
+            \draw[->] (q2b) to[bend left=30] node[above, font=\scriptsize] {$Q \to \Gamma, E$} (q3b);
+            \draw[->] (q3b) to[loop right] node[right, font=\scriptsize] {$Q \to D$} (q3b);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{MT com múltiplas fitas}
+    \begin{itemize}
+        \item Outra modificação possível, adicionar $k$ fitas e cabeças de leitura ao invés de apenas uma.
+        \item A entrada inicia na primeira fita; as demais fitas começam em branco.
+        \begin{itemize}
+            \item $\delta : Q \times \Gamma^{k} \to Q \times \Gamma^{k} \times \{E, D\}^{k}$, sendo $k$ o número de fitas.
+        \end{itemize}
+        \item Contudo, essa modificação \alert{também não aumenta} o poder computacional da MT.
+        \item Podemos simular a variante de múltiplas fitas com uma MT de uma fita.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Simulando múltiplas fitas em uma fita}
+    \begin{itemize}
+        \item $M$ representa uma MT com três fitas e $S$ sua equivalente simulada com uma fita.
+        \item O caractere \texttt{\#} separa o conteúdo de cada fita.
+        \item O ponto sobre um símbolo indica a posição da cabeça virtual sobre aquela fita.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.85, transform shape]
+            % M block on the left
+            \node[draw, thick, minimum width=10mm, minimum height=10mm] (M) at (0,1.5) {$M$};
+            % Three tapes
+            \minitapecell{1.6}{2.4}{0}\minitapecell{2.1}{2.4}{1}\minitapecell{2.6}{2.4}{0}\minitapecell{3.1}{2.4}{1}\minitapecell{3.6}{2.4}{0}\minitapecell{4.1}{2.4}{$\sqcup$}
+            \node[font=\scriptsize] at (4.8,2.65) {$\cdots$};
+            \minitapecell{1.6}{1.5}{a}\minitapecell{2.1}{1.5}{a}\minitapecell{2.6}{1.5}{a}\minitapecell{3.1}{1.5}{$\sqcup$}
+            \node[font=\scriptsize] at (3.8,1.75) {$\cdots$};
+            \minitapecell{1.6}{0.6}{b}\minitapecell{2.1}{0.6}{a}\minitapecell{2.6}{0.6}{$\sqcup$}
+            \node[font=\scriptsize] at (3.3,0.85) {$\cdots$};
+
+            % Arrows from M to each tape, routed cleanly
+            \draw[->, thick] (M.east) -- (0.9,1.5) -- (0.9,2.65) -- (1.55,2.65);
+            \draw[->, thick] (M.east) -- (1.55,1.75);
+            \draw[->, thick] (M.east) -- (0.9,1.5) -- (0.9,0.85) -- (1.55,0.85);
+
+            % S block below
+            \node[draw, thick, minimum width=10mm, minimum height=10mm] (S) at (0,-1.1) {$S$};
+            % Encoded single tape
+            \def\sx{1.6}
+            \minitapecell{\sx+0}{-1.35}{\#}
+            \minitapecell{\sx+0.5}{-1.35}{0}
+            \minitapecell{\sx+1.0}{-1.35}{1}
+            \minitapecell{\sx+1.5}{-1.35}{0}
+            \minitapecell{\sx+2.0}{-1.35}{1}
+            \minitapecell{\sx+2.5}{-1.35}{0}
+            \minitapecell{\sx+3.0}{-1.35}{\#}
+            \minitapecell{\sx+3.5}{-1.35}{a}
+            \minitapecell{\sx+4.0}{-1.35}{a}
+            \minitapecell{\sx+4.5}{-1.35}{a}
+            \minitapecell{\sx+5.0}{-1.35}{\#}
+            \minitapecell{\sx+5.5}{-1.35}{b}
+            \minitapecell{\sx+6.0}{-1.35}{a}
+            \minitapecell{\sx+6.5}{-1.35}{\#}
+            \minitapecell{\sx+7.0}{-1.35}{$\sqcup$}
+            \node[font=\scriptsize] at (\sx+7.7,-1.1) {$\cdots$};
+            \draw[->, thick] (S.east) -- (\sx,-1.1);
+
+            % Dots indicating virtual head positions (over second 1, last a, and b)
+            \node[font=\large, PastelBlue2] at (\sx+1.25,-0.92) {$\bullet$};
+            \node[font=\large, PastelBlue2] at (\sx+4.75,-0.92) {$\bullet$};
+            \node[font=\large, PastelBlue2] at (\sx+5.75,-0.92) {$\bullet$};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Algoritmo da simulação}
+    Para simular uma MT $M$ com $k$ fitas usando uma MT $S$ com uma fita:
+    \begin{enumerate}
+        \item $S$ inicia colocando a fita no formato que representa as $k$ fitas de $M$:
+        \[
+            \texttt{\#} \dot{w}_1 w_2 \ldots w_n \texttt{\#} \dot{\sqcup} \texttt{\#} \dot{\sqcup} \texttt{\#} \ldots \texttt{\#}
+        \]
+        \item Para simular um movimento de $M$, $S$ varre a fita desde o primeiro \texttt{\#} até o $(k+1)$-ésimo \texttt{\#} para identificar os símbolos sob cada cabeça virtual.
+        \item Em seguida, $S$ faz uma segunda passagem para atualizar as fitas de acordo com a função de transição de $M$.
+        \item Se em algum momento $S$ mover uma cabeça virtual para um \texttt{\#}, isso significa que a cabeça está tentando ler uma posição em branco ainda não acessada. Nesse caso, $S$ desloca todo o conteúdo à direita em uma posição e escreve $\sqcup$ na posição atual.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Variante: não-determinismo}
+    \begin{itemize}
+        \item Outra mudança que podemos adicionar à MT é o \alert{não-determinismo}.
+        \[
+            \delta : Q \times \Gamma \to \mathcal{P}(Q \times \Gamma \times \{E, D\})
+        \]
+        \item A ideia é que um passo de computação pode disparar diversos processos independentes.
+        \item Também é possível mostrar que essa variante é equivalente a uma MT de múltiplas fitas.
+    \end{itemize}
+    \vspace{0.4em}
+    {\tiny Por falta de tempo não mostraremos a prova, ela está na seção 3.2 do Sipser.}
+\end{frame}
+
+%------------------------------------------------
+\section{Equivalência com outros modelos}
+%------------------------------------------------
+
+\begin{frame}{Outros modelos computacionais}
+    \begin{itemize}
+        \item Diversos outros modelos computacionais foram propostos:
+        \begin{itemize}
+            \item Cálculo Lambda
+            \item Máquinas de Mealy
+            \item Máquinas de Moore
+            \item Máquina de Post-Turing
+        \end{itemize}
+        \item Dada a capacidade de \textcolor{red}{acesso irrestrito} a \textcolor{blue}{memória ilimitada}, esses modelos são equivalentes à MT.
+        \item Esse fenômeno também aparece em linguagens de programação:
+        \begin{itemize}
+            \item Qualquer algoritmo que pode ser desenvolvido em C++ pode ser desenvolvido também em Python.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Definição de algoritmo e Tese de Church-Turing}
+%------------------------------------------------
+
+\begin{frame}{O que é um algoritmo?}
+    \begin{itemize}
+        \item Informalmente, um algoritmo é uma coleção de instruções que podem ser seguidas para resolver uma tarefa específica.
+        \item Encontramos tais descrições ao longo de toda a história da matemática (por exemplo, o Algoritmo de Euclides).
+        \item A noção intuitiva basta para mostrar que um algoritmo \textbf{resolve} uma tarefa.
+        \item Para demonstrar que algoritmos \alert{não são capazes} de resolver uma tarefa precisamos de uma definição mais específica.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Definição formal de algoritmo}
+    \begin{itemize}
+        \item Em \textbf{1936}, Alonzo Church e Alan Turing definiram algoritmo de uma maneira formal.
+        \begin{itemize}
+            \item \alert{Church} definiu usando o cálculo lambda.
+            \item \alert{Turing} usando suas máquinas de computar.
+            \item Ambas as definições são \textcolor{blue}{equivalentes}.
+        \end{itemize}
+    \end{itemize}
+    \vspace{0.5em}
+    {\footnotesize TURING, Alan M. \emph{On computable numbers, with an application to the Entscheidungsproblem}. Proc.\ London Math.\ Soc., v.~58, p.~345--363, 1936.}
+    \vspace{0.4em}
+
+    {\footnotesize CHURCH, Alonzo. \emph{An unsolvable problem of elementary number theory}. American Journal of Mathematics, v.~58, p.~345--363, 1936.}
+\end{frame}
+
+\begin{frame}{Tese de Church-Turing}
+    \begin{itemize}
+        \item Os modelos de Church e Turing eram equivalentes entre si.
+        \begin{itemize}
+            \item Outros modelos elaborados depois também podem ser simulados por MTs.
+        \end{itemize}
+    \end{itemize}
+    \vspace{0.6em}
+    \begin{block}{Tese de Church-Turing}
+        A noção intuitiva de algoritmo é equivalente a algoritmos expressos por \alert{Máquinas de Turing}.
+    \end{block}
+\end{frame}
+
+%------------------------------------------------
+\section{Decidibilidade}
+%------------------------------------------------
+
+\begin{frame}{Limites do computacional}
+    \begin{itemize}
+        \item Máquinas de Turing são um modelo para o computador de uso geral.
+        \item Contudo, existem problemas que mesmo uma MT \alert{não consegue resolver}.
+        \item É importante estudar a insolubilidade de problemas porque:
+        \begin{itemize}
+            \item Pode ser necessário simplificar ou alterar o problema para que ele admita solução.
+            \item Permite compreender os limites teóricos daquilo que é possível computar.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Problemas como linguagens}
+    \begin{itemize}
+        \item No estudo da decidibilidade é útil pensarmos em decidibilidade ou não \textbf{sobre linguagens}.
+        \begin{itemize}
+            \item Como já trabalhamos com linguagens, essas noções já foram desenvolvidas.
+        \end{itemize}
+        \item Por exemplo, considere a tarefa: \textit{avaliar se um AFD $B$ aceita a cadeia $w$}.
+        \item Agora considere o problema de reconhecer a linguagem:
+        \[
+            A_{\text{AFD}} = \{\langle B, w \rangle \mid B \text{ é um AFD que aceita a cadeia } w\}.
+        \]
+        \item Resolver a primeira tarefa é equivalente a verificar se $\langle B, w \rangle \in A_{\text{AFD}}$.
+        \begin{itemize}
+            \item Mostrar que um \textbf{problema} é decidível é o mesmo que mostrar que uma \textbf{linguagem} é decidível.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Hierarquia de classes de linguagens}
+    \vspace{-0.4em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.95, transform shape]
+            \draw[thick] (0,0) ellipse [x radius=6.2cm, y radius=2.7cm, rotate=-15];
+            \draw[thick] (-0.7,-0.25) ellipse [x radius=4.7cm, y radius=2.05cm, rotate=-15];
+            \draw[thick] (-1.6,-0.55) ellipse [x radius=3.0cm, y radius=1.4cm, rotate=-15];
+            \draw[thick] (-2.7,-0.85) ellipse [x radius=1.2cm, y radius=0.75cm, rotate=-15];
+            \node[font=\scriptsize] at (4.2,2.05) {Turing-reconhecível};
+            \node[font=\scriptsize] at (2.85,1.35) {decidível};
+            \node[font=\scriptsize] at (1.1,0.55) {livre-de-contexto};
+            \node[font=\scriptsize] at (-2.7,-0.85) {regular};
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.6em}
+    \begin{center}
+        \small Classes de linguagens estudadas no curso.
+    \end{center}
+\end{frame}
+
+%------------------------------------------------
+\section{Conjuntos contáveis e incontáveis}
+%------------------------------------------------
+
+\begin{frame}{Tamanho de conjuntos}
+    \begin{itemize}
+        \item Os conjuntos $\{0,1\}$ e $\{a,b\}$ possuem o mesmo tamanho.
+        \begin{itemize}
+            \item É fácil perceber isso, basta contar o número de elementos de cada um.
+        \end{itemize}
+        \item Para conjuntos com infinitos elementos a abordagem da contagem não é adequada.
+        \begin{itemize}
+            \item \alert{George Cantor} propôs averiguar se conjuntos possuem o mesmo tamanho usando \textcolor{blue}{pareamento} (bijeção) entre elementos.
+        \end{itemize}
+        \item O conjunto dos números naturais $\{0,1,2,3,4,\ldots\}$ e dos números pares $\{0,2,4,6,\ldots\}$ tem o mesmo tamanho?
+        \begin{itemize}
+            \item \alert{Sim}, pois podemos definir a bijeção $n \mapsto 2n$.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conjuntos contáveis}
+    \begin{block}{Definição}
+        Um conjunto é \alert{contável} se ele é finito ou se possui o mesmo tamanho do conjunto dos números naturais $\mathbb{N}$.
+    \end{block}
+    \vspace{0.7em}
+    \begin{itemize}
+        \item Um conjunto infinito contável também é chamado de \textit{enumerável}.
+        \item Pareamento equivalente a uma listagem ordenada $a_1, a_2, a_3, \ldots$ dos elementos do conjunto.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Os racionais são contáveis}
+    \begin{itemize}
+        \item Considere o conjunto dos racionais positivos $\mathbb{Q}^{+} = \left\{ \tfrac{m}{n} \mid m, n \in \mathbb{N}^{+} \right\}$.
+        \item Apesar de parecer maior que $\mathbb{N}$, eles possuem exatamente o mesmo tamanho.
+        \item Pareamento: organize $\mathbb{Q}^{+}$ em uma matriz e percorra suas \alert{diagonais secundárias}.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.7, transform shape, every node/.style={font=\footnotesize}]
+            \foreach \i in {1,...,4} {
+                \foreach \j in {1,...,4} {
+                    \node (n\i\j) at (\j*1.4, -\i*1.0) {$\tfrac{\i}{\j}$};
+                }
+            }
+            \node at (5*1.4, -1.0) {$\cdots$};
+            \node at (5*1.4, -2.0) {$\cdots$};
+            \node at (1.4, -5*1.0) {$\vdots$};
+            \node at (2.8, -5*1.0) {$\vdots$};
+            % diagonals (secondary)
+            \draw[->, thick, PastelBlue2] (n11) -- (n21);
+            \draw[->, thick, PastelBlue2] (n21) -- (n12);
+            \draw[->, thick, PastelBlue2] (n12) -- (n13);
+            \draw[->, thick, PastelBlue2] (n13) -- (n22);
+            \draw[->, thick, PastelBlue2] (n22) -- (n31);
+            \draw[->, thick, PastelBlue2] (n31) -- (n41);
+            \draw[->, thick, PastelBlue2] (n41) -- (n32);
+            \draw[->, thick, PastelBlue2] (n32) -- (n23);
+            \draw[->, thick, PastelBlue2] (n23) -- (n14);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Conjuntos incontáveis}
+    \begin{itemize}
+        \item Contudo, nem todo conjunto é contável.
+        \item O conjunto dos números reais $\mathbb{R}$ é \alert{incontável}.
+        \begin{itemize}
+            \item A prova é realizada por \textcolor{blue}{contradição}, usando o método da \textbf{diagonalização} de Cantor.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$\mathbb{R}$ é incontável: prova}
+    \textbf{Prova por contradição:}
+    \begin{enumerate}
+        \item Suponha que $\mathbb{R}$ é contável. Logo, existe um pareamento $f : \mathbb{N} \to \mathbb{R}$.
+        \item Esse pareamento pode ser exibido como uma lista numerada pelos naturais.
+        \item Vamos construir um número $x \in [0,1]$ assim: a $i$-ésima casa decimal de $x$ é diferente da $i$-ésima casa de $f(i)$.
+        \item Por construção, $x \neq f(i)$ para todo $i$, ou seja, $x$ \alert{não está na lista}.
+        \item Contradição! Logo $\mathbb{R}$ é \textbf{incontável}.
+    \end{enumerate}
+    \vspace{0.5em}
+    \begin{center}
+        \begin{tabular}{c|l}
+            $n$ & $f(n)$ \\
+            \hline
+            1 & 3.\underline{1}4159\ldots \\
+            2 & 7.0\underline{0}000\ldots \\
+            3 & 0.12\underline{3}45\ldots \\
+            $\vdots$ & $\vdots$
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{O que isso tem a ver com Teoria da Computação?}
+    \begin{itemize}
+        \item O conjunto de todas as MTs é \textcolor{blue}{contável}, enquanto o conjunto de todas as linguagens \alert{não é}.
+        \item Como o conjunto das linguagens é necessariamente maior, existem linguagens que \alert{não podem ser reconhecidas} por nenhuma MT.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{O caminho até uma linguagem não decidível}
+%------------------------------------------------
+
+\begin{frame}{Roteiro}
+    \begin{enumerate}
+        \item Estabelecer uma forma de codificar uma MT em binário (será usado também para a MT universal).
+        \item Verificar que o conjunto das cadeias que representam MTs é \alert{contável}.
+        \item Verificar que o conjunto de todas as linguagens \alert{não é contável}.
+        \begin{itemize}
+            \item Conclusão parcial: existem mais linguagens que MTs, logo existem problemas que não podem ser resolvidos.
+        \end{itemize}
+        \item Definir a linguagem $A_{\text{MT}}$.
+        \item Provar por contradição que $A_{\text{MT}}$ não é decidível.
+    \end{enumerate}
+\end{frame}
+
+%------------------------------------------------
+\section{Codificando uma MT em binário}
+%------------------------------------------------
+
+\begin{frame}{MT de exemplo}
+    Considere a MT abaixo, que aceita cadeias terminadas em $0$ e rejeita cadeias terminadas em $1$.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+            \node[circle, draw, minimum size=10mm] (q1) at (0,0) {$q_1$};
+            \node[circle, draw, minimum size=10mm] (q2) at (3.0,0) {$q_2$};
+            \node[circle, draw, minimum size=10mm] (qa) at (6.4,0.9) {$q_{a}$};
+            \node[circle, draw, minimum size=10mm] (qr) at (6.4,-0.9) {$q_{r}$};
+            \draw[->] ($(q1.west)+(-0.4,0)$) -- (q1.west);
+            \draw[->] (q1) to[loop above] node[above, font=\scriptsize] {$0,1 \to D$} (q1);
+            \draw[->] (q1) -- node[above, font=\scriptsize] {$\sqcup \to E$} (q2);
+            \draw[->] (q2) -- node[above, font=\scriptsize, sloped] {$0 \to D$} (qa);
+            \draw[->] (q2) -- node[below, font=\scriptsize, sloped] {$1 \to D$} (qr);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.6em}
+    Vamos estabelecer uma codificação binária para essa MT.
+\end{frame}
+
+\begin{frame}{Convenções de codificação}
+    Vamos codificar cada elemento usando um número inteiro positivo:
+    \begin{itemize}
+        \item \textbf{Estado.} $q_1$ é o estado inicial, $q_2$ é o estado de aceite e $q_3$ é o estado de rejeição. Os demais estados $q_r$ são identificados pelo inteiro $r$.
+        \item \textbf{Símbolo.} $0$ codifica como $1$, $1$ codifica como $2$, $\sqcup$ codifica como $3$, e os demais símbolos da fita seguem como $4, 5, 6, \ldots$
+        \item \textbf{Direção.} $E$ codifica como $1$ e $D$ codifica como $2$.
+    \end{itemize}
+    \vspace{0.4em}
+    {\footnotesize Como $q_2$ ficou reservado para aceite e $q_3$ para rejeição, o estado intermediário do exemplo passa a ser chamado de $q_4$.}
+\end{frame}
+
+\begin{frame}{Codificando uma transição}
+    \begin{itemize}
+        \item Tendo direção, símbolo e estado codificados como inteiros, codificamos a função de transição da MT.
+        \item Uma transição $\delta(q_i, X_j) = (q_k, X_l, D_m)$ é codificada em \textcolor{blue}{unário separado por $1$}:
+        \[
+            T = 0^{i}\,1\,0^{j}\,1\,0^{k}\,1\,0^{l}\,1\,0^{m}.
+        \]
+        \item Como $i, j, k, l, m \geq 1$, essa codificação \alert{nunca contém} dois $1$s consecutivos.
+        \begin{itemize}
+            \item Vamos usar $11$ como \textbf{separador} entre transições.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Codificando a MT inteira}
+    Com a codificação das transições, codificamos a MT como:
+    \[
+        11\,T_1\,11\,T_2\,11\,\ldots\,11\,T_{n-1}\,11\,T_n
+    \]
+    \vspace{0.3em}
+    Vamos codificar as transições da MT do exemplo (com $q_2$ relabel para $q_4$):
+    \begin{itemize}
+        \item $\delta(q_1, 0) = (q_1, 0, D) \;\Rightarrow\; q_1\,1\,0\,1\,q_1\,1\,0\,1\,D \;\Rightarrow\; \mathtt{11\,01\,01\,01\,01\,001}$.
+        \item $\delta(q_1, 1) = (q_1, 1, D) \;\Rightarrow\; \mathtt{11\,01\,001\,01\,001\,001}$.
+        \item $\delta(q_1, \sqcup) = (q_4, \sqcup, E) \;\Rightarrow\; \mathtt{11\,01\,0001\,0000\,1\,0001\,01}$.
+        \item $\delta(q_4, 0) = (q_2, 0, D) \;\Rightarrow\; \mathtt{11\,00001\,01\,001\,01\,001}$.
+        \item $\delta(q_4, 1) = (q_3, 1, D) \;\Rightarrow\; \mathtt{11\,00001\,001\,0001\,001\,001}$.
+    \end{itemize}
+    \vspace{0.3em}
+    {\footnotesize Concatenando todas as transições obtemos uma única cadeia binária que descreve a MT por completo.}
+\end{frame}
+
+\begin{frame}{Linguagem $L_{\text{MT}}$}
+    \begin{itemize}
+        \item $L_{\text{MT}}$ é a linguagem formada por cadeias binárias que representam MTs.
+        \item $L_{\text{MT}} \subset \Sigma^{*}$, com $\Sigma = \{0,1\}$.
+        \item O conjunto $L_{\text{MT}}$ é \textcolor{blue}{infinito} e \alert{contável}.
+        \begin{itemize}
+            \item Cada MT é mapeada para uma cadeia binária, que pode ser interpretada como um número natural; logo a linguagem é contável.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{O conjunto de todas as linguagens}
+%------------------------------------------------
+
+\begin{frame}{O conjunto de todas as linguagens}
+    \begin{itemize}
+        \item $\Sigma^{*}$, com $\Sigma = \{0,1\}$, contém todas as cadeias binárias.
+        \[
+            \Sigma^{*} = \{\varepsilon, 0, 1, 00, 01, 10, 11, 000, 001, \ldots\}.
+        \]
+        \item $2^{\Sigma^{*}}$ é o conjunto das partes de $\Sigma^{*}$, ou seja, contém \alert{todas as linguagens binárias}.
+        \[
+            2^{\Sigma^{*}} = \{\emptyset, \{0\}, \{1\}, \{0,1\}, \{1, 11, 111, \ldots\}, \ldots\}.
+        \]
+        \item Pergunta: $2^{\Sigma^{*}}$ é contável?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{$2^{S}$ é incontável}
+    \begin{block}{Teorema}
+        Se $S$ é um conjunto \textbf{infinito e contável}, então $2^{S}$ é \alert{incontável}.
+    \end{block}
+    \vspace{0.4em}
+    \textbf{Esboço da prova:}
+    \begin{enumerate}
+        \item Como $S$ é contável, escreva $S = \{s_1, s_2, s_3, \ldots\}$.
+        \item Cada elemento $A \in 2^{S}$ pode ser representado por uma cadeia binária infinita: o $i$-ésimo bit é $1$ se $s_i \in A$ e $0$ caso contrário.
+        \item Aplicamos diagonalização sobre essa codificação para chegar a uma contradição.
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Codificação binária dos subconjuntos}
+    \begin{center}
+        \begin{tabular}{c|cccccc}
+            $2^{S}$ & $s_1$ & $s_2$ & $s_3$ & $s_4$ & $\cdots$ \\
+            \hline
+            $\{s_1\}$ & 1 & 0 & 0 & 0 & $\cdots$ \\
+            $\{s_1, s_3\}$ & 1 & 0 & 1 & 0 & $\cdots$ \\
+            $\{s_1, s_3, s_4\}$ & 1 & 0 & 1 & 1 & $\cdots$ \\
+            $\vdots$ & & & & &
+        \end{tabular}
+    \end{center}
+    \vspace{0.6em}
+    Cada cadeia binária infinita representa exatamente um elemento de $2^{S}$. Por exemplo, a cadeia $0101000\ldots$ corresponde ao subconjunto $\{s_2, s_4\}$.
+\end{frame}
+
+\begin{frame}{Diagonalização sobre $2^{S}$}
+    Suponha, com intuito de contradição, que $2^{S}$ é contável. Então existe uma listagem $t_1, t_2, t_3, \ldots$ de seus elementos.
+    \vspace{0.5em}
+    \begin{center}
+        \begin{tabular}{c|ccccc}
+            $2^{S}$ & $s_1$ & $s_2$ & $s_3$ & $s_4$ & $\cdots$ \\
+            \hline
+            $t_1$ & \cellcolor{PastelRed}1 & 0 & 0 & 0 & $\cdots$ \\
+            $t_2$ & 1 & \cellcolor{PastelRed}0 & 1 & 0 & $\cdots$ \\
+            $t_3$ & 1 & 0 & \cellcolor{PastelRed}1 & 1 & $\cdots$ \\
+            $\vdots$ & & & & &
+        \end{tabular}
+    \end{center}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item Forme a cadeia $d$ pegando o \alert{complemento} da diagonal principal.
+        \item No exemplo: $d = 0\,1\,0\,\ldots$, que corresponde ao subconjunto $\{s_2, \ldots\}$.
+        \item Por construção, $d$ difere de cada $t_i$ na posição $i$, logo $d$ não está na lista.
+        \item Contradição. Logo $2^{S}$ é \textbf{incontável}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusão parcial}
+    \begin{itemize}
+        \item $L_{\text{MT}}$, a linguagem de todas as MTs, é um conjunto \textcolor{blue}{contável}.
+        \item $2^{\Sigma^{*}}$, o conjunto de todas as linguagens sobre cadeias binárias, é \alert{incontável}.
+        \item Portanto, existem linguagens que \alert{não podem ser reconhecidas} por nenhuma Máquina de Turing.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{A linguagem $A_{\text{MT}}$}
+%------------------------------------------------
+
+\begin{frame}{Definição de $A_{\text{MT}}$}
+    \begin{block}{Definição}
+        \[
+            A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma Máquina de Turing e } M \text{ aceita } w\}.
+        \]
+    \end{block}
+    \vspace{0.6em}
+    Essa linguagem é \textcolor{red}{Turing-reconhecível}. Construiremos uma MT $U$ que a reconhece.
+\end{frame}
+
+\begin{frame}{$A_{\text{MT}}$ é Turing-reconhecível}
+    \textbf{MT universal $U$}, dada a entrada $\langle M, w \rangle$:
+    \begin{enumerate}
+        \item Simule $M$ na cadeia $w$.
+        \item Se $M$ chegar ao estado de aceite, então \alert{aceite} a cadeia.
+        \item Se $M$ chegar ao estado de rejeição, então \alert{rejeite} a cadeia.
+    \end{enumerate}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item A máquina $U$ reconhece $A_{\text{MT}}$.
+        \item Contudo, observe que se $M$ entra em \alert{loop} sobre $w$, a simulação $U$ também entra em loop.
+        \item Pergunta: $A_{\text{MT}}$ é \textcolor{blue}{Turing-decidível}?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema}
+    \begin{block}{Teorema}
+        $A_{\text{MT}}$ \alert{não} é Turing-decidível.
+    \end{block}
+    \vspace{0.6em}
+    \textbf{Prova por contradição:}
+    \begin{itemize}
+        \item Suponha que $H$ é um decisor para $A_{\text{MT}}$, isto é:
+        \[
+            H(\langle M, w \rangle) = \begin{cases}
+                \text{aceita}, & \text{caso } M \text{ aceite } w, \\
+                \text{rejeita}, & \text{caso } M \text{ não aceite } w.
+            \end{cases}
+        \]
+        \item Como $H$ é um decisor, ele \textbf{sempre para}, mesmo se $M$ entrar em loop sobre $w$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Construção da MT $D$}
+    De posse de $H$, construímos uma MT $D$ que faz o oposto.
+    \vspace{0.5em}
+
+    \textbf{$D$, dada uma descrição $\langle M \rangle$ de uma MT $M$, faz:}
+    \begin{enumerate}
+        \item Chama $H(\langle M, \langle M \rangle \rangle)$.
+        \item Se a resposta de $H$ for \textbf{aceite}, então $D$ \alert{rejeita}.
+        \item Se a resposta de $H$ for \textbf{rejeite}, então $D$ \alert{aceita}.
+    \end{enumerate}
+    \vspace{0.7em}
+    \begin{center}
+        \fcolorbox{black}{PastelYellow}{
+            \begin{minipage}{0.82\textwidth}
+                \centering
+                O que acontece se rodarmos $D$ passando como entrada a descrição da própria $D$?
+                \[ D(\langle D \rangle) \;? \]
+            \end{minipage}
+        }
+    \end{center}
+\end{frame}
+
+\begin{frame}{Contradição}
+    Considere $D(\langle D \rangle)$:
+    \begin{itemize}
+        \item Se $D$ \alert{aceita} $\langle D \rangle$, então pela definição de $D$, $H$ disse que $D$ \textbf{não aceita} $\langle D \rangle$. Contradição.
+        \item Se $D$ \alert{rejeita} $\langle D \rangle$, então pela definição de $D$, $H$ disse que $D$ \textbf{aceita} $\langle D \rangle$. Contradição.
+    \end{itemize}
+    \vspace{0.6em}
+    \begin{block}{Conclusão}
+        Não importa o que $D$ tenha como saída, ela é forçada a fazer o oposto. Logo, nem $D$ nem $H$ existem, e $A_{\text{MT}}$ \alert{não é decidível}.
+    \end{block}
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{Resumo}
+    \begin{itemize}
+        \item Máquinas de Turing são \alert{robustas} a modificações como cabeça parada, múltiplas fitas e não-determinismo.
+        \item Diversos modelos computacionais são equivalentes à MT (cálculo lambda, máquinas de Mealy/Moore, Post-Turing).
+        \item \textbf{Tese de Church-Turing}: a noção intuitiva de algoritmo coincide com aquilo que uma MT pode computar.
+        \item Existem mais linguagens que MTs:
+        \begin{itemize}
+            \item $L_{\text{MT}}$ é contável.
+            \item $2^{\Sigma^{*}}$ é incontável (diagonalização de Cantor).
+        \end{itemize}
+        \item $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ aceita } w\}$ é \textcolor{blue}{Turing-reconhecível} mas \alert{não é Turing-decidível}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulos 3 e 4, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Material baseado nas aulas de Teoria da Computação ministradas por Michael Sipser no MIT.
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}
