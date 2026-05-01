@@ -1,0 +1,436 @@
+\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
+               headinclude,footinclude,BCOR=5mm,%
+               numbers=noenddot,cleardoublepage=empty,%
+               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
+
+\input{problems/style/custom_basic}
+\usepackage{emoji}
+\usepackage{tikz}
+\usetikzlibrary{automata, arrows.meta, calc, positioning}
+\usepackage{booktabs}
+
+\begin{document}
+
+\chapter*{Exercício, Máquina de Turing}
+\section*{Gabarito Comentado, Lista de Exercícios 03}
+
+\paragraph{Sobre este documento.} Este gabarito comentado acompanha a Lista de Exercícios 03 (arquivo \texttt{lista03\_exercicios.tex}). Cada questão é referenciada pela mesma numeração do enunciado original, com a resolução completa, justificativas das alternativas e, quando aplicável, o traço de configurações da Máquina de Turing.
+
+\paragraph{Contexto comum.} As questões I a VIII das objetivas e as três primeiras dissertativas referem-se à mesma Máquina de Turing $M = (Q, \Sigma, \Gamma, \delta, q_1, q_{\text{accept}}, q_{\text{reject}})$, com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$ e função de transição definida pelo diagrama abaixo.
+
+\begin{center}
+\begin{tikzpicture}[
+    ->, >={Latex[length=2mm]},
+    every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+    every node/.style={font=\scriptsize}
+]
+    \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+    \node[state] (q4) at (3.5, 1.6) {$q_4$};
+    \node[state] (qa) at (8.0, 1.6) {$q_{\text{accept}}$};
+    \node[state] (qr) at (3.5, -1.6) {$q_{\text{reject}}$};
+
+    \path
+        (q1) edge[loop above] node[align=center, above] {$0 \to 0, D$ \\ $1 \to 1, D$} (q1)
+        (q1) edge[bend left=15] node[above, sloped] {$\sqcup \to \sqcup, E$} (q4)
+        (q4) edge node[right, align=center] {$1 \to 1, D$ \\ $\sqcup \to \sqcup, D$} (qr)
+        (q4) edge node[above] {$0 \to 0, D$} (qa);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Notação.} Em uma configuração da forma $u\,q\,v$, a cadeia $u$ representa o conteúdo da fita à esquerda da cabeça, $q$ é o estado corrente e $v$ é o conteúdo da fita a partir da posição da cabeça (inclusive). Por convenção, ao tentar mover a cabeça para a esquerda da célula mais à esquerda da fita, ela permanece em sua posição.
+
+% ============================================================
+\subsection*{Gabarito, Questões de Múltipla Escolha}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q I
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (a)} $\{w0 \mid w \in \{0, 1\}^*\}$.
+
+\textbf{Resolução.} O comportamento de $M$ pode ser descrito em duas fases.
+
+\begin{itemize}
+    \item \emph{Fase 1, em $q_1$:} a máquina percorre toda a entrada para a direita, lendo cada símbolo $0$ ou $1$ e mantendo-o inalterado, até encontrar o primeiro símbolo branco $\sqcup$ que delimita o final da entrada.
+    \item \emph{Fase 2, em $q_4$:} ao ler $\sqcup$ em $q_1$, a máquina transita para $q_4$ deslocando a cabeça uma posição à esquerda, ou seja, sobre o último símbolo da entrada (se a entrada for não vazia). Em $q_4$, lendo $0$ a máquina aceita; lendo $1$ ou $\sqcup$, rejeita.
+\end{itemize}
+
+Assim, $M$ aceita exatamente as cadeias binárias não vazias cujo último símbolo é $0$, isto é, $\{w0 \mid w \in \{0, 1\}^*\}$.
+
+\textbf{Análise dos distratores.} (b) descreve cadeias que começam em $0$, condição que não é examinada por $M$. (c) restringe à cadeias formadas exclusivamente por $0$s, mas $M$ aceita, por exemplo, $10$, que contém um $1$. (d) inclui qualquer cadeia que tenha pelo menos um $0$, porém $M$ rejeita $01$, que tem um $0$, mas termina em $1$.
+
+% ------------------------------------------------------------------
+% Q II
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (b)} $1\,q_4\,1$.
+
+\textbf{Resolução.} Aplicando as transições a partir da configuração inicial $q_1\,11$:
+
+\begin{align*}
+    & q_1\,11 \\
+    & \to 1\,q_1\,1 && \text{(passo 1, lê $1$ em $q_1$, escreve $1$, move D)}\\
+    & \to 11\,q_1\,\sqcup && \text{(passo 2, lê $1$ em $q_1$, escreve $1$, move D)}\\
+    & \to 1\,q_4\,1 && \text{(passo 3, lê $\sqcup$ em $q_1$, transita a $q_4$, move E)}.
+\end{align*}
+
+Portanto, após exatamente três transições $M$ está na configuração $1\,q_4\,1$.
+
+\textbf{Análise dos distratores.} (c) é a configuração após o primeiro passo. (a) é a configuração após o segundo passo. (d) corresponde ao quarto passo, quando $M$ chega em $q_{\text{reject}}$ vindo de $q_4$ ao ler $1$.
+
+% ------------------------------------------------------------------
+% Q III
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (c)} $11$.
+
+\textbf{Resolução.} Pela descrição de $L(M)$ obtida na Questão I, $M$ aceita uma cadeia binária se, e somente se, ela é não vazia e termina em $0$. As cadeias $0$, $10$ e $00$ terminam em $0$, logo são aceitas. A cadeia $11$ termina em $1$, então $M$ alcança $q_4$ com a cabeça sobre o $1$ final e transita para $q_{\text{reject}}$. O traço completo é:
+
+\begin{align*}
+    & q_1\,11 \to 1\,q_1\,1 \to 11\,q_1\,\sqcup \to 1\,q_4\,1 \to 11\,q_{\text{reject}}\,\sqcup.
+\end{align*}
+
+% ------------------------------------------------------------------
+% Q IV
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (c)} $4$ transições.
+
+\textbf{Resolução.} Sequência completa para a entrada $01$:
+
+\begin{align*}
+    & q_1\,01 \\
+    & \to 0\,q_1\,1 && \text{(transição 1)}\\
+    & \to 01\,q_1\,\sqcup && \text{(transição 2)}\\
+    & \to 0\,q_4\,1 && \text{(transição 3)}\\
+    & \to 01\,q_{\text{reject}}\,\sqcup && \text{(transição 4, parada)}.
+\end{align*}
+
+A máquina executa quatro transições antes de alcançar o estado de parada $q_{\text{reject}}$.
+
+\textbf{Análise dos distratores.} (a) e (b) subcontam transições, ignorando o passo final que leva de $q_4$ a $q_{\text{reject}}$. (d) inclui uma transição extra a partir do estado de parada, o que não ocorre, pois $q_{\text{accept}}$ e $q_{\text{reject}}$ não possuem transições de saída.
+
+% ------------------------------------------------------------------
+% Q V
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (a)} $M$ para sobre toda entrada de $\{0, 1\}^*$.
+
+\textbf{Resolução.} A máquina $M$ é um decisor. Para qualquer entrada $w \in \{0, 1\}^*$, observa-se:
+
+\begin{itemize}
+    \item Em $q_1$, a cabeça sempre se move para a direita, percorrendo, no máximo, $|w| + 1$ células até encontrar o primeiro $\sqcup$, o que acontece em tempo finito.
+    \item A transição $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$ leva $M$ a $q_4$ em uma única transição.
+    \item Em $q_4$, qualquer símbolo lido ($0$, $1$ ou $\sqcup$) leva $M$ a $q_{\text{accept}}$ ou $q_{\text{reject}}$ em uma transição.
+\end{itemize}
+
+Não existe ciclo no grafo de estados que permita um laço infinito. Logo, $M$ para sobre toda entrada, inclusive sobre $\varepsilon$.
+
+\textbf{Análise dos distratores.} (b) implicaria que $M$ não para sobre cadeias rejeitadas, contradizendo o fato de que $M$ é decisor. (c) e (d) afirmam a existência de loops, mas o diagrama não tem ciclos entre os estados $q_1, q_4, q_{\text{accept}}, q_{\text{reject}}$ exceto o laço em $q_1$, que é necessariamente finito por consumir o tamanho limitado da entrada.
+
+% ------------------------------------------------------------------
+% Q VI
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (b)} $\{w1 \mid w \in \{0, 1\}^*\}$.
+
+\textbf{Resolução.} A modificação inverte o destino das transições $\delta(q_4, 0)$ e $\delta(q_4, 1)$, logo $M'$ tem:
+
+\[
+    \delta_{M'}(q_4, 0) = (q_{\text{reject}}, 0, D), \quad \delta_{M'}(q_4, 1) = (q_{\text{accept}}, 1, D).
+\]
+
+Como $M'$ chega em $q_4$ com a cabeça sobre o último símbolo de uma entrada não vazia (raciocínio idêntico ao da Questão I), $M'$ aceita se esse símbolo é $1$ e rejeita se é $0$. A transição $\delta(q_4, \sqcup) = (q_{\text{reject}}, \sqcup, D)$ não foi alterada, então $\varepsilon$ continua sendo rejeitada. Portanto, $L(M') = \{w1 \mid w \in \{0, 1\}^*\}$.
+
+\textbf{Análise dos distratores.} (a) é a linguagem de $M$ original. (c) inclui $\varepsilon$, mas $\varepsilon$ ainda é rejeitada (em $q_4$ lendo $\sqcup$). (d) ignora as cadeias terminadas em $1$, que passam a ser aceitas.
+
+% ------------------------------------------------------------------
+% Q VII
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (b)} $\{0, 1\}^*$.
+
+\textbf{Resolução.} A modificação substitui a transição $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$ por $\delta(q_1, \sqcup) = (q_{\text{accept}}, \sqcup, D)$. Para qualquer cadeia $w \in \{0, 1\}^*$:
+
+\begin{itemize}
+    \item Se $w \neq \varepsilon$: $M''$ percorre todos os símbolos em $q_1$ e, ao ler o primeiro $\sqcup$, aceita imediatamente.
+    \item Se $w = \varepsilon$: a fita inicial tem $\sqcup$ na posição da cabeça, e $M''$ aceita já na primeira transição.
+\end{itemize}
+
+Em ambos os casos, $M''$ aceita. Logo, $L(M'') = \{0, 1\}^*$.
+
+\textbf{Análise dos distratores.} (a) e (d) restringem a linguagem a um subconjunto próprio, mas $M''$ aceita também cadeias terminadas em $1$ e a cadeia vazia. (c) restringe a apenas $\varepsilon$, ignorando que cadeias não vazias também alcançam $q_{\text{accept}}$ pela mesma transição.
+
+% ------------------------------------------------------------------
+% Q VIII
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (c)} A célula que contém o último símbolo de $w$.
+
+\textbf{Resolução.} Considere $w = a_1 a_2 \cdots a_n$ com $n \geq 1$. A configuração inicial é $q_1\,a_1 a_2 \cdots a_n$ e, em $q_1$, a cabeça move-se para a direita lendo cada $a_i$ até alcançar a célula imediatamente à direita de $a_n$, que contém $\sqcup$, atingindo a configuração $a_1 a_2 \cdots a_n\,q_1\,\sqcup$. A próxima transição é $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$, que mantém o $\sqcup$ na fita, transita para $q_4$ e move a cabeça uma posição à esquerda. A nova configuração é $a_1 a_2 \cdots a_{n-1}\,q_4\,a_n$, isto é, a cabeça pousa exatamente sobre $a_n$, o último símbolo de $w$.
+
+\textbf{Análise dos distratores.} (a) descreve a posição da cabeça antes do início do laço em $q_1$. (b) corresponde a uma configuração intermediária ou ao caso $\varepsilon$. (d) descreve a posição imediatamente antes da transição para $q_4$, não depois dela.
+
+% ------------------------------------------------------------------
+% Q IX
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (a).}
+
+\textbf{Resolução.} A linguagem desejada é $L = \{w \in \{0, 1\}^* \mid w \text{ contém pelo menos um } 1\}$. Uma máquina com três estados, $\{q_1, q_{\text{accept}}, q_{\text{reject}}\}$, deve, em $q_1$, varrer a entrada até encontrar um $1$ (em cujo caso aceita) ou alcançar $\sqcup$ sem encontrar um $1$ (em cujo caso rejeita). A construção (a):
+
+\[
+    \delta(q_1, 0) = (q_1, 0, D), \quad \delta(q_1, 1) = (q_{\text{accept}}, 1, D), \quad \delta(q_1, \sqcup) = (q_{\text{reject}}, \sqcup, D)
+\]
+
+implementa exatamente este comportamento. Sobre $0^k$ a máquina percorre todos os $0$s até $\sqcup$ e rejeita; sobre uma cadeia que contenha pelo menos um $1$, ela aceita ao encontrar a primeira ocorrência.
+
+\textbf{Análise dos distratores.} (b) aceita ao ler o primeiro $0$, isto é, reconhece cadeias que começam com $0$ ou que tenham um $0$ antes do primeiro $1$. (c) inverte os papéis de aceitação e rejeição: aceita $\varepsilon$ e cadeias formadas só por $0$s. (d) aceita sempre que houver algum símbolo da entrada, ignorando se é $0$ ou $1$, então reconhece $\{0, 1\}^* \setminus \{\varepsilon\}$.
+
+% ------------------------------------------------------------------
+% Q X
+% ------------------------------------------------------------------
+\item \textbf{Resposta correta: (a).} \emoji{skull-and-crossbones}
+
+\textbf{Resolução.} O objetivo é construir $\tilde{M}$ tal que $L(\tilde{M}) = L(M) \cup \{\varepsilon\}$, com a menor modificação no diagrama. Em $M$, o caso $\varepsilon$ corresponde à computação:
+
+\[
+    q_1\,\sqcup \to q_4\,\sqcup \to \sqcup\,q_{\text{reject}}\,\sqcup,
+\]
+
+isto é, $M$ rejeita $\varepsilon$ exatamente porque $\delta(q_4, \sqcup) = (q_{\text{reject}}, \sqcup, D)$. A alternativa (a) altera essa transição para $(q_{\text{accept}}, \sqcup, D)$, fazendo com que $\varepsilon$ passe a ser aceita. Para entradas não vazias, a transição $\delta(q_4, \sqcup)$ nunca é executada (pois ao chegar em $q_4$, a cabeça está sobre o último símbolo $0$ ou $1$ da entrada, nunca sobre $\sqcup$). Portanto, $L(\tilde{M}) = L(M) \cup \{\varepsilon\}$.
+
+\textbf{Análise dos distratores.} (b) faz $\tilde{M}$ aceitar todas as cadeias (cf.\ Questão VII), o que é maior do que $L(M) \cup \{\varepsilon\}$. (c) reverte a aceitação de cadeias terminadas em $0$, removendo elementos de $L(M)$. (d) gera o complemento de $L(M)$ relativo a $\{0, 1\}^* \setminus \{\varepsilon\}$, o que descarta $L(M)$ inteiro.
+
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Gabarito, Questões Dissertativas}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item \textbf{Análise da MT $M$ do contexto comum.}
+
+\begin{enumerate}[(a)]
+    \item $L(M) = \{w0 \mid w \in \{0, 1\}^*\}$, ou seja, o conjunto das cadeias binárias não vazias que terminam em $0$.
+
+    \item Justificativa traçando o comportamento de $M$:
+    \begin{itemize}
+        \item Em $q_1$, a máquina percorre toda a entrada para a direita sem alterá-la, até encontrar o símbolo branco $\sqcup$ que delimita o final da entrada. Esse laço corresponde à fase de varredura.
+        \item Ao ler $\sqcup$ em $q_1$, transita para $q_4$ movendo a cabeça uma posição à esquerda, posicionando-a sobre o último símbolo da entrada (caso a entrada seja não vazia). No caso $\varepsilon$, a cabeça permanece sobre o $\sqcup$ inicial, conforme a convenção sobre tentativas de movimentação à esquerda da fronteira.
+        \item Em $q_4$, a máquina decide com base no símbolo sob a cabeça: $0$ leva a $q_{\text{accept}}$, e $1$ ou $\sqcup$ levam a $q_{\text{reject}}$. Portanto, somente cadeias não vazias terminadas em $0$ são aceitas.
+    \end{itemize}
+
+    \item Sequência de configurações em $110$:
+    \begin{align*}
+        & q_1\,110 \\
+        & \to 1\,q_1\,10 \\
+        & \to 11\,q_1\,0 \\
+        & \to 110\,q_1\,\sqcup \\
+        & \to 11\,q_4\,0 \\
+        & \to 110\,q_{\text{accept}}\,\sqcup.
+    \end{align*}
+    A computação termina em $q_{\text{accept}}$, portanto $M$ aceita $110$, em consistência com o item (a), pois $110$ termina em $0$.
+\end{enumerate}
+
+% --- Diss-II ---
+\item \textbf{Sequências de configurações para entradas selecionadas.}
+
+\begin{enumerate}[(a)]
+    \item Entrada $\varepsilon$ (cadeia vazia). A fita inicial está toda preenchida com $\sqcup$ e a cabeça parte sobre o primeiro $\sqcup$.
+    \begin{align*}
+        & q_1\,\sqcup \\
+        & \to q_4\,\sqcup && \text{(transita por $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$)} \\
+        & \to \sqcup\,q_{\text{reject}}\,\sqcup && \text{(transita por $\delta(q_4, \sqcup) = (q_{\text{reject}}, \sqcup, D)$)}.
+    \end{align*}
+    Por convenção, ao tentar mover a cabeça para a esquerda da célula mais à esquerda, a cabeça permanece em sua posição. $M$ rejeita $\varepsilon$.
+
+    \item Entrada $1$:
+    \begin{align*}
+        & q_1\,1 \\
+        & \to 1\,q_1\,\sqcup \\
+        & \to q_4\,1 \\
+        & \to 1\,q_{\text{reject}}\,\sqcup.
+    \end{align*}
+    $M$ rejeita $1$, pois a entrada termina em $1$.
+
+    \item Entrada $001$:
+    \begin{align*}
+        & q_1\,001 \\
+        & \to 0\,q_1\,01 \\
+        & \to 00\,q_1\,1 \\
+        & \to 001\,q_1\,\sqcup \\
+        & \to 00\,q_4\,1 \\
+        & \to 001\,q_{\text{reject}}\,\sqcup.
+    \end{align*}
+    $M$ rejeita $001$, pois a entrada termina em $1$, embora comece em $0$.
+\end{enumerate}
+
+% --- Diss-III ---
+\item \textbf{Construção de $M^{\flat}$, reconhece cadeias terminadas em $1$.}
+
+\begin{enumerate}[(a)]
+    \item Diagrama de $M^{\flat}$:
+    \begin{center}
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+        \node[state] (q4) at (3.5, 1.6) {$q_4$};
+        \node[state] (qa) at (8.0, 1.6) {$q_{\text{accept}}$};
+        \node[state] (qr) at (3.5, -1.6) {$q_{\text{reject}}$};
+
+        \path
+            (q1) edge[loop above] node[align=center, above] {$0 \to 0, D$ \\ $1 \to 1, D$} (q1)
+            (q1) edge[bend left=15] node[above, sloped] {$\sqcup \to \sqcup, E$} (q4)
+            (q4) edge node[right, align=center] {$0 \to 0, D$ \\ $\sqcup \to \sqcup, D$} (qr)
+            (q4) edge node[above] {$1 \to 1, D$} (qa);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Modificações em relação a $M$:
+    \begin{itemize}
+        \item $\delta(q_4, 0)$ passa a apontar para $q_{\text{reject}}$ (em $M$ apontava para $q_{\text{accept}}$). Justificativa: se o último símbolo é $0$, a entrada não termina em $1$ e deve ser rejeitada.
+        \item $\delta(q_4, 1)$ passa a apontar para $q_{\text{accept}}$ (em $M$ apontava para $q_{\text{reject}}$). Justificativa: se o último símbolo é $1$, a entrada termina em $1$ e deve ser aceita.
+        \item $\delta(q_4, \sqcup)$ permanece apontando para $q_{\text{reject}}$, pois esse caso ocorre apenas para a cadeia vazia, que não pertence a $L^{\flat}$.
+    \end{itemize}
+    Em particular, o estado $q_1$ e a transição que conecta $q_1$ a $q_4$ não foram alterados, pois o mecanismo de varredura permanece o mesmo.
+
+    \item Sequências de configurações.
+
+    Entrada $011$:
+    \begin{align*}
+        & q_1\,011 \to 0\,q_1\,11 \to 01\,q_1\,1 \to 011\,q_1\,\sqcup \to 01\,q_4\,1 \to 011\,q_{\text{accept}}\,\sqcup.
+    \end{align*}
+    $M^{\flat}$ aceita $011$.
+
+    Entrada $110$:
+    \begin{align*}
+        & q_1\,110 \to 1\,q_1\,10 \to 11\,q_1\,0 \to 110\,q_1\,\sqcup \to 11\,q_4\,0 \to 110\,q_{\text{reject}}\,\sqcup.
+    \end{align*}
+    $M^{\flat}$ rejeita $110$. Note que essa mesma cadeia era aceita por $M$, conforme a Diss-I (c), evidenciando o efeito da modificação.
+\end{enumerate}
+
+% --- Diss-IV ---
+\item \textbf{Construção de $P$, reconhece cadeias que começam e terminam em $0$.}
+
+\begin{enumerate}[(a)]
+    \item Diagrama de $P$ com estados $\{q_1, q_2, q_3, q_{\text{accept}}, q_{\text{reject}}\}$. Em transições para $q_{\text{reject}}$ usa-se a notação $X, Y \to D$ para indicar que, ao ler $X$ ou $Y$, a cabeça move-se para a direita sem alterar o símbolo lido.
+    \begin{center}
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+        \node[state] (q2) at (3, 0) {$q_2$};
+        \node[state] (q3) at (6, 0) {$q_3$};
+        \node[state] (qa) at (9, 1.5) {$q_{\text{accept}}$};
+        \node[state] (qr) at (4.5, -2.4) {$q_{\text{reject}}$};
+
+        \path
+            (q1) edge node[above] {$0 \to 0, D$} (q2)
+            (q1) edge[bend right=15] node[above, sloped] {$1, \sqcup \to D$} (qr)
+            (q2) edge[loop above] node[align=center, above] {$0 \to 0, D$ \\ $1 \to 1, D$} (q2)
+            (q2) edge node[above] {$\sqcup \to \sqcup, E$} (q3)
+            (q3) edge node[above, sloped] {$0 \to 0, D$} (qa)
+            (q3) edge[bend left=15] node[above, sloped] {$1, \sqcup \to D$} (qr);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Papel de cada estado:
+    \begin{itemize}
+        \item $q_1$ (inicial) lê o primeiro símbolo da entrada. Se for $0$, transita para $q_2$ confirmando que a entrada começa em $0$. Se for $1$ ou $\sqcup$ (cadeia vazia), rejeita imediatamente.
+        \item $q_2$ percorre o restante da entrada para a direita sem alterá-la, até encontrar $\sqcup$. Ao encontrá-lo, transita para $q_3$ movendo a cabeça uma posição à esquerda.
+        \item $q_3$ examina o último símbolo da entrada. Se for $0$, aceita. Se for $1$, rejeita. O caso $\sqcup$ em $q_3$ corresponderia a uma situação degenerada que, com a transição de $q_1$ para $q_2$ já consumida, não ocorre para entradas não vazias começando em $0$.
+    \end{itemize}
+    \emph{Observação sobre $|w| = 1$.} Para a entrada de comprimento $1$ igual a $0$, a transição $\delta(q_1, 0)$ leva a cabeça para a célula imediatamente à direita, que contém $\sqcup$. Em $q_2$, lendo $\sqcup$, a cabeça volta uma posição à esquerda, retornando ao $0$ inicial. Em $q_3$, lê $0$ e aceita. A construção, portanto, trata corretamente o caso $w = 0$.
+
+    \item Sequências de configurações.
+
+    Entrada $0$:
+    \begin{align*}
+        & q_1\,0 \to 0\,q_2\,\sqcup \to q_3\,0 \to 0\,q_{\text{accept}}\,\sqcup.
+    \end{align*}
+    $P$ aceita $0$.
+
+    Entrada $00$:
+    \begin{align*}
+        & q_1\,00 \to 0\,q_2\,0 \to 00\,q_2\,\sqcup \to 0\,q_3\,0 \to 00\,q_{\text{accept}}\,\sqcup.
+    \end{align*}
+    $P$ aceita $00$.
+
+    Entrada $010$:
+    \begin{align*}
+        & q_1\,010 \to 0\,q_2\,10 \to 01\,q_2\,0 \to 010\,q_2\,\sqcup \to 01\,q_3\,0 \to 010\,q_{\text{accept}}\,\sqcup.
+    \end{align*}
+    $P$ aceita $010$. Observe que o símbolo intermediário $1$ é lido em $q_2$ sem afetar a decisão final, que depende apenas do primeiro e do último símbolos da entrada.
+\end{enumerate}
+
+% --- Diss-V ---
+\item \textbf{Construção de $T$, reconhece cadeias terminadas em $00$.} \emoji{skull-and-crossbones}
+
+\begin{enumerate}[(a)]
+    \item Diagrama de $T$ com estados $\{q_1, q_2, q_3, q_{\text{accept}}, q_{\text{reject}}\}$. Em transições para $q_{\text{reject}}$ usa-se a notação $X, Y \to D$ para indicar que, ao ler $X$ ou $Y$, a cabeça move-se para a direita sem alterar o símbolo lido.
+    \begin{center}
+    \begin{tikzpicture}[
+        ->, >={Latex[length=2mm]},
+        every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+        every node/.style={font=\scriptsize}
+    ]
+        \node[state, initial, initial text=] (q1) at (0, 0) {$q_1$};
+        \node[state] (q2) at (3, 0) {$q_2$};
+        \node[state] (q3) at (6, 0) {$q_3$};
+        \node[state] (qa) at (9, 1.6) {$q_{\text{accept}}$};
+        \node[state] (qr) at (3, -2.6) {$q_{\text{reject}}$};
+
+        \path
+            (q1) edge[loop above] node[align=center, above] {$0 \to 0, D$ \\ $1 \to 1, D$} (q1)
+            (q1) edge node[above] {$\sqcup \to \sqcup, E$} (q2)
+            (q2) edge node[above] {$0 \to 0, E$} (q3)
+            (q2) edge node[left] {$1, \sqcup \to D$} (qr)
+            (q3) edge node[above, sloped] {$0 \to 0, D$} (qa)
+            (q3) edge node[above, sloped] {$1, \sqcup \to D$} (qr);
+    \end{tikzpicture}
+    \end{center}
+
+    \item Descrição informal:
+    \begin{itemize}
+        \item $q_1$ percorre toda a entrada da esquerda para a direita até encontrar $\sqcup$. Ao encontrá-lo, retrocede uma posição e transita para $q_2$, posicionando a cabeça sobre o último símbolo da entrada.
+        \item $q_2$ verifica o último símbolo. Se for $0$, retrocede mais uma posição e transita para $q_3$. Caso contrário ($1$, ou $\sqcup$ se a entrada for vazia), rejeita.
+        \item $q_3$ verifica o penúltimo símbolo. Se for $0$, aceita. Caso contrário ($1$, ou $\sqcup$ no caso degenerado em que a entrada tem tamanho $1$), rejeita. A exigência de $|w| \geq 2$ é tratada exatamente por essa rejeição em $q_3$ ao ler $\sqcup$.
+    \end{itemize}
+    A diferença essencial em relação a $M$ é a presença do estado adicional $q_3$, necessário para verificar dois símbolos consecutivos no fim da fita.
+
+    \item Sequências de configurações.
+
+    Entrada $1100$:
+    \begin{align*}
+        & q_1\,1100 \\
+        & \to 1\,q_1\,100 \\
+        & \to 11\,q_1\,00 \\
+        & \to 110\,q_1\,0 \\
+        & \to 1100\,q_1\,\sqcup \\
+        & \to 110\,q_2\,0 \\
+        & \to 11\,q_3\,00 \\
+        & \to 110\,q_{\text{accept}}\,0.
+    \end{align*}
+    $T$ aceita $1100$, pois os dois últimos símbolos são $0\,0$.
+
+    Entrada $1010$:
+    \begin{align*}
+        & q_1\,1010 \\
+        & \to 1\,q_1\,010 \\
+        & \to 10\,q_1\,10 \\
+        & \to 101\,q_1\,0 \\
+        & \to 1010\,q_1\,\sqcup \\
+        & \to 101\,q_2\,0 \\
+        & \to 10\,q_3\,10 \\
+        & \to 101\,q_{\text{reject}}\,0.
+    \end{align*}
+    $T$ rejeita $1010$, pois o penúltimo símbolo é $1$, e não $0$, mesmo que o último seja $0$.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
