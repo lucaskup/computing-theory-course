@@ -1,0 +1,641 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Linguagens Regulares}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Motivação}
+%------------------------------------------------
+
+\begin{frame}{Motivação}
+    \begin{itemize}
+        \item O que são \alert{computadores}?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Modelos computacionais}
+    \begin{itemize}
+        \item O que são \alert{computadores}?
+        \item Para facilitar nosso estudo, vamos trabalhar com \textcolor{blue}{modelos computacionais} mais simples que capturam as características inerentes que queremos investigar.
+        \item Como em todas as áreas da ciência, um modelo é acurado em alguns aspectos e em outros não.
+        \begin{itemize}
+            \item Notadamente, ele deve ser acurado nos pontos que queremos estudar.
+        \end{itemize}
+        \item O primeiro \textcolor{blue}{modelo computacional} que vamos estudar é a \textit{máquina de estados finitos} (também chamada de \textit{autômato finito}).
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Autômatos Finitos Determinísticos (AFDs)}
+%------------------------------------------------
+
+\begin{frame}{Autômatos Finitos}
+    \begin{itemize}
+        \item Representam um computador com \alert{memória extremamente limitada} (apenas com acesso ao estado atual).
+        \item Um exemplo prático de um ``computador'' desse tipo é o controle de uma \textcolor{blue}{porta automática}.
+        \begin{itemize}
+            \item Recebe um sinal indicando se há ou não uma pessoa na frente.
+            \item Decide se deve estar aberta ou fechada.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Porta automática como autômato}
+    Traduzindo essa ideia para autômatos:
+    \begin{itemize}
+        \item Dois estados possíveis: $\{$\textcolor{blue}{Aberto}, \textcolor{red}{Fechado}$\}$.
+        \item Do estado \textcolor{red}{Fechado} podemos ir para o estado \textcolor{blue}{Aberto} caso seja identificada uma \textit{pessoa na frente}.
+        \item Do estado \textcolor{blue}{Aberto}, caso \textit{não tem ninguém}, a porta vai para o estado \textcolor{red}{Fechado}.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto,
+            every node/.style={font=\small}]
+            \node[circle, draw, fill=gray!10, minimum size=16mm] (closed) {\textcolor{red}{Fechado}};
+            \node[circle, draw, fill=gray!10, minimum size=16mm, right=3.2cm of closed] (open) {\textcolor{blue}{Aberto}};
+            \path (closed) edge[bend left=25] node[above] {pessoa na frente} (open)
+                  (open) edge[bend left=25] node[below] {não tem ninguém} (closed)
+                  (closed) edge[loop left] node {não tem ninguém} (closed)
+                  (open) edge[loop right] node {pessoa passando} (open);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Estados, transições e grafos}
+    Questões importantes:
+    \begin{itemize}
+        \item Podemos representar autômatos como \textcolor{blue}{grafos}.
+        \item Autômatos possuem \alert{estados}.
+        \item Para realizar uma \textcolor{blue}{transição} entre \alert{estados}, o rótulo da aresta deve ser satisfeito.
+    \end{itemize}
+    \vspace{0.3em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto,
+            every node/.style={font=\small}]
+            \node[circle, draw, fill=gray!10, minimum size=16mm] (closed) {Fechado};
+            \node[circle, draw, fill=gray!10, minimum size=16mm, right=3.2cm of closed] (open) {Aberto};
+            \path (closed) edge[bend left=25] node[above] {pessoa na frente} (open)
+                  (open) edge[bend left=25] node[below] {não tem ninguém} (closed)
+                  (closed) edge[loop left] node {não tem ninguém} (closed)
+                  (open) edge[loop right] node {pessoa passando} (open);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Autômatos Finitos Determinísticos}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto,
+            every node/.style={font=\small}]
+            \node[circle, draw, minimum size=11mm] (q1) {$q_1$};
+            \node[circle, draw, minimum size=11mm, right=2cm of q1] (q2) {$q_2$};
+            \node[circle, draw, double, double distance=1.5pt, minimum size=10mm, right=2cm of q2] (q3) {$q_3$};
+            \node[left=0.4cm of q1] {$M_1$};
+            \draw[->, shorten >=1pt] ($(q1.west)+(-0.6,0)$) -- (q1.west);
+            \path (q1) edge[loop above] node {0} (q1)
+                  (q1) edge[bend left=25] node[above] {1} (q2)
+                  (q2) edge[bend left=25] node[below] {0} (q1)
+                  (q2) edge node[above] {1} (q3)
+                  (q3) edge[loop above] node {0,1} (q3);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.4em}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \begin{itemize}
+            \item \textbf{Estados:} $q_1$, $q_2$, $q_3$.
+            \item \textbf{Transições:} arestas rotuladas com símbolos do alfabeto.
+            \item \textbf{Estado inicial:} indicado por uma seta de entrada.
+            \item \textbf{Estado de aceite:} representado por um círculo duplo.
+        \end{itemize}
+        \column{0.45\textwidth}
+        \begin{tikzpicture}[->, >=stealth, every node/.style={font=\scriptsize}]
+            \node[circle, draw, minimum size=6mm] (a) at (0,0) {};
+            \node[right=1cm of a, circle, draw, minimum size=6mm] (b) {};
+            \draw[->] (a) -- node[above] {$1$} (b);
+            \node[below=0.1cm of a] {transição};
+            \draw[->] (3.5,0) -- ++(0.6,0) node[circle, draw, minimum size=6mm, right=0pt] {};
+            \node[below=0.1cm] at (4.0,-0.1) {inicial};
+            \node[circle, draw, double, double distance=1.5pt, minimum size=6mm] at (5.7,0) {};
+            \node[below=0.1cm] at (5.7,-0.1) {aceite};
+        \end{tikzpicture}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Como o AFD processa uma string}
+    \begin{columns}[T]
+        \column{0.45\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+                \node[circle, draw, minimum size=9mm] (q1) {$q_1$};
+                \node[circle, draw, minimum size=9mm, right=1.6cm of q1] (q2) {$q_2$};
+                \node[circle, draw, double, double distance=1.2pt, minimum size=8mm, right=1.6cm of q2] (q3) {$q_3$};
+                \node[left=0.3cm of q1] {$M_1$};
+                \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+                \path (q1) edge[loop above] node {0} (q1)
+                      (q1) edge[bend left=22] node[above] {1} (q2)
+                      (q2) edge[bend left=22] node[below] {0} (q1)
+                      (q2) edge node[above] {1} (q3)
+                      (q3) edge[loop above] node {0,1} (q3);
+            \end{tikzpicture}
+        \end{center}
+        \column{0.55\textwidth}
+        \textbf{Entrada:} string finita. \\
+        \textbf{Saída:} \textcolor{blue}{Aceitar} ou \textcolor{red}{Rejeitar}.
+        \vspace{0.4em}
+        \textbf{Processo:}
+        \begin{itemize}
+            \item Inicia no estado inicial.
+            \item Lê um símbolo da entrada.
+            \item Segue a transição correspondente.
+            \item Repete os dois passos anteriores até o final da string.
+            \item Aceita caso o estado final seja um estado de aceite, rejeita caso contrário.
+        \end{itemize}
+        \textbf{Exemplos:}
+        \begin{itemize}
+            \item \texttt{01101} $\to$ \textcolor{blue}{Aceita}.
+            \item \texttt{00101} $\to$ \textcolor{red}{Rejeita}.
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Linguagem reconhecida pelo autômato}
+    O autômato $M_1$ aceita as strings em $A$ tal que:
+    \[ A = \{w \mid w \text{ contém a substring } \mathtt{11}\}. \]
+    \begin{block}{Linguagem de uma máquina}
+        Dizemos que $A$ é a linguagem de $M_1$ e que $M_1$ \textcolor{blue}{reconhece} $A$:
+        \[ A = L(M_1). \]
+    \end{block}
+\end{frame}
+
+\begin{frame}{AFD: definição formal}
+    \begin{block}{Definição}
+        Um \alert{autômato finito} $M$ é uma 5-tupla $(Q, \Sigma, \delta, q_0, F)$ tal que:
+    \end{block}
+    \begin{itemize}
+        \item $Q$ é o conjunto finito de \alert{estados}.
+        \item $\Sigma$ é o conjunto finito de símbolos do \alert{alfabeto}.
+        \item $\delta : Q \times \Sigma \to Q$ é a \alert{função de transição}.
+        \item $q_0 \in Q$ é o \alert{estado inicial}.
+        \item $F \subseteq Q$ é o conjunto de \alert{estados de aceite}.
+    \end{itemize}
+    \vspace{0.3em}
+    \begin{center}
+        $\delta(q, a) = r$ \quad significa \quad
+        \begin{tikzpicture}[->, >=stealth, baseline=-0.5ex, every node/.style={font=\scriptsize}]
+            \node[circle, draw, minimum size=7mm] (q) {$q$};
+            \node[circle, draw, minimum size=7mm, right=1.2cm of q] (r) {$r$};
+            \draw[->] (q) -- node[above] {$a$} (r);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{AFD: definição formal, exemplo}
+    \begin{columns}[T]
+        \column{0.55\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\small}]
+                \node[circle, draw, minimum size=10mm] (q1) {$q_1$};
+                \node[circle, draw, minimum size=10mm, right=1.6cm of q1] (q2) {$q_2$};
+                \node[circle, draw, double, double distance=1.2pt, minimum size=9mm, right=1.6cm of q2] (q3) {$q_3$};
+                \node[left=0.3cm of q1] {$M_1$};
+                \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+                \path (q1) edge[loop above] node {0} (q1)
+                      (q1) edge[bend left=22] node[above] {1} (q2)
+                      (q2) edge[bend left=22] node[below] {0} (q1)
+                      (q2) edge node[above] {1} (q3)
+                      (q3) edge[loop above] node {0,1} (q3);
+            \end{tikzpicture}
+        \end{center}
+        \vspace{0.6em}
+        \begin{align*}
+            M_1 &= (Q, \Sigma, \delta, q_1, F) \\
+            Q &= \{q_1, q_2, q_3\} \\
+            \Sigma &= \{0, 1\} \\
+            F &= \{q_3\}
+        \end{align*}
+        \column{0.45\textwidth}
+        \begin{center}
+            \textbf{Tabela de transição $\delta$}
+            \vspace{0.4em}
+            \begin{tabular}{c|cc}
+                \toprule
+                $\delta$ & $0$ & $1$ \\
+                \midrule
+                $q_1$ & $q_1$ & $q_2$ \\
+                $q_2$ & $q_1$ & $q_3$ \\
+                $q_3$ & $q_3$ & $q_3$ \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+%------------------------------------------------
+\section{Linguagens Regulares}
+%------------------------------------------------
+
+\begin{frame}{Strings, linguagens e aceitação}
+    \begin{itemize}
+        \item Uma \alert{string} é uma sequência finita de símbolos em $\Sigma$.
+        \item Uma \textcolor{blue}{linguagem} é um conjunto de strings (finito ou infinito).
+        \item A string vazia $\varepsilon$ tem tamanho $0$.
+        \item A linguagem vazia $\emptyset$ é um conjunto sem strings.
+    \end{itemize}
+    \begin{block}{Definição: aceitação}
+        $M$ \textcolor{blue}{aceita} a string $w = w_1 w_2 \ldots w_n$, com cada $w_i \in \Sigma$, se existe uma sequência de estados $r_0, r_1, \ldots, r_n \in Q$ tal que:
+        \begin{itemize}
+            \item $r_0 = q_0$.
+            \item $r_i = \delta(r_{i-1}, w_i)$ para $1 \leq i \leq n$.
+            \item $r_n \in F$.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Reconhecimento e linguagem regular}
+    \begin{block}{Reconhecimento}
+        \begin{itemize}
+            \item $L(M) = \{w \mid M \text{ aceita } w\}$.
+            \item $L(M)$ é a \alert{linguagem} de $M$, e $M$ \textcolor{blue}{reconhece} $L(M)$.
+        \end{itemize}
+    \end{block}
+    \vspace{0.5em}
+    \begin{block}{Definição: linguagem regular}
+        Uma linguagem é \alert{regular} se ela é reconhecida por algum \textcolor{blue}{autômato finito}.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Exemplo: a linguagem de $M_1$ é regular}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\small}]
+            \node[circle, draw, minimum size=11mm] (q1) {$q_1$};
+            \node[circle, draw, minimum size=11mm, right=2cm of q1] (q2) {$q_2$};
+            \node[circle, draw, double, double distance=1.5pt, minimum size=10mm, right=2cm of q2] (q3) {$q_3$};
+            \node[left=0.4cm of q1] {$M_1$};
+            \draw[->] ($(q1.west)+(-0.6,0)$) -- (q1.west);
+            \path (q1) edge[loop above] node {0} (q1)
+                  (q1) edge[bend left=25] node[above] {1} (q2)
+                  (q2) edge[bend left=25] node[below] {0} (q1)
+                  (q2) edge node[above] {1} (q3)
+                  (q3) edge[loop above] node {0,1} (q3);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.5em}
+    \[ L(M_1) = \{w \mid w \text{ contém a substring } \mathtt{11}\} = A. \]
+    \vspace{0.2em}
+    Portanto, $A$ é \alert{regular}.
+\end{frame}
+
+\begin{frame}{Exercício}
+    \begin{block}{Problema}
+        Seja $B = \{w \mid w \text{ tem um número par de } \mathtt{1}\text{s}\}$.
+    \end{block}
+    \begin{itemize}
+        \item $B$ é regular.
+        \item Tente construir um autômato que reconheça $B$.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Operações Regulares}
+%------------------------------------------------
+
+\begin{frame}{Operações Regulares}
+    Sejam $A$ e $B$ linguagens. Existem três \alert{operações regulares} fundamentais:
+    \begin{itemize}
+        \item \alert{União}:
+        \[ A \cup B = \{x \mid x \in A \text{ ou } x \in B\}. \]
+        \item \alert{Concatenação}:
+        \[ A \circ B = \{xy \mid x \in A \text{ e } y \in B\}. \]
+        \item \alert{Fecho de Kleene} (estrela):
+        \[ A^{*} = \{x_1 x_2 \ldots x_k \mid k \geq 0 \text{ e cada } x_i \in A\}. \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplos de operações regulares}
+    Sejam $\Sigma = \{a, b, c, \ldots, z\}$, $A = \{\textit{good}, \textit{bad}\}$ e $B = \{\textit{boy}, \textit{girl}\}$.
+    \begin{itemize}
+        \item \alert{União}:
+        \[ A \cup B = \{\textit{good},\ \textit{bad},\ \textit{boy},\ \textit{girl}\}. \]
+        \item \alert{Concatenação}:
+        \[ A \circ B = \{\textit{goodboy},\ \textit{goodgirl},\ \textit{badboy},\ \textit{badgirl}\}. \]
+        \item \alert{Fecho de Kleene}:
+        \[ A^{*} = \{\varepsilon,\ \textit{good},\ \textit{bad},\ \textit{goodgood},\ \textit{goodbad},\ \textit{badgood},\ \textit{badbad},\ \textit{goodgoodgood},\ \ldots\}. \]
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Autômatos Finitos Não Determinísticos (AFNs)}
+%------------------------------------------------
+
+\begin{frame}{Autômatos Finitos Não Determinísticos}
+    Vamos introduzir uma nova capacidade no nosso autômato:
+    \begin{itemize}
+        \item Cada vértice pode ter \alert{múltiplas arestas} para o mesmo símbolo (zero, uma ou várias).
+        \item A \textcolor{blue}{$\varepsilon$-transição} é livre: permite mover sem realizar leitura da string de entrada.
+        \item \alert{Aceita} caso pelo menos um dos caminhos do AFN aceite a string.
+    \end{itemize}
+    \vspace{0.5em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\small}]
+            \node[circle, draw, minimum size=10mm] (q1) {$q_1$};
+            \node[circle, draw, minimum size=10mm, right=1.8cm of q1] (q2) {$q_2$};
+            \node[circle, draw, minimum size=10mm, right=1.8cm of q2] (q3) {$q_3$};
+            \node[circle, draw, double, double distance=1.5pt, minimum size=9mm, right=1.8cm of q3] (q4) {$q_4$};
+            \node[left=0.4cm of q1] {$N_1$};
+            \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+            \path (q1) edge[loop above] node {a} (q1)
+                  (q1) edge[bend left=25] node[above] {a} (q2)
+                  (q2) edge[bend left=25] node[below] {b} (q1)
+                  (q2) edge node[above] {b} (q3)
+                  (q3) edge node[above] {$a, \varepsilon$} (q4);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{AFN: exemplos de aceitação}
+    \begin{columns}[T]
+        \column{0.45\textwidth}
+        \textbf{Exemplos sobre $N_1$:}
+        \begin{itemize}
+            \item \texttt{ab} $\to$ \textcolor{blue}{aceita}.
+            \item \texttt{aa} $\to$ \textcolor{red}{rejeita}.
+            \item \texttt{aba} $\to$ \textcolor{blue}{aceita}.
+            \item \texttt{abb} $\to$ \textcolor{red}{rejeita}.
+        \end{itemize}
+        \column{0.55\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+                \node[circle, draw, minimum size=8mm] (q1) {$q_1$};
+                \node[circle, draw, minimum size=8mm, right=1.2cm of q1] (q2) {$q_2$};
+                \node[circle, draw, minimum size=8mm, right=1.2cm of q2] (q3) {$q_3$};
+                \node[circle, draw, double, double distance=1pt, minimum size=7mm, right=1.2cm of q3] (q4) {$q_4$};
+                \node[left=0.2cm of q1] {$N_1$};
+                \draw[->] ($(q1.west)+(-0.4,0)$) -- (q1.west);
+                \path (q1) edge[loop above] node {a} (q1)
+                      (q1) edge[bend left=25] node[above] {a} (q2)
+                      (q2) edge[bend left=25] node[below] {b} (q1)
+                      (q2) edge node[above] {b} (q3)
+                      (q3) edge node[above] {$a, \varepsilon$} (q4);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Formas de compreender o não determinismo}
+    \begin{itemize}
+        \item \alert{Computacional}.
+        \begin{itemize}
+            \item Inicia uma nova \textit{thread} para cada possível ramificação e aceita a string se alguma \textit{thread} encontrar um estado de aceite.
+        \end{itemize}
+        \item \alert{Matemática}.
+        \begin{itemize}
+            \item Explora o AFN como uma árvore de estados, partindo do estado inicial como raiz. Aceita se um dos ramos da árvore terminar em um estado de aceite.
+        \end{itemize}
+        \item \alert{Mágica}.
+        \begin{itemize}
+            \item Em cada passo não determinístico, o autômato \textit{adivinha} o caminho correto que pode levar a um estado de aceite (caso seja possível).
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{AFN: definição formal}
+    \begin{block}{Definição}
+        Um \alert{autômato finito não determinístico} $N$ é uma 5-tupla $(Q, \Sigma, \delta, q_0, F)$.
+    \end{block}
+    Tudo igual ao AFD, exceto a \alert{função de transição} $\delta$:
+    \[ \delta : Q \times \Sigma_{\varepsilon} \to \mathcal{P}(Q), \qquad \Sigma_{\varepsilon} = \Sigma \cup \{\varepsilon\}, \qquad \mathcal{P}(Q) = \{R \mid R \subseteq Q\}. \]
+    \vspace{0.2em}
+    \textbf{No exemplo $N_1$:}
+    \[ \delta(q_1, \mathtt{a}) = \{q_1, q_2\}, \qquad \delta(q_1, \mathtt{b}) = \emptyset. \]
+\end{frame}
+
+%------------------------------------------------
+\section{Equivalência entre AFDs e AFNs}
+%------------------------------------------------
+
+\begin{frame}{Equivalência entre AFD e AFN}
+    \begin{block}{Teorema}
+        Se um AFN reconhece $A$, então $A$ é regular.
+    \end{block}
+    \textbf{Prova (esboço).} Seja um AFN $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $A$. Construímos um AFD $M' = (Q', \Sigma, \delta', q_0', F')$ que reconhece a mesma linguagem.
+    \vspace{0.4em}
+
+    \alert{Ideia central}: cada estado de $M'$ corresponde a um \textcolor{blue}{subconjunto} de estados de $M$ (uma combinação possível dos estados em que $M$ poderia estar).
+\end{frame}
+
+\begin{frame}{Construção do AFD equivalente}
+    \begin{block}{Componentes de $M'$}
+        \begin{itemize}
+            \item $Q' = \mathcal{P}(Q)$.
+            \item $\delta'(R, a) = \{q \mid q \in \delta(r, a) \text{ para algum } r \in R\}$.
+            \item $q_0' = \{q_0\}$.
+            \item $F' = \{R \in Q' \mid R \cap F \neq \emptyset\}$.
+        \end{itemize}
+    \end{block}
+    \vspace{0.3em}
+    \textit{Observação}: o tratamento de $\varepsilon$-transições adiciona o \textcolor{blue}{fecho-$\varepsilon$} de cada conjunto $R$.
+\end{frame}
+
+\begin{frame}{Construção: ilustração}
+    Um AFN com 3 estados pode gerar um AFD com até $2^3 = 8$ estados (subconjuntos de $\{1, 2, 3\}$).
+    \vspace{0.4em}
+    \begin{columns}[T]
+        \column{0.45\textwidth}
+        \centering
+        \textbf{AFN}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+                \node[circle, draw, double, double distance=1pt, minimum size=7mm] (n1) at (0, 1.5) {$1$};
+                \node[circle, draw, minimum size=7mm] (n2) at (-1.2, 0) {$2$};
+                \node[circle, draw, minimum size=7mm] (n3) at (1.2, 0) {$3$};
+                \draw[->] ($(n1.north)+(0,0.5)$) -- (n1.north);
+                \path (n1) edge[bend right=15] node[left] {b} (n2)
+                      (n2) edge[loop left] node {a} (n2)
+                      (n2) edge node[below] {a, b} (n3)
+                      (n3) edge[bend left=25] node[right] {a} (n1)
+                      (n1) edge[bend left=25] node[left] {$\varepsilon$} (n3);
+            \end{tikzpicture}
+        \end{center}
+        \column{0.55\textwidth}
+        \centering
+        \textbf{AFD equivalente (subconjuntos)}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+                \node[ellipse, draw, double, double distance=1pt, minimum width=11mm] (s13)  at (0, 1.4) {$\{1,3\}$};
+                \node[ellipse, draw, minimum width=8mm]                                (s3)   at (2.4, 1.4) {$\{3\}$};
+                \node[ellipse, draw, minimum width=8mm]                                (sV)   at (4.6, 1.4) {$\emptyset$};
+                \node[ellipse, draw, minimum width=8mm]                                (s2)   at (0, -0.3) {$\{2\}$};
+                \node[ellipse, draw, minimum width=11mm]                               (s23)  at (2.4, -0.3) {$\{2,3\}$};
+                \node[ellipse, draw, double, double distance=1pt, minimum width=13mm]  (s123) at (4.8, -0.3) {$\{1,2,3\}$};
+                \draw[->] ($(s13.west)+(-0.5,0)$) -- (s13.west);
+                \path (s13) edge[loop above] node {a} (s13)
+                      (s13) edge node[above] {b} (s3)
+                      (s3) edge node[above] {b} (sV)
+                      (sV) edge[loop above] node {a, b} (sV)
+                      (s13) edge node[left] {b} (s2)
+                      (s2) edge node[below] {a} (s23)
+                      (s23) edge node[below] {a} (s123)
+                      (s123) edge[loop right] node {a} (s123)
+                      (s23) edge[bend left=25] node[left] {b} (s3)
+                      (s3) edge[bend left=25] node[right] {a} (s23);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+\end{frame}
+
+%------------------------------------------------
+\section{Fechamento sob operações regulares}
+%------------------------------------------------
+
+\begin{frame}{Fechamento sob união}
+    \begin{block}{Teorema}
+        Se $A_1$ e $A_2$ são linguagens regulares, então $A_1 \cup A_2$ também é regular.
+    \end{block}
+    \textbf{Prova (esboço).} Sejam AFDs $M_1$ e $M_2$ que reconhecem $A_1$ e $A_2$. Construímos $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $A_1 \cup A_2$.
+
+    \vspace{0.3em}
+    $M$ deve aceitar $w$ caso $M_1$ ou $M_2$ aceite $w$. Cada estado de $M$ rastreia simultaneamente os dois autômatos.
+    \vspace{0.4em}
+    \begin{block}{Componentes de $M$}
+        \begin{itemize}
+            \item $Q = Q_1 \times Q_2 = \{(q, r) \mid q \in Q_1 \text{ e } r \in Q_2\}$.
+            \item $q_0 = (q_{1}, q_{2})$ (estados iniciais de $M_1$ e $M_2$).
+            \item $\delta((q, r), a) = (\delta_1(q, a),\ \delta_2(r, a))$.
+            \item $F = (F_1 \times Q_2) \cup (Q_1 \times F_2)$.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Fechamento sob união: construção via AFN}
+    Forma alternativa, usando AFNs e $\varepsilon$-transições:
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.6,-2.4) rectangle (5.4,1.8);
+            \node[font=\small] at (-0.3,1.5) {$N$};
+            % new initial state
+            \node[circle, draw, minimum size=6mm] (s) at (0.4, -0.3) {};
+            \draw[->] ($(s.west)+(-0.4,0)$) -- (s.west);
+            % N1 box
+            \draw[rounded corners=3pt] (1.6,0.4) rectangle (5.0,1.6);
+            \node[font=\scriptsize] at (1.85,1.4) {$N_1$};
+            \node[circle, draw, minimum size=4.5mm] (n1s) at (2.2,0.95) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (n1f) at (4.5,0.95) {};
+            \path (s) edge[bend left=10] node[above] {$\varepsilon$} (n1s);
+            % N2 box
+            \draw[rounded corners=3pt] (1.6,-1.0) rectangle (5.0,-2.2);
+            \node[font=\scriptsize] at (1.85,-1.2) {$N_2$};
+            \node[circle, draw, minimum size=4.5mm] (n2s) at (2.2,-1.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (n2f) at (4.5,-1.6) {};
+            \path (s) edge[bend right=10] node[below] {$\varepsilon$} (n2s);
+        \end{tikzpicture}
+    \end{center}
+    Um novo estado inicial conecta-se via $\varepsilon$ aos estados iniciais de $N_1$ e $N_2$. O AFN resultante reconhece $A_1 \cup A_2$.
+\end{frame}
+
+\begin{frame}{Fechamento sob concatenação}
+    \begin{block}{Teorema}
+        Linguagens regulares são fechadas sob a operação de \alert{concatenação}.
+    \end{block}
+    \textbf{Esboço.} Dados AFNs $N_1$ e $N_2$ que reconhecem $A_1$ e $A_2$, construímos $N$ que reconhece $A_1 \circ A_2$.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.4,-1.0) rectangle (7.0,1.4);
+            \node[font=\small] at (-0.1,1.1) {$N$};
+            % N1 inside
+            \draw[rounded corners=3pt] (0.2,-0.6) rectangle (3.2,1.0);
+            \node at (0.45,0.85) {$N_1$};
+            \node[circle, draw, minimum size=4mm] (n1s) at (0.8, 0.2) {};
+            \draw[->] ($(n1s.west)+(-0.3,0)$) -- (n1s.west);
+            \node[circle, draw, minimum size=4mm] (n1f1) at (2.7, 0.6) {};
+            \node[circle, draw, minimum size=4mm] (n1f2) at (2.7, 0.0) {};
+            \node[circle, draw, minimum size=4mm] (n1f3) at (2.7, -0.4) {};
+            % N2 inside
+            \draw[rounded corners=3pt] (3.8,-0.6) rectangle (6.8,1.0);
+            \node at (4.05,0.85) {$N_2$};
+            \node[circle, draw, minimum size=4mm] (n2s) at (4.4, 0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f1) at (6.4, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f2) at (6.4, -0.2) {};
+            % epsilon transitions
+            \path (n1f1) edge node[above] {$\varepsilon$} (n2s)
+                  (n1f2) edge node[above] {$\varepsilon$} (n2s)
+                  (n1f3) edge node[below] {$\varepsilon$} (n2s);
+        \end{tikzpicture}
+    \end{center}
+    Os antigos estados de aceite de $N_1$ deixam de ser de aceite e ganham $\varepsilon$-transições para o estado inicial de $N_2$. Os estados de aceite de $N$ são os de $N_2$.
+\end{frame}
+
+\begin{frame}{Fechamento sob fecho de Kleene}
+    \begin{block}{Teorema}
+        Linguagens regulares são fechadas sob a operação do \alert{fecho de Kleene}.
+    \end{block}
+    \textbf{Esboço.} Dado um AFN $N_1$ que reconhece $A$, construímos $N$ que reconhece $A^{*}$.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.4,-1.0) rectangle (5.6,1.4);
+            \node[font=\small] at (-0.1,1.1) {$N$};
+            % new accepting initial state
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (s) at (0.4,0.2) {};
+            \draw[->] ($(s.west)+(-0.4,0)$) -- (s.west);
+            % N1 box
+            \draw[rounded corners=3pt] (1.4,-0.6) rectangle (5.4,1.0);
+            \node at (1.65,0.85) {$N_1$};
+            \node[circle, draw, minimum size=4mm] (n1s) at (2.0, 0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f1) at (4.9, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f2) at (4.9, -0.2) {};
+            \path (s) edge node[above] {$\varepsilon$} (n1s)
+                  (n1f1) edge[bend right=40] node[above] {$\varepsilon$} (n1s)
+                  (n1f2) edge[bend right=55] node[below] {$\varepsilon$} (n1s);
+        \end{tikzpicture}
+    \end{center}
+    Adicionamos um novo estado inicial, que também é estado de aceite (para reconhecer $\varepsilon$). Cada antigo estado de aceite ganha uma $\varepsilon$-transição de volta ao estado inicial de $N_1$.
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 1.1 e 1.2, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Material baseado nas aulas de Teoria da Computação ministradas pelo Michael Sipser no MIT.
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}

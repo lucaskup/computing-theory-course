@@ -1,0 +1,837 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Introdução à Teoria da Computação}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{O que é Teoria da Computação}
+%------------------------------------------------
+
+\begin{frame}{Teoria da Computação}
+    \begin{itemize}
+        \item Em Ciência da Computação estudamos como resolver \alert{problemas} usando computadores.
+        \item \textcolor{blue}{Algoritmos} permeiam todas as áreas, desde \textit{hardware} até \textit{software}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teoria da Computação}
+    \begin{itemize}
+        \item \alert{Teoria} (na ciência)
+        \begin{itemize}
+            \item Uma explicação bem embasada de algum aspecto do mundo natural que pode incorporar leis, hipóteses e fatos. (\textit{American Museum of Natural History})
+        \end{itemize}
+        \item \alert{Computação}
+        \begin{itemize}
+            \item Descobrir algo utilizando processamento matemático. (\textit{Britannica Dictionary})
+            \item Receber uma entrada, processar e produzir uma saída.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{A pergunta central}
+    \begin{itemize}
+        \item Quais são as \alert{capacidades} e as \alert{limitações} fundamentais dos \textcolor{blue}{computadores}?
+        \item<2-> Essa pergunta data desde 193X, quando lógicos matemáticos tentavam definir e explorar o significado da computação.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Capacidades, limitações e computadores}
+    Quais são as \alert{capacidades} e as \alert{limitações} fundamentais dos \textcolor{blue}{computadores}?
+    \begin{itemize}
+        \item<1-> \alert{Capacidade}
+        \begin{itemize}
+            \item Quais problemas podemos resolver?
+            \item Qual o custo para resolver esses problemas?
+            \item Quais características possibilitam resolver um problema?
+        \end{itemize}
+        \item<2-> \alert{Limitações}
+        \begin{itemize}
+            \item Existem problemas que não conseguimos resolver?
+            \item Qual custo computacional é alto demais?
+            \item Quais características tornam um problema difícil de resolver?
+        \end{itemize}
+        \item<3-> \textcolor{blue}{Computadores}
+        \begin{itemize}
+            \item O que é um computador?
+            \item Existem computadores com maior capacidade que outros?
+            \item O que é um algoritmo?
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Os três pilares da Teoria da Computação}
+    Tipicamente o estudo da Teoria da Computação se divide em:
+    \begin{itemize}
+        \item \alert{Autômatos}
+        \item \alert{Computabilidade}
+        \item \alert{Complexidade}
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Autômatos, Computabilidade e Complexidade}
+%------------------------------------------------
+
+\begin{frame}{Complexidade}
+    \begin{itemize}
+        \item<1-> Existem problemas ``fáceis''.
+        \begin{itemize}
+            \item<1-> Ordenação.
+        \end{itemize}
+        \item<2-> Existem problemas ``difíceis''.
+        \begin{itemize}
+            \item<2-> Agendamento.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Complexidade}
+    \begin{itemize}
+        \item \textit{O que faz alguns problemas serem computacionalmente difíceis e outros fáceis?}
+        \item Embora essa seja a pergunta central da teoria da complexidade, ainda não sabemos a resposta.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Complexidade}
+    \begin{itemize}
+        \item Contudo, temos formas de classificar problemas conforme sua complexidade.
+        \item Usualmente queremos problemas fáceis de resolver. Em determinadas aplicações, no entanto, podemos nos beneficiar de problemas difíceis.
+        \begin{itemize}
+            \item Criptografia.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Computabilidade}
+    \begin{itemize}
+        \item Kurt Gödel, Alan Turing e Alonzo Church descobriram que alguns problemas \alert{não podem} ser resolvidos por computadores.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Autômatos}
+    \begin{itemize}
+        \item A \alert{Teoria dos Autômatos} trabalha com as definições e propriedades de modelos matemáticos de \textcolor{blue}{computadores}.
+        \item Podemos definir modelos computacionais mais simples e explorar suas limitações.
+        \item Possui aplicações em processamento de texto, expressões regulares, compiladores, projeto de \textit{hardware}, entre outras.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Noções Matemáticas e Terminologia}
+%------------------------------------------------
+
+\subsection{Conjuntos}
+
+\begin{frame}{Conjuntos}
+    \begin{itemize}
+        \item Um \alert{conjunto} é um grupo de \textcolor{blue}{elementos}.
+        \item Podemos representar conjuntos usando chaves:
+        \[ S = \{7, 21, 57\} \]
+        \item Ordem e/ou repetição dos elementos é irrelevante em conjuntos:
+        \[ \{7, 7, 7, 7, 57, 21\} = \{57, 21, 7\} \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Pertinência e contenção}
+    \begin{itemize}
+        \item Para denotar que um \textcolor{blue}{elemento} pertence a um \alert{conjunto} usamos $\in$:
+        \[ S = \{7, 21, 57\}, \quad 7 \in S, \quad 333 \notin S \]
+        \item Dizemos que um \alert{conjunto $A$} está contido em um \textcolor{blue}{conjunto $B$} se todos os elementos de $A$ pertencem a $B$:
+        \[ A = \{u, e\}, \quad B = \{a, e, i, o, u\}, \quad A \subset B \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conjuntos infinitos e por compreensão}
+    \begin{itemize}
+        \item Existem conjuntos com infinitos elementos. Nesse caso, podemos utilizar reticências:
+        \[ \mathbb{N} = \{0, 1, 2, 3, \ldots\} \]
+        \item Podemos representar um \alert{conjunto} por \textcolor{blue}{compreensão}:
+        \[ X = \{x \mid x \text{ é uma capital de um estado}\} \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conjunto vazio e cardinalidade}
+    \begin{itemize}
+        \item Conjunto vazio: $\emptyset$ ou $\{\}$.
+        \item $\emptyset \neq \{\emptyset\}$.
+        \item \alert{Cardinalidade}: número de elementos no conjunto.
+        \[ |\emptyset| = 0, \qquad |\{0, 1, 2, 333\}| = 4 \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{União e intersecção}
+    \begin{itemize}
+        \item $A \cup B$ (\alert{união}) é o conjunto contendo todos os elementos que pertencem a $A$ \textcolor{blue}{ou} a $B$:
+        \[ \{a, b, c\} \cup \{c, d\} = \{a, b, c, d\} \]
+        \item $A \cap B$ (\alert{intersecção}) é o conjunto contendo todos os elementos que pertencem a $A$ \textcolor{blue}{e} a $B$:
+        \[ \{a, b, c\} \cap \{c, d\} = \{c\} \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Diagramas de Venn}
+    Diagramas de Venn são ferramentas úteis para visualização de conjuntos:
+    \begin{itemize}
+        \item \textcolor{blue}{$\textit{comeca\_a} = \{x \mid x \text{ é palavra que começa com } a\}$}
+        \item \textcolor{red}{$\textit{termina\_e} = \{x \mid x \text{ é palavra que termina com } e\}$}
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.85]
+            \begin{scope}[blend group=soft light]
+                \fill[blue!50!white]  (-1.5, 0) circle (1.8);
+                \fill[red!50!white]   ( 1.5, 0) circle (1.8);
+            \end{scope}
+            \node[font=\bfseries\small, blue!60!black] at (-1.5, 2.2) {começa\_a};
+            \node[font=\bfseries\small, red!60!black]  at ( 1.5, 2.2) {termina\_e};
+            \node[font=\scriptsize] at (-2.0,  0.8) {autômato};
+            \node[font=\scriptsize] at (-2.4,  0.0) {avestruz};
+            \node[font=\scriptsize] at (-2.0, -0.8) {atroz};
+            \node[font=\scriptsize] at ( 2.0,  0.8) {mãe};
+            \node[font=\scriptsize] at ( 2.4,  0.0) {elefante};
+            \node[font=\scriptsize] at ( 2.0, -0.8) {complexidade};
+            \node[font=\scriptsize] at ( 0.0,  0.45) {alface};
+            \node[font=\scriptsize] at ( 0.0, -0.45) {árvore};
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\subsection{Sequências e n-uplas}
+
+\begin{frame}{Sequências e n-uplas}
+    \begin{itemize}
+        \item Uma \alert{sequência} de objetos é uma \alert{lista} desses objetos em uma \textcolor{blue}{ordem específica}.
+        \item Sequências finitas normalmente são chamadas de uplas (tuplas, duplas, triplas, $\ldots$).
+        \begin{itemize}
+            \item Duplas também são chamadas de pares ordenados.
+        \end{itemize}
+        \item Exemplo de tripla: $(35,\ 3,\ 20000)$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Conjunto das partes}
+    \begin{itemize}
+        \item Conjuntos e sequências também podem aparecer como elementos de outros conjuntos.
+        \item Um exemplo é o \alert{conjunto das partes} (\textit{power set}).
+        \item Considere $A = \{0, 1\}$:
+        \[ P(A) = \{\emptyset,\ \{0\},\ \{1\},\ \{0, 1\}\} \]
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Produto cartesiano}
+    \begin{itemize}
+        \item $A \times B$ é o \alert{produto cartesiano} dos conjuntos.
+        \item É o conjunto formado por todos os pares ordenados nos quais o primeiro elemento pertence a $A$ e o segundo elemento pertence a $B$.
+        \item Sejam $A = \{1, 2\}$ e $B = \{x, y, z\}$:
+        \[ A \times B = \{(1,x),\ (1,y),\ (1,z),\ (2,x),\ (2,y),\ (2,z)\} \]
+    \end{itemize}
+\end{frame}
+
+\subsection{Funções e Relações}
+
+\begin{frame}{Funções e Relações}
+    \begin{itemize}
+        \item Funções e Relações são noções centrais na matemática.
+        \item Uma função recebe uma entrada e produz uma saída. A entrada e a saída podem ser de conjuntos diferentes.
+    \end{itemize}
+    Exemplo:
+    \begin{itemize}
+        \item \textcolor{red}{$A = \{0, 1, 2, 3\}$}, \quad \textcolor{blue}{$B = \{a, b, c, d\}$}
+        \item $f = \{(\textcolor{red}{0},\textcolor{blue}{a}),(\textcolor{red}{1},\textcolor{blue}{b}),(\textcolor{red}{2},\textcolor{blue}{c}),(\textcolor{red}{3},\textcolor{blue}{d})\}$
+        \item $f(\textcolor{red}{2}) = \textcolor{blue}{c}$
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Domínio, codomínio e imagem}
+    Funções possuem \alert{domínio}, \textcolor{blue}{codomínio} e \alert{imagem}.
+    \begin{itemize}
+        \item Exemplo 1: \textcolor{red}{$A = \{0,1,2,3\}$}, \textcolor{blue}{$B = \{a,b,c,d\}$}
+        \[ f: \textcolor{red}{A} \to \textcolor{blue}{B}, \quad f(\textcolor{red}{2}) = \textcolor{blue}{c} \]
+        \item Exemplo 2: $A = \{-1, 1\}$
+        \[ f: \textcolor{red}{A} \to \textcolor{blue}{A}, \quad f(x) = x^{2} \]
+        A imagem de $f$ é $\mathit{Im} = \{1\}$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Funções por tabela}
+    Podemos denotar funções usando tabelas. Exemplo: $A = \{0,1,2,3\}$, $B = \{a,b,c,d\}$, $f: A \to B$.
+    \begin{center}
+        \begin{tabular}{c|c}
+            \toprule
+            $x$ & $f(x)$ \\
+            \midrule
+            0 & a \\
+            1 & b \\
+            2 & c \\
+            3 & d \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Função de duas variáveis}
+    Soma módulo 4 de dois números. Sejam \textcolor{red}{$A = \{0, 1, 2, 3\}$} e $g: \textcolor{red}{A} \times \textcolor{red}{A} \to \textcolor{blue}{A}$.
+    \[ g(\textcolor{red}{1}, \textcolor{red}{2}) = \textcolor{blue}{3} \]
+    \begin{center}
+        \begin{tabular}{c|cccc}
+            \toprule
+            $g$ & 0 & 1 & 2 & 3 \\
+            \midrule
+            0 & 0 & 1 & 2 & 3 \\
+            1 & 1 & 2 & \cellcolor{blue!20}\textbf{3} & 0 \\
+            2 & 2 & 3 & 0 & 1 \\
+            3 & 3 & 0 & 1 & 2 \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Predicados}
+    Predicados são funções cuja imagem é $\mathit{Im} = \{\textit{true}, \textit{false}\}$.
+    Sejam \textcolor{red}{$A = \{\text{pedra}, \text{papel}, \text{tesoura}\}$} e \textcolor{blue}{$B = \{\textit{True}, \textit{False}\}$}.
+    \[ \text{vence}: \textcolor{red}{A} \times \textcolor{red}{A} \to \textcolor{blue}{B}, \quad \text{vence}(\text{pedra}, \text{tesoura}) = \textit{True} \]
+    \begin{center}
+        \begin{tabular}{c|ccc}
+            \toprule
+            \textbf{vence} & Pedra & Papel & Tesoura \\
+            \midrule
+            Pedra   & F & F & \cellcolor{blue!20}\textbf{T} \\
+            Papel   & T & F & F \\
+            Tesoura & F & T & F \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Predicados como conjuntos}
+    Podemos denotar predicados apenas pelo conjunto de ocorrências verdadeiras:
+    \[ \text{vence} = \{(\text{pedra}, \text{tesoura}),\ (\text{papel}, \text{pedra}),\ (\text{tesoura}, \text{papel})\} \]
+\end{frame}
+
+\subsection{Grafos}
+
+\begin{frame}{Grafos}
+    \begin{itemize}
+        \item Um \alert{grafo} é formado por um conjunto de pontos e linhas ligando esses pontos.
+        \item \textcolor{blue}{Vértices} (ou Nodos) são os pontos.
+        \item \textcolor{blue}{Arestas} são as linhas que conectam os vértices.
+    \end{itemize}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.6, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt}]
+            \node (a1) at (90:2)  {1};
+            \node (a2) at (162:2) {2};
+            \node (a3) at (234:2) {3};
+            \node (a4) at (306:2) {4};
+            \node (a5) at (18:2)  {5};
+            \draw (a1) -- (a3);
+            \draw (a3) -- (a5);
+            \draw (a5) -- (a2);
+            \draw (a2) -- (a4);
+            \draw (a4) -- (a1);
+        \end{tikzpicture}
+        \hspace{1.5cm}
+        \begin{tikzpicture}[scale=0.8, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt},
+            ->, >=stealth, shorten >=1pt]
+            \node (b1) at (90:1.5)  {1};
+            \node (b2) at (210:1.5) {2};
+            \node (b3) at (330:1.5) {3};
+            \draw (b1) -- (b2);
+            \draw (b2) -- (b3);
+            \draw (b3) -- (b1);
+            \draw (b3) edge[loop right] (b3);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Grafos direcionados e não direcionados}
+    \begin{itemize}
+        \item Em grafos \textcolor{blue}{não direcionados} as arestas não têm direção.
+        \item Em grafos \alert{direcionados} as arestas têm uma direção definida (também chamados de \textit{orientados} ou \textit{dirigidos}).
+    \end{itemize}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.5, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+            \node (a1) at (90:1.6)  {1};
+            \node (a2) at (162:1.6) {2};
+            \node (a3) at (234:1.6) {3};
+            \node (a4) at (306:1.6) {4};
+            \node (a5) at (18:1.6)  {5};
+            \draw (a1) -- (a3); \draw (a3) -- (a5); \draw (a5) -- (a2); \draw (a2) -- (a4); \draw (a4) -- (a1);
+        \end{tikzpicture}
+        \hspace{1cm}
+        \begin{tikzpicture}[scale=0.7, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small},
+            ->, >=stealth, shorten >=1pt]
+            \node (b1) at (90:1.2)  {1};
+            \node (b2) at (210:1.2) {2};
+            \node (b3) at (330:1.2) {3};
+            \draw (b1) -- (b2); \draw (b2) -- (b3); \draw (b3) -- (b1);
+            \draw (b3) edge[loop right] (b3);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Grau de um vértice}
+    \begin{itemize}
+        \item O \alert{grau} de um vértice é igual ao \alert{número de arestas} desse nodo.
+        \item Em grafos direcionados, os vértices possuem \textcolor{blue}{grau de entrada} e \textcolor{blue}{grau de saída}.
+    \end{itemize}
+    \begin{center}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.55, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (a1) at (90:1.5)  {1};
+                \node (a2) at (162:1.5) {2};
+                \node (a3) at (234:1.5) {3};
+                \node (a4) at (306:1.5) {4};
+                \node (a5) at (18:1.5)  {5};
+                \draw (a1) -- (a3); \draw (a3) -- (a5); \draw (a5) -- (a2); \draw (a2) -- (a4); \draw (a4) -- (a1);
+            \end{tikzpicture} \\
+            \footnotesize Todos os vértices têm grau 2.
+        \end{minipage}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.7, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small},
+                ->, >=stealth, shorten >=1pt]
+                \node (b1) at (90:1.2)  {1};
+                \node (b2) at (210:1.2) {2};
+                \node (b3) at (330:1.2) {3};
+                \draw (b1) -- (b2); \draw (b2) -- (b3); \draw (b3) -- (b1);
+                \draw (b3) edge[loop right] (b3);
+            \end{tikzpicture} \\
+            \footnotesize O vértice 3 tem grau de entrada 1 e grau de saída 2.
+        \end{minipage}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Notação formal de grafos}
+    Um grafo $G$ pode ser descrito pelo par ordenado $(V, E)$:
+    \begin{itemize}
+        \item $V$ é um conjunto que representa os \alert{vértices}.
+        \item $E$ é um conjunto de pares ordenados que representa as \alert{arestas}.
+    \end{itemize}
+    \[ G = (\{1, 2, 3, 4, 5\},\ \{(1,3),(3,5),(5,2),(2,4),(4,1)\}) \]
+    \begin{center}
+        \begin{tikzpicture}[scale=0.7, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt}]
+            \node (a1) at (90:2)  {1};
+            \node (a2) at (162:2) {2};
+            \node (a3) at (234:2) {3};
+            \node (a4) at (306:2) {4};
+            \node (a5) at (18:2)  {5};
+            \draw (a1) -- (a3); \draw (a3) -- (a5); \draw (a5) -- (a2); \draw (a2) -- (a4); \draw (a4) -- (a1);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Grafo direcionado: notação}
+    \[ H = (\{1, 2, 3\},\ \{(1,2),(2,3),(3,1),(3,3)\}) \]
+    \begin{center}
+        \begin{tikzpicture}[scale=1.2, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt},
+            ->, >=stealth, shorten >=1pt]
+            \node (b1) at (90:1.5)  {1};
+            \node (b2) at (210:1.5) {2};
+            \node (b3) at (330:1.5) {3};
+            \draw (b1) -- (b2); \draw (b2) -- (b3); \draw (b3) -- (b1);
+            \draw (b3) edge[loop right] (b3);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Grafos rotulados}
+    Podemos \alert{rotular} as arestas do grafo. Os rótulos podem representar pesos, custos ou outras informações.
+    \begin{center}
+        \begin{tikzpicture}[every node/.style={font=\small},
+            v/.style={circle, draw, fill=cyan!30, inner sep=2pt, font=\small}]
+            \node[v] (poa) at (90:2.5)  {Porto Alegre};
+            \node[v] (cwb) at (210:2.5) {Curitiba};
+            \node[v] (sao) at (330:2.5) {São Paulo};
+            \draw (poa) -- node[left, red] {R\$\,370,00} (cwb);
+            \draw (poa) -- node[right, red] {R\$\,540,00} (sao);
+            \draw (sao) -- node[below, red] {R\$\,250,00} (cwb);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Caminhos e ciclos}
+    \begin{itemize}
+        \item Um \alert{caminho} é uma sequência de vértices conectados por arestas.
+        \item Um \textcolor{blue}{ciclo} é um caminho que começa e termina no mesmo nodo.
+    \end{itemize}
+    \begin{center}
+        \begin{tikzpicture}[scale=1, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt}]
+            \node (a1) at (90:2)  {1};
+            \node (a2) at (162:2) {2};
+            \node (a3) at (234:2) {3};
+            \node (a4) at (306:2) {4};
+            \node (a5) at (18:2)  {5};
+            \draw[red, very thick] (a2) -- (a1);
+            \draw[red, very thick] (a2) -- (a3);
+            \draw (a3) -- (a5);
+            \draw[blue, very thick] (a5) -- (a4);
+            \draw[blue, very thick] (a4) -- (a1);
+            \draw[blue, very thick] (a1) -- (a5);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\subsection{Strings e Linguagens}
+
+\begin{frame}{Strings e Alfabetos}
+    \begin{itemize}
+        \item \alert{Strings} são \alert{cadeias de caracteres} definidas sobre um \textcolor{blue}{alfabeto} finito de símbolos.
+        \item Exemplos de \textcolor{blue}{alfabetos}:
+        \begin{itemize}
+            \item $\Sigma_1 = \{0, 1\}$
+            \item $\Sigma_2 = \{a, b, c, d, e, f, g, h, \ldots, x, y, z\}$
+            \item $\Gamma = \{0, 1, a, b, c\}$
+        \end{itemize}
+        \item Exemplos de \alert{strings} sobre $\Sigma_2$:
+        \begin{itemize}
+            \item \texttt{lucas}
+            \item \texttt{abracadabra}
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Tamanho e string vazia}
+    \begin{itemize}
+        \item Se $w$ é uma \alert{string} sobre um alfabeto, $|w|$ é o tamanho da string (número de símbolos contidos nela).
+        \item Exemplos:
+        \begin{itemize}
+            \item $|\texttt{lucas}| = 5$
+            \item $|\varepsilon| = 0$
+        \end{itemize}
+        \item $\varepsilon$ representa a \alert{string vazia}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Substrings e concatenação}
+    \begin{itemize}
+        \item $z$ é uma \alert{substring} de $w$ caso $z$ apareça consecutivamente em $w$.
+        \begin{itemize}
+            \item \texttt{cas} é substring de \texttt{lucas}.
+        \end{itemize}
+        \item Podemos concatenar \alert{strings}. A concatenação é a justaposição de duas strings:
+        \begin{itemize}
+            \item $w = \texttt{lu}$
+            \item $z = \texttt{cas}$
+            \item $wz = \texttt{lucas}$
+            \item $w^{3} = \texttt{lululu}$
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Prefixos e linguagens}
+    \begin{itemize}
+        \item Dizemos que $x$ é um \alert{prefixo} de $y$ se existe um $z$ tal que $xz = y$.
+        \begin{itemize}
+            \item \texttt{luc} é prefixo de \texttt{lucas}.
+        \end{itemize}
+        \item Uma \textcolor{blue}{linguagem} é um conjunto de \alert{strings}.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Definições, Teoremas e Provas}
+%------------------------------------------------
+
+\begin{frame}{Definições}
+    \begin{itemize}
+        \item \alert{Definições} são descrições de objetos e noções com que vamos trabalhar.
+        \item Devem ser \textcolor{blue}{claras} e \textcolor{blue}{precisas}.
+        \item Já usamos definições anteriormente para explicar o que são grafos, linguagens e outros objetos.
+        \item Depois de definir objetos, tipicamente construímos um argumento sobre o objeto ou suas propriedades.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Provas}
+    \begin{itemize}
+        \item Uma prova é um \alert{argumento lógico convincente} sobre a \textcolor{blue}{veracidade} de um enunciado.
+        \item Utiliza raciocínio por dedução, o que torna a veracidade do teorema incontestável (salvo erros cometidos durante a prova).
+        \item Quando apresentamos a prova de um enunciado, dizemos que o enunciado foi \alert{demonstrado verdadeiro}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teoremas, lemas e corolários}
+    \begin{itemize}
+        \item \alert{Teoremas} são enunciados matemáticos demonstrados verdadeiros.
+        \item Reservamos a palavra \textit{teorema} para enunciados de interesse especial, com diversas aplicações.
+        \item Em alguns casos é necessário provar enunciados intermediários usados para provar um enunciado maior. Esses enunciados intermediários são chamados de \alert{lemas}.
+        \item Quando um teorema torna fácil concluir algum outro enunciado, esse enunciado derivado é chamado de \textcolor{blue}{corolário}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Construindo provas}
+    A \alert{única forma} de determinar se um enunciado matemático é verdadeiro ou falso é \textcolor{blue}{apresentando uma prova}.
+
+    \vspace{0.5em}
+    Não existe uma receita única, mas algumas estratégias ajudam:
+    \begin{itemize}
+        \item Tenha certeza que entendeu o significado do enunciado.
+        \item Tente quebrar o enunciado em partes.
+        \item Use a criatividade e o raciocínio lógico.
+        \item Experimente com alguns exemplos concretos antes de provar.
+        \item Praticar ajuda. :)
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: soma dos graus}
+    Vamos provar:
+    \begin{block}{Enunciado}
+        Para qualquer grafo $G$, a soma dos graus de todos os nodos em $G$ é igual a um número par.
+    \end{block}
+    \pause
+    Por onde começar?
+
+    Vamos observar alguns exemplos de grafos.
+\end{frame}
+
+\begin{frame}{Exemplos concretos}
+    \begin{center}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.55, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (a1) at (90:1.5)  {};
+                \node (a2) at (162:1.5) {};
+                \node (a3) at (234:1.5) {};
+                \node (a4) at (306:1.5) {};
+                \node (a5) at (18:1.5)  {};
+                \draw (a1) -- (a3); \draw (a3) -- (a5); \draw (a5) -- (a2); \draw (a2) -- (a4); \draw (a4) -- (a1);
+                \draw (a1) -- (a4);
+            \end{tikzpicture} \\
+            \footnotesize $3+2+2+3+2 = 12$
+        \end{minipage}
+        \begin{minipage}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.7, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (b1) at (0,0) {1};
+                \node (b2) at (1.5,0) {2};
+                \node (b3) at (0.75,1.2) {3};
+                \node (b4) at (3,0.5) {4};
+                \draw (b1) -- (b2); \draw (b1) -- (b3); \draw (b2) -- (b3); \draw (b3) -- (b4);
+            \end{tikzpicture} \\
+            \footnotesize $2+2+3+1 = 8$
+        \end{minipage}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Tentativa de contra-exemplo}
+    \begin{itemize}
+        \item Vamos tentar construir um contra-exemplo, somando arestas uma a uma.
+    \end{itemize}
+    \begin{center}
+        \begin{tabular}{cccc}
+            \begin{tikzpicture}[every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node {1};
+            \end{tikzpicture}
+            &
+            \begin{tikzpicture}[every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (a) at (0,0) {1};
+                \node (b) at (1,0) {2};
+                \draw (a) -- (b);
+            \end{tikzpicture}
+            &
+            \begin{tikzpicture}[every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (a) at (0,0) {1};
+                \node (b) at (1,0) {2};
+                \node (c) at (2,0) {3};
+                \draw (a) -- (b); \draw (b) -- (c);
+            \end{tikzpicture}
+            &
+            \begin{tikzpicture}[every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
+                \node (a) at (0,0) {1};
+                \node (b) at (1,0) {2};
+                \node (c) at (0.5,0.9) {3};
+                \draw (a) -- (b); \draw (b) -- (c); \draw (a) -- (c);
+            \end{tikzpicture} \\
+            $0$ & $1+1=2$ & $1+2+1=4$ & $2+2+2=6$
+        \end{tabular}
+    \end{center}
+    \pause
+    Cada \alert{aresta} adicionada incrementa em \textcolor{blue}{duas unidades} a soma dos graus.
+\end{frame}
+
+\begin{frame}{Prova: soma dos graus é par}
+    \begin{block}{Prova}
+        \begin{itemize}
+            \item Cada aresta em $G$ conecta dois vértices.
+            \item Cada aresta contribui em $1$ para o grau de cada vértice conectado.
+            \item Logo, cada aresta contribui em $2$ para a soma total dos graus.
+            \item Portanto, caso $G$ contenha $n$ arestas, a soma dos graus de todos os vértices é igual a $2n$, que é um número par. \hfill $\square$
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\subsection{Tipos de Provas}
+
+\begin{frame}{Prova por construção}
+    \begin{itemize}
+        \item Diversos teoremas propõem a existência de um determinado tipo de objeto.
+        \item Para provar tais teoremas, basta apresentar um algoritmo para sua construção.
+    \end{itemize}
+    \begin{block}{Exemplo}
+        Para cada número par $n$ maior que $2$, existe um grafo $3$-regular com $n$ vértices.
+    \end{block}
+    \textit{Observação}: por definição, um grafo é $k$-regular se cada vértice tem grau $k$.
+\end{frame}
+
+\begin{frame}{Prova por construção: enunciado formal}
+    \begin{block}{Construção}
+        Considere $n$ par, $n > 2$. Construa $G = (V, E)$:
+        \begin{itemize}
+            \item $V = \{0, 1, 2, \ldots, n-1\}$
+            \item $E = \{(i, i+1) \mid 0 \leq i \leq n-2\}\ \cup\ \{(n-1, 0)\}\ \cup\ \left\{\left(i,\ i + \tfrac{n}{2}\right) \mid 0 \leq i \leq \tfrac{n}{2} - 1\right\}$
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Vamos por partes ($n = 4$)}
+    \begin{itemize}
+        \item<1-> $n$ é um número par maior que $2$. \alert{$n = 4$}.
+        \item<2-> $V = \{0, 1, 2, \ldots, n-1\}$. \alert{$V = \{0, 1, 2, 3\}$}.
+        \item<3-> Caminho $\{(i, i+1) \mid 0 \leq i \leq n-2\}$. \alert{$\{(0,1), (1,2), (2,3)\}$}.
+        \item<4-> Fechamento $\{(n-1, 0)\}$. \alert{$\{(3, 0)\}$}.
+        \item<5-> Diagonais $\{(i, i + n/2) \mid 0 \leq i \leq n/2 - 1\}$. \alert{$\{(0, 2), (1, 3)\}$}.
+    \end{itemize}
+    \vspace{0.3em}
+    \begin{center}
+        \begin{tikzpicture}[scale=1, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt, font=\small}]
+            \node (v0) at (135:1.3)  {0};
+            \node (v1) at (45:1.3)   {1};
+            \node (v2) at (-45:1.3)  {2};
+            \node (v3) at (-135:1.3) {3};
+            \onslide<3->{\draw (v0) -- (v1);}
+            \onslide<3->{\draw (v1) -- (v2);}
+            \onslide<3->{\draw (v2) -- (v3);}
+            \onslide<4->{\draw (v3) -- (v0);}
+            \onslide<5->{\draw (v0) -- (v2);}
+            \onslide<5->{\draw (v1) -- (v3);}
+        \end{tikzpicture}
+    \end{center}
+    \onslide<5->{\centerline{\small Isso vale para qualquer $n$ par maior que $2$.}}
+\end{frame}
+
+\begin{frame}{Prova por contradição}
+    \begin{itemize}
+        \item Assumimos que o teorema é falso e mostramos que essa suposição leva a um absurdo (consequência falsa ou contradição).
+    \end{itemize}
+    \begin{block}{Exemplo}
+        $\sqrt{2}$ é irracional.
+    \end{block}
+\end{frame}
+
+\begin{frame}{Prova: $\sqrt{2}$ é irracional}
+    \textbf{Prova.} Assuma, com o intuito de obter uma contradição, que $\sqrt{2} = \frac{m}{n}$ é racional, com $m$ e $n$ inteiros. Caso $m$ e $n$ sejam divisíveis pelo mesmo inteiro maior que $1$, dividimos por esse inteiro (isso não altera o valor da fração). Logo, ou $m$ ou $n$ é ímpar.
+
+    \vspace{0.4em}
+    \begin{columns}[t]
+        \column{0.45\textwidth}
+        \begin{align*}
+            \sqrt{2} &= \frac{m}{n} \\
+            n\sqrt{2} &= m \\
+            2n^{2} &= m^{2}
+        \end{align*}
+        \alert{Logo, $m$ é par. Reescrevendo $m = 2k$:}
+
+        \column{0.45\textwidth}
+        \begin{align*}
+            2n^{2} &= (2k)^{2} \\
+            2n^{2} &= 4k^{2} \\
+            n^{2} &= 2k^{2}
+        \end{align*}
+        \alert{Logo, $n$ é par. \textbf{Contradição}.}
+    \end{columns}
+
+    \vspace{0.5em}
+    Portanto a suposição que $\sqrt{2}$ é racional é falsa. Logo, $\sqrt{2}$ é irracional. \hfill $\square$
+\end{frame}
+
+\begin{frame}{Prova por indução}
+    \begin{itemize}
+        \item Técnica que permite provar que todos os elementos de um conjunto infinito possuem alguma propriedade.
+        \item \alert{Base da indução}: provar que $P(1)$ é verdadeiro.
+        \item \alert{Passo da indução}: provar que $P(k) \to P(k+1)$.
+    \end{itemize}
+    \pause
+    Você consegue perceber o efeito dominó do passo da indução?
+\end{frame}
+
+\begin{frame}{Indução: soma dos primeiros $n$ inteiros}
+    \begin{block}{Enunciado}
+        $1 + 2 + 3 + \cdots + n = \dfrac{n(n+1)}{2}$ para qualquer inteiro positivo $n$.
+    \end{block}
+    Seja $P(n)$ a asserção $1 + 2 + 3 + \cdots + n = \dfrac{n(n+1)}{2}$.
+    \begin{itemize}
+        \item \alert{Base} ($n = 1$): $1 = \dfrac{1 \cdot (1+1)}{2}$. \checkmark
+        \item \alert{Passo}: assumir $P(k)$ verdadeiro e tentar provar $P(k+1)$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Indução: passo}
+    Assumindo $P(k)$ verdadeiro:
+    \[ \underbrace{1 + 2 + 3 + \cdots + k}_{\textcolor{red}{\frac{k(k+1)}{2}}} + (k+1) \]
+    \pause
+    Manipulando algebricamente:
+    \begin{align*}
+        \frac{k(k+1)}{2} + (k+1) &= \frac{k(k+1)}{2} + \frac{2(k+1)}{2} \\
+                                  &= \frac{k(k+1) + 2(k+1)}{2} \\
+                                  &= \frac{(k+1)(k+2)}{2} \\
+                                  &= \frac{(k+1)((k+1)+1)}{2}
+    \end{align*}
+    Portanto $P(k) \to P(k+1)$. \hfill $\square$
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{TL;DR}
+    \begin{itemize}
+        \item Teoria da Computação
+        \begin{itemize}
+            \item Autômatos e Linguagens
+            \item Computabilidade
+            \item Complexidade
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 1, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}

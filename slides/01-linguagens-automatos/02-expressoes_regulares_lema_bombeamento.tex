@@ -1,0 +1,504 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Expressões Regulares e Lema do Bombeamento}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{Expressões Regulares}
+%------------------------------------------------
+
+\begin{frame}{Expressões Regulares}
+    \begin{itemize}
+        \item Expressões regulares (regex) fornecem uma maneira mais \alert{declarativa} de descrever um \textcolor{blue}{padrão} de \textit{strings} que queremos identificar.
+        \item AFDs (e suas variações) seguem um formato \alert{próximo a uma máquina}.
+        \item Regex segue um formato mais próximo da programação.
+        \begin{itemize}
+            \item Diversos editores de texto e programas Linux usam expressões regulares para casamento de padrões.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{ER, AF e linguagens regulares}
+    \begin{center}
+        \begin{tikzpicture}[every node/.style={font=\small}]
+            \node[rectangle, draw, rounded corners=4pt, fill=PastelBlue, text width=2.6cm, align=center, minimum height=1.4cm] (er) at (0,0) {Expressões\\Regulares};
+            \node[rectangle, draw, rounded corners=4pt, fill=PastelBlue, text width=3.0cm, align=center, minimum height=1.4cm] (af) at (10,0) {Autômatos Finitos\\(AFD e AFN)};
+            \node[rectangle, draw, rounded corners=4pt, fill=PastelBlue, text width=2.6cm, align=center, minimum height=1.4cm] (lr) at (5,-2.6) {Linguagens\\Regulares};
+            \draw[<->, thick] (er) -- node[above, font=\scriptsize]{Possuem poder computacional equivalente} (af);
+            \draw[->, thick] (er.south) to[bend right=15] (lr.west);
+            \draw[->, thick] (af.south) to[bend left=15] (lr.east);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item Os três conceitos descrevem a mesma classe de linguagens.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Operações regulares com linguagens}
+    Considere duas linguagens, por exemplo:
+    \begin{itemize}
+        \item $L = \{001, 10, 111\}$.
+        \item $M = \{\varepsilon, 001\}$.
+    \end{itemize}
+    \vspace{0.3em}
+    Existem três \alert{operações regulares} fundamentais:
+    \begin{itemize}
+        \item \alert{União}: $L \cup M = \{\varepsilon, 10, 001, 111\}$, também escrita como $L + M$.
+        \item \alert{Concatenação}: $LM = \{001, 10, 111, 001001, 10001, 111001\}$.
+        \item \alert{Fechamento de Kleene}: $M^* = \{\varepsilon, 001, 001001, 001001001, \ldots\}$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Definição indutiva: base}
+    Uma expressão regular pode ser definida por indução estrutural.
+    \begin{block}{Base}
+        \begin{itemize}
+            \item As constantes $\varepsilon$ e $\emptyset$ representam, respectivamente, a linguagem $\{\varepsilon\}$ e a linguagem vazia $\emptyset$.
+            \item Se $a$ é um símbolo do alfabeto, então $a$ denota a linguagem $\{a\}$.
+            \item Uma variável (usualmente escrita em letra maiúscula) denota uma linguagem qualquer, por exemplo $X$, $Y$ ou $Z$.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Definição indutiva: indução}
+    \begin{block}{Indução}
+        \begin{itemize}
+            \item Se $E$ e $F$ são expressões regulares, então $E + F$ denota a união entre $L(E)$ e $L(F)$.
+            \item Se $E$ e $F$ são expressões regulares, então $EF$ denota a concatenação entre $L(E)$ e $L(F)$.
+            \item Se $E$ é uma expressão regular, então $E^*$ denota o fechamento de Kleene de $L(E)$.
+            \item Se $E$ é uma expressão regular, então $(E)$ denota a própria $L(E)$.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\begin{frame}{Exercício: identifique as linguagens}
+    \begin{block}{Considere $\Sigma$ como a linguagem formada por um dos símbolos do alfabeto $\{0, 1\}$}
+    \end{block}
+    \vspace{0.4em}
+    Identifique as linguagens descritas pelas expressões regulares abaixo:
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{enumerate}
+            \item $0^*10^*$
+            \item $\Sigma^*1\Sigma^*$
+            \item $\Sigma^*001\Sigma^*$
+            \item $1^*(01^+)^*$
+            \item $(\Sigma\Sigma)^*$
+        \end{enumerate}
+        \column{0.5\textwidth}
+        \begin{enumerate}
+            \setcounter{enumi}{5}
+            \item $(\Sigma\Sigma\Sigma)^*$
+            \item $01 \cup 10$
+            \item $0\Sigma^*0 \cup 1\Sigma^*1 \cup 0 \cup 1$
+            \item $(0 \cup \varepsilon)1^*$
+        \end{enumerate}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Exercício: gabarito}
+    \footnotesize
+    \begin{enumerate}
+        \item $0^*10^* = \{w \mid w \text{ contém um único } \mathtt{1}\}$.
+        \item $\Sigma^*1\Sigma^* = \{w \mid w \text{ contém pelo menos um } \mathtt{1}\}$.
+        \item $\Sigma^*001\Sigma^* = \{w \mid w \text{ contém a substring } \mathtt{001}\}$.
+        \item $1^*(01^+)^* = \{w \mid \text{todo } \mathtt{0} \text{ em } w \text{ é seguido por ao menos um } \mathtt{1}\}$.
+        \item $(\Sigma\Sigma)^* = \{w \mid w \text{ tem tamanho par}\}$.
+        \item $(\Sigma\Sigma\Sigma)^* = \{w \mid \text{o tamanho de } w \text{ é múltiplo de } 3\}$.
+        \item $01 \cup 10 = \{01, 10\}$.
+        \item $0\Sigma^*0 \cup 1\Sigma^*1 \cup 0 \cup 1 = \{w \mid w \text{ começa e termina com o mesmo símbolo}\}$.
+        \item $(0 \cup \varepsilon)1^* = 01^* \cup 1^*$.
+    \end{enumerate}
+\end{frame}
+
+%------------------------------------------------
+\section{Equivalência entre ER e AF}
+%------------------------------------------------
+
+\begin{frame}{Equivalência entre ER e AFD}
+    \begin{itemize}
+        \item ER e AFD reconhecem exatamente a mesma classe de linguagens.
+        \item Para provar essa equivalência precisamos realizar duas construções:
+        \begin{enumerate}
+            \item A partir de uma ER, construir um AFD que reconhece a mesma linguagem.
+            \item A partir de um AFD, construir uma ER que reconhece a mesma linguagem.
+        \end{enumerate}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{ER $\to$ AFD}
+    \begin{itemize}
+        \item Como já vimos, AFD e AFN possuem o mesmo poder computacional.
+        \item Por conveniência, vamos mostrar como converter uma ER em \textcolor{blue}{AFN}.
+        \item A construção segue por indução estrutural sobre a expressão regular, partindo dos casos base.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{ER $\to$ AFN: base, $\varepsilon$ e $\emptyset$}
+    A constante $\varepsilon$ denota a linguagem $\{\varepsilon\}$ e a constante $\emptyset$ denota a linguagem vazia.
+    \vspace{0.8em}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{center}
+            \textbf{Linguagem $\{\varepsilon\}$}
+            \vspace{0.6em}
+
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=11mm] (s) {};
+                \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+            \end{tikzpicture}
+        \end{center}
+        \column{0.5\textwidth}
+        \begin{center}
+            \textbf{Linguagem $\emptyset$}
+            \vspace{0.6em}
+
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, fill=gray!10, minimum size=11mm] (s) {};
+                \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+    \vspace{0.6em}
+    No primeiro caso, o estado inicial é também de aceite. No segundo, não existe estado de aceite.
+\end{frame}
+
+\begin{frame}{ER $\to$ AFN: base, símbolo $a$}
+    Se $a$ é um símbolo do alfabeto, $a$ denota a linguagem $\{a\}$.
+    \vspace{1em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+            \node[circle, draw, fill=gray!10, minimum size=11mm] (s) {};
+            \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=11mm, right=2.6cm of s] (f) {};
+            \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+            \draw[->] (s) -- node[above] {$a$} (f);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{ER $\to$ AFN: união $E + F$}
+    Dados $N_1$ e $N_2$ que reconhecem $L(E)$ e $L(F)$, construímos $N$ para a união.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.6,-2.4) rectangle (5.6,1.8);
+            \node[font=\small] at (-0.3,1.5) {$N$};
+            \node[circle, draw, minimum size=6mm] (s) at (0.5, -0.3) {};
+            \draw[->] ($(s.west)+(-0.4,0)$) -- (s.west);
+            \draw[rounded corners=3pt] (1.7,0.4) rectangle (5.2,1.6);
+            \node[font=\scriptsize] at (1.95,1.4) {$N_1$};
+            \node[circle, draw, minimum size=4.5mm] (n1s) at (2.3,0.95) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (n1f) at (4.7,0.95) {};
+            \path (s) edge[bend left=10] node[above] {$\varepsilon$} (n1s);
+            \draw[rounded corners=3pt] (1.7,-1.0) rectangle (5.2,-2.2);
+            \node[font=\scriptsize] at (1.95,-1.2) {$N_2$};
+            \node[circle, draw, minimum size=4.5mm] (n2s) at (2.3,-1.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (n2f) at (4.7,-1.6) {};
+            \path (s) edge[bend right=10] node[below] {$\varepsilon$} (n2s);
+        \end{tikzpicture}
+    \end{center}
+    Um novo estado inicial conecta-se via $\varepsilon$ aos estados iniciais de $N_1$ e $N_2$.
+\end{frame}
+
+\begin{frame}{ER $\to$ AFN: concatenação $EF$}
+    Dados $N_1$ e $N_2$ que reconhecem $L(E)$ e $L(F)$, construímos $N$ para a concatenação.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.4,-1.0) rectangle (7.2,1.4);
+            \node[font=\small] at (-0.1,1.1) {$N$};
+            \draw[rounded corners=3pt] (0.2,-0.6) rectangle (3.4,1.0);
+            \node at (0.45,0.85) {$N_1$};
+            \node[circle, draw, minimum size=4mm] (n1s) at (0.9, 0.2) {};
+            \draw[->] ($(n1s.west)+(-0.3,0)$) -- (n1s.west);
+            \node[circle, draw, minimum size=4mm] (n1f1) at (2.9, 0.6) {};
+            \node[circle, draw, minimum size=4mm] (n1f2) at (2.9, 0.0) {};
+            \node[circle, draw, minimum size=4mm] (n1f3) at (2.9, -0.4) {};
+            \draw[rounded corners=3pt] (3.9,-0.6) rectangle (7.0,1.0);
+            \node at (4.15,0.85) {$N_2$};
+            \node[circle, draw, minimum size=4mm] (n2s) at (4.6, 0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f1) at (6.6, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f2) at (6.6, -0.2) {};
+            \path (n1f1) edge node[above] {$\varepsilon$} (n2s)
+                  (n1f2) edge node[above] {$\varepsilon$} (n2s)
+                  (n1f3) edge node[below] {$\varepsilon$} (n2s);
+        \end{tikzpicture}
+    \end{center}
+    Os antigos estados de aceite de $N_1$ deixam de ser de aceite e ganham $\varepsilon$-transições para o estado inicial de $N_2$.
+\end{frame}
+
+\begin{frame}{ER $\to$ AFN: fechamento de Kleene $E^*$}
+    Dado $N_1$ que reconhece $L(E)$, construímos $N$ que reconhece $L(E)^*$.
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \draw[rounded corners=4pt] (-0.4,-1.0) rectangle (5.8,1.4);
+            \node[font=\small] at (-0.1,1.1) {$N$};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (s) at (0.4,0.2) {};
+            \draw[->] ($(s.west)+(-0.4,0)$) -- (s.west);
+            \draw[rounded corners=3pt] (1.4,-0.6) rectangle (5.6,1.0);
+            \node at (1.65,0.85) {$N_1$};
+            \node[circle, draw, minimum size=4mm] (n1s) at (2.0, 0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f1) at (5.0, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f2) at (5.0, -0.2) {};
+            \path (s) edge node[above] {$\varepsilon$} (n1s)
+                  (n1f1) edge[bend right=40] node[above] {$\varepsilon$} (n1s)
+                  (n1f2) edge[bend right=55] node[below] {$\varepsilon$} (n1s);
+        \end{tikzpicture}
+    \end{center}
+    Um novo estado inicial, também de aceite (para reconhecer $\varepsilon$), liga-se via $\varepsilon$ ao estado inicial de $N_1$. Cada antigo estado de aceite ganha uma $\varepsilon$-transição de volta a $N_1$.
+\end{frame}
+
+\begin{frame}{Exemplo de conversão: $(ab \cup a)^*$}
+    Construímos AFNs para os fragmentos básicos.
+    \vspace{0.6em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            % a
+            \node at (-0.6, 0.6) {$a$};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (a1) at (1.0, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (a2) at (2.4, 0.6) {};
+            \draw[->] ($(a1.west)+(-0.4,0)$) -- (a1.west);
+            \draw[->] (a1) -- node[above] {$a$} (a2);
+
+            % b
+            \node at (-0.6, -0.6) {$b$};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (b1) at (1.0, -0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (b2) at (2.4, -0.6) {};
+            \draw[->] ($(b1.west)+(-0.4,0)$) -- (b1.west);
+            \draw[->] (b1) -- node[above] {$b$} (b2);
+
+            % ab
+            \node at (-0.6, -1.8) {$ab$};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (ab1) at (1.0, -1.8) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (ab2) at (2.4, -1.8) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (ab3) at (3.8, -1.8) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (ab4) at (5.2, -1.8) {};
+            \draw[->] ($(ab1.west)+(-0.4,0)$) -- (ab1.west);
+            \draw[->] (ab1) -- node[above] {$a$} (ab2);
+            \draw[->] (ab2) -- node[above] {$\varepsilon$} (ab3);
+            \draw[->] (ab3) -- node[above] {$b$} (ab4);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Exemplo: união e fechamento de Kleene}
+    Aplicamos a união (parte superior) e em seguida o fechamento de Kleene (parte inferior).
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            % ab ∪ a
+            \node at (-1.0, 0.4) {$ab \cup a$};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (us) at (0.6, 0.4) {};
+            \draw[->] ($(us.west)+(-0.4,0)$) -- (us.west);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (u1) at (2.0, 1.0) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (u2) at (3.2, 1.0) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (u3) at (4.4, 1.0) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (u4) at (5.6, 1.0) {};
+            \draw[->] (us) edge[bend left=15] node[above] {$\varepsilon$} (u1);
+            \draw[->] (u1) -- node[above] {$a$} (u2);
+            \draw[->] (u2) -- node[above] {$\varepsilon$} (u3);
+            \draw[->] (u3) -- node[above] {$b$} (u4);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (v1) at (2.0, -0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (v2) at (3.2, -0.2) {};
+            \draw[->] (us) edge[bend right=15] node[below] {$\varepsilon$} (v1);
+            \draw[->] (v1) -- node[above] {$a$} (v2);
+        \end{tikzpicture}
+    \end{center}
+    \vspace{-0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            % (ab ∪ a)*
+            \node at (-1.4, 0.4) {$(ab \cup a)^*$};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (ks) at (0.4, 0.4) {};
+            \draw[->] ($(ks.west)+(-0.4,0)$) -- (ks.west);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (kus) at (1.6, 0.4) {};
+            \draw[->] (ks) -- node[above] {$\varepsilon$} (kus);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k1) at (2.8, 1.0) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k2) at (4.0, 1.0) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k3) at (5.2, 1.0) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (k4) at (6.4, 1.0) {};
+            \draw[->] (kus) edge[bend left=15] node[above] {$\varepsilon$} (k1);
+            \draw[->] (k1) -- node[above] {$a$} (k2);
+            \draw[->] (k2) -- node[above] {$\varepsilon$} (k3);
+            \draw[->] (k3) -- node[above] {$b$} (k4);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (kv1) at (2.8, -0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (kv2) at (4.0, -0.2) {};
+            \draw[->] (kus) edge[bend right=15] node[below] {$\varepsilon$} (kv1);
+            \draw[->] (kv1) -- node[above] {$a$} (kv2);
+            \draw[->] (k4) edge[bend right=40] node[above] {$\varepsilon$} (kus);
+            \draw[->] (kv2) edge[bend left=35] node[below] {$\varepsilon$} (kus);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{AFD $\to$ ER}
+    \begin{itemize}
+        \item A construção da expressão regular a partir de um AFD é mais elaborada.
+        \item A ideia padrão consiste em converter o AFD em um \textcolor{blue}{autômato finito generalizado} e eliminar estados gradualmente, registrando os rótulos como expressões regulares.
+        \item Demonstração detalhada: Teorema 1.6 de \cite{sipser2013introduction}.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Linguagens não-regulares}
+%------------------------------------------------
+
+\begin{frame}{Linguagens não-regulares}
+    Considere a linguagem:
+    \[ B = \{0^n 1^n \mid n \geq 0\}. \]
+    \begin{itemize}
+        \item Não importa o quanto se tente, é \alert{impossível} criar um AFN que reconheça $B$.
+        \item A intuição é que precisaríamos memorizar a quantidade de $\mathtt{0}$s lidos até um determinado momento, e isso requer infinitos estados.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Cuidado: a intuição pode falhar}
+    Compare as linguagens:
+    \begin{itemize}
+        \item $C = \{w \mid w \text{ possui um número igual de } \mathtt{0}\text{s e } \mathtt{1}\text{s}\}$. \alert{Não é regular.}
+        \item $D = \{w \mid w \text{ possui um número igual de ocorrências de } \mathtt{01} \text{ e } \mathtt{10}\}$. \textcolor{blue}{É regular.}
+    \end{itemize}
+    \vspace{0.5em}
+    \begin{itemize}
+        \item Linguagens de aparência similar podem ter classificações diferentes.
+        \item Precisamos de uma ferramenta formal para distinguir os casos.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Lema do Bombeamento}
+%------------------------------------------------
+
+\begin{frame}{Ideia básica}
+    \begin{itemize}
+        \item Para provar que uma linguagem não é regular usamos o \alert{Lema do Bombeamento}.
+        \item Ideia central:
+        \begin{itemize}
+            \item Se uma linguagem é regular, então existe um AFD com $n$ estados que a reconhece.
+            \item Qualquer string da linguagem com tamanho maior do que $n$ obriga o autômato a repetir algum estado, ou seja, existe um \textcolor{blue}{ciclo} no AFD.
+            \item Esse ciclo pode ser percorrido qualquer número de vezes, gerando outras strings que também pertencem à linguagem.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Decomposição $w = xyz$}
+    Toda string suficientemente longa da linguagem pode ser separada em três pedaços:
+    \begin{itemize}
+        \item $w = xyz$.
+        \item $|xy| \leq n$.
+        \item $|y| \geq 1$.
+        \item Para todo $i \geq 0$, $xy^iz$ pertence à linguagem.
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+            \node[circle, draw, fill=gray!10, minimum size=11mm] (q0) {$q_0$};
+            \node[circle, draw, fill=gray!10, minimum size=11mm, right=2.6cm of q0] (q) {$q$};
+            \node[circle, draw, double, double distance=1pt, draw=red!70!black, fill=gray!10, minimum size=11mm, right=2.6cm of q] (qf) {$q_f$};
+            \draw[->] ($(q0.west)+(-0.5,0)$) -- (q0.west);
+            \draw[->] (q0) -- node[above] {$x$} (q);
+            \draw[->] (q) -- node[above] {$z$} (qf);
+            \draw[->] (q) edge[loop above, looseness=8] node {$y$} (q);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Lema do Bombeamento}
+    \begin{block}{Lema do Bombeamento}
+        Se $A$ é uma linguagem regular, então existe um número $p$, chamado tamanho do bombeamento, tal que qualquer string $w \in A$ com $|w| \geq p$ pode ser separada em três pedaços $w = xyz$ satisfazendo:
+        \begin{itemize}
+            \item Para todo $i \geq 0$, $xy^iz \in A$.
+            \item $|xy| \leq p$.
+            \item $|y| \geq 1$.
+        \end{itemize}
+    \end{block}
+    \vspace{0.6em}
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
+            \node[circle, draw, fill=gray!10, minimum size=8mm] (q0) {$q_0$};
+            \node[circle, draw, fill=gray!10, minimum size=8mm, right=2cm of q0] (q) {$q$};
+            \node[circle, draw, double, double distance=0.8pt, draw=red!70!black, fill=gray!10, minimum size=8mm, right=2cm of q] (qf) {$q_f$};
+            \draw[->] ($(q0.west)+(-0.4,0)$) -- (q0.west);
+            \draw[->] (q0) -- node[above] {$x$} (q);
+            \draw[->] (q) -- node[above] {$z$} (qf);
+            \draw[->] (q) edge[loop above, looseness=8] node {$y$} (q);
+        \end{tikzpicture}
+    \end{center}
+\end{frame}
+
+\begin{frame}{Como saber se uma linguagem é regular?}
+    \begin{itemize}
+        \item Para provar que uma linguagem é \textcolor{blue}{regular}:
+        \begin{itemize}
+            \item Construir um AFD, AFN ou ER que a reconheça.
+        \end{itemize}
+        \item Para provar que uma linguagem \alert{não é regular}:
+        \begin{itemize}
+            \item Obter uma contradição via Lema do Bombeamento.
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: $A = \{a^n b^n \mid n \geq 0\}$ não é regular}
+    \begin{itemize}
+        \item Suponha, com o intuito de obter uma contradição, que $A$ é regular.
+        \item Existe então um AFD com $p$ estados que reconhece $A$.
+        \item Considere $w = a^p b^p$. Como $w \in A$ e $|w| \geq p$, pelo Lema do Bombeamento podemos escrever $w = xyz$ com:
+        \begin{itemize}
+            \item $|xy| \leq p$ e $|y| \geq 1$.
+            \item Para todo $i \geq 0$, $xy^iz \in A$.
+        \end{itemize}
+        \item Como $|xy| \leq p$, $y$ é formado apenas pelo símbolo $a$.
+        \item Tome $i = 2$: a string $xy^2z$ tem mais $a$s do que $b$s, logo $xy^2z \notin A$. \alert{Absurdo!}
+        \item Portanto, $A$ não é regular.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulos 1.3 e 1.4, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Material baseado nas aulas de Teoria da Computação ministradas pelo Michael Sipser no MIT.
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}
