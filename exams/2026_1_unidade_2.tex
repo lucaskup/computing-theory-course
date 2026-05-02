@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumerate}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\renewcommand{\arraystretch}{1.4}
+
+\begin{document}
+
+%% =============================================================
+%%  Header
+%% =============================================================
+{\Large\bfseries Teoria da Computação} \hfill \textbf{Prova, Unidade 2}\\
+Prof. Lucas S. Kupssinskü \hfill Data: \rule{3cm}{0.4pt}\\[0.4em]
+Nome: \rule{12cm}{0.4pt}
+
+\rule{\linewidth}{0.8pt}
+
+%% =============================================================
+%%  Response grid
+%% =============================================================
+\textbf{Quadro de respostas (questões objetivas):}\\[0.3em]
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Questão} & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{d} \\\hline
+1 & & & & \\\hline
+2 & & & & \\\hline
+3 & & & & \\\hline
+4 & & & & \\\hline
+5 & & & & \\\hline
+6 & & & & \\\hline
+\end{tabular}
+\end{center}
+
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Objective questions  (6 x 1,0 = 6,0 pts)
+%% =============================================================
+\section*{Questões Objetivas (6{,}0 pts)}
+\textit{Cada questão possui exatamente uma alternativa correta. Marque a letra escolhida no quadro de respostas acima.}
+
+\begin{enumerate}[1)]
+
+%% ---------- Q1: TM formal definition (incorrect statement) ----------
+\item (1{,}0) Considere a definição formal de uma Máquina de Turing como uma 7-upla $(Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q_{\text{reject}})$. Qual afirmação é \textbf{incorreta}?
+\begin{enumerate}[a)]
+    \item $\Sigma$ é o alfabeto de entrada e, por convenção, não contém o símbolo em branco $\sqcup$.
+    \item $\Gamma$ é o alfabeto da fita; contém o símbolo em branco $\sqcup$ e satisfaz $\Sigma \subseteq \Gamma$.
+    \item Os estados $q_{\text{accept}}$ e $q_{\text{reject}}$ podem coincidir, dependendo da MT considerada.
+    \item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{E, D\}$ associa a um estado e um símbolo lido um novo estado, um símbolo a escrever e a direção da cabeça.
+\end{enumerate}
+%R: c
+
+%% ---------- Q2: Apply a single TM transition ----------
+\item (1{,}0) Suponha que uma MT $M$ está na configuração $1\,q_2\,001$ e que sua função de transição inclui $\delta(q_2, 0) = (q_3, 1, D)$. Qual é a configuração imediatamente após esse passo?
+\begin{enumerate}[a)]
+    \item $11\,q_3\,01$.
+    \item $1\,q_3\,101$.
+    \item $q_3\,1101$.
+    \item $10\,q_3\,01$.
+\end{enumerate}
+%R: a
+
+%% ---------- Q3: Identify L(M) for a given TM diagram ----------
+\item (1{,}0) Considere a MT $M$ com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$, estado inicial $q_1$, $F = \{q_a\}$, definida pelo diagrama abaixo (transições para $q_r$ omitem o símbolo escrito; em todas elas a cabeça move para a direita).
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+    \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_1$};
+    \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_2$};
+    \node[circle, draw, double, double distance=1.2pt, minimum size=10mm] (qa) at (8, 0) {$q_a$};
+    \node[circle, draw, minimum size=11mm] (qr) at (2, -2.2) {$q_r$};
+    \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+    \path
+        (q1) edge[loop above] node[font=\scriptsize] {$1 \to 1, D$} ()
+        (q1) edge node[above, font=\scriptsize] {$0 \to 0, D$} (q2)
+        (q1) edge[bend right=10] node[left, font=\scriptsize, sloped, pos=0.6] {$\sqcup \to D$} (qr)
+        (q2) edge[loop above] node[font=\scriptsize] {$0 \to 0, D$} ()
+        (q2) edge node[above, font=\scriptsize] {$1 \to 1, D$} (qa)
+        (q2) edge[bend left=10] node[right, font=\scriptsize, sloped, pos=0.6] {$\sqcup \to D$} (qr);
+\end{tikzpicture}
+\end{center}
+
+Qual é a linguagem $L(M)$?
+\begin{enumerate}[a)]
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém a substring } 01\}$.
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ termina com } 1\}$.
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém pelo menos um } 0 \text{ e pelo menos um } 1\}$.
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ começa com } 0\}$.
+\end{enumerate}
+%R: a
+
+%% ---------- Q4: TM variants ----------
+\item (1{,}0) Considere as seguintes variantes da Máquina de Turing padrão (determinística, com uma fita):
+\begin{enumerate}[(I)]
+    \item MT com $k$ fitas independentes, cada uma com cabeça própria.
+    \item MT não-determinística.
+    \item MT cuja cabeça pode ficar parada (movimento $P$, além de $E$ e $D$).
+    \item MT cuja cabeça só pode mover-se para a direita.
+\end{enumerate}
+
+Quais dessas variantes reconhecem exatamente a mesma classe de linguagens da MT padrão?
+\begin{enumerate}[a)]
+    \item Apenas (I), (II) e (III).
+    \item Apenas (II) e (IV).
+    \item (I), (II), (III) e (IV).
+    \item Apenas (II) e (III).
+\end{enumerate}
+%R: a
+
+%% ---------- Q5: Church-Turing thesis ----------
+\item (1{,}0) Sobre a Tese de Church-Turing, qual afirmação é \textbf{correta}?
+\begin{enumerate}[a)]
+    \item Toda função matemática é computável por alguma Máquina de Turing determinística.
+    \item A noção informal de algoritmo coincide com a computação por Máquinas de Turing.
+    \item Toda linguagem sobre $\Sigma$ é reconhecida por alguma Máquina de Turing universal.
+    \item É um teorema matemático demonstrado por Alonzo Church e Alan Turing em 1936.
+\end{enumerate}
+%R: b
+
+%% ---------- Q6: A_MT and the universal TM ----------
+\item (1{,}0) Considere a linguagem $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT que aceita } w\}$ e a Máquina de Turing universal $U$ vista em aula. Qual afirmação é \textbf{correta}?
+\begin{enumerate}[a)]
+    \item $U$ é um decisor para $A_{\text{MT}}$, isto é, sempre para sobre toda entrada $\langle M, w \rangle$.
+    \item $U$ reconhece $A_{\text{MT}}$, mas pode não parar caso $M$ entre em loop sobre $w$.
+    \item Não existe MT que reconheça $A_{\text{MT}}$, pois $A_{\text{MT}}$ contém um número incontável de cadeias.
+    \item $A_{\text{MT}}$ é Turing-decidível, sendo decidida pela varredura única da cadeia $\langle M, w \rangle$.
+\end{enumerate}
+%R: b
+
+\end{enumerate}
+
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Dissertative questions  (4,0 pts)
+%% =============================================================
+\section*{Questões Dissertativas (4{,}0 pts)}
+
+\begin{enumerate}[1)]
+\setcounter{enumi}{6}
+
+%% ---------- Q7: TM construction (DISS-1) ----------
+\item (1{,}5) Considere a linguagem sobre $\Sigma = \{0, 1\}$:
+\[
+    L = \{w \in \{0, 1\}^{*} \mid w \text{ contém a substring } 11\}.
+\]
+Construa uma Máquina de Turing $M = (Q, \Sigma, \Gamma, \delta, q_0, q_a, q_r)$ que reconheça $L$.
+
+\begin{enumerate}[a)]
+    \item (0{,}5) Apresente o diagrama de transição de $M$, indicando claramente o estado inicial e os estados de aceite e rejeição.
+    \vspace{4cm}
+
+    \item (0{,}5) Apresente formalmente $M$ como uma 7-upla, especificando $Q$, $\Sigma$, $\Gamma$, $q_0$, $q_a$, $q_r$ e a função de transição $\delta$ em forma de tabela.
+    \vspace{4cm}
+
+    \item (0{,}5) Apresente a sequência completa de configurações de $M$ ao processar a entrada $w = 1011$, indicando se $M$ aceita ou rejeita.
+    \vspace{3cm}
+\end{enumerate}
+
+%% ---------- Q8: A_MT undecidability (DISS-2) ----------
+\item (1{,}5) Reconstrua a prova por contradição de que a linguagem
+\[
+    A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT que aceita } w\}
+\]
+não é Turing-decidível. Estruture a demonstração nos seguintes passos:
+
+\begin{enumerate}[a)]
+    \item (0{,}4) \textbf{Hipótese inicial.} Descreva o comportamento do decisor $H$ que se assume existir para $A_{\text{MT}}$, especificando o que $H$ retorna sobre cada entrada $\langle M, w \rangle$.
+    \vspace{3cm}
+
+    \item (0{,}4) \textbf{Construção de $D$.} Defina, a partir de $H$, uma MT $D$ cuja entrada é uma descrição $\langle M \rangle$ de uma MT.
+    \vspace{3cm}
+
+    \item (0{,}5) \textbf{Avaliação de $D(\langle D \rangle)$.} Derive a contradição analisando os dois casos possíveis ($D$ aceita $\langle D \rangle$ e $D$ rejeita $\langle D \rangle$).
+    \vspace{4cm}
+
+    \item (0{,}2) \textbf{Conclusão.} A partir da contradição, conclua que $A_{\text{MT}}$ não é Turing-decidível.
+    \vspace{1.5cm}
+\end{enumerate}
+
+%% ---------- Q9: Cardinality / non-recognizable languages (DISS-3) ----------
+\item (1{,}0) Considere $\Sigma = \{0, 1\}$. Sabendo que o conjunto $L_{\text{MT}}$ das cadeias binárias que codificam Máquinas de Turing é \textbf{contável} e que o conjunto $2^{\Sigma^{*}}$ de todas as linguagens binárias é \textbf{incontável}, resolva os itens abaixo.
+
+\begin{enumerate}[a)]
+    \item (0{,}5) Justifique por que $L_{\text{MT}}$ é contável, indicando a bijeção (ou relação de tamanho) que sustenta essa afirmação.
+    \vspace{3.5cm}
+
+    \item (0{,}5) Conclua o que se pode afirmar sobre a existência de linguagens que \textbf{não} são Turing-reconhecíveis. Justifique a partir das cardinalidades de $L_{\text{MT}}$ e $2^{\Sigma^{*}}$.
+    \vspace{3cm}
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

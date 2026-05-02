@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumerate}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\renewcommand{\arraystretch}{1.4}
+
+\begin{document}
+
+%% =============================================================
+%%  Header
+%% =============================================================
+{\Large\bfseries Teoria da Computação \textemdash{} Gabarito} \hfill \textbf{Prova, Unidade 2}\\
+Prof. Lucas S. Kupssinskü
+
+\rule{\linewidth}{0.8pt}
+
+%% =============================================================
+%%  Objective questions
+%% =============================================================
+\section*{Questões Objetivas}
+
+\textbf{Quadro de respostas:}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 & 5 & 6 \\\hline
+c & a & a & a & b & b \\\hline
+\end{tabular}
+\end{center}
+
+\color{blue}
+
+\subsection*{Questão 1 \textemdash{} Resposta: (c)}
+A afirmação incorreta é (c). Por definição formal da Máquina de Turing, exige-se que $q_{\text{accept}} \neq q_{\text{reject}}$, pois caso contrário a MT poderia simultaneamente aceitar e rejeitar a mesma cadeia, contrariando a semântica de aceitação/rejeição.\\
+\textbf{(a)} verdadeira: por convenção, $\Sigma$ é o alfabeto da cadeia de entrada e exclui $\sqcup$, justamente para que a presença de $\sqcup$ funcione como delimitador de fim da entrada na fita.
+\textbf{(b)} verdadeira: $\Gamma$ é o alfabeto da fita, contém $\sqcup$ e estende $\Sigma$ com símbolos auxiliares; em particular, $\Sigma \subseteq \Gamma$.
+\textbf{(d)} verdadeira: a função de transição relaciona o estado e o símbolo lido com o próximo estado, o símbolo a escrever e a direção da cabeça (Esquerda ou Direita).
+
+\subsection*{Questão 2 \textemdash{} Resposta: (a)}
+A configuração $1\,q_2\,001$ corresponde à fita $1001$ com a cabeça sobre o segundo símbolo (o primeiro $0$) e estado $q_2$. Aplicando $\delta(q_2, 0) = (q_3, 1, D)$:
+\begin{itemize}
+    \item escreve-se $1$ na célula sob a cabeça (a fita passa a $1101$);
+    \item a cabeça move-se uma posição para a direita, indo da segunda para a terceira célula (que contém $0$);
+    \item o estado passa a $q_3$.
+\end{itemize}
+A nova configuração é, portanto, $11\,q_3\,01$.\\
+\textbf{(b)} mantém a cabeça parada após escrever $1$, ignorando o movimento $D$.
+\textbf{(c)} desloca a cabeça para a esquerda em vez de para a direita.
+\textbf{(d)} omite a escrita de $1$ na célula sob a cabeça, mas registra o movimento.
+
+\subsection*{Questão 3 \textemdash{} Resposta: (a)}
+$M$ varre a fita da esquerda para a direita. Em $q_1$ a máquina permanece enquanto lê $1$ (autolaço) e transita para $q_2$ ao ler $0$, registrando assim que ``acabou de ver um $0$''. Em $q_2$, autolaço em $0$ mantém o registro até que se leia $1$, momento em que $M$ aceita (existe um $0$ imediatamente seguido de $1$ na fita). Se em $q_1$ ou $q_2$ a cabeça atinge $\sqcup$, a entrada terminou sem que a substring $01$ aparecesse e $M$ rejeita.
+
+Verificações de borda:
+\begin{itemize}
+    \item $\mathtt{010}$: $q_1 \to q_2$ (pelo $0$) $\to q_a$ (pelo $1$). Aceita.
+    \item $\mathtt{10}$: $q_1$ (pelo $1$) $\to q_2$ (pelo $0$) $\to q_r$ (lê $\sqcup$). Rejeita.
+    \item $\mathtt{1111}$: $q_1$ permanece, lê $\sqcup$, vai a $q_r$. Rejeita.
+\end{itemize}
+\textbf{(b)} é falsa: a cadeia $\mathtt{1}$ termina em $1$ mas $M$ rejeita (não há $0$ que precede o $1$).
+\textbf{(c)} é falsa: a cadeia $\mathtt{10}$ contém ao menos um $0$ e ao menos um $1$, mas $M$ rejeita.
+\textbf{(d)} é falsa: a cadeia $\mathtt{0}$ começa com $0$ mas $M$ rejeita (sem $1$ depois do $0$).
+
+\subsection*{Questão 4 \textemdash{} Resposta: (a)}
+As variantes (I), (II) e (III) foram tratadas em aula como equivalentes em poder à MT padrão, sendo possível simular cada uma delas com uma MT determinística de uma fita:
+\begin{itemize}
+    \item (I) MT com $k$ fitas: simulada por uma MT de uma fita usando $\#$ como separador entre os blocos correspondentes às $k$ fitas.
+    \item (II) MT não-determinística: simulada por uma MT determinística que percorre, em largura, a árvore de computação não-determinística.
+    \item (III) Cabeça parada: simulada por duas transições sucessivas (uma à direita, outra à esquerda) sem alterar o conteúdo da fita.
+\end{itemize}
+A variante (IV), com cabeça apenas para a direita, restringe o modelo a uma única passagem pela fita sem revisitar células, equivalendo a um autômato finito; portanto ela é estritamente mais fraca e não preserva a classe das linguagens Turing-reconhecíveis.\\
+\textbf{(b)}, \textbf{(c)} e \textbf{(d)} ou incluem (IV) (que enfraquece o modelo), ou excluem alguma das variantes (I), (II), (III) que comprovadamente preservam o poder.
+
+\subsection*{Questão 5 \textemdash{} Resposta: (b)}
+A Tese de Church-Turing identifica a noção informal de algoritmo com aquilo que pode ser computado por uma Máquina de Turing.\\
+\textbf{(a)} é falsa: existem funções não computáveis (por exemplo, a função característica do problema da parada). Como $|2^{\Sigma^{*}}| > |L_{\text{MT}}|$, há, em geral, mais funções do que MTs.
+\textbf{(c)} é falsa: como o conjunto das linguagens Turing-reconhecíveis é, no máximo, contável, e $2^{\Sigma^{*}}$ é incontável, existem linguagens não reconhecíveis por nenhuma MT.
+\textbf{(d)} é falsa: a Tese de Church-Turing é uma \emph{tese} (uma afirmação informal sobre a coincidência entre uma noção intuitiva e um modelo formal), não um teorema demonstrável.
+
+\subsection*{Questão 6 \textemdash{} Resposta: (b)}
+A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução de $M$ sobre $w$. Se $M$ aceita, $U$ aceita; se $M$ rejeita, $U$ rejeita; se $M$ entra em loop sobre $w$, a simulação realizada por $U$ também entra em loop. Logo, $U$ \textbf{reconhece} $A_{\text{MT}}$, mas não é decisor.\\
+\textbf{(a)} é falsa: $U$ não para sobre $\langle M, w \rangle$ quando $M$ permanece em loop sobre $w$.
+\textbf{(c)} é falsa: $U$ é uma MT que reconhece $A_{\text{MT}}$. Além disso, ``ser incontável'' é uma propriedade de conjuntos, e $A_{\text{MT}} \subseteq \Sigma^{*}$ é, na pior hipótese, contável.
+\textbf{(d)} é falsa: o argumento por diagonalização visto em aula mostra que $A_{\text{MT}}$ não é Turing-decidível.
+
+\color{black}
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Dissertative questions
+%% =============================================================
+\section*{Questões Dissertativas}
+
+\color{blue}
+
+\subsection*{Questão 7 \textemdash{} MT que reconhece ``contém a substring $11$''}
+
+\textbf{Ideia.} A MT precisa rastrear o maior prefixo de $11$ recém observado nos símbolos lidos. Os possíveis estados refletem o ``progresso'' atual em direção à substring $11$:
+\begin{itemize}
+    \item $q_1$: ainda não foi visto nenhum prefixo útil de $11$ (ou o último símbolo foi $0$);
+    \item $q_2$: o último símbolo lido foi $1$ (prefixo $1$ de $11$);
+    \item $q_a$: a substring $11$ já foi observada (estado de aceite);
+    \item $q_r$: a fita terminou sem que a substring $11$ aparecesse (estado de rejeição).
+\end{itemize}
+
+\textbf{(a) Diagrama de transição.}
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+    \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_1$};
+    \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_2$};
+    \node[circle, draw, double, double distance=1.2pt, minimum size=10mm] (qa) at (8, 0) {$q_a$};
+    \node[circle, draw, minimum size=11mm] (qr) at (2, -2.6) {$q_r$};
+    \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
+    \path
+        (q1) edge[loop above] node[font=\scriptsize] {$0 \to 0, D$} ()
+        (q1) edge[bend left=12] node[above, font=\scriptsize] {$1 \to 1, D$} (q2)
+        (q1) edge node[left, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr)
+        (q2) edge[bend left=12] node[below, font=\scriptsize] {$0 \to 0, D$} (q1)
+        (q2) edge node[above, font=\scriptsize] {$1 \to 1, D$} (qa)
+        (q2) edge node[right, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr);
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Definição formal.}
+\[
+    M = (Q, \Sigma, \Gamma, \delta, q_1, q_a, q_r),
+\]
+com $Q = \{q_1, q_2, q_a, q_r\}$, $\Sigma = \{0, 1\}$ e $\Gamma = \{0, 1, \sqcup\}$.
+
+Tabela de transição $\delta$:
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+$\delta$ & $0$ & $1$ & $\sqcup$ \\
+\midrule
+$q_1$ & $(q_1, 0, D)$ & $(q_2, 1, D)$ & $(q_r, \sqcup, D)$ \\
+$q_2$ & $(q_1, 0, D)$ & $(q_a, 1, D)$ & $(q_r, \sqcup, D)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Observe que, em $q_2$, ler $0$ retorna a $q_1$, pois o $0$ recém lido invalida o prefixo $1$ acumulado.
+
+\textbf{(c) Sequência de configurações em $w = 1011$.} Aplicando $\delta$ símbolo a símbolo a partir de $q_1\,1011$:
+\begin{align*}
+    & q_1\,1011 \\
+    & \to 1\,q_2\,011 && \text{(}\delta(q_1, 1) = (q_2, 1, D)\text{)} \\
+    & \to 10\,q_1\,11 && \text{(}\delta(q_2, 0) = (q_1, 0, D)\text{; perde-se o prefixo)} \\
+    & \to 101\,q_2\,1 && \text{(}\delta(q_1, 1) = (q_2, 1, D)\text{)} \\
+    & \to 1011\,q_a\,\sqcup && \text{(}\delta(q_2, 1) = (q_a, 1, D)\text{; aceita)}.
+\end{align*}
+A computação termina em $q_a$, portanto $M$ aceita $w = 1011$. De fato, $1011$ contém $11$ como substring (posições 3 e 4).
+
+\subsection*{Questão 8 \textemdash{} $A_{\text{MT}}$ não é Turing-decidível}
+
+\textbf{(a) Hipótese inicial.} Suponha, com o intuito de obter contradição, que existe uma MT $H$ que decide $A_{\text{MT}}$, ou seja:
+\[
+    H(\langle M, w \rangle) = \begin{cases}
+        \text{aceita}, & \text{se } M \text{ aceita } w, \\
+        \text{rejeita}, & \text{se } M \text{ não aceita } w.
+    \end{cases}
+\]
+Como $H$ é decisor, $H$ \emph{para} sobre toda entrada $\langle M, w \rangle$, mesmo que $M$ entre em loop sobre $w$.
+
+\textbf{(b) Construção de $D$.} A partir de $H$, define-se a MT $D$ que recebe a descrição $\langle M \rangle$ de uma MT $M$ e procede:
+\begin{enumerate}
+    \item Executa $H$ sobre a entrada $\langle M, \langle M \rangle \rangle$.
+    \item Se $H$ aceita, $D$ \textbf{rejeita}.
+    \item Se $H$ rejeita, $D$ \textbf{aceita}.
+\end{enumerate}
+Como $H$ é decisor, $H$ sempre para sobre $\langle M, \langle M \rangle \rangle$, e $D$ termina logo em seguida ao inverter a resposta. Em particular, $D$ é também um decisor.
+
+\textbf{(c) Avaliação de $D(\langle D \rangle)$.} Por definição de $D$:
+\[
+    D(\langle D \rangle) \text{ aceita} \iff H(\langle D, \langle D \rangle \rangle) \text{ rejeita} \iff D \text{ não aceita } \langle D \rangle.
+\]
+Analise os dois casos possíveis:
+\begin{itemize}
+    \item \emph{Caso 1: $D$ aceita $\langle D \rangle$.} Então, pela definição de $D$, $H(\langle D, \langle D \rangle \rangle)$ rejeitou; pela definição de $H$, isso significa que $D$ \emph{não} aceita $\langle D \rangle$. Contradição.
+    \item \emph{Caso 2: $D$ rejeita $\langle D \rangle$.} Então, pela definição de $D$, $H(\langle D, \langle D \rangle \rangle)$ aceitou; pela definição de $H$, isso significa que $D$ \emph{aceita} $\langle D \rangle$. Contradição.
+\end{itemize}
+
+\textbf{(d) Conclusão.} Em ambos os casos chega-se a uma contradição, logo a hipótese inicial sobre a existência de $H$ é falsa. Portanto, não existe decisor para $A_{\text{MT}}$, ou seja, $A_{\text{MT}}$ não é Turing-decidível. \hfill $\square$
+
+\subsection*{Questão 9 \textemdash{} Cardinalidade e linguagens não Turing-reconhecíveis}
+
+\textbf{(a) $L_{\text{MT}}$ é contável.} Cada Máquina de Turing pode ser codificada como uma cadeia binária finita, conforme a codificação vista em aula (cada estado, símbolo e direção é representado por inteiros positivos em unário, separadores $11$ entre transições). Portanto, $L_{\text{MT}} \subseteq \Sigma^{*}$ com $\Sigma = \{0, 1\}$.
+
+O conjunto $\Sigma^{*}$ é contável: pode-se enumerar suas cadeias por comprimento crescente e, dentro de cada comprimento, em ordem lexicográfica:
+\[
+    \varepsilon,\; 0,\; 1,\; 00,\; 01,\; 10,\; 11,\; 000,\; 001,\; \ldots
+\]
+estabelecendo uma bijeção entre $\mathbb{N}^{+}$ e $\Sigma^{*}$. Como $L_{\text{MT}}$ é subconjunto de um conjunto contável, $L_{\text{MT}}$ também é contável.
+
+\textbf{(b) Existência de linguagens não Turing-reconhecíveis.} Cada MT reconhece exatamente uma linguagem; logo, a função que associa a cada cadeia de $L_{\text{MT}}$ a linguagem reconhecida pela MT correspondente tem como imagem o conjunto $\mathcal{R}$ das linguagens Turing-reconhecíveis. A imagem de um conjunto contável por uma função é, no máximo, contável; portanto $|\mathcal{R}| \leq |L_{\text{MT}}|$, e $\mathcal{R}$ é, no máximo, contável.
+
+Por outro lado, $|2^{\Sigma^{*}}|$ é incontável (resultado obtido pela diagonalização de Cantor). Como $\mathcal{R} \subseteq 2^{\Sigma^{*}}$ e $|\mathcal{R}|$ é estritamente menor que $|2^{\Sigma^{*}}|$, conclui-se que $2^{\Sigma^{*}} \setminus \mathcal{R}$ é não vazio. Mais ainda, esse complemento é incontável.
+
+Portanto, \textbf{existem linguagens binárias que não são Turing-reconhecíveis} por nenhuma MT. \hfill $\square$
+
+\color{black}
+
+\end{document}
