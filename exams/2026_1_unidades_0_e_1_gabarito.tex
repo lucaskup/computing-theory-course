@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumerate}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\renewcommand{\arraystretch}{1.4}
+
+\begin{document}
+
+%% =============================================================
+%%  Header
+%% =============================================================
+{\Large\bfseries Teoria da Computação \textemdash{} Gabarito} \hfill \textbf{Prova, Unidades 0 e 1}\\
+Prof. Lucas S. Kupssinskü
+
+\rule{\linewidth}{0.8pt}
+
+%% =============================================================
+%%  Objective questions
+%% =============================================================
+\section*{Questões Objetivas}
+
+\textbf{Quadro de respostas:}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+1 & 2 & 3 & 4 & 5 & 6 \\\hline
+b & a & c & c & a & d \\\hline
+\end{tabular}
+\end{center}
+
+\color{blue}
+
+\subsection*{Questão 1 \textemdash{} Resposta: (b)}
+A afirmação incorreta é (b). A linguagem vazia $\emptyset$ é o conjunto sem nenhuma string, com cardinalidade $0$. Já a linguagem $\{\varepsilon\}$ contém exatamente uma string, a string vazia $\varepsilon$, e portanto tem cardinalidade $1$. Em particular, $\emptyset \neq \{\varepsilon\}$, do mesmo modo que $\emptyset \neq \{\emptyset\}$ no contexto de conjuntos.\\
+\textbf{(a)} verdadeira: $\varepsilon$ é, por definição, a string de tamanho zero sobre qualquer alfabeto.
+\textbf{(c)} verdadeira: $\varepsilon$ é o elemento neutro da operação de concatenação.
+\textbf{(d)} verdadeira: por definição, $\Sigma^{*}$ é o conjunto de \emph{todas} as strings finitas sobre $\Sigma$, e linguagens são quaisquer subconjuntos desse conjunto, podendo ter cardinalidade finita ou infinita.
+
+\subsection*{Questão 2 \textemdash{} Resposta: (a)}
+O AFD aceita uma string somente se ela termina no estado $q_2$. Para chegar a $q_2$, é necessário ler um $b$ a partir de $q_1$, e $q_1$ é alcançado lendo um $a$ a partir de $q_0$ ou $q_2$, ou permanecendo em $q_1$ via auto-laço. Em $q_2$, ler $a$ retorna a $q_1$ (perdendo a aceitação) e ler $b$ retorna a $q_0$. Em outras palavras, o autômato termina em $q_2$ se e somente se os dois últimos símbolos lidos são $a$ seguido de $b$, ou seja, $w$ termina em $ab$.\\
+Verificações de borda: $\mathtt{ab}$ percorre $q_0 \to q_1 \to q_2$ (aceita). $\mathtt{abb}$ percorre $q_0 \to q_1 \to q_2 \to q_0$ (rejeita; termina em $bb$, não em $ab$). $\mathtt{abab}$ percorre $q_0 \to q_1 \to q_2 \to q_1 \to q_2$ (aceita).\\
+\textbf{(b)} é falsa: a string $\mathtt{abb}$ contém $ab$ como substring mas é rejeitada (termina em $q_0$).
+\textbf{(c)} é falsa: a string $\mathtt{ab}$ começa com $ab$ e é aceita, mas $\mathtt{aab}$ não começa com $ab$ e também é aceita.
+\textbf{(d)} é falsa: a string $\mathtt{aa}$ tem dois $a$s (par) mas é rejeitada (termina em $q_1$).
+
+\subsection*{Questão 3 \textemdash{} Resposta: (c)}
+Por definição da construção de subconjuntos, para $R \subseteq Q$ e $\sigma \in \Sigma$,
+\[
+    \delta'(R, \sigma) = \bigcup_{r \in R} \delta(r, \sigma).
+\]
+Aplicando a $R = \{q_0, q_1\}$ e $\sigma = a$:
+\[
+    \delta'(\{q_0, q_1\}, a) = \delta(q_0, a) \cup \delta(q_1, a) = \{q_0, q_1\} \cup \{q_2\} = \{q_0, q_1, q_2\}.
+\]
+\textbf{(a)} ignora a contribuição de $\delta(q_1, a) = \{q_2\}$.
+\textbf{(b)} ignora a contribuição de $\delta(q_0, a) = \{q_0, q_1\}$.
+\textbf{(d)} esquece o estado $q_0$ presente em $\delta(q_0, a)$.
+
+\subsection*{Questão 4 \textemdash{} Resposta: (c)}
+A expressão $a\,(a \cup b)^{*}\,a$ exige um $a$ explícito no início, seguido por uma string qualquer em $\{a, b\}^{*}$ (possivelmente vazia), seguida por um $a$ explícito no final. Portanto, $w \in L(r)$ se e somente se $w$ começa com $a$, termina com $a$ e contém pelo menos os dois $a$s explícitos, o que força $|w| \geq 2$.\\
+\textbf{(a)} omite a restrição $|w| \geq 2$. A string $w = a$ começa e termina com $a$ (ela é igual ao seu único símbolo), mas \emph{não} é gerada por $r$, pois $r$ exige dois $a$s explícitos no padrão.
+\textbf{(b)} é falsa: a string $\mathtt{aab}$ contém dois $a$s mas não termina com $a$, logo $\mathtt{aab} \notin L(r)$. Por outro lado, todo $w \in L(r)$ contém pelo menos dois $a$s, mas a recíproca não vale.
+\textbf{(d)} a string $\mathtt{aba}$ tem comprimento ímpar e está em $L(r)$.
+
+\subsection*{Questão 5 \textemdash{} Resposta: (a)}
+A condição $|xy| \leq p$ exige que o prefixo $xy$ esteja inteiramente contido nos primeiros $p$ símbolos de $w = 0^{p}\,1^{p}$, que são todos $\mathtt{0}$. Portanto, qualquer decomposição válida tem $y = 0^{k}$ com $1 \leq k \leq |xy| \leq p$.\\
+A alternativa (a), com $x = 0^{p-2}$, $y = 00$ e $z = 1^{p}$, satisfaz $|xy| = (p - 2) + 2 = p \leq p$ e $|y| = 2 \geq 1$.\\
+\textbf{(b)} $|xy| = (p - 1) + 2 = p + 1 > p$.
+\textbf{(c)} $|xy| = 0 + (p + 1) = p + 1 > p$. Além disso, $y$ contém um $\mathtt{1}$, o que mostra que o prefixo se estende além do bloco de $\mathtt{0}$s.
+\textbf{(d)} $|xy| = p + 1 > p$. O fator $y = 1$ está integralmente no bloco de $\mathtt{1}$s, longe do prefixo de tamanho $p$ exigido.
+
+\subsection*{Questão 6 \textemdash{} Resposta: (d)}
+$L_2 = (00)^{*}$ é descrita por uma expressão regular, logo é regular (e, por consequência, também livre de contexto).
+
+$L_1 = \{0^{n}\,1^{n} \mid n \geq 0\}$ é gerada pela GLC $S \to 0\,S\,1 \mid \varepsilon$ e reconhecida pelo AP visto em aula, mas pelo Lema do Bombeamento prova-se que $L_1$ não é regular (escolhendo $w = 0^{p}\,1^{p}$, qualquer decomposição válida tem $y = 0^{k}$ com $k \geq 1$, e $xy^{2}z$ deixa de ter o mesmo número de $\mathtt{0}$s e $\mathtt{1}$s).
+
+$L_3 = \{w\,w^{R}\}$ é reconhecida pelo AP que empilha a primeira metade e desempilha confrontando símbolos com a segunda, escolhendo não-deterministicamente o ponto de transição. Pelo Lema do Bombeamento (escolhendo, por exemplo, $w = 0^{p}\,1\,1\,0^{p}$, que é um palíndromo de comprimento par) também se demonstra que $L_3$ não é regular.
+
+Logo, $L_2$ é regular, e $L_1$ e $L_3$ são livres de contexto mas não regulares.\\
+\textbf{(a)} é falsa: $L_2$ é regular.
+\textbf{(b)} é falsa: $L_1$ e $L_3$ não são regulares.
+\textbf{(c)} é falsa: $L_1$ e $L_3$ não são regulares (não há AFD finito que reconheça nenhuma das duas).
+
+\color{black}
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Dissertative questions
+%% =============================================================
+\section*{Questões Dissertativas}
+
+\color{blue}
+
+\subsection*{Questão 7 \textemdash{} Construção de AFD para ``contém $abb$''}
+
+\textbf{Ideia.} O AFD precisa rastrear o maior prefixo de $abb$ recém observado nos símbolos lidos. Os possíveis estados refletem o ``progresso'' atual em direção à substring $abb$:
+\begin{itemize}
+    \item $s_0$: ainda não foi visto nenhum prefixo útil de $abb$ (ou o último símbolo foi $b$ sem contexto);
+    \item $s_1$: o último símbolo foi $a$ (prefixo $a$ de $abb$);
+    \item $s_2$: os dois últimos símbolos foram $ab$ (prefixo $ab$ de $abb$);
+    \item $s_3$: a substring $abb$ já foi observada (estado de aceite, do tipo \emph{trap state}).
+\end{itemize}
+
+\textbf{(a) Diagrama de estados.}
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.4cm]
+    \node[circle, draw, minimum size=11mm] (s0) {$s_0$};
+    \node[circle, draw, minimum size=11mm, right=of s0] (s1) {$s_1$};
+    \node[circle, draw, minimum size=11mm, right=of s1] (s2) {$s_2$};
+    \node[circle, draw, double, double distance=1.2pt, minimum size=10mm, right=of s2] (s3) {$s_3$};
+    \draw[->] ($(s0.west)+(-0.5,0)$) -- (s0.west);
+    \path (s0) edge[loop above] node {$b$} ()
+          (s0) edge node[above] {$a$} (s1)
+          (s1) edge[loop above] node {$a$} ()
+          (s1) edge node[above] {$b$} (s2)
+          (s2) edge node[above] {$b$} (s3)
+          (s2) edge[bend left=45] node[below] {$a$} (s1)
+          (s3) edge[loop above] node {$a, b$} ();
+\end{tikzpicture}
+\end{center}
+
+\textbf{(b) Definição formal.}
+\[
+    M = (Q, \Sigma, \delta, q_0, F), \qquad Q = \{s_0, s_1, s_2, s_3\}, \qquad \Sigma = \{a, b\}, \qquad q_0 = s_0, \qquad F = \{s_3\}.
+\]
+
+Tabela de transição $\delta$:
+\begin{center}
+\begin{tabular}{c|cc}
+\toprule
+$\delta$ & $a$ & $b$ \\
+\midrule
+$s_0$ & $s_1$ & $s_0$ \\
+$s_1$ & $s_1$ & $s_2$ \\
+$s_2$ & $s_1$ & $s_3$ \\
+$s_3$ & $s_3$ & $s_3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Observe que, em $s_2$, ler $a$ retorna a $s_1$, pois o $a$ recém lido invalida o prefixo $ab$ acumulado mas funciona como início de uma nova tentativa de $abb$.
+
+\textbf{(c) Trace para $w = baabba$.} Aplicando $\delta$ símbolo a símbolo a partir de $s_0$:
+\[
+    s_0 \xrightarrow{b} s_0 \xrightarrow{a} s_1 \xrightarrow{a} s_1 \xrightarrow{b} s_2 \xrightarrow{b} s_3 \xrightarrow{a} s_3.
+\]
+O estado final atingido é $s_3 \in F$, portanto $M$ aceita $w$. De fato, $w = baabba$ contém $abb$ como substring (entre as posições 3 e 5: $b\textcolor{red}{abb}a$). Logo, $w \in L$.
+
+\subsection*{Questão 8 \textemdash{} Lema do Bombeamento aplicado a $L = \{0^{n}\,1^{m} \mid n > m \geq 0\}$}
+
+\textbf{Hipótese de regularidade.} Suponha, com o intuito de obter uma contradição, que $L$ é regular. Pelo Lema do Bombeamento, existe um tamanho de bombeamento $p \geq 1$ tal que toda string $w \in L$ com $|w| \geq p$ pode ser escrita como $w = xyz$ satisfazendo:
+\begin{itemize}
+    \item $|xy| \leq p$;
+    \item $|y| \geq 1$;
+    \item $xy^{i}z \in L$ para todo $i \geq 0$.
+\end{itemize}
+
+\textbf{Escolha de $w$.} Considere $w = 0^{p+1}\,1^{p}$. Como $n = p + 1 > p = m$, segue $w \in L$, e $|w| = 2p + 1 \geq p$. Logo, o lema se aplica a $w$.
+
+\textbf{Restrição sobre a decomposição.} A condição $|xy| \leq p$ implica que tanto $x$ quanto $y$ estão contidos nos primeiros $p$ símbolos de $w$. Como esses primeiros $p$ símbolos são todos $\mathtt{0}$, conclui-se que $y = 0^{k}$ para algum $k$ com $1 \leq k \leq p$ (a desigualdade $k \geq 1$ vem de $|y| \geq 1$).
+
+\textbf{Contradição.} Tome $i = 0$. Então
+\[
+    xy^{0}z = xz = 0^{(p + 1) - k}\,1^{p}.
+\]
+Para que $xy^{0}z \in L$ seria preciso $(p + 1) - k > p$, ou seja, $k < 1$. Mas $k \geq 1$, o que produz uma contradição.
+
+\textbf{Conclusão.} A suposição inicial é falsa. Portanto, $L = \{0^{n}\,1^{m} \mid n > m \geq 0\}$ não é regular. \hfill $\square$
+
+\subsection*{Questão 9 \textemdash{} GLC para $L = \{a^{n}\,b^{m} \mid n \geq m \geq 0\}$}
+
+\textbf{(a) Construção da gramática.} Várias formulações equivalentes são aceitas. Uma escolha natural é separar a parte ``casada'' ($a^{m}\,b^{m}$) do excedente de $a$s à esquerda:
+\[
+    G = (\{S, A\}, \{a, b\}, R, S),
+\]
+com produções
+\[
+    R: \quad S \to a\,S\,b \mid A, \qquad A \to a\,A \mid \varepsilon.
+\]
+
+\emph{Justificativa.} A produção $S \to a\,S\,b$ adiciona simultaneamente um $a$ à esquerda e um $b$ à direita, mantendo o pareamento. Em algum momento aplica-se $S \to A$, encerrando a fase pareada com $a^{k}\,A\,b^{k}$ para algum $k \geq 0$. A variável $A$ produz $a^{j}$ para qualquer $j \geq 0$ via $A \to a\,A$ seguidos de $A \to \varepsilon$. O resultado final é $a^{k + j}\,b^{k}$, com $n = k + j$ e $m = k$, satisfazendo $n - m = j \geq 0$. Logo, $L(G) = \{a^{n}\,b^{m} \mid n \geq m \geq 0\}$.
+
+\textbf{(b) Derivação à esquerda de $w = aaab$.} A string $aaab$ tem $n = 3$ e $m = 1$, com $n \geq m$, portanto pertence a $L$. Em uma derivação à esquerda, cada passo substitui a variável mais à esquerda da forma sentencial corrente.
+\begin{align*}
+    S &\Rightarrow a\,S\,b && \text{(aplica } S \to a\,S\,b \text{)} \\
+      &\Rightarrow a\,A\,b && \text{(aplica } S \to A \text{)} \\
+      &\Rightarrow a\,a\,A\,b && \text{(aplica } A \to a\,A \text{)} \\
+      &\Rightarrow a\,a\,a\,A\,b && \text{(aplica } A \to a\,A \text{)} \\
+      &\Rightarrow a\,a\,a\,b && \text{(aplica } A \to \varepsilon \text{)}
+\end{align*}
+A forma sentencial final é $aaab$, completando a derivação.
+
+\color{black}
+
+\end{document}

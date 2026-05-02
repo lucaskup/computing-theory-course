@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{enumerate}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning, calc, arrows.meta}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\renewcommand{\arraystretch}{1.4}
+
+\begin{document}
+
+%% =============================================================
+%%  Header
+%% =============================================================
+{\Large\bfseries Teoria da Computação} \hfill \textbf{Prova, Unidades 0 e 1}\\
+Prof. Lucas S. Kupssinskü \hfill Data: \rule{3cm}{0.4pt}\\[0.4em]
+Nome: \rule{12cm}{0.4pt}
+
+\rule{\linewidth}{0.8pt}
+
+%% =============================================================
+%%  Response grid
+%% =============================================================
+\textbf{Quadro de respostas (questões objetivas):}\\[0.3em]
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Questão} & \textbf{a} & \textbf{b} & \textbf{c} & \textbf{d} \\\hline
+1 & & & & \\\hline
+2 & & & & \\\hline
+3 & & & & \\\hline
+4 & & & & \\\hline
+5 & & & & \\\hline
+6 & & & & \\\hline
+\end{tabular}
+\end{center}
+
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Objective questions  (6 x 1,0 = 6,0 pts)
+%% =============================================================
+\section*{Questões Objetivas (6{,}0 pts)}
+\textit{Cada questão possui exatamente uma alternativa correta. Marque a letra escolhida no quadro de respostas acima.}
+
+\begin{enumerate}[1)]
+
+%% ---------- Q1: Unit 0 — strings, empty string vs empty language ----------
+\item (1{,}0) Sobre o alfabeto $\Sigma = \{a, b\}$, a string vazia $\varepsilon$ e a linguagem vazia $\emptyset$, qual afirmação é \textbf{incorreta}?
+\begin{enumerate}[a)]
+    \item $\varepsilon$ é uma string sobre $\Sigma$ e $|\varepsilon| = 0$.
+    \item A linguagem vazia $\emptyset$ é igual à linguagem $\{\varepsilon\}$.
+    \item A concatenação $w \cdot \varepsilon = \varepsilon \cdot w = w$ vale para qualquer string $w \in \Sigma^{*}$.
+    \item Toda linguagem sobre $\Sigma$ é um subconjunto de $\Sigma^{*}$, podendo ser finita ou infinita.
+\end{enumerate}
+%R: b
+
+%% ---------- Q2: Unit 1.1 — AFD identify language ----------
+\item (1{,}0) Considere o AFD $M$ representado abaixo, com alfabeto $\Sigma = \{a, b\}$, estado inicial $q_0$ e $F = \{q_2\}$.
+
+\begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, node distance=2.8cm]
+    \node[circle, draw, minimum size=11mm] (q0) {$q_0$};
+    \node[circle, draw, minimum size=11mm, right=of q0] (q1) {$q_1$};
+    \node[circle, draw, double, double distance=1.2pt, minimum size=10mm, right=of q1] (q2) {$q_2$};
+    \draw[->] ($(q0.west)+(-0.5,0)$) -- (q0.west);
+    \path (q0) edge[loop above] node {$b$} ()
+          (q0) edge[bend left=12] node[above] {$a$} (q1)
+          (q1) edge[loop above] node {$a$} ()
+          (q1) edge[bend left=12] node[above] {$b$} (q2)
+          (q2) edge[bend left=12] node[below] {$a$} (q1)
+          (q2) edge[bend left=45] node[below] {$b$} (q0);
+\end{tikzpicture}
+\end{center}
+
+Qual é a linguagem $L(M)$?
+\begin{enumerate}[a)]
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ termina com } ab\}$.
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ contém pelo menos uma ocorrência de } ab\}$.
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ começa com } ab\}$.
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ contém um número par de } a\text{s}\}$.
+\end{enumerate}
+%R: a
+
+%% ---------- Q3: Unit 1.1 — Subset construction transition ----------
+\item (1{,}0) Considere o AFN $N$ sobre $\Sigma = \{a, b\}$ com estados $\{q_0, q_1, q_2\}$, estado inicial $q_0$, $F = \{q_2\}$ e função de transição
+\[
+    \delta(q_0, a) = \{q_0, q_1\}, \qquad \delta(q_0, b) = \{q_2\}, \qquad \delta(q_1, a) = \{q_2\},
+\]
+\[
+    \delta(q_1, b) = \emptyset, \qquad \delta(q_2, a) = \emptyset, \qquad \delta(q_2, b) = \{q_1\}.
+\]
+$N$ não possui $\varepsilon$-transições. Aplicando a construção de subconjuntos para obter um AFD $M$ equivalente, qual é o conjunto $\delta'(\{q_0, q_1\}, a)$?
+\begin{enumerate}[a)]
+    \item $\{q_0, q_1\}$.
+    \item $\{q_2\}$.
+    \item $\{q_0, q_1, q_2\}$.
+    \item $\{q_1, q_2\}$.
+\end{enumerate}
+%R: c
+
+%% ---------- Q4: Unit 1.2 — RE identify language ----------
+\item (1{,}0) Considere a expressão regular $r = a\,(a \cup b)^{*}\,a$ sobre $\Sigma = \{a, b\}$. Qual linguagem $r$ descreve?
+\begin{enumerate}[a)]
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ começa e termina com } a\}$.
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ contém pelo menos dois } a\text{s}\}$.
+    \item $\{w \in \{a, b\}^{*} \mid w \text{ começa e termina com } a, \text{ com } |w| \geq 2\}$.
+    \item $\{w \in \{a, b\}^{*} \mid |w| \text{ é par}\}$.
+\end{enumerate}
+%R: c
+
+%% ---------- Q5: Unit 1.2 — Pumping lemma decomposition ----------
+\item (1{,}0) Considere a tentativa de provar, pelo Lema do Bombeamento, que $L = \{0^{n}\,1^{n} \mid n \geq 0\}$ não é regular. Suponha $L$ regular com tamanho de bombeamento $p$ e considere $w = 0^{p}\,1^{p}$. Qual decomposição $w = xyz$ \textbf{satisfaz simultaneamente} as condições $|xy| \leq p$ e $|y| \geq 1$ exigidas pelo lema?
+\begin{enumerate}[a)]
+    \item $x = 0^{p-2},\ y = 00,\ z = 1^{p}$.
+    \item $x = 0^{p-1},\ y = 0\,1,\ z = 1^{p-1}$.
+    \item $x = \varepsilon,\ y = 0^{p}\,1,\ z = 1^{p-1}$.
+    \item $x = 0^{p},\ y = 1,\ z = 1^{p-1}$.
+\end{enumerate}
+%R: a
+
+%% ---------- Q6: Unit 1.3 — Language hierarchy classification ----------
+\item (1{,}0) Considere as linguagens sobre $\Sigma = \{0, 1\}$:
+\begin{itemize}
+    \item $L_1 = \{0^{n}\,1^{n} \mid n \geq 0\}$.
+    \item $L_2 = (00)^{*}$.
+    \item $L_3 = \{w\,w^{R} \mid w \in \{0, 1\}^{*}\}$, em que $w^{R}$ denota $w$ escrito ao contrário.
+\end{itemize}
+Qual afirmação a respeito dessas três linguagens é \textbf{correta}?
+\begin{enumerate}[a)]
+    \item As três linguagens são livres de contexto, mas nenhuma delas é regular.
+    \item $L_1$ e $L_3$ são regulares, e $L_2$ é livre de contexto, mas não regular.
+    \item $L_1$, $L_2$ e $L_3$ são regulares.
+    \item $L_2$ é regular, e $L_1$ e $L_3$ são livres de contexto, mas não são regulares.
+\end{enumerate}
+%R: d
+
+\end{enumerate}
+
+\rule{\linewidth}{0.4pt}
+
+%% =============================================================
+%%  Dissertative questions  (4,0 pts)
+%% =============================================================
+\section*{Questões Dissertativas (4{,}0 pts)}
+
+\begin{enumerate}[1)]
+\setcounter{enumi}{6}
+
+%% ---------- Q7: AFD construction (DISS-1) ----------
+\item (1{,}5) Considere a linguagem sobre $\Sigma = \{a, b\}$:
+\[
+    L = \{w \in \{a, b\}^{*} \mid w \text{ contém a substring } abb\}.
+\]
+Construa um AFD $M$ que reconheça $L$.
+
+\begin{enumerate}[a)]
+    \item (0{,}5) Apresente o diagrama de estados de $M$, indicando claramente o estado inicial e o(s) estado(s) de aceite.
+    \vspace{4cm}
+
+    \item (0{,}5) Apresente formalmente $M$ como uma 5-upla $(Q, \Sigma, \delta, q_0, F)$, com a função de transição $\delta$ em forma de tabela.
+    \vspace{4cm}
+
+    \item (0{,}5) Aplique $M$ à string $w = baabba$, indicando a sequência de estados visitados a cada símbolo lido. Conclua se $w \in L$ ou $w \notin L$, justificando a partir do estado final atingido.
+    \vspace{2.5cm}
+\end{enumerate}
+
+%% ---------- Q8: Pumping lemma (DISS-2) ----------
+\item (1{,}5) Use o Lema do Bombeamento para demonstrar que a linguagem
+\[
+    L = \{0^{n}\,1^{m} \mid n > m \geq 0\}
+\]
+não é regular. Estruture sua demonstração explicitando, em ordem: a hipótese de regularidade e a aplicação do lema, a escolha da string $w$, as restrições resultantes sobre a decomposição $w = xyz$, o valor de $i$ que produz a contradição e a conclusão.
+\vspace{8cm}
+
+%% ---------- Q9: CFG construction (DISS-3) ----------
+\item (1{,}0) Considere a linguagem sobre $\Sigma = \{a, b\}$:
+\[
+    L = \{a^{n}\,b^{m} \mid n \geq m \geq 0\}.
+\]
+
+\begin{enumerate}[a)]
+    \item (0{,}5) Construa uma gramática livre de contexto $G$ que gere $L$. Apresente o conjunto de variáveis, o conjunto de terminais, a variável inicial e o conjunto de produções.
+    \vspace{3.5cm}
+
+    \item (0{,}5) Apresente a derivação à esquerda da string $w = aaab$ em sua gramática, listando cada forma sentencial obtida.
+    \vspace{3cm}
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}
