@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demonstrações interativas de Linguagens Regulares: simulação passo a passo do AFD M₁, o não determinismo do AFN N₁ com transições ε e a construção de subconjuntos que converte AFN em AFD." />
+  <title>Linguagens Regulares · Demo Interativa</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../shared/demo.css" />
+  <style>
+    .text-input {
+      background: var(--bg);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .32rem .55rem;
+      font-size: .9rem;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      width: 190px;
+    }
+    .text-input:focus { outline: none; border-color: var(--purple); }
+    .tape { display: flex; flex-wrap: wrap; gap: 4px; margin: .7rem 0 .2rem; min-height: 38px; }
+    .tape-cell {
+      width: 30px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); border-radius: 5px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 1.02rem; color: var(--fg); background: var(--bg);
+    }
+    .tape-cell.done { opacity: .32; }
+    .tape-cell.cur { border-color: var(--orange); color: var(--orange); background: rgba(255, 184, 108, .12); font-weight: 700; }
+    .tape-hint { color: var(--comment); font-size: .82rem; align-self: center; }
+    .trace {
+      font-family: "STIX Two Math", "Cambria Math", Georgia, serif;
+      color: var(--cyan); font-size: .96rem; line-height: 1.7;
+      margin: .25rem 0; min-height: 1.5em; overflow-wrap: anywhere;
+    }
+    .stateset { color: var(--fg); font-size: .92rem; margin: .35rem 0 0; }
+    .verdict { font-weight: 700; font-size: .95rem; min-height: 1.4em; margin: .3rem 0 0; }
+    .verdict.ok { color: var(--green); }
+    .verdict.bad { color: var(--red); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <span class="nav-brand">Teoria da Computação</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Voltar ao curso</a></li>
+      <li><a href="#s1">Simular AFD</a></li>
+      <li><a href="#s2">Não determinismo</a></li>
+      <li><a href="#s3">AFN → AFD</a></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+    </ul>
+  </nav>
+
+  <header class="demo-hero">
+    <div class="container">
+      <h1 class="course-title">Linguagens <span>Regulares</span></h1>
+      <p class="course-subtitle">Demonstrações interativas da aula de Linguagens Regulares</p>
+      <p class="course-desc">
+        Esta página acompanha os slides da aula. Um autômato finito é uma 5-tupla
+        <span class="formula">M = (Q, Σ, δ, q₀, F)</span>: conjunto finito de estados
+        <span class="formula">Q</span>, alfabeto <span class="formula">Σ</span>, função de
+        transição <span class="formula">δ</span>, estado inicial
+        <span class="formula">q₀</span> e estados de aceite
+        <span class="formula">F ⊆ Q</span>. Três visualizações seguem os exemplos da aula:
+        a simulação passo a passo do AFD <span class="formula">M₁</span>, o não determinismo
+        do AFN <span class="formula">N₁</span> (vários estados ativos ao mesmo tempo, com
+        transições <span class="formula">ε</span>) e a construção de subconjuntos que
+        converte qualquer AFN em um AFD equivalente.
+      </p>
+    </div>
+  </header>
+
+  <!-- ════════ Seção 1: Simulando um AFD ════════ -->
+  <section id="s1" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">1 · Simulando um AFD</h2>
+      <p class="demo-text">
+        O autômato <span class="formula">M₁</span> dos slides reconhece
+        <span class="formula">A = {w | w contém a substring 11}</span>. Formalmente,
+        <span class="formula">Q = {q₁, q₂, q₃}</span>, <span class="formula">Σ = {0, 1}</span>,
+        estado inicial <span class="formula">q₁</span> e <span class="formula">F = {q₃}</span>.
+        A cada símbolo lido a máquina segue exatamente uma transição:
+        <span class="formula">δ(q₁, 0) = q₁</span>, <span class="formula">δ(q₁, 1) = q₂</span>,
+        <span class="formula">δ(q₂, 0) = q₁</span>, <span class="formula">δ(q₂, 1) = q₃</span> e
+        <span class="formula">δ(q₃, 0) = δ(q₃, 1) = q₃</span>.
+        Digite uma string binária (ou use os dois exemplos trabalhados em aula) e acompanhe
+        o estado ativo, a aresta usada e o rastro da computação.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <label class="slider-label">w =
+            <input type="text" id="s1-input" class="text-input" maxlength="20"
+              autocomplete="off" spellcheck="false" inputmode="numeric"
+              placeholder="string sobre {0,1}" />
+          </label>
+          <button class="btn-ctl" id="s1-preset-a" type="button">01101 (aceita)</button>
+          <button class="btn-ctl" id="s1-preset-b" type="button">00101 (rejeita)</button>
+        </div>
+        <div class="controls">
+          <button class="btn-ctl" id="s1-step" type="button">⏭ Um passo</button>
+          <button class="btn-ctl primary" id="s1-run" type="button">▶ Rodar</button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s1-rule"></span>
+        </div>
+        <div class="canvas-row">
+          <div class="canvas-box wide">
+            <p class="canvas-caption">Diagrama de estados de M₁ (estado ativo em roxo, aresta usada em laranja)</p>
+            <canvas id="s1-canvas"></canvas>
+          </div>
+        </div>
+        <div class="tape" id="s1-tape"></div>
+        <p class="trace" id="s1-trace"></p>
+        <p class="verdict" id="s1-verdict"></p>
+        <p class="demo-text small">
+          💡 Experimente <span class="formula">0110</span> e <span class="formula">0101</span>:
+          elas diferem por um único símbolo, mas só a primeira contém
+          <span class="formula">11</span> e é aceita. Teste strings sem nenhum
+          <span class="formula">1</span>, strings que terminam exatamente em
+          <span class="formula">11</span> e a string vazia (a máquina nem sai de
+          <span class="formula">q₁</span> e rejeita, pois <span class="formula">q₁ ∉ F</span>).
+          Observe também que, depois de alcançar <span class="formula">q₃</span>,
+          nenhum sufixo muda o veredicto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ Seção 2: Não determinismo, o AFN N₁ ════════ -->
+  <section id="s2" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">2 · Não determinismo: o AFN N₁</h2>
+      <p class="demo-text">
+        O AFN <span class="formula">N₁</span> dos slides tem
+        <span class="formula">Q = {q₁, q₂, q₃, q₄}</span>, <span class="formula">Σ = {a, b}</span>,
+        estado inicial <span class="formula">q₁</span> e <span class="formula">F = {q₄}</span>.
+        Aqui <span class="formula">δ</span> devolve conjuntos:
+        <span class="formula">δ(q₁, a) = {q₁, q₂}</span>,
+        <span class="formula">δ(q₁, b) = ∅</span>,
+        <span class="formula">δ(q₂, b) = {q₁, q₃}</span> e
+        <span class="formula">q₃</span> alcança <span class="formula">q₄</span> por
+        <span class="formula">a</span> ou por <span class="formula">ε</span>.
+        A máquina "está em vários estados ao mesmo tempo": a simulação mantém o conjunto de
+        estados ativos e aplica o fecho-<span class="formula">ε</span> após cada leitura
+        (ao entrar em <span class="formula">q₃</span>, o conjunto passa a incluir
+        <span class="formula">q₄</span> imediatamente, sem consumir símbolo).
+        A string é aceita se, ao final, o conjunto ativo intersecta
+        <span class="formula">F</span>.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <label class="slider-label">w =
+            <input type="text" id="s2-input" class="text-input" maxlength="20"
+              autocomplete="off" spellcheck="false"
+              placeholder="string sobre {a,b}" />
+          </label>
+          <button class="btn-ctl" id="s2-preset-ab" type="button">ab (aceita)</button>
+          <button class="btn-ctl" id="s2-preset-aa" type="button">aa (rejeita)</button>
+          <button class="btn-ctl" id="s2-preset-aba" type="button">aba (aceita)</button>
+          <button class="btn-ctl" id="s2-preset-abb" type="button">abb (rejeita)</button>
+        </div>
+        <div class="controls">
+          <button class="btn-ctl" id="s2-step" type="button">⏭ Um passo</button>
+          <button class="btn-ctl primary" id="s2-run" type="button">▶ Rodar</button>
+          <button class="btn-ctl" id="s2-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s2-rule"></span>
+        </div>
+        <div class="canvas-row">
+          <div class="canvas-box wide">
+            <p class="canvas-caption">Diagrama de estados de N₁ (todos os estados ativos em roxo)</p>
+            <canvas id="s2-canvas"></canvas>
+          </div>
+        </div>
+        <p class="stateset">Conjunto ativo: <span class="formula" id="s2-set"></span></p>
+        <div class="tape" id="s2-tape"></div>
+        <p class="trace" id="s2-trace"></p>
+        <p class="verdict" id="s2-verdict"></p>
+        <p class="demo-text small">
+          💡 Rode os quatro exemplos da aula e observe o papel do
+          <span class="formula">ε</span>: ao ler <span class="formula">b</span> em
+          <span class="formula">q₂</span>, o conjunto passa por <span class="formula">q₃</span>
+          e ganha <span class="formula">q₄</span> de graça. Teste também
+          <span class="formula">abab</span> (aceita) e <span class="formula">abba</span>
+          (rejeita) para ver o conjunto ativo crescer e encolher. Se o primeiro símbolo for
+          <span class="formula">b</span>, o conjunto vira <span class="formula">∅</span> e
+          nenhum sufixo salva a string: todos os caminhos morreram.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ Seção 3: Construção de subconjuntos ════════ -->
+  <section id="s3" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">3 · Construção de subconjuntos (AFN → AFD)</h2>
+      <p class="demo-text">
+        Todo AFN tem um AFD equivalente: cada estado do AFD corresponde a um subconjunto de
+        estados do AFN, isto é, <span class="formula">Q′ = P(Q)</span>. O estado inicial é
+        <span class="formula">q₀′ = fecho-ε({q₀})</span>, a transição
+        <span class="formula">δ′(R, a)</span> reúne todos os estados alcançáveis a partir de
+        <span class="formula">R</span> lendo <span class="formula">a</span> (seguida do
+        fecho-<span class="formula">ε</span>) e
+        <span class="formula">F′ = {R | R ∩ F ≠ ∅}</span>.
+        No exemplo dos slides o AFN tem estados <span class="formula">{1, 2, 3}</span>,
+        inicial <span class="formula">1</span> e <span class="formula">F = {1}</span>;
+        o AFD equivalente usa seis subconjuntos, dos quais
+        <span class="formula">{1,3}</span> (inicial, pois o fecho-<span class="formula">ε</span>
+        de <span class="formula">{1}</span> inclui <span class="formula">3</span>) e
+        <span class="formula">{1,2,3}</span> são de aceite. Digite uma string sobre
+        <span class="formula">{a, b}</span> e veja o conjunto ativo do AFN à esquerda
+        corresponder, passo a passo, a um único estado do AFD à direita.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <label class="slider-label">w =
+            <input type="text" id="s3-input" class="text-input" maxlength="20"
+              autocomplete="off" spellcheck="false"
+              placeholder="string sobre {a,b}" />
+          </label>
+          <button class="btn-ctl" id="s3-preset-baa" type="button">baa (aceita)</button>
+          <button class="btn-ctl" id="s3-preset-bab" type="button">bab (rejeita)</button>
+        </div>
+        <div class="controls">
+          <button class="btn-ctl" id="s3-step" type="button">⏭ Um passo</button>
+          <button class="btn-ctl primary" id="s3-run" type="button">▶ Rodar</button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s3-map"></span>
+        </div>
+        <div class="canvas-row">
+          <div class="canvas-box square">
+            <p class="canvas-caption">AFN dos slides (conjunto ativo em roxo)</p>
+            <canvas id="s3-nfa"></canvas>
+          </div>
+          <div class="canvas-box square">
+            <p class="canvas-caption">AFD equivalente, calculado pela construção de subconjuntos</p>
+            <canvas id="s3-dfa"></canvas>
+          </div>
+        </div>
+        <div class="tape" id="s3-tape"></div>
+        <p class="trace" id="s3-trace"></p>
+        <p class="verdict" id="s3-verdict"></p>
+        <p class="demo-text small">
+          💡 Compare <span class="formula">baa</span> (aceita, termina em
+          <span class="formula">{1,2,3}</span>) com <span class="formula">bab</span>
+          (rejeita, termina em <span class="formula">{3}</span>). A string vazia já é aceita:
+          o estado inicial <span class="formula">{1,3}</span> contém
+          <span class="formula">1</span>. Com <span class="formula">bbb</span> o AFD cai em
+          <span class="formula">∅</span>, o estado morto do qual nenhuma string escapa.
+          Note que dos <span class="formula">2³ = 8</span> subconjuntos possíveis apenas
+          seis aparecem no diagrama: <span class="formula">{1}</span> e
+          <span class="formula">{1,2}</span> não são alcançáveis a partir do estado inicial.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Demo interativa da aula de <span>Linguagens Regulares</span> · Prof. Lucas S. Kupssinskü · PUCRS</p>
+  </footer>
+
+  <script defer src="../shared/js/plot.js"></script>
+  <script defer src="../shared/js/automata.js"></script>
+  <script defer src="js/section1-afd.js"></script>
+  <script defer src="js/section2-afn.js"></script>
+  <script defer src="js/section3-subconjuntos.js"></script>
+  <script defer src="../shared/js/boot.js"></script>
+</body>
+</html>

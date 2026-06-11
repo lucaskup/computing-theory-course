@@ -28,6 +28,13 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
 
   <title>Teoria da Computação</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -39,6 +46,7 @@
       <li><a href="#aulas">Aulas</a></li>
       <li><a href="#provas">Provas</a></li>
       <li><a href="https://github.com/lucaskup/computing-theory-course" target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
     </ul>
   </nav>
 
@@ -105,6 +113,7 @@
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
             <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista01_linguagens_regulares.pdf">📝 Lista 01</a>
+            <a class="exercise-chip chip-demo" href="linguagens-regulares/">🎛️ Demo Interativa</a>
           </div>
         </div>
 
@@ -120,6 +129,7 @@
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
             <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista02_expressoes_regulares_lema_bombeamento.pdf">📝 Lista 02</a>
+            <a class="exercise-chip chip-demo" href="expressoes-regulares/">🎛️ Demo Interativa</a>
           </div>
         </div>
 
@@ -135,6 +145,7 @@
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
             <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista03_linguagens_livres_de_contexto.pdf">📝 Lista 03</a>
+            <a class="exercise-chip chip-demo" href="linguagens-livres-contexto/">🎛️ Demo Interativa</a>
           </div>
         </div>
 
@@ -156,7 +167,8 @@
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
             <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista01_teoria_computabilidade.pdf">📝 Lista 01</a>
-            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista03_exercicios.pdf">📝 Lista 03</a>
+            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista02_exercicios.pdf">📝 Lista 02</a>
+            <a class="exercise-chip chip-demo" href="maquina-de-turing/">🎛️ Demo Interativa</a>
           </div>
         </div>
 
@@ -168,6 +180,25 @@
           <div class="lecture-actions">
             <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/02-tese_church_turing.pdf">PDF</a>
+          </div>
+          <div class="lecture-exercises">
+            <span class="exercises-label">Exercícios:</span>
+            <a class="exercise-chip chip-demo" href="church-turing/">🎛️ Demo Interativa</a>
+          </div>
+        </div>
+
+        <div class="lecture-card">
+          <div class="lecture-info">
+            <span class="lecture-num">Aula 3</span>
+            <span class="lecture-title">Redutibilidade</span>
+          </div>
+          <div class="lecture-actions">
+            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <a class="btn btn-pdf" href="slides/03-redutibilidade.pdf">PDF</a>
+          </div>
+          <div class="lecture-exercises">
+            <span class="exercises-label">Exercícios:</span>
+            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista03_redutibilidade.pdf">📝 Lista 03</a>
           </div>
         </div>
 
@@ -191,6 +222,21 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      function syncIcon() { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀'; }
+      syncIcon();
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncIcon();
+      });
+    })();
   </script>
 
 </body>

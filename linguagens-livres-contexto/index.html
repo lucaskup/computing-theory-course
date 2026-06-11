@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Demonstrações interativas de Linguagens Livres de Contexto: derivações passo a passo com árvore de parse, ambiguidade de gramáticas e o autômato de pilha que reconhece 0^n 1^n." />
+  <title>Linguagens Livres de Contexto · Demo Interativa</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', preferred);
+    })();
+  </script>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../shared/demo.css" />
+  <style>
+    /* Widgets específicos desta demo (forma sentencial, pilha, células de entrada). */
+    .deriv-form {
+      font-family: "STIX Two Math", "Cambria Math", Georgia, serif;
+      font-size: 1.55rem;
+      letter-spacing: .06em;
+      color: var(--cyan);
+      min-height: 2.3rem;
+      margin: .1rem 0 .7rem;
+      overflow-wrap: anywhere;
+    }
+    .deriv-form .lv {
+      color: var(--orange);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .deriv-form .var { color: var(--purple); }
+    .deriv-history {
+      font-family: "STIX Two Math", "Cambria Math", Georgia, serif;
+      font-size: .95rem;
+      line-height: 1.8;
+      color: var(--comment);
+      margin: 0 0 .9rem;
+      overflow-wrap: anywhere;
+    }
+    .prod-btns { display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+    .text-input {
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .3rem .5rem;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: .9rem;
+      width: 110px;
+    }
+    .cells-row { display: flex; gap: 4px; flex-wrap: wrap; margin: .1rem 0 .8rem; }
+    .char-cell {
+      width: 30px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line); border-radius: 4px;
+      color: var(--fg);
+      font-family: "STIX Two Math", Georgia, serif;
+      font-size: 1.05rem;
+    }
+    .char-cell.done { opacity: .3; }
+    .char-cell.cur { border-color: var(--purple); box-shadow: 0 0 0 1px var(--purple); color: var(--purple); }
+    .char-cell.empty { border-style: dashed; color: var(--comment); }
+    .stack-box { flex: 0 0 150px; min-width: 130px; }
+    .stack-col {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 2px;
+      height: 240px;
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .stack-cell {
+      width: 64px; height: 19px; line-height: 19px;
+      flex: 0 0 19px;
+      text-align: center;
+      border: 1px solid var(--cyan); border-radius: 4px;
+      color: var(--cyan);
+      font-family: "STIX Two Math", Georgia, serif;
+      font-size: .85rem;
+    }
+    .stack-cell.dollar { border-color: var(--orange); color: var(--orange); }
+    .stack-cell.new { animation: pushin .25s ease; }
+    @keyframes pushin { from { transform: translateY(-10px); opacity: 0; } }
+    .trace-box {
+      font-size: .82rem;
+      color: var(--comment);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: .5rem .75rem;
+      max-height: 190px;
+      overflow-y: auto;
+      line-height: 1.65;
+      margin-bottom: .8rem;
+    }
+    .trace-box .cfg { color: var(--fg); }
+    .trace-box .guess { color: var(--orange); }
+    .verdict-ok { color: var(--green); font-weight: 600; }
+    .verdict-bad { color: var(--red); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <span class="nav-brand">Teoria da Computação</span>
+    <ul class="nav-links">
+      <li><a href="../index.html">← Voltar ao curso</a></li>
+      <li><a href="#s1">Derivações</a></li>
+      <li><a href="#s2">Ambiguidade</a></li>
+      <li><a href="#s3">Autômato de pilha</a></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+    </ul>
+  </nav>
+
+  <header class="demo-hero">
+    <div class="container">
+      <h1 class="course-title">Linguagens <span>Livres de Contexto</span></h1>
+      <p class="course-subtitle">Demonstrações interativas da aula de linguagens livres de contexto</p>
+      <p class="course-desc">
+        Três visualizações que acompanham os slides: derivações mais à esquerda com a
+        árvore de parse crescendo passo a passo em
+        <span class="formula">G₁</span> e <span class="formula">G₂</span>,
+        a ambiguidade de <span class="formula">G₄</span> comparada com a gramática
+        <span class="formula">G₃</span> e o autômato de pilha
+        <span class="formula">M₁</span> que reconhece
+        <span class="formula">{0ⁿ1ⁿ | n ≥ 0}</span>.
+        Notação dos slides: gramática como 4-upla
+        <span class="formula">(V, Σ, R, S)</span>, produções com
+        <span class="formula">→</span>, passos de derivação com
+        <span class="formula">⇒</span> e transições do AP lidas como
+        <span class="formula">a, b → c</span>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ════════ Seção 1: Derivações passo a passo ════════ -->
+  <section id="s1" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">1 · Derivações passo a passo</h2>
+      <p class="demo-text">
+        Uma gramática livre de contexto é uma 4-upla
+        <span class="formula">(V, Σ, R, S)</span>: variáveis, terminais, produções e a
+        variável inicial. A gramática <span class="formula">G₁</span> tem produções
+        <span class="formula">A → 0A1 | B</span> e <span class="formula">B → #</span>,
+        e sua linguagem é <span class="formula">L(G₁) = {0ⁿ#1ⁿ | n ≥ 0}</span>.
+        Em uma <em>derivação mais à esquerda</em>, cada passo
+        <span class="formula">⇒</span> substitui a variável mais à esquerda da forma
+        sentencial usando uma produção. Já
+        <span class="formula">G₂ = ({S}, {a, b}, R, S)</span>, com
+        <span class="formula">S → aSb | SS | ε</span>, gera cadeias balanceadas como
+        <span class="formula">aabb</span> e <span class="formula">abab</span>
+        (pense em <span class="formula">a = (</span> e <span class="formula">b = )</span>).
+        Escolha a produção nos botões e observe a derivação e a árvore de parse crescerem.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="s1-tab-g1" type="button">G₁: A → 0A1 | B, B → #</button>
+            <button class="tab" id="s1-tab-g2" type="button">G₂: S → aSb | SS | ε</button>
+          </div>
+          <button class="btn-ctl primary" id="s1-preset" type="button">▶ Derivar 000#111</button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s1-readout"></span>
+        </div>
+        <p class="canvas-caption">Forma sentencial atual (a variável mais à esquerda aparece sublinhada em laranja)</p>
+        <div class="deriv-form" id="s1-form"></div>
+        <div class="controls">
+          <span class="readout">Produções aplicáveis:</span>
+          <div class="prod-btns" id="s1-prods"></div>
+        </div>
+        <p class="canvas-caption">Derivação mais à esquerda</p>
+        <div class="deriv-history" id="s1-history"></div>
+        <div class="canvas-row">
+          <div class="canvas-box wide tall">
+            <p class="canvas-caption">Árvore de parse (variáveis em roxo, terminais em ciano)</p>
+            <canvas id="s1-tree"></canvas>
+          </div>
+        </div>
+        <p class="demo-text small">
+          💡 O botão <span class="formula">▶ Derivar 000#111</span> reproduz a derivação
+          dos slides: <span class="formula">A ⇒ 0A1 ⇒ 00A11 ⇒ 000A111 ⇒ 000B111 ⇒ 000#111</span>.
+          Em <span class="formula">G₂</span>, experimente <span class="formula">S → SS</span>
+          para gerar <span class="formula">abab</span>: a forma sentencial pode crescer sem
+          limite, por isso a demo trava os botões em 24 símbolos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ Seção 2: Ambiguidade ════════ -->
+  <section id="s2" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">2 · Ambiguidade: duas árvores para a mesma string</h2>
+      <p class="demo-text">
+        A gramática <span class="formula">G₄ = ({⟨EXPR⟩}, {a, +, ×, (, )}, R, ⟨EXPR⟩)</span>,
+        com <span class="formula">⟨EXPR⟩ → ⟨EXPR⟩ + ⟨EXPR⟩ | ⟨EXPR⟩ × ⟨EXPR⟩ | (⟨EXPR⟩) | a</span>,
+        é <em>ambígua</em>: uma cadeia é derivada de maneira ambígua quando possui duas ou
+        mais derivações mais à esquerda distintas, e uma gramática é ambígua quando gera
+        alguma cadeia de maneira ambígua. A cadeia
+        <span class="formula">a + a × a</span> tem duas árvores de parse em
+        <span class="formula">G₄</span>. A gramática
+        <span class="formula">G₃</span>, com
+        <span class="formula">⟨EXPR⟩ → ⟨EXPR⟩ + ⟨TERM⟩ | ⟨TERM⟩</span>,
+        <span class="formula">⟨TERM⟩ → ⟨TERM⟩ × ⟨FACTOR⟩ | ⟨FACTOR⟩</span> e
+        <span class="formula">⟨FACTOR⟩ → (⟨EXPR⟩) | a</span>,
+        gera a mesma linguagem sem ambiguidade: cada cadeia tem uma única árvore.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="s2-tab-g4" type="button">G₄ (ambígua): duas árvores</button>
+            <button class="tab" id="s2-tab-g3" type="button">ver árvore única de G₃</button>
+          </div>
+          <label class="slider-label">a = <span id="s2-a-val">2</span>
+            <input type="range" id="s2-a" min="1" max="9" value="2" step="1" />
+          </label>
+        </div>
+        <div class="canvas-row">
+          <div class="canvas-box">
+            <p class="canvas-caption" id="s2-cap-a"></p>
+            <canvas id="s2-tree-a"></canvas>
+          </div>
+          <div class="canvas-box" id="s2-box-b">
+            <p class="canvas-caption" id="s2-cap-b"></p>
+            <canvas id="s2-tree-b"></canvas>
+          </div>
+        </div>
+        <div class="demo-text" id="s2-eval"></div>
+        <p class="demo-text small">
+          💡 A ambiguidade muda o <em>significado</em>: se a árvore guia a avaliação da
+          expressão, a mesma cadeia produz dois valores diferentes em
+          <span class="formula">G₄</span>, enquanto em <span class="formula">G₃</span> a
+          estrutura força <span class="formula">×</span> antes de
+          <span class="formula">+</span>. Para algumas linguagens a ambiguidade pode ser
+          removida reescrevendo a gramática, como aqui; outras são
+          <em>inerentemente ambíguas</em>, por exemplo
+          <span class="formula">{aⁱbʲcᵏ | i = j ou j = k}</span>, vista em aula.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ Seção 3: Autômato de pilha ════════ -->
+  <section id="s3" class="demo-section">
+    <div class="container">
+      <h2 class="section-title">3 · Autômato de pilha: M₁ reconhece {0ⁿ1ⁿ | n ≥ 0}</h2>
+      <p class="demo-text">
+        Um autômato de pilha é uma 6-upla
+        <span class="formula">(Q, Σ, Γ, δ, q₁, F)</span>. O AP
+        <span class="formula">M₁</span> dos slides tem
+        <span class="formula">Q = {q₁, q₂, q₃, q₄}</span>,
+        <span class="formula">Σ = {0, 1}</span>,
+        <span class="formula">Γ = {$, 0}</span> e
+        <span class="formula">F = {q₁, q₄}</span>.
+        O rótulo <span class="formula">a, b → c</span> de cada transição significa:
+        lê <span class="formula">a</span> da entrada, desempilha
+        <span class="formula">b</span> e empilha <span class="formula">c</span>
+        (<span class="formula">ε</span> significa nada). A máquina empilha um
+        <span class="formula">0</span> para cada <span class="formula">0</span> lido e
+        desempilha um <span class="formula">0</span> para cada
+        <span class="formula">1</span>; o marcador <span class="formula">$</span> sinaliza
+        o fundo da pilha. Aceita se termina em um estado de
+        <span class="formula">F</span> com toda a entrada consumida. A segunda aba traz o
+        AP da aula para <span class="formula">{wwᴿ | w ∈ {0,1}*}</span>, que é
+        não determinístico: a transição <span class="formula">ε, ε → ε</span> é um
+        palpite de onde fica o meio da cadeia, e a simulação faz uma busca em largura
+        sobre as configurações possíveis.
+      </p>
+      <div class="panel">
+        <div class="controls">
+          <div class="tabs" role="tablist">
+            <button class="tab active" id="s3-tab-m1" type="button">M₁: {0ⁿ1ⁿ}</button>
+            <button class="tab" id="s3-tab-m2" type="button">AP de {wwᴿ}</button>
+          </div>
+          <label class="slider-label">entrada:
+            <input type="text" class="text-input" id="s3-input" maxlength="10" spellcheck="false" autocomplete="off" />
+          </label>
+          <div class="prod-btns" id="s3-presets"></div>
+        </div>
+        <div class="controls">
+          <button class="btn-ctl" id="s3-step" type="button">⏭ Passo</button>
+          <button class="btn-ctl primary" id="s3-run" type="button">▶ Rodar</button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s3-verdict"></span>
+        </div>
+        <p class="canvas-caption">Entrada (a célula roxa é o próximo símbolo a ler)</p>
+        <div class="cells-row" id="s3-cells"></div>
+        <div class="canvas-row">
+          <div class="canvas-box wide">
+            <p class="canvas-caption" id="s3-cap"></p>
+            <canvas id="s3-diagram"></canvas>
+          </div>
+          <div class="canvas-box stack-box">
+            <p class="canvas-caption">Pilha ($ na base, topo em cima)</p>
+            <div class="stack-col" id="s3-stack"></div>
+          </div>
+        </div>
+        <p class="canvas-caption">Traço de execução (estado, pilha, entrada restante), como nos slides</p>
+        <div class="trace-box" id="s3-trace"></div>
+        <p class="demo-text small">
+          💡 Em <span class="formula">M₁</span> o estado
+          <span class="formula">q₁</span> pertence a <span class="formula">F</span>, então
+          a cadeia vazia <span class="formula">ε</span> é aceita sem ler nada (apague a
+          entrada e veja). No AP de <span class="formula">wwᴿ</span> o não determinismo é
+          essencial: a máquina aceita se <em>algum</em> ramo da busca aceita. Cadeias de
+          comprimento ímpar, como <span class="formula">010</span>, nunca estão em
+          <span class="formula">wwᴿ</span>, e a busca reporta quantas configurações
+          explorou antes de rejeitar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Demo interativa da aula de <span>Linguagens Livres de Contexto</span> · Prof. Lucas S. Kupssinskü · PUCRS</p>
+  </footer>
+
+  <script defer src="../shared/js/plot.js"></script>
+  <script defer src="../shared/js/automata.js"></script>
+  <script defer src="js/section1-derivacoes.js"></script>
+  <script defer src="js/section2-ambiguidade.js"></script>
+  <script defer src="js/section3-automato-pilha.js"></script>
+  <script defer src="../shared/js/boot.js"></script>
+</body>
+</html>
