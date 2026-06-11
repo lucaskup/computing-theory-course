@@ -1,0 +1,132 @@
+/* Seção 1: a MT M da lista 03, que decide {w0 | w ∈ {0,1}*}.
+   δ é total (todas as combinações estão definidas), então M é um decisor. */
+(function () {
+  'use strict';
+  window.TC = window.TC || {};
+  TC.sections = TC.sections || [];
+
+  const M = {
+    states: ['q₁', 'q₄', 'q_accept', 'q_reject'],
+    sigma: ['0', '1'],
+    gamma: ['0', '1', '⊔'],
+    blank: '⊔',
+    start: 'q₁',
+    accept: 'q_accept',
+    reject: 'q_reject',
+    delta: {
+      'q₁': { '0': ['q₁', '0', 'R'], '1': ['q₁', '1', 'R'], '⊔': ['q₄', '⊔', 'L'] },
+      'q₄': { '0': ['q_accept', '0', 'R'], '1': ['q_reject', '1', 'R'], '⊔': ['q_reject', '⊔', 'R'] },
+    },
+  };
+  const MAX_STEPS = 500;
+  const SPEED = 3; /* passos por segundo */
+
+  function init() {
+    TC.tm.machines.decisorW0 = M;
+    const $ = (id) => document.getElementById(id);
+    const cv = $('s1-tape');
+    const inp = $('s1-input');
+    const traceEl = $('s1-trace');
+    const verdictEl = $('s1-verdict');
+    const readoutEl = $('s1-readout');
+    const btnStep = $('s1-step'), btnRun = $('s1-run'), btnReset = $('s1-reset');
+    const table = TC.tm.buildDeltaTable(M);
+    $('s1-delta').appendChild(table.el);
+
+    let config = TC.tm.create(M, '');
+    let running = false, acc = 0;
+
+    function pushTrace() {
+      const prev = traceEl.querySelector('li.current');
+      if (prev) prev.classList.remove('current');
+      const li = document.createElement('li');
+      li.textContent = TC.tm.configString(M, config);
+      li.classList.add('current');
+      traceEl.appendChild(li);
+      traceEl.parentElement.scrollTop = traceEl.parentElement.scrollHeight;
+    }
+
+    function updateStatus() {
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      if (!config.halted) {
+        verdictEl.textContent = '';
+        verdictEl.className = 'verdict';
+      } else if (config.state === M.accept) {
+        verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
+        verdictEl.className = 'verdict accept';
+      } else {
+        verdictEl.textContent = '✘ rejeita em ' + config.steps + ' passos';
+        verdictEl.className = 'verdict reject';
+      }
+    }
+
+    function redraw() { TC.tm.drawTape(cv, M, config); }
+
+    function stepOnce() {
+      if (config.halted || config.steps >= MAX_STEPS) return;
+      const rule = TC.tm.step(M, config);
+      table.highlight(rule);
+      pushTrace();
+    }
+
+    function stopRun() {
+      running = false;
+      btnRun.textContent = '▶ Rodar';
+      TC.stopTicker(tick);
+    }
+
+    function tick(dt) {
+      acc += dt * SPEED;
+      while (acc >= 1 && !config.halted) { acc -= 1; stepOnce(); }
+      redraw();
+      updateStatus();
+      if (config.halted) stopRun();
+    }
+
+    function sanitize() {
+      const clean = inp.value.replace(/[^01]/g, '');
+      if (clean !== inp.value) inp.value = clean;
+      return clean;
+    }
+
+    function resetMachine() {
+      stopRun();
+      config = TC.tm.create(M, sanitize());
+      traceEl.innerHTML = '';
+      table.clear();
+      acc = 0;
+      pushTrace();
+      redraw();
+      updateStatus();
+    }
+
+    btnStep.addEventListener('click', () => {
+      stopRun();
+      stepOnce();
+      redraw();
+      updateStatus();
+    });
+    btnRun.addEventListener('click', () => {
+      if (running) { stopRun(); return; }
+      if (config.halted) resetMachine();
+      running = true;
+      acc = 0;
+      btnRun.textContent = '⏸ Pausar';
+      TC.startTicker(tick);
+    });
+    btnReset.addEventListener('click', resetMachine);
+    inp.addEventListener('input', resetMachine);
+    document.querySelectorAll('#s1 .preset-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        inp.value = b.dataset.preset;
+        resetMachine();
+      });
+    });
+
+    resetMachine();
+    TC.plot.onRedraw(redraw);
+    TC.plot.observeResize(cv, redraw);
+  }
+
+  TC.sections.push({ name: 's1-decisor-w0', init });
+})();

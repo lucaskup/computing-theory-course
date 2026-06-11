@@ -1,0 +1,194 @@
+\documentclass{tcproblemset}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{booktabs}
+
+\title{Redutibilidade}
+\subtitle{Lista de Exercícios 03}
+
+\begin{document}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. O gabarito comentado encontra-se em documento separado.
+
+\paragraph{Notação.} Ao longo da lista, $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ aceita } w\}$, $\mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre } w\}$, $E_{\text{MT}} = \{\langle M \rangle \mid M \text{ é uma MT e } L(M) = \emptyset\}$ e $EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid L(M_1) = L(M_2)\}$.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Easy (logic of reduction)
+% ------------------------------------------------------------------
+\item Suponha que o problema $A$ se reduz ao problema $B$. Qual das afirmações é uma consequência correta dessa relação?
+
+\begin{enumerate}[a)]
+    \item Se $B$ é decidível, então $A$ é decidível.
+    \item Se $A$ é decidível, então $B$ é decidível.
+    \item Se $B$ é indecidível, então $A$ é indecidível.
+    \item Se $A$ é decidível, então $B$ é indecidível.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q2 — Easy (A_MT vs HALT_MT)
+% ------------------------------------------------------------------
+\item Sobre as linguagens $A_{\text{MT}}$ e $\mathit{HALT}_{\text{MT}}$, qual alternativa descreve corretamente a pergunta feita por cada um dos dois problemas a respeito de uma entrada $\langle M, w \rangle$?
+
+\begin{enumerate}[a)]
+    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ para sobre $w$.
+    \item $A_{\text{MT}}$ pergunta se $M$ para sobre $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ aceita $w$.
+    \item $A_{\text{MT}}$ pergunta se $M$ rejeita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ aceita $w$.
+    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ rejeita $w$.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q3 — Medium (role of R in the HALT proof)
+% ------------------------------------------------------------------
+\item Na prova da indecidibilidade de $\mathit{HALT}_{\text{MT}}$, o decisor hipotético $R$ é consultado antes de o decisor construído $S$ simular $M$ sobre $w$. Qual é o papel dessa consulta na construção?
+
+\begin{enumerate}[a)]
+    \item Substituir a simulação de $M$ sobre $w$ por uma resposta direta.
+    \item Garantir que a simulação de $M$ sobre $w$ sempre aceita.
+    \item Garantir que a simulação de $M$ sobre $w$ sempre termina.
+    \item Reduzir o número de passos da simulação de $M$ sobre $w$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q4 — Medium (the auxiliary machine M_w)
+% ------------------------------------------------------------------
+\item Na redução que prova a indecidibilidade de $E_{\text{MT}}$, constrói-se a máquina $M_w$ a partir de $\langle M, w \rangle$: sobre a entrada $x$, $M_w$ rejeita se $x \neq w$ e, se $x = w$, executa $M$ sobre $w$ e aceita se $M$ aceitar. Se $M$ não aceita $w$, qual é a linguagem $L(M_w)$?
+
+\begin{enumerate}[a)]
+    \item $\{w\}$
+    \item $\emptyset$
+    \item $\Sigma^{*}$
+    \item $\{\epsilon\}$
+\end{enumerate}
+% R: b
+
+% ------------------------------------------------------------------
+% Q5 — Medium (definition of mapping reducibility)
+% ------------------------------------------------------------------
+\item Pela definição de redutibilidade por mapeamento, $A \leq_m B$ exige a existência de uma função computável $f$ satisfazendo qual condição?
+
+\begin{enumerate}[a)]
+    \item $w \in A \implies f(w) \in B$, para toda cadeia $w$.
+    \item $f(w) \in B \implies w \in A$, para alguma cadeia $w$.
+    \item $w \in A \iff f(w) \in B$, para toda cadeia $w$.
+    \item $w \in B \iff f(w) \in A$, para toda cadeia $w$.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q6 — Medium (what follows from A_MT ≤m B)
+% ------------------------------------------------------------------
+\item Sabe-se que $A_{\text{MT}} \leq_m B$ para uma certa linguagem $B$. O que se pode concluir sobre $B$?
+
+\begin{enumerate}[a)]
+    \item $B$ é indecidível.
+    \item $B$ é decidível.
+    \item $B$ é Turing-reconhecível.
+    \item $B$ é co-Turing-reconhecível.
+\end{enumerate}
+% R: a
+
+% ------------------------------------------------------------------
+% Q7 — Easy (rec + co-rec)
+% ------------------------------------------------------------------
+\item Uma linguagem $L$ é Turing-reconhecível e também co-Turing-reconhecível. O que o teorema visto em aula permite concluir sobre $L$?
+
+\begin{enumerate}[a)]
+    \item $L$ é regular.
+    \item $L$ é livre de contexto.
+    \item $L$ é decidível.
+    \item $L$ é indecidível.
+\end{enumerate}
+% R: c
+
+% ------------------------------------------------------------------
+% Q8 — Hard (why complement of A_MT is not recognizable)
+% ------------------------------------------------------------------
+\item Qual alternativa apresenta o argumento correto para o fato de $\overline{A_{\text{MT}}}$ não ser Turing-reconhecível?
+
+\begin{enumerate}[a)]
+    \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $A_{\text{MT}}$ deixaria de ser reconhecível, contradizendo a aula anterior.
+    \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $A_{\text{MT}}$ seria decidível, contradizendo a aula anterior.
+    \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $EQ_{\text{MT}}$ seria decidível, contradizendo esta aula.
+    \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $\mathit{HALT}_{\text{MT}}$ seria reconhecível, contradizendo esta aula.
+\end{enumerate}
+% R: b
+
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Informal reduction: acceptance of the empty string
+% ------------------------------------------------------------------
+\item Considere a linguagem $A_{\epsilon} = \{\langle M \rangle \mid M \text{ é uma MT e } \epsilon \in L(M)\}$, o problema de decidir se uma máquina aceita a cadeia vazia. Prove que $A_{\epsilon}$ é indecidível por redução a partir de $A_{\text{MT}}$, seguindo os passos:
+
+\begin{enumerate}[(a)]
+    \item Dada uma entrada $\langle M, w \rangle$, descreva a construção de uma máquina auxiliar $M'$ tal que $\epsilon \in L(M')$ se e somente se $M$ aceita $w$.
+    \item Supondo um decisor $R$ para $A_{\epsilon}$, descreva um decisor $S$ para $A_{\text{MT}}$ que usa $R$ como subrotina.
+    \item Conclua o argumento, explicitando onde aparece a contradição.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-II — Mapping reduction A_MT ≤m HALT_MT in full detail
+% ------------------------------------------------------------------
+\item Em aula esboçamos a redução por mapeamento $A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$. Complete os detalhes:
+
+\begin{enumerate}[(a)]
+    \item Descreva a máquina $M'$ obtida a partir de $M$ na construção da redução.
+    \item Defina a função $f$ e indique seu domínio de entrada e o formato da saída.
+    \item Prove a ida: se $\langle M, w \rangle \in A_{\text{MT}}$, então $f(\langle M, w \rangle) \in \mathit{HALT}_{\text{MT}}$.
+    \item Prove a volta: se $f(\langle M, w \rangle) \in \mathit{HALT}_{\text{MT}}$, então $\langle M, w \rangle \in A_{\text{MT}}$.
+    \item Justifique por que $f$ é computável.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-III — Reductions and complements
+% ------------------------------------------------------------------
+\item Resolva os itens a seguir.
+
+\begin{enumerate}[(a)]
+    \item Prove que se $A \leq_m B$, então $\overline{A} \leq_m \overline{B}$.
+    \item Use o item anterior e a redução da questão II para concluir que $\overline{A_{\text{MT}}} \leq_m \overline{\mathit{HALT}_{\text{MT}}}$.
+    \item O que o resultado do item (b), combinado com o fato de $\overline{A_{\text{MT}}}$ não ser Turing-reconhecível, permite concluir sobre $\overline{\mathit{HALT}_{\text{MT}}}$? Justifique citando o teorema apropriado.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-IV — Reconstruct the rec + co-rec theorem
+% ------------------------------------------------------------------
+\item Reconstrua a demonstração do teorema: \emph{uma linguagem $A$ é decidível se e somente se $A$ é Turing-reconhecível e co-Turing-reconhecível}.
+
+\begin{enumerate}[(a)]
+    \item Prove a ida: se $A$ é decidível, então $A$ é reconhecível e co-reconhecível.
+    \item Prove a volta: dados reconhecedores $M_1$ para $A$ e $M_2$ para $\overline{A}$, construa um decisor para $A$ e argumente por que ele sempre para.
+    \item Na construção do item (b), explique por que executar $M_1$ até o fim e só depois executar $M_2$ não funciona, e por que a execução em paralelo resolve o problema.
+\end{enumerate}
+
+% ------------------------------------------------------------------
+% Diss-V — E_MT is co-recognizable (skull)
+% ------------------------------------------------------------------
+\item \emoji{skull-and-crossbones} Mostre que $E_{\text{MT}}$ é co-Turing-reconhecível, isto é, que $\overline{E_{\text{MT}}} = \{\langle M \rangle \mid L(M) \neq \emptyset\}$ é Turing-reconhecível.
+
+\begin{enumerate}[(a)]
+    \item Descreva, em alto nível, um reconhecedor para $\overline{E_{\text{MT}}}$. Sua descrição deve deixar claro como todas as cadeias de $\Sigma^{*}$ são consideradas sem que a máquina fique presa em uma simulação infinita.
+    \item Explique por que a estratégia ingênua, simular $M$ até o fim sobre cada cadeia $s_1, s_2, s_3, \ldots$ em sequência, pode falhar em reconhecer um $\langle M \rangle$ com $L(M) \neq \emptyset$.
+    \item Seu reconhecedor para quando $L(M) = \emptyset$? Explique por que isso não impede $\overline{E_{\text{MT}}}$ de ser Turing-reconhecível.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

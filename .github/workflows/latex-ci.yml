@@ -70,10 +70,11 @@ jobs:
           echo "=== locale ==="
           locale
 
-      # All problem .tex files use \input{problems/style/custom_basic} with a
-      # path relative to the repo root, so latexmk must NOT cd into the file's
-      # directory (-cd-). The latexmkrc at the repo root sets $out_dir = 'build'
-      # and enables -shell-escape via lualatex.
+      # All problem .tex files use \documentclass{tcproblemset}, resolved via
+      # the TEXINPUTS path that latexmkrc adds (problems/style//), and slides
+      # use repo-root-relative \input paths, so latexmk must NOT cd into the
+      # file's directory (-cd-). The latexmkrc at the repo root sets
+      # $out_dir = 'build' and enables -shell-escape via lualatex.
       - name: Compile all course materials
         run: |
           FAILED=0
@@ -150,14 +151,13 @@ jobs:
             exit 1
           fi
 
-          # Copy the static website into the deployment staging area.
-          cp docs/index.html docs/style.css deploy/
-          if [ -d docs/assets ]; then
-            mkdir -p deploy/assets
-            # Site assets only; skip generator scripts.
-            find docs/assets -maxdepth 1 -type f ! -name '*.py' \
-              -exec cp {} deploy/assets/ \;
-          fi
+          # Copy the entire static website (index, style, shared assets and
+          # every interactive demo folder) into the deployment staging area.
+          # Copying docs/. wholesale means new demos deploy automatically
+          # without having to extend an allowlist here.
+          cp -r docs/. deploy/
+          # Generator scripts are source, not site content.
+          find deploy -name '*.py' -delete
 
       # Parse every .log file produced by latexmk and surface semantic LaTeX
       # issues as GitHub Actions annotations.  Runs even when compilation fails

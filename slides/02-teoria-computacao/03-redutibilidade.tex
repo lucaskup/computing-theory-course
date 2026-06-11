@@ -1,0 +1,489 @@
+%----------------------------------------------------------------------------------------
+%    PACKAGES AND THEMES
+%----------------------------------------------------------------------------------------
+
+\documentclass[aspectratio=169,xcolor=dvipsnames]{beamer}
+
+\input{slides/utils/preamble}
+\input{slides/utils/custom-commands}
+
+\usetikzlibrary{positioning, fit, arrows.meta}
+
+%----------------------------------------------------------------------------------------
+%    TITLE PAGE
+%----------------------------------------------------------------------------------------
+
+\title{Teoria da Computação}
+\subtitle{Redutibilidade}
+
+\author{Lucas Silveira Kupssinskü}
+
+\institute
+{
+    Escola Politécnica \\
+    PUCRS
+}
+\date{\mespor de \the\year}
+
+%----------------------------------------------------------------------------------------
+%    PRESENTATION SLIDES
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+    \tableofcontents
+\end{frame}
+
+%------------------------------------------------
+\section{A ideia de redução}
+%------------------------------------------------
+
+\begin{frame}{Onde paramos}
+    \begin{itemize}
+        \item Na aula passada provamos, por diagonalização, que
+        \[
+            A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ aceita } w\}
+        \]
+        é \textcolor{blue}{Turing-reconhecível} mas \alert{não é decidível}.
+        \item $A_{\text{MT}}$ é a única linguagem indecidível que conhecemos até agora.
+        \item Será que precisamos de uma nova diagonalização para cada novo problema indecidível?
+        \item \alert{Não}: nesta aula veremos a técnica que espalha a indecidibilidade de $A_{\text{MT}}$ para outros problemas, a \textbf{redução}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{O que é uma redução}
+    \begin{itemize}
+        \item Dizemos que um problema $A$ \textbf{se reduz} a um problema $B$ quando uma solução para $B$ pode ser usada para resolver $A$.
+        \item Exemplos cotidianos:
+        \begin{itemize}
+            \item O problema de se localizar em uma cidade se reduz ao problema de obter um mapa da cidade.
+            \item O problema de calcular a área de um retângulo se reduz ao problema de multiplicar dois números.
+        \end{itemize}
+        \item A redução diz respeito à \textbf{relação} entre os dois problemas, não diz como resolver nenhum deles isoladamente.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{A lógica da redução}
+    Se $A$ se reduz a $B$, então resolver $B$ é \textbf{pelo menos tão difícil} quanto resolver $A$. Duas consequências:
+    \vspace{0.4em}
+    \begin{block}{Uso positivo}
+        Se $B$ é \textcolor{blue}{decidível} e $A$ se reduz a $B$, então $A$ é \textcolor{blue}{decidível}.
+    \end{block}
+    \vspace{0.4em}
+    \begin{block}{Uso negativo (o que usaremos hoje)}
+        Se $A$ é \alert{indecidível} e $A$ se reduz a $B$, então $B$ é \alert{indecidível}.
+    \end{block}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item Atenção à direção: para provar que um problema novo $B$ é indecidível, reduzimos \textbf{de} $A_{\text{MT}}$ \textbf{para} $B$, nunca o contrário.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{O problema da parada}
+%------------------------------------------------
+
+\begin{frame}{O problema da parada}
+    \begin{itemize}
+        \item O problema indecidível mais famoso da computação: dado um programa e uma entrada, ele \textbf{para} ou entra em loop infinito?
+        \item Como linguagem:
+        \[
+            \mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre a entrada } w\}
+        \]
+        \item Repare na diferença para $A_{\text{MT}}$: aqui não importa se $M$ aceita ou rejeita $w$, importa apenas se a computação \textbf{termina}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema}
+    \begin{block}{Teorema}
+        $\mathit{HALT}_{\text{MT}}$ é \alert{indecidível}.
+    \end{block}
+    \vspace{0.6em}
+    \textbf{Prova por contradição (via redução):}
+    \begin{itemize}
+        \item Suponha que exista um decisor $R$ para $\mathit{HALT}_{\text{MT}}$.
+        \item Vamos usar $R$ para construir um decisor $S$ para $A_{\text{MT}}$.
+        \item Como sabemos que $A_{\text{MT}}$ é indecidível, tal $S$ não pode existir, logo $R$ também não.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Construção do decisor $S$}
+    $S$ recebe a entrada $\langle M, w \rangle$ e faz:
+    \begin{enumerate}
+        \item Executa $R$ sobre $\langle M, w \rangle$.
+        \item Se $R$ \alert{rejeita}, então $M$ entra em loop sobre $w$; em particular $M$ não aceita $w$, então $S$ \alert{rejeita}.
+        \item Se $R$ \textcolor{blue}{aceita}, então $M$ para sobre $w$; agora é seguro \textbf{simular} $M$ sobre $w$ até o fim:
+        \begin{itemize}
+            \item se $M$ aceita, $S$ \textcolor{blue}{aceita};
+            \item se $M$ rejeita, $S$ \alert{rejeita}.
+        \end{itemize}
+    \end{enumerate}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item $S$ sempre para (a simulação no passo 3 só acontece quando $R$ garantiu que ela termina), logo $S$ decide $A_{\text{MT}}$. \alert{Contradição}. \qed
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Construção do decisor $S$, diagrama}
+    \begin{center}
+        \begin{tikzpicture}[
+            >={Latex[length=2mm]},
+            box/.style={draw, thick, rounded corners=2pt, minimum width=2.2cm, minimum height=1.0cm, font=\small, align=center},
+            lbl/.style={font=\scriptsize}
+        ]
+            % caixas internas
+            \node[box, fill=PastelGreen!40] (R) at (0, 0) {$R$ \\ \scriptsize decide $\mathit{HALT}_{\text{MT}}$};
+            \node[box, fill=PastelBlue!40] (sim) at (4.6, 0) {simula $M$ \\ \scriptsize sobre $w$};
+
+            % caixa externa S
+            \node[draw, very thick, rounded corners=4pt, fit={(R) (sim)}, inner sep=16pt] (S) {};
+            \node[font=\small, anchor=south west] at (S.north west) {$S$, decisor para $A_{\text{MT}}$};
+
+            % entrada
+            \draw[->] (-3.6, 0) -- node[lbl, above] {$\langle M, w \rangle$} (R.west);
+
+            % R aceita -> simulação
+            \draw[->] (R.east) -- node[lbl, above] {$R$ aceita} (sim.west);
+
+            % simulação -> aceita
+            \draw[->] (sim.east) -- (8.0, 0) node[lbl, anchor=west, text=blue!70!black] {\textbf{aceita}};
+            \node[lbl, above] at (7.0, 0.08) {$M$ aceita};
+
+            % simulação -> rejeita
+            \draw[->] (sim.south) -- (4.6, -1.45) -- (8.0, -1.45) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
+            \node[lbl, above] at (6.9, -1.4) {$M$ rejeita};
+
+            % R rejeita -> rejeita
+            \draw[->] (R.south) -- (0, -2.2) -- (8.0, -2.2) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
+            \node[lbl, above] at (4.9, -2.15) {$R$ rejeita ($M$ entra em loop, logo não aceita $w$)};
+        \end{tikzpicture}
+    \end{center}
+    \begin{itemize}
+        \item Se $S$ existisse, $A_{\text{MT}}$ seria decidível. Logo o decisor $R$ não existe.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{O que acabamos de fazer}
+    \begin{itemize}
+        \item Reduzimos $A_{\text{MT}}$ a $\mathit{HALT}_{\text{MT}}$: mostramos que \textbf{se} soubéssemos decidir a parada, \textbf{então} saberíamos decidir a aceitação.
+        \item O padrão das próximas provas é sempre o mesmo:
+        \begin{enumerate}
+            \item suponha um decisor $R$ para o problema novo $B$;
+            \item construa, usando $R$ como subrotina, um decisor $S$ para $A_{\text{MT}}$;
+            \item conclua que $B$ é indecidível.
+        \end{enumerate}
+        \item A criatividade da prova está no passo 2, em geral precisamos \textbf{transformar} a entrada $\langle M, w \rangle$ antes de entregá-la a $R$.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Mais linguagens indecidíveis}
+%------------------------------------------------
+
+\begin{frame}{O problema da vacuidade}
+    \begin{itemize}
+        \item Dada uma MT, ela aceita \textbf{alguma} cadeia?
+        \[
+            E_{\text{MT}} = \{\langle M \rangle \mid M \text{ é uma MT e } L(M) = \emptyset\}
+        \]
+        \item Repare que a entrada agora é só $\langle M \rangle$, não há cadeia $w$.
+        \item Para usar um decisor de $E_{\text{MT}}$ na decisão de $A_{\text{MT}}$, precisamos \textbf{embutir} a cadeia $w$ dentro de uma máquina construída sob medida.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{A máquina auxiliar $M_w$}
+    A partir de $\langle M, w \rangle$, construímos a descrição de uma nova MT $M_w$:
+    \vspace{0.4em}
+    \begin{block}{$M_w$ = ``Sobre a entrada $x$:}
+        \begin{enumerate}
+            \item Se $x \neq w$, \alert{rejeita}.
+            \item Se $x = w$, executa $M$ sobre $w$ e \textcolor{blue}{aceita} se $M$ aceitar.''
+        \end{enumerate}
+    \end{block}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item A linguagem de $M_w$ só tem dois valores possíveis:
+        \[
+            L(M_w) = \begin{cases}
+                \{w\}, & \text{se } M \text{ aceita } w, \\
+                \emptyset, & \text{caso contrário.}
+            \end{cases}
+        \]
+        \item Ou seja: $L(M_w) \neq \emptyset \iff M$ aceita $w$.
+        \item Importante: não executamos $M_w$, apenas \textbf{escrevemos sua descrição}, isso um algoritmo consegue fazer.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema}
+    \begin{block}{Teorema}
+        $E_{\text{MT}}$ é \alert{indecidível}.
+    \end{block}
+    \vspace{0.6em}
+    \textbf{Prova por contradição (via redução):}
+    \begin{itemize}
+        \item Suponha que $R$ decide $E_{\text{MT}}$. Construímos $S$ que decide $A_{\text{MT}}$:
+        \begin{enumerate}
+            \item Sobre a entrada $\langle M, w \rangle$, constrói a descrição de $M_w$.
+            \item Executa $R$ sobre $\langle M_w \rangle$.
+            \item Se $R$ aceita ($L(M_w) = \emptyset$), então $M$ não aceita $w$: $S$ \alert{rejeita}.
+            \item Se $R$ rejeita ($L(M_w) \neq \emptyset$), então $M$ aceita $w$: $S$ \textcolor{blue}{aceita}.
+        \end{enumerate}
+        \item $S$ decidiria $A_{\text{MT}}$. \alert{Contradição}. \qed
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{O problema da equivalência}
+    \begin{itemize}
+        \item Duas MTs reconhecem a mesma linguagem?
+        \[
+            EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid M_1, M_2 \text{ são MTs e } L(M_1) = L(M_2)\}
+        \]
+        \item Esse problema aparece disfarçado em questões práticas: dois programas são equivalentes? Uma otimização do compilador preserva o comportamento?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema}
+    \begin{block}{Teorema}
+        $EQ_{\text{MT}}$ é \alert{indecidível}.
+    \end{block}
+    \vspace{0.6em}
+    \textbf{Prova por contradição (via redução de $E_{\text{MT}}$):}
+    \begin{itemize}
+        \item Desta vez reduzimos a partir de $E_{\text{MT}}$, que acabamos de provar indecidível.
+        \item Seja $M_{\emptyset}$ uma MT fixa que rejeita toda entrada, então $L(M_{\emptyset}) = \emptyset$.
+        \item Testar se $L(M) = \emptyset$ é o mesmo que testar se $L(M) = L(M_{\emptyset})$.
+        \item Suponha que $R$ decide $EQ_{\text{MT}}$. Construímos $S$ que decide $E_{\text{MT}}$:
+        \begin{enumerate}
+            \item Sobre a entrada $\langle M \rangle$, executa $R$ sobre $\langle M, M_{\emptyset} \rangle$.
+            \item Responde o que $R$ responder.
+        \end{enumerate}
+        \item $S$ decidiria $E_{\text{MT}}$. \alert{Contradição}. \qed
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Indecidibilidade em cascata}
+    \begin{itemize}
+        \item Repare na cadeia de reduções que construímos:
+        \[
+            A_{\text{MT}} \;\longrightarrow\; \mathit{HALT}_{\text{MT}} \qquad
+            A_{\text{MT}} \;\longrightarrow\; E_{\text{MT}} \;\longrightarrow\; EQ_{\text{MT}}
+        \]
+        \item Uma única diagonalização (a de $A_{\text{MT}}$, na aula passada) sustenta toda a cascata.
+        \item Esse é o método padrão da área: quase nenhuma prova de indecidibilidade usa diagonalização diretamente, quase todas usam redução.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Redutibilidade por mapeamento}
+%------------------------------------------------
+
+\begin{frame}{Formalizando a redução}
+    \begin{itemize}
+        \item Até aqui usamos reduções de modo \textbf{informal}: ``use o decisor de $B$ como subrotina para decidir $A$''.
+        \item Existe uma definição formal que captura a maioria dessas construções: a \textbf{redutibilidade por mapeamento}.
+        \item A ideia: traduzir, por meio de uma função computável, instâncias do problema $A$ em instâncias do problema $B$, preservando a resposta.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Funções computáveis}
+    \begin{block}{Definição}
+        Uma função $f : \Sigma^* \to \Sigma^*$ é uma \textbf{função computável} se existe uma MT que, sobre toda entrada $w$, para com exatamente $f(w)$ escrito na fita.
+    \end{block}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item Exemplos: operações aritméticas sobre representações binárias, transformações de descrições de máquinas (como a construção de $M_w$ a partir de $\langle M, w \rangle$).
+        \item É a noção de ``algoritmo que transforma entradas'' da Tese de Church-Turing.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Redutibilidade por mapeamento}
+    \begin{block}{Definição}
+        A linguagem $A$ é \textbf{redutível por mapeamento} à linguagem $B$, escrito $A \leq_m B$, se existe uma função computável $f : \Sigma^* \to \Sigma^*$ tal que, para toda cadeia $w$,
+        \[
+            w \in A \iff f(w) \in B.
+        \]
+        A função $f$ é chamada de \textbf{redução} de $A$ para $B$.
+    \end{block}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item A equivalência precisa valer nos dois sentidos: $f$ leva membros de $A$ em membros de $B$ \textbf{e} não-membros de $A$ em não-membros de $B$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Redutibilidade por mapeamento, ilustração}
+    \begin{center}
+        \begin{tikzpicture}[>={Latex[length=2mm]}, every node/.style={font=\small}]
+            % universo da esquerda
+            \draw[rounded corners=8pt, thick] (-3.2, -1.9) rectangle (0.2, 1.9);
+            \node[anchor=north] at (-1.5, 1.85) {$\Sigma^*$};
+            \draw[thick, fill=PastelGreen, fill opacity=0.4] (-1.5, -0.25) ellipse (1.05cm and 0.85cm);
+            \node at (-1.5, -0.25) {$A$};
+
+            % universo da direita
+            \draw[rounded corners=8pt, thick] (3.0, -1.9) rectangle (6.4, 1.9);
+            \node[anchor=north] at (4.7, 1.85) {$\Sigma^*$};
+            \draw[thick, fill=PastelBlue, fill opacity=0.4] (4.7, -0.25) ellipse (1.05cm and 0.85cm);
+            \node at (4.7, -0.25) {$B$};
+
+            % setas de dentro para dentro
+            \draw[->, thick, PastelGreen!40!black] (-1.1, 0.1) to[bend left=12] node[above, font=\scriptsize] {$f$} (4.3, 0.15);
+            % setas de fora para fora
+            \draw[->, thick, gray] (-1.4, 1.45) to[bend left=10] node[above, font=\scriptsize] {$f$} (4.4, 1.45);
+        \end{tikzpicture}
+    \end{center}
+    \begin{itemize}
+        \item Membros de $A$ caem dentro de $B$, não-membros de $A$ caem fora de $B$.
+        \item Para decidir se $w \in A$: calcule $f(w)$ e pergunte se $f(w) \in B$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teoremas da redutibilidade por mapeamento}
+    \begin{block}{Teorema}
+        Se $A \leq_m B$ e $B$ é decidível, então $A$ é decidível.
+    \end{block}
+    \vspace{0.3em}
+    \textbf{Prova:} seja $R$ um decisor para $B$ e $f$ a redução. O decisor para $A$ é: sobre $w$, calcule $f(w)$, execute $R$ sobre $f(w)$ e responda igual. \qed
+    \vspace{0.6em}
+    \begin{block}{Corolário (a forma que usamos na prática)}
+        Se $A \leq_m B$ e $A$ é \alert{indecidível}, então $B$ é \alert{indecidível}.
+    \end{block}
+    \vspace{0.6em}
+    O mesmo argumento, trocando decisor por reconhecedor, mostra: se $A \leq_m B$ e $B$ é \textcolor{blue}{Turing-reconhecível}, então $A$ é \textcolor{blue}{Turing-reconhecível}.
+\end{frame}
+
+\begin{frame}{Exemplo: $A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$}
+    Vamos refazer a prova do problema da parada, agora como redução por mapeamento.
+    \begin{itemize}
+        \item Precisamos de $f$ computável com $\langle M, w \rangle \in A_{\text{MT}} \iff f(\langle M, w \rangle) \in \mathit{HALT}_{\text{MT}}$.
+        \item Definimos $f(\langle M, w \rangle) = \langle M', w \rangle$, sendo $M'$ a máquina $M$ modificada: toda transição que levaria ao estado de \alert{rejeição} é trocada por um \textbf{loop infinito}.
+        \item Assim $M'$ para sobre $w$ apenas aceitando:
+        \begin{itemize}
+            \item $M$ aceita $w$ $\implies$ $M'$ aceita $w$, em particular $M'$ \textbf{para};
+            \item $M$ rejeita ou entra em loop sobre $w$ $\implies$ $M'$ entra em \textbf{loop}.
+        \end{itemize}
+        \item Logo $\langle M, w \rangle \in A_{\text{MT}} \iff \langle M', w \rangle \in \mathit{HALT}_{\text{MT}}$, e a transformação de $\langle M \rangle$ em $\langle M' \rangle$ é um procedimento mecânico sobre a descrição da máquina. \qed
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Co-reconhecibilidade}
+%------------------------------------------------
+
+\begin{frame}{Uma pergunta pendente}
+    \begin{itemize}
+        \item Sabemos que $A_{\text{MT}}$ é \textcolor{blue}{reconhecível} mas \alert{não decidível}.
+        \item E o \textbf{complemento}, $\overline{A_{\text{MT}}}$, o conjunto dos $\langle M, w \rangle$ tais que $M$ \textbf{não} aceita $w$?
+        \item Existe alguma linguagem que não seja nem sequer \textbf{reconhecível}? Na aula passada o argumento de contagem disse que sim, mas não exibiu nenhuma.
+        \item A peça que falta é o conceito de \textbf{co-reconhecibilidade}.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Co-Turing-reconhecível}
+    \begin{block}{Definição}
+        Uma linguagem $A$ é \textbf{co-Turing-reconhecível} se o seu complemento $\overline{A}$ é Turing-reconhecível.
+    \end{block}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item Intuição: existe um procedimento que confirma, em tempo finito, os \textbf{não}-membros de $A$.
+        \item Um reconhecedor de $A$ confirma os membros; um reconhecedor de $\overline{A}$ confirma os não-membros.
+        \item E se tivermos os dois ao mesmo tempo?
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Teorema}
+    \begin{block}{Teorema}
+        $A$ é decidível $\iff$ $A$ é Turing-reconhecível \textbf{e} co-Turing-reconhecível.
+    \end{block}
+    \vspace{0.5em}
+    \textbf{Prova:}
+    \begin{itemize}
+        \item ($\Rightarrow$) Se $A$ é decidível, o decisor reconhece $A$; invertendo as respostas do decisor, obtemos um decisor (logo um reconhecedor) para $\overline{A}$.
+        \item ($\Leftarrow$) Sejam $M_1$ um reconhecedor de $A$ e $M_2$ um reconhecedor de $\overline{A}$. O decisor executa $M_1$ e $M_2$ \textbf{em paralelo} sobre $w$ (uma MT de duas fitas, alternando um passo de cada):
+        \begin{itemize}
+            \item se $M_1$ aceita, \textcolor{blue}{aceita}; se $M_2$ aceita, \alert{rejeita}.
+        \end{itemize}
+        \item Toda cadeia $w$ pertence a $A$ ou a $\overline{A}$, então uma das duas máquinas \textbf{sempre} aceita em tempo finito, e o decisor sempre para. \qed
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Corolário: uma linguagem que não é reconhecível}
+    \begin{block}{Corolário}
+        $\overline{A_{\text{MT}}}$ \alert{não é Turing-reconhecível}.
+    \end{block}
+    \vspace{0.6em}
+    \textbf{Prova:}
+    \begin{itemize}
+        \item Sabemos que $A_{\text{MT}}$ é reconhecível.
+        \item Se $\overline{A_{\text{MT}}}$ também fosse reconhecível, então $A_{\text{MT}}$ seria reconhecível e co-reconhecível.
+        \item Pelo teorema anterior, $A_{\text{MT}}$ seria \textbf{decidível}, contradizendo a aula passada. \qed
+    \end{itemize}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item Agora temos um exemplo concreto: ``$M$ não aceita $w$'' é uma afirmação que nenhum algoritmo consegue confirmar em geral, nem mesmo sem limite de tempo.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{O mapa completo}
+    \vspace{-0.5em}
+    \begin{center}
+        \begin{tikzpicture}[every node/.style={font=\small}]
+            \draw[rounded corners=8pt, thick] (-5.6, -2.5) rectangle (5.6, 2.7);
+            \node[anchor=north west] at (-5.5, 2.65) {\scriptsize Todas as linguagens};
+
+            % reconhecíveis (esquerda) e co-reconhecíveis (direita)
+            \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (-1.3, 0) ellipse (3.4cm and 1.9cm);
+            \draw[thick, draw=PastelOrange, fill=PastelOrange, fill opacity=0.12] (1.3, 0) ellipse (3.4cm and 1.9cm);
+
+            \node[text=PastelBlue2] at (-3.0, 1.45) {\scriptsize \textbf{Turing-reconhecíveis}};
+            \node[text=PastelOrange!50!black] at (3.1, 1.45) {\scriptsize \textbf{co-Turing-reconhecíveis}};
+
+            % interseção = decidíveis
+            \node at (0, 0.75) {\scriptsize \textbf{decidíveis}};
+            \node at (0, 0.1) {\scriptsize $\{a^n b^n c^n\}$};
+            \node at (0, -0.5) {\scriptsize $\{0^{2^n}\}$};
+
+            % exemplos exclusivos
+            \node at (-3.0, -0.3) {\scriptsize $A_{\text{MT}}$};
+            \node at (-3.0, -0.9) {\scriptsize $\mathit{HALT}_{\text{MT}}$};
+            \node at (3.0, -0.3) {\scriptsize $\overline{A_{\text{MT}}}$};
+            \node at (3.0, -0.9) {\scriptsize $E_{\text{MT}}$};
+
+            % fora das duas classes
+            \node at (0, -2.2) {\scriptsize $EQ_{\text{MT}}$};
+        \end{tikzpicture}
+    \end{center}
+    \begin{itemize}
+        \item A interseção das duas classes é \textbf{exatamente} a classe das linguagens decidíveis.
+        \item $E_{\text{MT}}$ é co-reconhecível (simule $M$ sobre todas as cadeias, em paralelo, e aceite o complemento se alguma for aceita); pode-se provar que $EQ_{\text{MT}}$ não está em \alert{nenhuma} das duas classes.
+    \end{itemize}
+\end{frame}
+
+%------------------------------------------------
+\section{Resumo}
+%------------------------------------------------
+
+\begin{frame}{Resumo}
+    \begin{itemize}
+        \item \textbf{Redução}: usar a solução de um problema $B$ para resolver um problema $A$; se $A$ é indecidível, $B$ também é.
+        \item O \textbf{problema da parada} $\mathit{HALT}_{\text{MT}}$ é indecidível (redução de $A_{\text{MT}}$).
+        \item $E_{\text{MT}}$ e $EQ_{\text{MT}}$ são indecidíveis: uma única diagonalização sustenta uma cascata de reduções.
+        \item \textbf{Redutibilidade por mapeamento} ($A \leq_m B$): uma função computável traduz instâncias preservando a resposta; é a forma rigorosa das reduções.
+        \item $A$ é decidível $\iff$ $A$ é reconhecível e \textbf{co-reconhecível}; em consequência, $\overline{A_{\text{MT}}}$ não é reconhecível.
+        \item O mapa final: decidíveis $=$ reconhecíveis $\cap$ co-reconhecíveis, com $A_{\text{MT}}$, $\overline{A_{\text{MT}}}$ e $EQ_{\text{MT}}$ como marcos fora da interseção.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Leitura indicada}
+    \begin{itemize}
+        \item Capítulo 5 (seções 5.1 e 5.3) e seção 4.2, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Material baseado nas aulas de Teoria da Computação ministradas por Michael Sipser no MIT.
+    \end{itemize}
+    \printbibliography
+\end{frame}
+
+\end{document}

@@ -55,6 +55,9 @@
     \begin{itemize}
         \item Gramáticas Livres de Contexto
         \item Autômato de Pilha
+        \item Equivalência entre GLCs e APs
+        \item Linguagens não livres de contexto
+        \item Propriedades de fechamento
     \end{itemize}
 \end{frame}
 
@@ -757,6 +760,374 @@
             (q3) edge node[above] {$\varepsilon, \$ \to \varepsilon$} (q4);
     \end{tikzpicture}%
     }
+\end{frame}
+
+%======================================================================
+% SECTION 5: EQUIVALÊNCIA ENTRE GLCs E APs
+%======================================================================
+\section{Equivalência entre GLCs e APs}
+
+%--- Slide: teorema da equivalência ---
+\begin{frame}{GLCs e APs reconhecem as mesmas linguagens}
+    \begin{block}{\textcolor{white}{Teorema}}
+        Uma linguagem é livre de contexto se e somente se existe um autômato de pilha que a reconhece.
+    \end{block}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item O teorema possui duas direções:
+            \begin{itemize}
+                \item ($\Rightarrow$) dada uma GLC $G$, é possível construir um AP que reconhece $L(G)$
+                \item ($\Leftarrow$) dado um AP $P$, é possível construir uma GLC que gera a linguagem reconhecida por $P$
+            \end{itemize}
+        \item Vamos apresentar a ideia da construção GLC $\to$ AP, que é a direção mais usada na prática (é a base dos \textit{parsers})
+        \item A direção AP $\to$ GLC é mais trabalhosa, a demonstração completa está no Sipser
+    \end{itemize}
+\end{frame}
+
+%--- Slide: ideia da construção GLC -> AP ---
+\begin{frame}{Da GLC para o AP, ideia da construção}
+    \begin{itemize}
+        \item O AP simula uma {\color{MediumRed}\textbf{derivação}} da gramática usando a pilha para guardar a parte da forma sentencial que ainda não foi confirmada com a entrada
+        \item O AP empilha a variável inicial e repete dois tipos de passo:
+            \begin{itemize}
+                \item Se o topo da pilha é uma {\color{PastelOrange}\textbf{variável}} $A$, substitui $A$ pelo lado direito de alguma produção $A \to w$ (o não-determinismo ``adivinha'' a produção correta)
+                \item Se o topo da pilha é um {\color{PastelBlue2}\textbf{terminal}} $a$, compara com o próximo símbolo da entrada: se forem iguais, consome ambos; se forem diferentes, esse ramo da computação morre
+            \end{itemize}
+        \item Se a pilha esvazia exatamente quando a entrada termina, a cadeia foi derivada pela gramática e o AP aceita
+    \end{itemize}
+\end{frame}
+
+%--- Slide: diagrama de estados do AP construído a partir de uma GLC (TikZ) ---
+\begin{frame}{Da GLC para o AP, diagrama de estados}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \small
+            \vspace{1.2em}
+            O AP possui apenas três estados, toda a informação fica na pilha:
+            \begin{itemize}
+                \item uma transição $\epsilon, A \to w$ para {\color{PastelOrange}\textbf{cada produção}} $A \to w$ da gramática
+                \item uma transição $a, a \to \epsilon$ para {\color{PastelBlue2}\textbf{cada terminal}} $a$
+                \item o símbolo $\$$ marca o fundo da pilha e libera o aceite
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \resizebox{0.62\linewidth}{!}{%
+            \begin{tikzpicture}[
+                ->, >={Latex[length=2mm]},
+                node distance=2.2cm,
+                every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
+                every node/.style={font=\scriptsize}
+            ]
+                \node[state, initial, initial text=] (qi) {$q_{\text{ini}}$};
+                \node[state, below=of qi] (ql) {$q_{\text{loop}}$};
+                \node[state, accepting, below=of ql] (qa) {$q_{\text{ac}}$};
+
+                \path
+                    (qi) edge node[right] {$\varepsilon, \varepsilon \to S\$$} (ql)
+                    (ql) edge[loop right] node[align=left] {$\varepsilon, A \to w$ \ p/ regra $A \to w$ \\ $a, a \to \varepsilon$ \ p/ terminal $a$} (ql)
+                    (ql) edge node[right] {$\varepsilon, \$ \to \varepsilon$} (qa);
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: consequência, hierarquia regular ⊂ LLC (TikZ) ---
+\begin{frame}{Consequência: toda linguagem regular é livre de contexto}
+    \begin{columns}[T]
+        \begin{column}{0.5\textwidth}
+            \small
+            \vspace{0.8em}
+            \begin{itemize}
+                \item Um AFN é um AP que simplesmente ignora a pilha, logo toda linguagem regular é reconhecida por algum AP
+                \item Pelo teorema da equivalência, toda linguagem regular é livre de contexto
+                \item A inclusão é própria: $\{0^n 1^n \mid n \geq 0\}$ é livre de contexto mas não é regular (lema do bombeamento da aula passada)
+                \item E existe linguagem que não é livre de contexto? Veremos a seguir que sim
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \vspace{1.0em}
+            \resizebox{0.95\linewidth}{!}{%
+            \begin{tikzpicture}[every node/.style={font=\small}]
+                \draw[rounded corners=6pt, thick] (-3.4, -2.1) rectangle (3.4, 2.3);
+                \node[anchor=north west] at (-3.3, 2.25) {\scriptsize Todas as linguagens};
+                \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (0, -0.1) ellipse (3.0cm and 1.85cm);
+                \node[text=PastelBlue2] at (0, 1.35) {\scriptsize \textbf{Livres de contexto}};
+                \draw[thick, draw=PastelOrange, fill=PastelOrange, fill opacity=0.15] (0, -0.55) ellipse (1.9cm and 0.95cm);
+                \node[text=PastelOrange!50!black] at (0, -0.25) {\scriptsize \textbf{Regulares}};
+                \node at (0, -0.95) {\scriptsize $(0 \cup 1)^*$};
+                \node at (0, 0.6) {\scriptsize $\{0^n 1^n\}$};
+                \node at (2.45, -1.75) {\scriptsize $\{a^n b^n c^n\}$?};
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%======================================================================
+% SECTION 6: LINGUAGENS NÃO LIVRES DE CONTEXTO
+%======================================================================
+\section{Linguagens não livres de contexto}
+
+%--- Slide: motivação, os limites da pilha ---
+\begin{frame}{A pilha tem limites}
+    \begin{itemize}
+        \item A pilha dá ao autômato uma memória ilimitada, mas com acesso restrito: só conseguimos ler o que está no topo
+        \item Intuitivamente, isso permite ``casar'' {\color{MediumRed}\textbf{um}} par de contagens, como em $\{0^n 1^n\}$, mas não duas contagens simultâneas
+        \item Duas candidatas a linguagens não livres de contexto:
+            \begin{itemize}
+                \item $B = \{a^n b^n c^n \mid n \geq 0\}$, ao desempilhar os $a$'s para conferir os $b$'s, perdemos a contagem para conferir os $c$'s
+                \item $C = \{ww \mid w \in \{0,1\}^*\}$, a pilha devolve os símbolos na ordem inversa, ela ``naturalmente'' reconhece $w w^R$ e não $ww$
+            \end{itemize}
+        \item Assim como fizemos com as linguagens regulares, precisamos de uma ferramenta para {\color{MediumRed}\textbf{provar}} que uma linguagem não é livre de contexto
+    \end{itemize}
+\end{frame}
+
+%--- Slide: enunciado do lema do bombeamento para LLCs ---
+\begin{frame}{Lema do Bombeamento para LLCs}
+    \begin{block}{\textcolor{white}{Lema do Bombeamento para linguagens livres de contexto}}
+        Se $A$ é uma linguagem livre de contexto, então existe um número $p$ (o comprimento de bombeamento) tal que toda cadeia $s \in A$ com $|s| \geq p$ pode ser dividida em cinco partes $s = uvxyz$ satisfazendo:
+        \begin{enumerate}
+            \item $u v^i x y^i z \in A$ para todo $i \geq 0$
+            \item $|vy| > 0$
+            \item $|vxy| \leq p$
+        \end{enumerate}
+    \end{block}
+    \vspace{0.3em}
+    \begin{itemize}
+        \item A diferença para o caso regular: agora bombeamos {\color{MediumRed}\textbf{duas}} partes ($v$ e $y$) de forma sincronizada
+        \item A condição 2 garante que $v$ e $y$ não são ambas vazias, a condição 3 limita a janela onde elas vivem
+    \end{itemize}
+\end{frame}
+
+%--- Slide: intuição, árvore alta repete variável (TikZ) ---
+\begin{frame}{Intuição: árvores de parse altas repetem variáveis}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \small
+            \begin{itemize}
+                \item Se $s$ é suficientemente longa, toda árvore de parse de $s$ é {\color{MediumRed}\textbf{alta}}
+                \item Em um caminho longo da raiz até uma folha, alguma variável $R$ se {\color{PastelOrange}\textbf{repete}} (a gramática tem um número finito de variáveis)
+                \item A repetição divide $s$ em $uvxyz$: o $R$ de cima gera $vxy$ e o $R$ de baixo gera apenas $x$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.52\textwidth}
+            \centering
+            \resizebox{0.85\linewidth}{!}{%
+            \begin{tikzpicture}[every node/.style={font=\small}]
+                % raiz e variáveis repetidas
+                \node (S)  at (3.5, 4.8) {$S$};
+                \node[text=PastelOrange!50!black] (R1) at (3.5, 3.1) {$\boldsymbol{R}$};
+                \node[text=PastelOrange!50!black] (R2) at (3.5, 1.5) {$\boldsymbol{R}$};
+
+                % triângulo externo (árvore inteira)
+                \draw (S) -- (0, 0);
+                \draw (S) -- (7, 0);
+                % subárvore do R de cima
+                \draw[PastelOrange!70!black] (R1) -- (1.7, 0);
+                \draw[PastelOrange!70!black] (R1) -- (5.3, 0);
+                % subárvore do R de baixo
+                \draw[PastelOrange!70!black] (R2) -- (2.9, 0);
+                \draw[PastelOrange!70!black] (R2) -- (4.1, 0);
+                % caminho repetido
+                \draw[dashed] (S) -- (R1) -- (R2);
+                \draw[dashed] (R2) -- (3.5, 0);
+
+                % rótulos das cinco partes
+                \draw[decorate, decoration={brace, mirror, raise=4pt}] (0, 0) -- (1.6, 0);
+                \node at (0.8, -0.55) {$u$};
+                \draw[decorate, decoration={brace, mirror, raise=4pt}] (1.7, 0) -- (2.8, 0);
+                \node at (2.25, -0.55) {$v$};
+                \draw[decorate, decoration={brace, mirror, raise=4pt}] (2.9, 0) -- (4.1, 0);
+                \node at (3.5, -0.55) {$x$};
+                \draw[decorate, decoration={brace, mirror, raise=4pt}] (4.2, 0) -- (5.3, 0);
+                \node at (4.75, -0.55) {$y$};
+                \draw[decorate, decoration={brace, mirror, raise=4pt}] (5.4, 0) -- (7, 0);
+                \node at (6.2, -0.55) {$z$};
+            \end{tikzpicture}%
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: cirurgia na árvore, bombeando para cima e para baixo (TikZ) ---
+\begin{frame}{Cirurgia na árvore: trocando subárvores de $R$}
+    \centering
+    \resizebox{0.62\linewidth}{!}{%
+    \begin{tikzpicture}[every node/.style={font=\small}]
+        % ===== árvore bombeada: u v v x y y z =====
+        \begin{scope}
+            \node (S)  at (3.5, 5.6) {$S$};
+            \node[text=PastelOrange!50!black] (R1) at (3.5, 4.0) {$\boldsymbol{R}$};
+            \node[text=PastelOrange!50!black] (R2) at (3.5, 2.5) {$\boldsymbol{R}$};
+            \node[text=PastelOrange!50!black] (R3) at (3.5, 1.1) {$\boldsymbol{R}$};
+
+            \draw (S) -- (0, 0);
+            \draw (S) -- (7, 0);
+            \draw[PastelOrange!70!black] (R1) -- (1.2, 0);
+            \draw[PastelOrange!70!black] (R1) -- (5.8, 0);
+            \draw[PastelOrange!70!black] (R2) -- (2.2, 0);
+            \draw[PastelOrange!70!black] (R2) -- (4.8, 0);
+            \draw[PastelOrange!70!black] (R3) -- (3.0, 0);
+            \draw[PastelOrange!70!black] (R3) -- (4.0, 0);
+            \draw[dashed] (S) -- (R1) -- (R2) -- (R3);
+
+            \node at (0.6, -0.55)  {$u$};
+            \node at (1.7, -0.55)  {$v$};
+            \node at (2.6, -0.55)  {$v$};
+            \node at (3.5, -0.55)  {$x$};
+            \node at (4.4, -0.55)  {$y$};
+            \node at (5.3, -0.55)  {$y$};
+            \node at (6.4, -0.55)  {$z$};
+            \node at (3.5, -1.3) {$u v^2 x y^2 z$};
+        \end{scope}
+
+        % ===== árvore podada: u x z =====
+        \begin{scope}[xshift=9.5cm]
+            \node (S)  at (2.5, 5.6) {$S$};
+            \node[text=PastelOrange!50!black] (R2) at (2.5, 2.5) {$\boldsymbol{R}$};
+
+            \draw (S) -- (0, 0);
+            \draw (S) -- (5, 0);
+            \draw[PastelOrange!70!black] (R2) -- (1.8, 0);
+            \draw[PastelOrange!70!black] (R2) -- (3.2, 0);
+            \draw[dashed] (S) -- (R2);
+
+            \node at (0.8, -0.55) {$u$};
+            \node at (2.5, -0.55) {$x$};
+            \node at (4.2, -0.55) {$z$};
+            \node at (2.5, -1.3) {$u x z \quad (i = 0)$};
+        \end{scope}
+    \end{tikzpicture}%
+    }
+    \vspace{0.2em}
+
+    \begin{itemize}
+        \item Trocando a subárvore do $R$ de baixo pela do $R$ de cima, obtemos $u v^2 x y^2 z$ (e, repetindo, todo $i \geq 1$)
+        \item Trocando a subárvore do $R$ de cima pela do $R$ de baixo, obtemos $uxz$, o caso $i = 0$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo, a^n b^n c^n não é LLC ---
+\begin{frame}{Exemplo: $B = \{a^n b^n c^n \mid n \geq 0\}$ não é livre de contexto}
+    \begin{itemize}
+        \item Suponha, por contradição, que $B$ é livre de contexto e seja $p$ seu comprimento de bombeamento
+        \item Escolhemos $s = a^p b^p c^p$, como $|s| \geq p$, existe divisão $s = uvxyz$ satisfazendo as três condições
+        \item Analisamos os casos possíveis para $v$ e $y$:
+            \begin{itemize}
+                \item Se $v$ ou $y$ contém {\color{MediumRed}\textbf{mais de um tipo}} de símbolo, então $uv^2xy^2z$ tem símbolos fora de ordem (um $b$ antes de um $a$, por exemplo) e não pertence a $B$
+                \item Se $v$ e $y$ contêm {\color{MediumRed}\textbf{no máximo um tipo}} de símbolo cada, então pelo menos um dos três símbolos não aparece em $v$ nem em $y$; como $|vy| > 0$, a cadeia $uv^2xy^2z$ aumenta a contagem de até dois símbolos e mantém a do terceiro, quebrando a igualdade
+            \end{itemize}
+        \item Em ambos os casos $uv^2xy^2z \notin B$, contradizendo a condição 1. Logo $B$ não é livre de contexto \qed
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo, ww não é LLC ---
+\begin{frame}{Exemplo: $C = \{ww \mid w \in \{0,1\}^*\}$ não é livre de contexto}
+    \begin{itemize}
+        \item A escolha da cadeia importa: com $s = 0^p 1^p 0^p 1^p$ o argumento funciona, com $s = 0^p 0^p$ não (essa cadeia pode ser bombeada sem sair de $C$)
+        \item Pela condição 3, $|vxy| \leq p$, então $vxy$ é uma ``janela'' curta dentro de $s = 0^p 1^p 0^p 1^p$:
+            \begin{itemize}
+                \item Se a janela está na {\color{MediumRed}\textbf{primeira metade}}, bombear para cima empurra um $1$ para a posição inicial da segunda metade, e a cadeia resultante não é da forma $ww$
+                \item Se a janela está na {\color{MediumRed}\textbf{segunda metade}}, o argumento é simétrico
+                \item Se a janela {\color{MediumRed}\textbf{cruza o meio}}, bombear para baixo ($i = 0$) produz $0^p 1^j 0^k 1^p$ com $j < p$ ou $k < p$, que não pertence a $C$
+            \end{itemize}
+        \item Compare com $\{w w^R\}$: vimos hoje um AP que a reconhece. A pilha lê de trás para frente, por isso $w w^R$ é ``fácil'' e $ww$ é impossível
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% SECTION 7: PROPRIEDADES DE FECHAMENTO
+%======================================================================
+\section{Propriedades de fechamento}
+
+%--- Slide: fechamento sob união, concatenação e estrela ---
+\begin{frame}{Fechamento: união, concatenação e estrela}
+    \begin{itemize}
+        \item A classe das linguagens livres de contexto é {\color{PastelGreen}\textbf{fechada}} sob as operações regulares. Sejam $G_1$ (inicial $S_1$) e $G_2$ (inicial $S_2$) gramáticas com variáveis disjuntas:
+            \begin{itemize}
+                \item {\color{MediumRed}\textbf{União}}: nova variável inicial $S$ com a produção $S \to S_1 \mid S_2$
+                \item {\color{MediumRed}\textbf{Concatenação}}: $S \to S_1 S_2$
+                \item {\color{MediumRed}\textbf{Estrela}}: $S \to S S_1 \mid \epsilon$
+            \end{itemize}
+        \item Já usamos a construção da união nesta aula, no exercício $\{0^n 1^n\} \cup \{1^n 0^n\}$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: não fechamento sob interseção ---
+\begin{frame}{Não fechamento: interseção}
+    \begin{itemize}
+        \item Diferente das linguagens regulares, as LLCs {\color{MediumRed}\textbf{não}} são fechadas sob interseção
+        \item Considere as linguagens:
+            \begin{itemize}
+                \item $A_1 = \{a^n b^n c^m \mid n, m \geq 0\}$, livre de contexto (casa $a$'s com $b$'s e ignora os $c$'s)
+                \item $A_2 = \{a^m b^n c^n \mid n, m \geq 0\}$, livre de contexto (ignora os $a$'s e casa $b$'s com $c$'s)
+            \end{itemize}
+        \item A interseção exige as duas igualdades ao mesmo tempo:
+            \[
+                A_1 \cap A_2 = \{a^n b^n c^n \mid n \geq 0\}
+            \]
+        \item Acabamos de provar que essa linguagem não é livre de contexto
+    \end{itemize}
+\end{frame}
+
+%--- Slide: não fechamento sob complemento, fato útil com regulares ---
+\begin{frame}{Não fechamento: complemento}
+    \begin{itemize}
+        \item As LLCs também {\color{MediumRed}\textbf{não}} são fechadas sob complemento
+        \item O argumento usa De Morgan: $A_1 \cap A_2 = \overline{\overline{A_1} \cup \overline{A_2}}$
+            \begin{itemize}
+                \item Se a classe fosse fechada sob complemento, como ela é fechada sob união, ela seria fechada sob interseção
+                \item Vimos no slide anterior que não é
+            \end{itemize}
+        \item Um fato útil que {\color{PastelGreen}\textbf{vale}}: a interseção de uma linguagem livre de contexto com uma linguagem {\color{PastelOrange}\textbf{regular}} é livre de contexto
+            \begin{itemize}
+                \item Ideia: rodar o AP e o AFD ``em paralelo'' no mesmo autômato, a construção de produto da aula de linguagens regulares com uma pilha
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exercício usando fechamento ---
+\begin{frame}{Fechamento, Exercício}
+    \begin{itemize}
+        \item Considere $L = \{w \in \{a, b, c\}^* \mid w \text{ tem o mesmo número de } a\text{'s}, b\text{'s e } c\text{'s}\}$
+        \item Mostre que $L$ não é livre de contexto
+            \begin{itemize}
+                \item Dica: não é preciso usar o lema do bombeamento diretamente, use os fatos vistos nos últimos slides
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%--- Slide: solução do exercício de fechamento ---
+\begin{frame}{Fechamento, Exercício, possível solução}
+    \begin{itemize}
+        \item Suponha, por contradição, que $L$ é livre de contexto
+        \item A linguagem $a^* b^* c^*$ é regular
+        \item A interseção de uma LLC com uma linguagem regular é livre de contexto, então:
+            \[
+                L \cap a^* b^* c^* = \{a^n b^n c^n \mid n \geq 0\}
+            \]
+            seria livre de contexto
+        \item Mas provamos com o lema do bombeamento que $\{a^n b^n c^n\}$ não é livre de contexto, contradição. Logo $L$ não é livre de contexto \qed
+        \item Moral: propriedades de fechamento transformam um problema novo em um problema já resolvido
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% RESUMO
+%======================================================================
+\section{Resumo}
+
+\begin{frame}{Resumo}
+    \begin{itemize}
+        \item {\color{MediumRed}\textbf{GLCs}} descrevem linguagens por regras de substituição, derivações e árvores de parse; algumas gramáticas são ambíguas
+        \item {\color{PastelBlue2}\textbf{APs}} são AFNs com uma pilha, memória ilimitada com acesso LIFO
+        \item GLCs e APs são {\color{PastelOrange}\textbf{equivalentes}}: descrevem exatamente as linguagens livres de contexto, que incluem todas as regulares
+        \item O {\color{MediumRed}\textbf{lema do bombeamento para LLCs}} bombeia duas partes sincronizadas ($v$ e $y$) e prova que $\{a^n b^n c^n\}$ e $\{ww\}$ não são livres de contexto
+        \item As LLCs são fechadas sob {\color{PastelGreen}\textbf{união, concatenação e estrela}}, mas não sob {\color{MediumRed}\textbf{interseção e complemento}}; a interseção com uma linguagem regular preserva a classe
+    \end{itemize}
 \end{frame}
 
 %======================================================================

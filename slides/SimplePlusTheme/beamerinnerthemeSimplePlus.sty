@@ -39,6 +39,9 @@ color(0pt)=(lower.bg); color(2pt)=(lower.bg); color(4pt)=(lower.bg)}
 \setbeamertemplate{frametitle}{%
     \vspace*{0.5em}
     \bfseries\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}%
+    \fi
     \vskip-6pt
     \hrulefill\vspace{-0.1em}
 }

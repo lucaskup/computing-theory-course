@@ -1,7 +1,7 @@
 \AtBeginSection[]
 {
     \begin{frame}
-        \frametitle{Overview}
+        \frametitle{Visão Geral}
         \tableofcontents[currentsection]
     \end{frame}
 }
@@ -9,11 +9,13 @@
 \usefonttheme{professionalfonts} % using non standard fonts for beamer
 \usefonttheme{serif} % default family is serif
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Termes} % or any other font you prefer
+\setmainfont{XCharter}[
+    UprightFont    = *-Roman,
+    BoldFont       = *-Bold,
+    ItalicFont     = *-Italic,
+    BoldItalicFont = *-BoldItalic,
+]
 
-
-
-\usepackage{lmodern}
 \usepackage{hyperref}
 \usepackage{graphicx} % Allows including images
 \usepackage{booktabs} % Allows the use of \toprule, \midrule and \bottomrule in tables
@@ -36,6 +38,7 @@
 
 \usepackage{emoji}
 \usepackage{amsmath}
+\usepackage[xcharter,bigdelims,vvarbb]{newtxmath}
 
 \usepackage{bm}
 \usepackage[table]{xcolor}
@@ -128,9 +131,11 @@
 % minted v3+ (TeX Live 2024+) auto-detects the output directory.
 % minted v2 (Ubuntu apt TeX Live 2023) needs it set explicitly to
 % match latexmkrc's $out_dir = 'build'.
+\makeatletter
 \@ifpackagelater{minted}{2024/01/01}{}{%
   \def\minted@outputdir{build/}%
 }
+\makeatother
 \setminted{
     fontsize=\scriptsize,
     style=vs,

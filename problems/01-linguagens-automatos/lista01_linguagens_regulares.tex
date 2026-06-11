@@ -1,18 +1,12 @@
-\documentclass[10pt,a4paper,oneside,openright,titlepage,fleqn,%
-               headinclude,footinclude,BCOR=5mm,%
-               numbers=noenddot,cleardoublepage=empty,%
-               tablecaptionabove,areasetadvanced,footheight=26pt]{scrreprt}
-
-\input{problems/style/custom_basic}
-\usepackage{emoji}
+\documentclass{tcproblemset}
 \usepackage{tikz}
 \usetikzlibrary{automata, arrows.meta, calc, positioning, shapes.geometric}
 \usepackage{booktabs}
 
-\begin{document}
+\title{Linguagens Regulares}
+\subtitle{Lista de Exercícios 01}
 
-\chapter*{Linguagens Regulares}
-\section*{Lista de Exercícios 01}
+\begin{document}
 
 \paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
 
@@ -598,9 +592,9 @@ Estruture sua resposta nos seguintes passos:
 
     \item Verificação:
     \begin{itemize}
-        \item \textbf{$\mathtt{001}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \xrightarrow{0} (p_0, r_0) \xrightarrow{1} (p_0, r_1) \in F$. \textcolor{webbrown}{Aceita.} A string tem 2 zeros (par) e termina com $\mathtt{1}$, satisfazendo as duas condições.
-        \item \textbf{$\mathtt{10}$:} $(p_0, r_0) \xrightarrow{1} (p_0, r_1) \xrightarrow{0} (p_1, r_0) \notin F$. \textcolor{webbrown}{Rejeita.} A string tem 1 zero (ímpar) e termina com $\mathtt{0}$, falhando ambas.
-        \item \textbf{$\mathtt{0}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \notin F$. \textcolor{webbrown}{Rejeita.} 1 zero (ímpar) e termina com $\mathtt{0}$.
+        \item \textbf{$\mathtt{001}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \xrightarrow{0} (p_0, r_0) \xrightarrow{1} (p_0, r_1) \in F$. \textbf{Aceita.} A string tem 2 zeros (par) e termina com $\mathtt{1}$, satisfazendo as duas condições.
+        \item \textbf{$\mathtt{10}$:} $(p_0, r_0) \xrightarrow{1} (p_0, r_1) \xrightarrow{0} (p_1, r_0) \notin F$. \textbf{Rejeita.} A string tem 1 zero (ímpar) e termina com $\mathtt{0}$, falhando ambas.
+        \item \textbf{$\mathtt{0}$:} $(p_0, r_0) \xrightarrow{0} (p_1, r_0) \notin F$. \textbf{Rejeita.} 1 zero (ímpar) e termina com $\mathtt{0}$.
     \end{itemize}
 \end{enumerate}
 

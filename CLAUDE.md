@@ -16,7 +16,7 @@ LaTeX source for a Brazilian (Portuguese) "Teoria da Computação" course at PUC
 
 ## Build commands
 
-Everything is LuaLaTeX + latexmk + `-shell-escape` (minted needs it). Always run from the **repo root**, never from inside a subdirectory, because every document uses repo-relative `\input{slides/utils/preamble}` or `\input{problems/style/custom_basic}` paths.
+Everything is LuaLaTeX + latexmk + `-shell-escape` (minted needs it). Always run from the **repo root**, never from inside a subdirectory, because slides use repo-relative `\input{slides/utils/preamble}` paths and problem sets resolve `\documentclass{tcproblemset}` through the `TEXINPUTS` path that `latexmkrc` adds (`problems/style//`).
 
 ```bash
 make problems          # compile every problems/**/*.tex with \documentclass
@@ -90,13 +90,22 @@ LaTeX will compile syntactically valid TikZ that is visually broken (overlapping
 \input{slides/utils/preamble}
 \input{slides/utils/custom-commands}
 ```
-- `slides/utils/preamble.tex` is the single source of truth for fonts (TeX Gyre Termes via fontspec, requires LuaLaTeX), the SimplePlus beamer theme (loaded from `slides/SimplePlusTheme/`), pgfplots/tikz libraries, the `vscode-light` listings style, and minted configuration. Don't re-`\usepackage` things already in the preamble.
+- `slides/utils/preamble.tex` is the single source of truth for fonts (XCharter via fontspec plus `newtxmath[xcharter]` for math, requires LuaLaTeX), the SimplePlus beamer theme (loaded from `slides/SimplePlusTheme/`), pgfplots/tikz libraries, the `vscode-light` listings style, and minted configuration. Don't re-`\usepackage` things already in the preamble.
 - `slides/reference.bib` is the unified bibliography. `biber` is configured with `--input-directory slides` so all decks resolve it.
 - `slides/img/` is the shared figure root, `slides/code/` holds code snippets referenced from `\lstinputlisting`, `slides/ppt/` holds source PowerPoint originals (not compiled).
 
-**Problems** (`problems/**/*.tex`) load a different style stack via `\input{problems/style/custom_basic}` (classicthesis + arsclassica, dual-engine guarded with `\ifLuaTeX`).
+**Problems** (`problems/**/*.tex`) use `\documentclass{tcproblemset}` (`problems/style/tcproblemset.cls`, a KOMA `scrartcl` class with XCharter fonts, running header from `\title`/`\subtitle`, footer with the professor's name). Each lista sets `\title{<topic>}` and `\subtitle{Lista de Exercícios NN}` before `\begin{document}`; the body starts directly with content (no `\chapter`/`\maketitle`).
 
-**Exams** are standalone `article` documents (no shared style file). The `_gabarito.tex` variant of each prova holds the answer key and is filtered out of the public deploy pipeline.
+**Exams** are standalone `article` documents (no shared style file) using the XCharter + `newtxmath[xcharter]` font stack. The `_gabarito.tex` variant of each prova holds the answer key and is filtered out of the public deploy pipeline.
+
+## Interactive demos (`docs/`)
+
+`docs/` is the static course site deployed wholesale to `gh-pages` (the CI deploy step copies `docs/.` into `deploy/`, so new demo folders ship automatically). Besides `index.html`/`style.css` (Dracula dark theme by default, with a light/dark toggle persisted in `localStorage` under the `data-theme` attribute, same mechanism as the deep-learning course), each lecture can have an interactive demo at `docs/<slug>/` following the pattern ported from the deep-learning course:
+
+- `docs/<slug>/index.html` + `docs/<slug>/js/sectionN-*.js`, one JS module per page section. Vanilla JS only, no CDN, prose in pt-BR using the exact notation and the concrete examples (automata, grammars, machines) of the corresponding lecture deck.
+- Shared infrastructure in `docs/shared/`: `demo.css` (panels, controls, canvas layout), `js/plot.js` (canvas helpers: `setup`, `frame`, `axes`, `mathText`, `heatmap`, theme colors read from CSS variables), `js/automata.js` (state-diagram rendering: states, accept double circles, curved/loop edges, active highlights) and `js/boot.js` (shared rAF ticker + section initialisation, must be the **last** `defer` script on the page).
+- Namespace is `window.TC`; each section registers itself with `TC.sections.push({name, init})`.
+- A demo is linked from its lecture card in `docs/index.html` with `<a class="exercise-chip chip-demo" href="<slug>/">🎛️ Demo Interativa</a>`.
 
 ## Conventions
 
