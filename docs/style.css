@@ -201,6 +201,26 @@ section + section { border-top: 1px solid var(--line); }
 .unit-name { color: var(--fg); font-size: .97rem; font-weight: 700; }
 .unit-header::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 
+/* ── Recommended Reading (per unit) ──────────────────────── */
+.unit-reading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .6rem;
+  margin: -.35rem 0 .9rem;
+  padding-left: .1rem;
+  font-size: .84rem;
+  line-height: 1.5;
+  color: var(--comment);
+}
+.unit-reading .reading-label {
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.unit-reading cite { font-style: italic; color: var(--fg); }
+
 /* ── Lecture Cards ───────────────────────────────────────── */
 .lecture-list { display: flex; flex-direction: column; gap: .65rem; }
 .lecture-card {
