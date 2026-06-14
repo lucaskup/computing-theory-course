@@ -1,4 +1,4 @@
-/* Seção 1: a MT M da lista 03, que decide {w0 | w ∈ {0,1}*}.
+/* Seção 1: a MT M da lista 02, que decide {w0 | w ∈ {0,1}*}.
    δ é total (todas as combinações estão definidas), então M é um decisor. */
 (function () {
   'use strict';
