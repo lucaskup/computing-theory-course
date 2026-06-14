@@ -39,37 +39,6 @@ jobs:
       - name: Create build directory
         run: mkdir -p build deploy/slides deploy/problems deploy/exams
 
-      - name: Diagnose checkout contents
-        run: |
-          echo "=== Working directory ==="
-          pwd
-          echo "=== Top-level contents ==="
-          ls -la
-          echo "=== problems/ contents ==="
-          ls problems/ 2>/dev/null || echo "problems/ NOT FOUND"
-          echo "=== problems/ subdirs ==="
-          find problems/ -maxdepth 2 -name '*.tex' | sort 2>/dev/null || echo "find failed"
-          echo "=== slides/ .tex files ==="
-          find slides/ -name '*.tex' | sort 2>/dev/null || echo "find failed"
-          echo "=== git ls-files tex count ==="
-          git ls-files problems/ slides/ | grep -c '\.tex$'
-          echo ""
-          echo "=== find+grep output (what compilation step sees) ==="
-          find problems/ slides/ -name '*.tex' -print0 \
-            | xargs -0 grep -l '\\documentclass' | sort
-          echo "EXIT: $?"
-          echo ""
-          echo "=== grep -c on a known-missing file ==="
-          grep -c '\\documentclass' problems/01-mlp/lab01_backprop.tex || echo "Exit: $?"
-          echo "=== grep (no backslash) on same file ==="
-          grep -c 'documentclass' problems/01-mlp/lab01_backprop.tex || echo "Exit: $?"
-          echo "=== first 4 bytes hex (BOM check) ==="
-          xxd problems/01-mlp/lab01_backprop.tex | head -2
-          echo "=== file type ==="
-          file problems/01-mlp/lab01_backprop.tex
-          echo "=== locale ==="
-          locale
-
       # All problem .tex files use \documentclass{tcproblemset}, resolved via
       # the TEXINPUTS path that latexmkrc adds (problems/style//), and slides
       # use repo-root-relative \input paths, so latexmk must NOT cd into the

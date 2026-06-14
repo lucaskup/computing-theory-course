@@ -25,7 +25,7 @@ make clean-problems    # latexmk -C on problems + remove build/
 make clean-exams       # latexmk -C on exams
 
 # Single file (slides, problems, or exams — same invocation):
-latexmk -lualatex slides/01-linguagens-automatos/01-automatos-finitos.tex
+latexmk -lualatex slides/01-linguagens-automatos/01-linguagens_regulares.tex
 ```
 
 PDFs land in `build/` (set by `latexmkrc`'s `$out_dir = 'build'`). The same `latexmkrc` enables `-shell-escape` for lualatex and points biber at the `slides/` directory for the shared `reference.bib`.
@@ -109,7 +109,7 @@ LaTeX will compile syntactically valid TikZ that is visually broken (overlapping
 
 ## Conventions
 
-- Course content is written in **Portuguese (pt-BR)**. Code identifiers, file names, and git history stay in English/snake_case (`01-automatos-finitos.tex`, `lista02_pumping.tex`).
+- Course content is written in **Portuguese (pt-BR)**. Code identifiers, file names, and git history stay in English/snake_case (`01-linguagens_regulares.tex`, `lista02_expressoes_regulares_lema_bombeamento.tex`).
 - File numbering inside a unit reflects lecture order (`01-`, `02-`, …). Keep it sequential when adding new material.
 - The author block (`\author{Lucas Silveira Kupssinskü}`, `\institute{… PUCRS}`) and `\date{\mespor de \the\year}` macro are conventions across decks, the `\mespor` command is defined in `preamble.tex`.
 

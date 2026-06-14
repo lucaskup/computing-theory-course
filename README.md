@@ -32,7 +32,7 @@ Pasta: [`slides/00-intro`](slides/00-intro)
 Pasta: [`slides/01-linguagens-automatos`](slides/01-linguagens-automatos) · [`problems/01-linguagens-automatos`](problems/01-linguagens-automatos)
 
 - Linguagens regulares e autômatos finitos (AFD, AFN, AFN com transições‑ε)
-- Equivalência entre AFDs e AFNs, minimização
+- Equivalência entre AFDs e AFNs (construção de subconjuntos)
 - Expressões regulares e Teorema de Kleene
 - Lema do Bombeamento para linguagens regulares
 - Gramáticas e linguagens livres de contexto
@@ -42,12 +42,11 @@ Pasta: [`slides/01-linguagens-automatos`](slides/01-linguagens-automatos) · [`p
 ### Unidade 2: Teoria da Computação
 Pasta: [`slides/02-teoria-computacao`](slides/02-teoria-computacao) · [`problems/02-teoria-computacao`](problems/02-teoria-computacao)
 
-- Máquinas de Turing (determinísticas, não‑determinísticas, multifita)
-- Tese de Church‑Turing
+- Máquinas de Turing e suas variantes (não‑determinismo, múltiplas fitas)
+- Tese de Church‑Turing, codificação de máquinas e diagonalização
 - Linguagens recursivas e recursivamente enumeráveis
 - Decidibilidade e o problema da parada
-- Reduções e classes de problemas indecidíveis
-- Introdução à complexidade computacional (P, NP, NP‑completude)
+- Redutibilidade (reduções de mapeamento) e problemas indecidíveis
 
 ## 📁 Estrutura do Repositório
 
@@ -65,13 +64,14 @@ computing-theory-course/
 │   └── reference.bib                Bibliografia unificada do curso
 │
 ├── 📂 problems/                     Listas de exercícios
+│   ├── 00-intro/                    Notação matemática, conjuntos, funções, indução
 │   ├── 01-linguagens-automatos/
 │   ├── 02-teoria-computacao/
 │   └── style/                       Estilo LaTeX compartilhado
 │
-├── 📂 exams/                        Modelos de prova
+├── 📂 exams/                        Provas e gabaritos
 │
-├── 📂 docs/                         Site estático (GitHub Pages) com PDFs
+├── 📂 docs/                         Site estático (GitHub Pages) com demos e PDFs
 │
 ├── 📂 build/                        PDFs compilados (gerado pelo Makefile)
 │
@@ -106,7 +106,7 @@ make clean-exams
 Slides individuais podem ser compilados diretamente com:
 
 ```bash
-latexmk -lualatex slides/01-linguagens-automatos/01-automatos-finitos.tex
+latexmk -lualatex slides/01-linguagens-automatos/01-linguagens_regulares.tex
 ```
 
 ## 🤝 Como Contribuir

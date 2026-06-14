@@ -10,7 +10,7 @@
 
 \paragraph{Sobre este documento.} Este gabarito comentado acompanha a Lista de Exercícios 02 (arquivo \texttt{lista02\_exercicios.tex}). Cada questão é referenciada pela mesma numeração do enunciado original, com a resolução completa, justificativas das alternativas e, quando aplicável, o traço de configurações da Máquina de Turing.
 
-\paragraph{Contexto comum.} As questões I a VIII das objetivas e as três primeiras dissertativas referem-se à mesma Máquina de Turing $M = (Q, \Sigma, \Gamma, \delta, q_1, q_{\text{accept}}, q_{\text{reject}})$, com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$ e função de transição definida pelo diagrama abaixo.
+\paragraph{Contexto comum.} As questões I a VIII e X das objetivas e as três primeiras dissertativas referem-se à mesma Máquina de Turing $M = (Q, \Sigma, \Gamma, \delta, q_1, q_{\text{accept}}, q_{\text{reject}})$, com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$ e função de transição definida pelo diagrama abaixo.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -381,7 +381,7 @@ isto é, $M$ rejeita $\varepsilon$ exatamente porque $\delta(q_4, \sqcup) = (q_{
         \path
             (q1) edge[loop above] node[align=center, above] {$0 \to 0, D$ \\ $1 \to 1, D$} (q1)
             (q1) edge node[above] {$\sqcup \to \sqcup, E$} (q2)
-            (q2) edge node[above] {$0 \to 0, E$} (q3)
+            (q2) edge node[above] {$0 \to \sqcup, E$} (q3)
             (q2) edge node[left] {$1, \sqcup \to D$} (qr)
             (q3) edge node[above, sloped] {$0 \to 0, D$} (qa)
             (q3) edge node[above, sloped] {$1, \sqcup \to D$} (qr);
@@ -391,8 +391,8 @@ isto é, $M$ rejeita $\varepsilon$ exatamente porque $\delta(q_4, \sqcup) = (q_{
     \item Descrição informal:
     \begin{itemize}
         \item $q_1$ percorre toda a entrada da esquerda para a direita até encontrar $\sqcup$. Ao encontrá-lo, retrocede uma posição e transita para $q_2$, posicionando a cabeça sobre o último símbolo da entrada.
-        \item $q_2$ verifica o último símbolo. Se for $0$, retrocede mais uma posição e transita para $q_3$. Caso contrário ($1$, ou $\sqcup$ se a entrada for vazia), rejeita.
-        \item $q_3$ verifica o penúltimo símbolo. Se for $0$, aceita. Caso contrário ($1$, ou $\sqcup$ no caso degenerado em que a entrada tem tamanho $1$), rejeita. A exigência de $|w| \geq 2$ é tratada exatamente por essa rejeição em $q_3$ ao ler $\sqcup$.
+        \item $q_2$ verifica o último símbolo. Se for $0$, apaga-o escrevendo $\sqcup$, retrocede uma posição e transita para $q_3$. Caso contrário ($1$, ou $\sqcup$ se a entrada for vazia), rejeita.
+        \item $q_3$ verifica o penúltimo símbolo. Se for $0$, aceita. Caso contrário ($1$, ou $\sqcup$ no caso degenerado em que a entrada tem tamanho $1$), rejeita. A exigência de $|w| \geq 2$ é tratada exatamente por essa rejeição em $q_3$ ao ler $\sqcup$: ao apagar o único símbolo de uma entrada de tamanho $1$, a cabeça permanece sobre a célula recém esvaziada (convenção da borda esquerda), de modo que $q_3$ lê $\sqcup$ e rejeita.
     \end{itemize}
     A diferença essencial em relação a $M$ é a presença do estado adicional $q_3$, necessário para verificar dois símbolos consecutivos no fim da fita.
 
@@ -406,8 +406,8 @@ isto é, $M$ rejeita $\varepsilon$ exatamente porque $\delta(q_4, \sqcup) = (q_{
         & \to 110\,q_1\,0 \\
         & \to 1100\,q_1\,\sqcup \\
         & \to 110\,q_2\,0 \\
-        & \to 11\,q_3\,00 \\
-        & \to 110\,q_{\text{accept}}\,0.
+        & \to 11\,q_3\,0\sqcup \\
+        & \to 110\,q_{\text{accept}}\,\sqcup.
     \end{align*}
     $T$ aceita $1100$, pois os dois últimos símbolos são $0\,0$.
 
@@ -419,8 +419,8 @@ isto é, $M$ rejeita $\varepsilon$ exatamente porque $\delta(q_4, \sqcup) = (q_{
         & \to 101\,q_1\,0 \\
         & \to 1010\,q_1\,\sqcup \\
         & \to 101\,q_2\,0 \\
-        & \to 10\,q_3\,10 \\
-        & \to 101\,q_{\text{reject}}\,0.
+        & \to 10\,q_3\,1\sqcup \\
+        & \to 101\,q_{\text{reject}}\,\sqcup.
     \end{align*}
     $T$ rejeita $1010$, pois o penúltimo símbolo é $1$, e não $0$, mesmo que o último seja $0$.
 \end{enumerate}

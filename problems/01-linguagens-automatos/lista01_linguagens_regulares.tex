@@ -196,17 +196,17 @@ Aplicando a construção de subconjuntos para obter um AFD $M$ equivalente a $N$
 \end{enumerate}
 
 % ============================================================
-\subsection*{Gabarito - Objetivas}
+\subsection*{Gabarito das Objetivas}
 % ============================================================
 
 \begin{enumerate}[I)]
     \item (c). Aplicando $\delta$ passo a passo a partir de $q_0$: $q_0 \xrightarrow{0} q_0 \xrightarrow{0} q_0 \xrightarrow{1} q_1 \xrightarrow{1} q_1 \xrightarrow{0} q_2$. Como em um AFD a função de transição é total ($\delta : Q \times \Sigma \to Q$), todas as transições estão definidas, descartando (d). Em $q_2$ as transições $\delta(q_2, 0) = \delta(q_2, 1) = q_2$ formam um \emph{trap state}, portanto, uma vez alcançado, $M$ permanece em $q_2$, descartando (a) e (b).
 
-    \item (a). Note que $p_0$ é o único estado de aceite e que cada $\mathtt{0}$ alterna o estado entre $p_0$ e $p_1$, enquanto $\mathtt{1}$ não muda o estado. Logo, $M$ aceita $w$ se e somente se o número de $\mathtt{0}$s de $w$ é par. (b) está incorreta porque $\mathtt{1}$ é absorvido por auto-laços, não rastreado. (c) é falsa, por exemplo, $\mathtt{00}$ termina em $\mathtt{0}$ e é rejeitada (após $\mathtt{0}$ vai para $p_1$, após o segundo $\mathtt{0}$ volta a $p_0$, então é aceita)... na verdade, $\mathtt{00}$ é aceita e $\mathtt{0}$ é rejeitada, mostrando que o critério não depende do último símbolo. (d) é falsa, pois a string vazia, sem nenhum $\mathtt{0}$, é aceita ($p_0 \in F$).
+    \item (a). Note que $p_0$ é o único estado de aceite e que cada $\mathtt{0}$ alterna o estado entre $p_0$ e $p_1$, enquanto $\mathtt{1}$ não muda o estado. Logo, $M$ aceita $w$ se e somente se o número de $\mathtt{0}$s de $w$ é par. (b) está incorreta porque $\mathtt{1}$ é absorvido por auto-laços, não rastreado. (c) é falsa: $\mathtt{00}$ termina em $\mathtt{0}$ e é aceita (dois zeros, número par), enquanto $\mathtt{0}$ também termina em $\mathtt{0}$ mas é rejeitada (um zero, número ímpar), mostrando que o critério de aceitação não depende do último símbolo. (d) é falsa, pois a string vazia, sem nenhum $\mathtt{0}$, é aceita ($p_0 \in F$).
 
     \item (b). Por definição, $A \circ B = \{xy \mid x \in A, y \in B\}$, ou seja, anexa-se cada elemento de $B$ ao final de cada elemento de $A$. Combinando $\{\mathtt{ab}, \mathtt{ba}\}$ com $\{\mathtt{0}, \mathtt{1}\}$ obtêm-se quatro strings: $\mathtt{ab0}$, $\mathtt{ab1}$, $\mathtt{ba0}$ e $\mathtt{ba1}$. (a) corresponde à união $A \cup B$. (c) corresponde a $B \circ A$, com a ordem trocada. (d) lista apenas dois pares, ignorando duas das quatro combinações.
 
-    \item (c). Por definição, $A^{*} = \{x_1 x_2 \ldots x_k \mid k \geq 0,\ \text{cada } x_i \in A\}$. Como $A$ tem um único elemento $\mathtt{ab}$, cada $x_i$ é $\mathtt{ab}$, gerando $(\mathtt{ab})^k$ para $k \geq 0$. Em particular, $k = 0$ produz $\varepsilon$. (a) e (b) são corretas em parte, mas não capturam, respectivamente, $\varepsilon$ e a recursão completa. (d) descreve uma linguagem não regular, $\{a^n b^n\}$, que difere de $A^{*}$ porque $aabb \in \{a^n b^n\}$ mas $aabb \notin A^{*}$.
+    \item (c). Por definição, $A^{*} = \{x_1 x_2 \ldots x_k \mid k \geq 0,\ \text{cada } x_i \in A\}$. Como $A$ tem um único elemento $\mathtt{ab}$, cada $x_i$ é $\mathtt{ab}$, gerando $(\mathtt{ab})^k$ para $k \geq 0$. Em particular, $k = 0$ produz $\varepsilon$. (a) deixa de fora $\varepsilon$ (o caso $k = 0$); (b) inclui apenas $\varepsilon$ e $\mathtt{ab}$, omitindo $(\mathtt{ab})^k$ para $k \geq 2$. (d) descreve uma linguagem não regular, $\{a^n b^n\}$, que difere de $A^{*}$ porque $aabb \in \{a^n b^n\}$ mas $aabb \notin A^{*}$.
 
     \item (c). Trace o conjunto de estados após cada símbolo, partindo de $\{q_1\}$:
     \begin{itemize}

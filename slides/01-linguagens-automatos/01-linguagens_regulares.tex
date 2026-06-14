@@ -503,15 +503,16 @@
                 \node[ellipse, draw, double, double distance=1pt, minimum width=13mm]  (s123) at (4.8, -0.3) {$\{1,2,3\}$};
                 \draw[->] ($(s13.west)+(-0.5,0)$) -- (s13.west);
                 \path (s13) edge[loop above] node {a} (s13)
-                      (s13) edge node[above] {b} (s3)
-                      (s3) edge node[above] {b} (sV)
-                      (sV) edge[loop above] node {a, b} (sV)
                       (s13) edge node[left] {b} (s2)
                       (s2) edge node[below] {a} (s23)
-                      (s23) edge node[below] {a} (s123)
+                      (s2) edge[bend left=12] node[pos=0.28, right] {b} (s3)
+                      (s23) edge[bend left=18] node[below] {a} (s123)
+                      (s23) edge node[right] {b} (s3)
+                      (s3) edge[bend left=30] node[above] {a} (s13)
+                      (s3) edge node[above] {b} (sV)
                       (s123) edge[loop right] node {a} (s123)
-                      (s23) edge[bend left=25] node[left] {b} (s3)
-                      (s3) edge[bend left=25] node[right] {a} (s23);
+                      (s123) edge[bend left=18] node[above] {b} (s23)
+                      (sV) edge[loop above] node {a, b} (sV);
             \end{tikzpicture}
         \end{center}
     \end{columns}

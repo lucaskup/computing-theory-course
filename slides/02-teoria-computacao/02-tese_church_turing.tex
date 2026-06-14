@@ -192,8 +192,8 @@
         \item Diversos outros modelos computacionais foram propostos:
         \begin{itemize}
             \item Cálculo Lambda
-            \item Máquinas de Mealy
-            \item Máquinas de Moore
+            \item Funções $\mu$-recursivas
+            \item Máquinas de registradores (RAM)
             \item Máquina de Post-Turing
         \end{itemize}
         \item Dada a capacidade de \textcolor{red}{acesso irrestrito} a \textcolor{blue}{memória ilimitada}, esses modelos são equivalentes à MT.
@@ -312,7 +312,7 @@
         \end{itemize}
         \item Para conjuntos com infinitos elementos a abordagem da contagem não é adequada.
         \begin{itemize}
-            \item \alert{George Cantor} propôs averiguar se conjuntos possuem o mesmo tamanho usando \textcolor{blue}{pareamento} (bijeção) entre elementos.
+            \item \alert{Georg Cantor} propôs averiguar se conjuntos possuem o mesmo tamanho usando \textcolor{blue}{pareamento} (bijeção) entre elementos.
         \end{itemize}
         \item O conjunto dos números naturais $\{0,1,2,3,4,\ldots\}$ e dos números pares $\{0,2,4,6,\ldots\}$ tem o mesmo tamanho?
         \begin{itemize}
@@ -328,7 +328,7 @@
     \vspace{0.7em}
     \begin{itemize}
         \item Um conjunto infinito contável também é chamado de \textit{enumerável}.
-        \item Pareamento equivalente a uma listagem ordenada $a_1, a_2, a_3, \ldots$ dos elementos do conjunto.
+        \item Um pareamento é equivalente a uma listagem ordenada $a_1, a_2, a_3, \ldots$ dos elementos do conjunto.
     \end{itemize}
 \end{frame}
 
@@ -477,11 +477,11 @@
     \vspace{0.3em}
     Vamos codificar as transições da MT do exemplo (com $q_2$ relabel para $q_4$):
     \begin{itemize}
-        \item $\delta(q_1, 0) = (q_1, 0, D) \;\Rightarrow\; q_1\,1\,0\,1\,q_1\,1\,0\,1\,D \;\Rightarrow\; \mathtt{11\,01\,01\,01\,01\,001}$.
-        \item $\delta(q_1, 1) = (q_1, 1, D) \;\Rightarrow\; \mathtt{11\,01\,001\,01\,001\,001}$.
-        \item $\delta(q_1, \sqcup) = (q_4, \sqcup, E) \;\Rightarrow\; \mathtt{11\,01\,0001\,0000\,1\,0001\,01}$.
-        \item $\delta(q_4, 0) = (q_2, 0, D) \;\Rightarrow\; \mathtt{11\,00001\,01\,001\,01\,001}$.
-        \item $\delta(q_4, 1) = (q_3, 1, D) \;\Rightarrow\; \mathtt{11\,00001\,001\,0001\,001\,001}$.
+        \item $\delta(q_1, 0) = (q_1, 0, D) \;\Rightarrow\; 0^1\,1\,0^1\,1\,0^1\,1\,0^1\,1\,0^2 \;\Rightarrow\; \mathtt{11\,01\,01\,01\,01\,00}$.
+        \item $\delta(q_1, 1) = (q_1, 1, D) \;\Rightarrow\; \mathtt{11\,01\,001\,01\,001\,00}$.
+        \item $\delta(q_1, \sqcup) = (q_4, \sqcup, E) \;\Rightarrow\; \mathtt{11\,01\,0001\,00001\,0001\,0}$.
+        \item $\delta(q_4, 0) = (q_2, 0, D) \;\Rightarrow\; \mathtt{11\,00001\,01\,001\,01\,00}$.
+        \item $\delta(q_4, 1) = (q_3, 1, D) \;\Rightarrow\; \mathtt{11\,00001\,001\,0001\,001\,00}$.
     \end{itemize}
     \vspace{0.3em}
     {\footnotesize Concatenando todas as transições obtemos uma única cadeia binária que descreve a MT por completo.}
@@ -662,7 +662,7 @@
 \begin{frame}{Resumo}
     \begin{itemize}
         \item Máquinas de Turing são \alert{robustas} a modificações como cabeça parada, múltiplas fitas e não-determinismo.
-        \item Diversos modelos computacionais são equivalentes à MT (cálculo lambda, máquinas de Mealy/Moore, Post-Turing).
+        \item Diversos modelos computacionais são equivalentes à MT (cálculo lambda, funções $\mu$-recursivas, máquinas de registradores, Post-Turing).
         \item \textbf{Tese de Church-Turing}: a noção intuitiva de algoritmo coincide com aquilo que uma MT pode computar.
         \item Existem mais linguagens que MTs:
         \begin{itemize}

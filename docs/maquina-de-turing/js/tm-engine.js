@@ -61,7 +61,7 @@
   /* Notação uqv da aula: o estado aparece imediatamente antes do símbolo sob
      a cabeça. Os ⊔ à direita são aparados, mas o símbolo sob a cabeça é
      mostrado quando a célula anterior ainda não exibe um ⊔ (mesma convenção
-     dos traços dos slides e da lista 03, por exemplo 11 q_reject ⊔). */
+     dos traços dos slides e da lista 02, por exemplo 11 q_reject ⊔). */
   function configString(machine, config) {
     const lastNB = lastNonBlank(machine, config);
     let u = '';
