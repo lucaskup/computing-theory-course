@@ -2,6 +2,11 @@ name: Compile LaTeX Course Materials
 
 on:
   push:
+    # Restrict to branches so tag pushes don't trigger a duplicate compile
+    # (GitHub ignores `paths` filters entirely for tag pushes; the release
+    # event below already covers builds for published releases).
+    branches:
+      - main
     paths:
       - 'problems/**'
       - 'slides/**'
@@ -9,6 +14,7 @@ on:
       - 'docs/**'
       - 'latexmkrc'
       - '.github/workflows/latex-ci.yml'
+      - '!**.md'
   pull_request:
     paths:
       - 'problems/**'
@@ -17,33 +23,76 @@ on:
       - 'docs/**'
       - 'latexmkrc'
       - '.github/workflows/latex-ci.yml'
+      - '!**.md'
+  # Publishing to gh-pages happens only when a GitHub release is published;
+  # pushes and PRs just compile to validate the sources.
+  release:
+    types: [published]
 
 jobs:
   compile-problems:
     runs-on: ubuntu-latest
+    # Vanilla TeX Live (full scheme) instead of Ubuntu's apt texlive-full: the
+    # apt package lags years behind (TL2023 ships pgf 3.1.10, whose FPU breaks
+    # on pgfplots fillbetween figures) and the container keeps CI on
+    # the same TeX Live the course is authored against. The image bundles
+    # latexmk, biber, and Pygments (for minted).
+    #
+    # Pinned by digest for reproducible builds (texlive/texlive:latest as of
+    # 2026-07-06, TeX Live 2026, pgf 3.1.11a, pgfplots 1.18.2). To bump: pull
+    # the current tag, validate the full compile locally in that image, then
+    # update this digest (docker image inspect --format '{{index .RepoDigests 0}}').
+    container: texlive/texlive@sha256:20fa06486e76ebc91b93422153e22d8bca7d4e5366f4baf11693feea47d7ecde
     timeout-minutes: 60
     permissions:
       contents: read
       pull-requests: write
+    # Container jobs default to plain sh; the compile step relies on bash
+    # features (process substitution, PIPESTATUS).
+    defaults:
+      run:
+        shell: bash
 
     steps:
       - uses: actions/checkout@v4
 
-      # texlive-full ensures all packages referenced in any problem set are
-      # available without maintaining a manual package list.
-      - name: Install TeX Live and latexmk
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y texlive-full latexmk python3-pygments
+      # The container runs as root while the runner checks out the workspace
+      # under a different UID, so git refuses to operate on it ("dubious
+      # ownership") until the path is explicitly marked safe.
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       - name: Create build directory
         run: mkdir -p build deploy/slides deploy/problems deploy/exams
 
-      # All problem .tex files use \documentclass{tcproblemset}, resolved via
-      # the TEXINPUTS path that latexmkrc adds (problems/style//), and slides
-      # use repo-root-relative \input paths, so latexmk must NOT cd into the
-      # file's directory (-cd-). The latexmkrc at the repo root sets
-      # $out_dir = 'build' and enables -shell-escape via lualatex.
+      - name: Diagnose checkout contents
+        run: |
+          echo "=== Working directory ==="
+          pwd
+          echo "=== Top-level contents ==="
+          ls -la
+          echo "=== problems/ contents ==="
+          ls problems/ 2>/dev/null || echo "problems/ NOT FOUND"
+          echo "=== problems/ subdirs ==="
+          find problems/ -maxdepth 2 -name '*.tex' | sort 2>/dev/null || echo "find failed"
+          echo "=== slides/ .tex files ==="
+          find slides/ -name '*.tex' | sort 2>/dev/null || echo "find failed"
+          echo "=== git ls-files tex count ==="
+          git ls-files problems/ slides/ | grep -c '\.tex$'
+          echo ""
+          echo "=== find+grep output (what compilation step sees) ==="
+          find problems/ slides/ -name '*.tex' -print0 \
+            | xargs -0 grep -l '\\documentclass' | sort
+          echo "EXIT: $?"
+          echo ""
+          echo "=== locale ==="
+          locale
+
+      # Problem sets use \documentclass{tcproblemset} (the class file lives at
+      # problems/style/tcproblemset.cls and is found via the TEXINPUTS extension
+      # set in latexmkrc). latexmk must NOT cd into each file's directory so
+      # the TEXINPUTS path stays correct. latexmkrc sets $out_dir = 'build' and
+      # enables -shell-escape via lualatex.
       - name: Compile all course materials
         run: |
           FAILED=0
@@ -319,7 +368,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Upload gh-pages staging content
-        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        if: github.event_name == 'release'
         uses: actions/upload-artifact@v4
         with:
           name: gh-pages-content
@@ -329,7 +378,7 @@ jobs:
   deploy:
     needs: compile-problems
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.event_name == 'release'
     permissions:
       contents: write
 
