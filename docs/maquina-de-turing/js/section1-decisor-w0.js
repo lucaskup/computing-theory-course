@@ -6,16 +6,16 @@
   TC.sections = TC.sections || [];
 
   const M = {
-    states: ['q₁', 'q₄', 'q_accept', 'q_reject'],
+    states: ['q₁', 'q₄', 'qₐ', 'qᵣ'],
     sigma: ['0', '1'],
     gamma: ['0', '1', '⊔'],
     blank: '⊔',
     start: 'q₁',
-    accept: 'q_accept',
-    reject: 'q_reject',
+    accept: 'qₐ',
+    reject: 'qᵣ',
     delta: {
       'q₁': { '0': ['q₁', '0', 'R'], '1': ['q₁', '1', 'R'], '⊔': ['q₄', '⊔', 'L'] },
-      'q₄': { '0': ['q_accept', '0', 'R'], '1': ['q_reject', '1', 'R'], '⊔': ['q_reject', '⊔', 'R'] },
+      'q₄': { '0': ['qₐ', '0', 'R'], '1': ['qᵣ', '1', 'R'], '⊔': ['qᵣ', '⊔', 'R'] },
     },
   };
   const MAX_STEPS = 500;
@@ -47,9 +47,13 @@
     }
 
     function updateStatus() {
-      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
+        (config.steps === 0 && !config.halted ? ' · clique ▶ Rodar ou ⏭ Um passo' : '');
       if (!config.halted) {
         verdictEl.textContent = '';
+        verdictEl.className = 'verdict';
+      } else if (config.limit) {
+        verdictEl.textContent = '⏸ limite de ' + MAX_STEPS + ' passos atingido';
         verdictEl.className = 'verdict';
       } else if (config.state === M.accept) {
         verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
@@ -63,7 +67,8 @@
     function redraw() { TC.tm.drawTape(cv, M, config); }
 
     function stepOnce() {
-      if (config.halted || config.steps >= MAX_STEPS) return;
+      if (config.halted) return;
+      if (config.steps >= MAX_STEPS) { config.halted = true; config.limit = true; return; }
       const rule = TC.tm.step(M, config);
       table.highlight(rule);
       pushTrace();

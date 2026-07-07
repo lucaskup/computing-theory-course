@@ -19,6 +19,7 @@
   const SUP = { a: 'ᵃ', b: 'ᵇ' };
   const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
+  const HINT = 'Pressione ⏭ Um passo para consumir um símbolo, ou ▶ Rodar.';
 
   const EDGES = [
     { from: 'q1', to: 'q1', label: 'a' },
@@ -166,7 +167,7 @@
     function resetSim() {
       stopRun();
       resetState();
-      $('s2-rule').textContent = '';
+      $('s2-rule').textContent = HINT;
       redraw();
     }
 
@@ -203,6 +204,7 @@
     btnReset.addEventListener('click', resetSim);
 
     inp.value = w;
+    $('s2-rule').textContent = HINT;
     redraw();
     P.onRedraw(redraw);
     P.observeResize(cv, drawAutomaton);

@@ -16,6 +16,7 @@
     const caption = $('s2-caption');
     const btnShuffle = $('s2-shuffle');
     const btnBuild = $('s2-build');
+    const doneBox = $('s2-done');
 
     let grid = [];          /* grid[i][j] ∈ {0,1} */
     let dRow = null;        /* null enquanto d não foi construída */
@@ -23,6 +24,7 @@
     let cells = [];         /* cells[i][j] → <td> */
     let dCells = [];        /* dCells[j] → <td> da linha d */
     let rowBtns = [];       /* botões M₁ … M₈ */
+    let checkedRows = new Set(); /* linhas já comparadas com a d atual */
 
     function randomGrid() {
       grid = [];
@@ -43,13 +45,22 @@
       });
     }
 
+    function clearSoftDiag() {
+      wrap.querySelectorAll('.hl-diag-soft').forEach((c) => {
+        c.classList.remove('hl-diag-soft');
+      });
+    }
+
     function setCaption(text) { caption.textContent = text; }
 
     function invalidateD() {
       dRow = null;
       clearHighlights();
+      clearSoftDiag();
+      checkedRows.clear();
+      doneBox.classList.add('hidden');
       dCells.forEach((td) => { td.textContent = '·'; });
-      rowBtns.forEach((b) => { b.disabled = true; });
+      rowBtns.forEach((b) => { b.disabled = true; b.classList.remove('checked'); });
       setCaption('Clique numa célula para alternar 0/1, sorteie outra tabela, ou construa d.');
     }
 
@@ -141,13 +152,17 @@
       clearHighlights();
       cells[i][i].classList.add('hl-pair');
       dCells[i].classList.add('hl-pair');
+      checkedRows.add(i);
+      rowBtns[i].classList.add('checked');
       const si = 's' + SUB[i + 1];
       const Mi = 'M' + SUB[i + 1];
       setCaption(
         'd ≠ L(' + Mi + ') porque ' + si + ' ∈ d ⟺ ' + si + ' ∉ L(' + Mi + '): ' +
         'na posição ' + (i + 1) + ', L(' + Mi + ') tem ' + grid[i][i] +
-        ' e d tem ' + dRow[i] + '.'
+        ' e d tem ' + dRow[i] + '. ' +
+        'Linhas verificadas: ' + checkedRows.size + ' de ' + N + '.'
       );
+      if (checkedRows.size === N) doneBox.classList.remove('hidden');
     }
 
     function buildD() {
@@ -171,11 +186,16 @@
           return;
         }
         stopAnim();
+        /* Marca suave e permanente da diagonal que originou d. */
+        for (let k = 0; k < N; k++) cells[k][k].classList.add('hl-diag-soft');
         dRow = d;
         btnBuild.disabled = false;
         btnShuffle.disabled = false;
         rowBtns.forEach((b) => { b.disabled = false; });
-        setCaption('d construída. Clique numa linha Mᵢ e veja onde d difere de L(Mᵢ).');
+        setCaption(
+          'd construída. Clique numa linha Mᵢ e veja onde d difere de L(Mᵢ). ' +
+          'Linhas verificadas: 0 de ' + N + '.'
+        );
       }, 450);
     }
 

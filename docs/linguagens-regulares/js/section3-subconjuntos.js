@@ -114,6 +114,18 @@
     });
   })();
 
+  /* Índice em DEDGES da aresta usada por (estado do AFD, símbolo). */
+  const DEDGE_OF = (function () {
+    const map = {};
+    for (const k of Object.keys(DFA.table)) {
+      for (const sym of SYMS) {
+        const to = DFA.table[k][sym];
+        map[k + '|' + sym] = DEDGES.findIndex((e) => e.from === k && e.to === to);
+      }
+    }
+    return map;
+  })();
+
   /* Arestas do AFN, no triângulo do slide: 1 no topo, 2 e 3 embaixo. */
   const NEDGES = [
     { from: '1', to: '2', label: 'b', bend: 12 },
@@ -134,6 +146,7 @@
     let i = 0;
     let S = closure(new Set([NSTART]));
     let D = DFA.start;
+    let lastEdge = null;
     let hist = [fmtKey(D)];
     let running = false, acc = 0;
 
@@ -165,7 +178,7 @@
         };
       });
       TC.automata.draw(ctx, { states, edges: DEDGES },
-        { active: [D], radius: 27 });
+        { active: [D], activeEdge: lastEdge, radius: 27 });
       P.label(ctx, 12, 20, 'AFD', P.theme().comment, 'left');
     }
 
@@ -223,6 +236,7 @@
       if (i >= w.length) return false;
       const sym = w[i];
       S = closure(move(S, sym));
+      lastEdge = DEDGE_OF[D + '|' + sym];
       D = DFA.table[D][sym];
       hist.push(fmtKey(D));
       i++;
@@ -246,6 +260,7 @@
       i = 0;
       S = closure(new Set([NSTART]));
       D = DFA.start;
+      lastEdge = null;
       hist = [fmtKey(D)];
     }
 

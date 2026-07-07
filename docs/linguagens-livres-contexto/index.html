@@ -42,6 +42,10 @@
       overflow-wrap: anywhere;
     }
     .prod-btns { display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+    .deriv-cols { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: .4rem 0 .4rem; }
+    .deriv-col { flex: 1 1 280px; min-width: 240px; }
+    .deriv-col .deriv-history { margin: 0; }
+    .deriv-history .lv { color: var(--orange); font-weight: 700; }
     .text-input {
       background: var(--card);
       color: var(--fg);
@@ -219,7 +223,7 @@
             <button class="tab" id="s2-tab-g3" type="button">ver árvore única de G₃</button>
           </div>
           <label class="slider-label">a = <span id="s2-a-val">2</span>
-            <input type="range" id="s2-a" min="1" max="9" value="2" step="1" />
+            <input type="range" id="s2-a" min="2" max="9" value="2" step="1" />
           </label>
         </div>
         <div class="canvas-row">
@@ -233,6 +237,31 @@
           </div>
         </div>
         <div class="demo-text" id="s2-eval"></div>
+        <div id="s2-deriv-box">
+          <p class="demo-text">
+            Pela definição da aula, <span class="formula">a + a × a</span> é derivada de
+            maneira ambígua em <span class="formula">G₄</span> porque admite
+            <em>duas derivações mais à esquerda distintas</em> para a mesma cadeia.
+            Avance as duas em paralelo, um passo <span class="formula">⇒</span> por
+            clique, e observe onde elas divergem (a variável substituída no passo
+            seguinte aparece em laranja).
+          </p>
+          <div class="controls">
+            <button class="btn-ctl primary" id="s2-deriv-step" type="button">⏭ Próximo passo</button>
+            <button class="btn-ctl" id="s2-deriv-reset" type="button">↺ Reiniciar</button>
+            <span class="readout" id="s2-deriv-readout"></span>
+          </div>
+          <div class="deriv-cols">
+            <div class="deriv-col">
+              <p class="canvas-caption">Derivação mais à esquerda 1 (gera a árvore 1)</p>
+              <div class="deriv-history" id="s2-deriv-1"></div>
+            </div>
+            <div class="deriv-col">
+              <p class="canvas-caption">Derivação mais à esquerda 2 (gera a árvore 2)</p>
+              <div class="deriv-history" id="s2-deriv-2"></div>
+            </div>
+          </div>
+        </div>
         <p class="demo-text small">
           💡 A ambiguidade muda o <em>significado</em>: se a árvore guia a avaliação da
           expressão, a mesma cadeia produz dois valores diferentes em

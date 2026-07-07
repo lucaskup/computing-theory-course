@@ -17,6 +17,7 @@
   const SUP = { '0': '⁰', '1': '¹' };
   const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
+  const HINT = 'Pressione ⏭ Um passo para consumir um símbolo, ou ▶ Rodar.';
 
   /* Arestas fixas; bend negativo arqueia o par q₁↔q₂ para fora da linha. */
   const EDGES = [
@@ -128,7 +129,7 @@
       cur = 'q1';
       lastEdge = null;
       hist = ['q1'];
-      $('s1-rule').textContent = '';
+      $('s1-rule').textContent = HINT;
       redraw();
     }
 
@@ -163,6 +164,7 @@
     btnReset.addEventListener('click', resetSim);
 
     inp.value = w;
+    $('s1-rule').textContent = HINT;
     redraw();
     P.onRedraw(redraw);
     P.observeResize(cv, drawAutomaton);

@@ -102,6 +102,9 @@
             '<span class="formula">i</span> e encontre um valor que produza uma string fora de A.'
           : '<span class="celebrate">🎉 Contradição encontrada! A não é regular.</span> ' +
             'A decomposição do adversário não resistiu ao bombeamento, e nenhuma outra resistiria.';
+      } else if (inA) {
+        challengeEl.textContent = 'Com i = ' + i + ' a string continua em A, mas isso não basta: ' +
+          'experimente i = 0 ou i = 2 para ver xyⁱz sair da linguagem.';
       } else {
         challengeEl.textContent = '';
       }

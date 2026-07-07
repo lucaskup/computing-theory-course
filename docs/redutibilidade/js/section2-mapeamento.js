@@ -219,16 +219,32 @@
     P.onRedraw(draw);
     draw();
 
-    /* ── Exemplo concreto A_MT ≤m HALT_MT ── */
-    const sel = $('s2-behavior');
+    /* ── Exemplo concreto A_MT ≤m HALT_MT: caso exaustivo, um botão por
+       comportamento de M; a conclusão só aparece após conferir os três. ── */
     const concrete = $('s2-concrete');
+    const cStatus = $('s2-concrete-status');
+    const cConclusion = $('s2-conclusion');
+    const cButtons = {
+      aceita: $('s2-case-aceita'),
+      rejeita: $('s2-case-rejeita'),
+      loop: $('s2-case-loop'),
+    };
+    let cExplored = { aceita: false, rejeita: false, loop: false };
 
     function simNao(v) {
       return v ? '<span class="yes">sim</span>' : '<span class="no">não</span>';
     }
 
-    function renderConcrete() {
-      const c = CASES[sel.value];
+    function updateConcreteStatus() {
+      const done = Object.values(cExplored).filter(Boolean).length;
+      if (done < 3) cStatus.textContent = 'confira os três casos (' + done + ' de 3)';
+      else cStatus.textContent = 'equivalência confirmada nos três casos';
+    }
+
+    function renderConcrete(key) {
+      const c = CASES[key];
+      /* O veredito de equivalência é computado dos dados, não afirmado. */
+      const eq = c.inA === c.inHalt;
       concrete.innerHTML =
         '<div class="map-row"><span class="map-key">Comportamento de M sobre w</span>' +
         '<span class="map-val">' + c.m + '</span></div>' +
@@ -239,11 +255,30 @@
         '<div class="map-row"><span class="map-key">⟨M′, w⟩ ∈ HALT<sub>MT</sub>?</span>' +
         '<span class="map-val">' + simNao(c.inHalt) + '</span></div>' +
         '<div class="map-row"><span class="map-key">Equivalência preservada?</span>' +
-        '<span class="map-val"><span class="yes">✓</span> as duas respostas coincidem</span></div>';
+        '<span class="map-val">' + (eq
+          ? '<span class="yes">✓</span> as duas respostas coincidem'
+          : '<span class="no">✗</span> as respostas divergem') + '</span></div>';
+      cExplored[key] = true;
+      cButtons[key].classList.add('explored');
+      if (cExplored.aceita && cExplored.rejeita && cExplored.loop) {
+        cConclusion.classList.remove('hidden');
+      }
+      updateConcreteStatus();
     }
 
-    sel.addEventListener('change', renderConcrete);
-    renderConcrete();
+    function resetConcrete() {
+      cExplored = { aceita: false, rejeita: false, loop: false };
+      Object.values(cButtons).forEach((b) => b.classList.remove('explored'));
+      cConclusion.classList.add('hidden');
+      concrete.innerHTML = '';
+      updateConcreteStatus();
+    }
+
+    Object.keys(cButtons).forEach((key) => {
+      cButtons[key].addEventListener('click', () => renderConcrete(key));
+    });
+    $('s2-concrete-reset').addEventListener('click', resetConcrete);
+    resetConcrete();
   }
 
   TC.sections.push({ name: 's2-mapeamento', init });

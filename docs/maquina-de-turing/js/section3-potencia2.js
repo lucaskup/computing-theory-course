@@ -66,11 +66,15 @@
     }
 
     function updateStatus() {
-      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
+        (config.steps === 0 && !config.halted ? ' · clique ▶ Rodar ou ⏭ Um passo' : '');
       passesEl.textContent = 'varredura nº ' + pass +
         ' · zeros não marcados por varredura: ' + chain.join(' → ');
       if (!config.halted) {
         verdictEl.textContent = '';
+        verdictEl.className = 'verdict';
+      } else if (config.limit) {
+        verdictEl.textContent = '⏸ limite de ' + MAX_STEPS + ' passos atingido';
         verdictEl.className = 'verdict';
       } else if (config.state === MT2.accept) {
         verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos: |w| = ' + n + ' é potência de 2';
@@ -84,7 +88,8 @@
     function redraw() { TC.tm.drawTape(cv, MT2, config); }
 
     function stepOnce() {
-      if (config.halted || config.steps >= MAX_STEPS) return;
+      if (config.halted) return;
+      if (config.steps >= MAX_STEPS) { config.halted = true; config.limit = true; return; }
       lastRule = TC.tm.step(MT2, config);
       table.highlight(lastRule);
       pushTrace();

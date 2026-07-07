@@ -177,10 +177,13 @@
     }
 
     function renderReadout() {
-      const capped = formLen() >= MAX_SYMBOLS && leftmostVar();
+      const lm = leftmostVar();
+      const capped = formLen() >= MAX_SYMBOLS && lm;
+      let cue = '';
+      if (capped) cue = ' · limite de ' + MAX_SYMBOLS + ' atingido';
+      else if (lm && !animating) cue = ' · escolha uma produção acima';
       elReadout.textContent = 'passos: ' + (hist.length - 1) +
-        ' · símbolos: ' + formLen() +
-        (capped ? ' · limite de ' + MAX_SYMBOLS + ' atingido' : '');
+        ' · símbolos: ' + formLen() + cue;
     }
 
     function drawTree() {

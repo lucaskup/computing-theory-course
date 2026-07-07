@@ -243,7 +243,7 @@
     function renderGallery() {
       const item = GALLERY[+sel.value];
       desc.innerHTML = '<span class="formula">' + prettyER(item.er) + '</span> = <span class="formula">' +
-        item.desc + '</span>';
+        prettyER(item.desc) + '</span>';
       samplesUl.innerHTML = '';
       for (const s of item.samples) {
         const str = s === 'ε' ? '' : s;

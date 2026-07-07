@@ -67,6 +67,10 @@
     }
     .tm-full .sep11 { color: var(--red); font-weight: 700; }
 
+    /* Revelação escalonada da codificação: grupos aparecem um a um */
+    #s1-enc-groups .enc-group, #s1-enc-str { transition: opacity .25s ease; }
+    .enc-pending { opacity: 0; }
+
     /* ── Seção 2: tabela de diagonalização ── */
     .diag-wrap { overflow-x: auto; }
     .diag-table { border-collapse: collapse; margin: .4rem 0 .6rem; }
@@ -90,6 +94,20 @@
     .d-row th { color: var(--green); padding: .34rem .4rem; }
     .d-row td { color: var(--green); font-family: monospace; padding: .34rem .4rem; }
     td.hl-pair, .d-row td.hl-pair { background: var(--purple); color: var(--bg); font-weight: 700; }
+    td.hl-pair .diag-cell { color: var(--bg); font-weight: 700; }
+
+    /* Marca suave da diagonal depois que d foi construída */
+    td.hl-diag-soft .diag-cell { background: color-mix(in srgb, var(--red) 18%, transparent); }
+    td.hl-diag-soft .diag-cell:hover { background: var(--line); }
+    /* O destaque forte da comparação vence a marca suave (regra posterior, mesma especificidade) */
+    td.hl-pair .diag-cell { background: transparent; }
+    /* Linhas já comparadas com d */
+    .diag-rowbtn.checked { color: var(--green); }
+    /* Conclusão exibida quando todas as linhas foram verificadas */
+    .diag-done {
+      border: 1px solid var(--green); border-radius: 8px; background: var(--bg);
+      padding: .55rem .8rem; margin: .45rem 0 .2rem;
+    }
 
     /* ── Seção 3: caixas aninhadas e cadeia de consequências ── */
     .machine-diagram {
@@ -109,6 +127,18 @@
     .mbox-desc { margin: .15rem 0 0; font-size: .82rem; color: var(--comment); max-width: 330px; }
     .ghost { opacity: .15; transition: opacity .35s; }
     .revealed { opacity: 1; transition: opacity .35s; }
+    /* Uma mbox fantasma esmaece apenas a própria moldura e texto, sem
+       propagar opacidade aos filhos: H (aninhada em D) precisa aparecer
+       no passo 1 mesmo com D ainda fantasma. */
+    .mbox.ghost {
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--orange) 15%, transparent);
+      transition: border-color .35s;
+    }
+    .mbox .mbox.ghost { border-color: color-mix(in srgb, var(--cyan) 15%, transparent); }
+    .mbox.ghost > .mbox-title, .mbox.ghost > .mbox-desc { opacity: .15; transition: opacity .35s; }
+    .mbox.revealed { transition: border-color .35s; }
+    .mbox.revealed > .mbox-title, .mbox.revealed > .mbox-desc { opacity: 1; transition: opacity .35s; }
 
     .proof-steps { margin: .2rem 0 .6rem; }
     .proof-step {
@@ -120,23 +150,39 @@
     .hyp-box { margin: .6rem 0; }
     .branch { margin: .55rem 0 .9rem; }
     .branch-title { font-size: .9rem; color: var(--comment); margin: 0 0 .3rem; }
-    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; }
     .chain-chip {
       border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem;
       font-size: .9rem; background: var(--bg);
     }
-    .chain-arrow { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
-    .chain-arrow .why { font-size: .68rem; color: var(--comment); }
-    .chain-arrow .arr { color: var(--fg); font-size: 1.05rem; }
     .chain-chip.contradiction {
       border-color: var(--red); color: var(--red); font-weight: 700; font-size: 1rem;
     }
+    /* Trace de execução de D(⟨D⟩): um passo por linha, revelados em sequência. */
+    .trace { display: flex; flex-direction: column; gap: .35rem; }
+    .trace-step {
+      border-left: 3px solid var(--cyan); padding: .3rem .7rem;
+      font-size: .9rem; line-height: 1.5;
+    }
+    .trace-step .t-num { color: var(--cyan); font-weight: 700; margin-right: .35rem; }
+    .trace-step.contradiction { border-left-color: var(--red); color: var(--red); font-weight: 600; }
+    .trace-step.contradiction .t-num { color: var(--red); }
     .conclusion-panel {
       border: 1px solid var(--green); border-radius: 8px; background: var(--bg);
       padding: .7rem .9rem; margin-top: .8rem; font-size: .92rem; line-height: 1.55;
     }
     .conclusion-panel strong { color: var(--green); }
     .btn-ctl.explored { border-color: var(--green); color: var(--green); }
+    .verdict-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+      margin-bottom: .7rem;
+    }
+    .verdict-cases { display: flex; flex-direction: column; gap: .35rem; }
+    .verdict-arrow { font-size: 1.25rem; color: var(--fg); }
+    .chain-chip.verdict { border-color: var(--green); color: var(--green); font-weight: 700; }
+    /* Depois que os dois casos contradizem, a suposição H é marcada como refutada. */
+    .mbox.refuted { border-color: var(--red); border-style: dashed; }
+    .mbox.refuted > .mbox-title { color: var(--red); }
+    .refuted-tag { color: var(--red); font-size: .78rem; font-weight: 700; margin-left: .25rem; }
   </style>
 </head>
 <body>
@@ -284,6 +330,11 @@
           <span class="readout" id="s2-caption"></span>
         </div>
         <div class="diag-wrap" id="s2-table"></div>
+        <p class="demo-text diag-done hidden" id="s2-done">
+          ✓ <span class="formula">d</span> difere de todas as 8 linhas:
+          <span class="formula">d</span> não está na tabela, e o argumento vale para
+          qualquer enumeração de MTs.
+        </p>
         <p class="demo-text" id="s2-conclusion">
           A tabela tem uma linha por MT, mas <span class="formula">d</span> não é linha
           nenhuma: ela difere de <span class="formula">L(Mᵢ)</span> exatamente na posição
@@ -318,7 +369,8 @@
         o decisor hipotético <span class="formula">H</span>, a máquina
         <span class="formula">D</span> que inverte <span class="formula">H</span>, e a
         entrada <span class="formula">⟨D⟩</span> alimentada à própria
-        <span class="formula">D</span>. Avance os passos e explore as duas hipóteses.
+        <span class="formula">D</span>. Avance os passos e explore as duas únicas respostas
+        que <span class="formula">H</span> poderia dar.
       </p>
       <div class="panel">
         <div class="controls">
@@ -334,7 +386,7 @@
             <div class="mbox-title">D</div>
             <p class="mbox-desc">com entrada ⟨M⟩, chama H(⟨M, ⟨M⟩⟩) e inverte a resposta</p>
             <div class="mbox ghost" id="s3-box-h">
-              <div class="mbox-title">H</div>
+              <div class="mbox-title">H <span class="refuted-tag hidden" id="s3-h-flag">✗ não pode existir</span></div>
               <p class="mbox-desc">decisor hipotético de A<sub>MT</sub>, sempre para</p>
             </div>
           </div>
@@ -344,24 +396,36 @@
 
         <div class="hyp-box hidden" id="s3-hyp">
           <div class="controls">
-            <button class="btn-ctl" id="s3-acc" type="button">Hipótese: D aceita ⟨D⟩</button>
-            <button class="btn-ctl" id="s3-rej" type="button">Hipótese: D rejeita ⟨D⟩</button>
+            <button class="btn-ctl" id="s3-acc" type="button">Hipótese: H aceita ⟨D, ⟨D⟩⟩</button>
+            <button class="btn-ctl" id="s3-rej" type="button">Hipótese: H rejeita ⟨D, ⟨D⟩⟩</button>
           </div>
           <div class="branch hidden" id="s3-branch-acc">
-            <p class="branch-title">Caso 1: suponha que D aceita ⟨D⟩</p>
-            <div class="chain" id="s3-chain-acc"></div>
+            <p class="branch-title">Caso 1: suponha que H aceita ⟨D, ⟨D⟩⟩</p>
+            <div class="trace" id="s3-chain-acc"></div>
           </div>
           <div class="branch hidden" id="s3-branch-rej">
-            <p class="branch-title">Caso 2: suponha que D rejeita ⟨D⟩</p>
-            <div class="chain" id="s3-chain-rej"></div>
+            <p class="branch-title">Caso 2: suponha que H rejeita ⟨D, ⟨D⟩⟩</p>
+            <div class="trace" id="s3-chain-rej"></div>
           </div>
         </div>
 
         <div class="conclusion-panel hidden" id="s3-conclusion">
-          <strong>Conclusão.</strong> Nem aceitar nem rejeitar é consistente: não importa o
-          que <span class="formula">D</span> tenha como saída, ela é forçada a fazer o
-          oposto. Logo <span class="formula">D</span> não existe e, portanto,
-          <span class="formula">H</span> também não existe:
+          <div class="verdict-flow">
+            <div class="verdict-cases">
+              <span class="chain-chip contradiction">caso 1 (H aceita): contradição</span>
+              <span class="chain-chip contradiction">caso 2 (H rejeita): contradição</span>
+            </div>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">a suposição "existe o decisor H" é falsa</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">A<sub>MT</sub> não é Turing-decidível</span>
+          </div>
+          <strong>Conclusão.</strong> A análise esgotou todas as possibilidades: por ser um
+          decisor, <span class="formula">H</span> sempre para, então teria que aceitar ou
+          rejeitar <span class="formula">⟨D, ⟨D⟩⟩</span>, e as duas respostas levam a
+          contradição. O erro só pode estar na única suposição feita no passo 1, a
+          existência do decisor <span class="formula">H</span>. Logo
+          <span class="formula">H</span> não existe e
           <span class="formula">A<sub>MT</sub></span> não é Turing-decidível.
           Ela continua Turing-reconhecível: a MT universal
           <span class="formula">U</span> simula <span class="formula">M</span> sobre

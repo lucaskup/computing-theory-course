@@ -97,9 +97,13 @@
     }
 
     function updateStatus() {
-      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
+        (config.steps === 0 && !config.halted ? ' · clique ▶ Rodar ou ⏭ Um passo' : '');
       if (!config.halted) {
         verdictEl.textContent = '';
+        verdictEl.className = 'verdict';
+      } else if (config.limit) {
+        verdictEl.textContent = '⏸ limite de ' + MAX_STEPS + ' passos atingido';
         verdictEl.className = 'verdict';
       } else if (config.state === MT1.accept) {
         verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
@@ -128,7 +132,8 @@
     }
 
     function stepOnce() {
-      if (config.halted || config.steps >= MAX_STEPS) return;
+      if (config.halted) return;
+      if (config.steps >= MAX_STEPS) { config.halted = true; config.limit = true; return; }
       lastRule = TC.tm.step(MT1, config);
       table.highlight(lastRule);
       pushTrace();

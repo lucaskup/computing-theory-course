@@ -1,7 +1,8 @@
 /* Seção 3: autômatos de pilha. M₁ reconhece {0ⁿ1ⁿ | n ≥ 0} (determinístico na
    prática: as transições ε disparam quando são o único movimento possível) e o
    AP de {wwᴿ} é simulado por busca em largura sobre configurações
-   (estado, posição na entrada, pilha); se existe ramo aceitante, ele é animado.
+   (estado, posição na entrada, pilha); se existe ramo aceitante, ele é animado;
+   se não existe, um ramo representativo que falha é reconstruído e animado.
    Arestas conferidas no TikZ da aula (03-linguagens_livres_de_contexto.tex). */
 (function () {
   'use strict';
@@ -123,30 +124,40 @@
     return { accepted, path, explored: path.length, dead: accepted ? 0 : 1 };
   }
 
-  /* AP de wwᴿ: BFS sobre configurações, com reconstrução do ramo aceitante. */
+  /* AP de wwᴿ: BFS sobre configurações, com reconstrução do ramo aceitante.
+     Na rejeição, reconstrói um ramo representativo que falha: o beco sem saída
+     que consumiu mais entrada (desempate pela profundidade na árvore da BFS). */
   function simulateBFS(m, input) {
     const key = (c) => c.state + '|' + c.pos + '|' + c.stack.join('');
     const start = { state: m.start, pos: 0, stack: [] };
-    const queue = [{ cfg: start, via: null, parent: null }];
+    const queue = [{ cfg: start, via: null, parent: null, depth: 0 }];
     const seen = new Set([key(start)]);
-    let acceptNode = null, explored = 0, dead = 0;
+    let acceptNode = null, bestDead = null, bestSeen = null, explored = 0, dead = 0;
+    const deeper = (a, b) => !b || a.cfg.pos > b.cfg.pos ||
+      (a.cfg.pos === b.cfg.pos && a.depth > b.depth);
     while (queue.length && explored < 5000) {
       const node = queue.shift();
       explored++;
       if (isAccepting(m, node.cfg, input.length)) { acceptNode = node; break; }
+      if (deeper(node, bestSeen)) bestSeen = node;
       const app = applicable(m, node.cfg.state, input, node.cfg.pos, node.cfg.stack);
-      if (app.length === 0) { dead++; continue; }
+      if (app.length === 0) {
+        dead++;
+        if (deeper(node, bestDead)) bestDead = node;
+        continue;
+      }
       for (const i of app) {
         const nc = applyT(m, i, node.cfg);
         const k = key(nc);
         if (seen.has(k)) continue;
         seen.add(k);
-        queue.push({ cfg: nc, via: i, parent: node });
+        queue.push({ cfg: nc, via: i, parent: node, depth: node.depth + 1 });
       }
     }
     const path = [];
-    if (acceptNode) {
-      for (let n = acceptNode; n; n = n.parent) path.unshift({ cfg: n.cfg, via: n.via });
+    const tail = acceptNode || bestDead || bestSeen;
+    if (tail) {
+      for (let n = tail; n; n = n.parent) path.unshift({ cfg: n.cfg, via: n.via });
     } else {
       path.push({ cfg: start, via: null });
     }
@@ -230,8 +241,9 @@
           ' ∈ F com a entrada consumida' + extra;
       }
       if (machine.nondet) {
-        return '<span class="verdict-bad">rejeita ✗</span> a BFS explorou ' + sim.explored +
-          ' configurações (' + sim.dead + ' ramos sem saída) e nenhuma aceita';
+        return '<span class="verdict-bad">rejeita ✗</span> nenhuma das ' + sim.explored +
+          ' configurações exploradas pela BFS aceita (' + sim.dead +
+          ' ramos sem saída); exibindo um ramo que falha';
       }
       const reason = last.pos < input.length
         ? 'travou em ' + SUB[last.state] + ' sem transição aplicável, entrada não consumida'
@@ -241,7 +253,10 @@
 
     function renderVerdict() {
       if (atEnd()) elVerdict.innerHTML = verdictHTML();
-      else elVerdict.textContent = 'passo ' + k + ' de ' + (sim.path.length - 1);
+      else {
+        elVerdict.textContent = 'passo ' + k + ' de ' + (sim.path.length - 1) +
+          ' · clique ⏭ Passo';
+      }
     }
 
     function traceLine(step) {

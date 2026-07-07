@@ -50,11 +50,6 @@
     return cur;
   }
 
-  function acceptsWord(str) {
-    const cur = activeAfter(str, str.length);
-    return NFA5.accepts.some((a) => cur.has(a));
-  }
-
   /* ───────── etapas da construção ───────── */
   const STAGES = [
     {
@@ -184,7 +179,7 @@
       const X = (f) => margin + f * (w - 2 * margin);
       const spec = STAGES[stage - 1].layout(w, h, X);
       const opts = { radius: 16 };
-      if (stage === 5 && word.length >= 0) {
+      if (stage === 5) {
         opts.active = Array.from(activeAfter(word, pos));
       }
       TC.automata.draw(ctx, spec, opts);
@@ -211,10 +206,18 @@
       readout.textContent = 'w = ' + (word === '' ? 'ε' : word) +
         ' · consumido: ' + consumed + ' · restante: ' + rest +
         ' · estados ativos: ' + active.size;
-      const ok = acceptsWord(word);
-      verdictEl.innerHTML = ok
-        ? '<span class="verdict-ok">w ∈ L((ab ∪ a)*) ✓</span>'
-        : '<span class="verdict-bad">w ∉ L((ab ∪ a)*) ✗</span>';
+      const hasAccept = NFA5.accepts.some((a) => active.has(a));
+      if (pos === word.length) {
+        verdictEl.innerHTML = hasAccept
+          ? '<span class="verdict-ok">w ∈ L((ab ∪ a)*) ✓</span>'
+          : '<span class="verdict-bad">w ∉ L((ab ∪ a)*) ✗</span>';
+      } else {
+        verdictEl.textContent = 'Simulação em andamento: ' +
+          (hasAccept
+            ? 'o conjunto ativo contém um estado de aceitação.'
+            : 'nenhum estado de aceitação ativo no momento.') +
+          ' Avance os símbolos restantes para obter o veredito.';
+      }
     }
 
     function redraw() {

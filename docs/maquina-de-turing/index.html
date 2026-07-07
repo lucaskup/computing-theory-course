@@ -126,8 +126,8 @@
         <span class="formula">⊔</span>, que marca o fim da cadeia; a transição
         <span class="formula">δ(q₁, ⊔) = (q₄, ⊔, L)</span> volta uma célula e
         <span class="formula">q₄</span> inspeciona o último símbolo: 0 leva a
-        <span class="formula">q<sub>accept</sub></span>, enquanto 1 ou <span class="formula">⊔</span>
-        (cadeia vazia) leva a <span class="formula">q<sub>reject</sub></span>.
+        <span class="formula">qₐ</span>, enquanto 1 ou <span class="formula">⊔</span>
+        (cadeia vazia) leva a <span class="formula">qᵣ</span>.
         Os movimentos seguem a convenção da aula, <span class="formula">L</span> (esquerda) e
         <span class="formula">R</span> (direita); a lista 02 escreve E e D com o mesmo significado.
       </p>
@@ -167,7 +167,7 @@
         </div>
         <p class="demo-text small">
           💡 Rode o preset <span class="formula">11</span> e compare com o traço da lista:
-          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₄ 1 → 11 q<sub>reject</sub> ⊔</span>,
+          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₄ 1 → 11 qᵣ ⊔</span>,
           quatro passos até a rejeição. Como toda entrada leva a cabeça ao primeiro
           <span class="formula">⊔</span> em <span class="formula">|w|</span> passos e depois a
           máquina para em no máximo dois passos, <span class="formula">M</span> para sobre

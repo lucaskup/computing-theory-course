@@ -62,6 +62,16 @@
     }
     .conclusion-panel strong { color: var(--green); }
     .btn-ctl.explored { border-color: var(--green); color: var(--green); }
+    .verdict-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+      margin-bottom: .7rem;
+    }
+    .verdict-arrow { font-size: 1.25rem; color: var(--fg); }
+    .chain-chip.verdict { border-color: var(--green); color: var(--green); font-weight: 700; }
+    /* Quando os três cenários confirmam a contradição, R é marcado como refutado. */
+    .mbox.refuted { border-color: var(--red); border-style: dashed; }
+    .mbox.refuted .mbox-title { color: var(--red); }
+    .refuted-tag { color: var(--red); font-size: .78rem; font-weight: 700; margin-left: .25rem; }
 
     /* ── Seção 2: tabela do exemplo concreto A_MT ≤m HALT_MT ── */
     .map-rows { margin: .5rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -70,6 +80,7 @@
       padding: .45rem .7rem; border-bottom: 1px solid var(--line);
     }
     .map-row:last-child { border-bottom: none; }
+    .map-rows:empty { display: none; }
     .map-key { min-width: 230px; color: var(--comment); font-size: .88rem; }
     .map-val { font-size: .92rem; }
     .yes { color: var(--green); font-weight: 600; }
@@ -166,7 +177,7 @@
             <p class="sbox-title">S, decisor para A<sub>MT</sub></p>
             <div class="s-inner">
               <div class="mbox" id="s1-box-r">
-                <div class="mbox-title">R</div>
+                <div class="mbox-title">R <span class="refuted-tag hidden" id="s1-r-flag">✗ não pode existir</span></div>
                 <p class="mbox-desc">decisor hipotético de HALT<sub>MT</sub>, sempre para</p>
               </div>
               <div class="feed-arrow" id="s1-arrow-rs">⟶</div>
@@ -184,6 +195,15 @@
         <p class="chain-note" id="s1-note"></p>
 
         <div class="conclusion-panel hidden" id="s1-conclusion">
+          <div class="verdict-flow">
+            <span class="chain-chip ok">S para e decide A<sub>MT</sub> nos três cenários</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip bad">contradição: A<sub>MT</sub> é indecidível</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">a suposição "existe o decisor R" é falsa</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">HALT<sub>MT</sub> é indecidível</span>
+          </div>
           <strong>Conclusão.</strong> Em todos os cenários <span class="formula">S</span> para
           e responde corretamente se <span class="formula">M</span> aceita
           <span class="formula">w</span>, ou seja, <span class="formula">S</span> decide
@@ -261,15 +281,31 @@
           vale nos três casos.
         </p>
         <div class="controls">
-          <label class="slider-label">Comportamento de M sobre w
-            <select id="s2-behavior">
-              <option value="aceita" selected>M aceita w</option>
-              <option value="rejeita">M rejeita w</option>
-              <option value="loop">M entra em loop sobre w</option>
-            </select>
-          </label>
+          <button class="btn-ctl" id="s2-case-aceita" type="button">Caso: M aceita w</button>
+          <button class="btn-ctl" id="s2-case-rejeita" type="button">Caso: M rejeita w</button>
+          <button class="btn-ctl" id="s2-case-loop" type="button">Caso: M entra em loop</button>
+          <button class="btn-ctl" id="s2-concrete-reset" type="button">↺ Reiniciar</button>
+          <span class="readout" id="s2-concrete-status"></span>
         </div>
         <div class="map-rows" id="s2-concrete"></div>
+        <div class="conclusion-panel hidden" id="s2-conclusion">
+          <div class="verdict-flow">
+            <span class="chain-chip ok">a equivalência vale nos três casos</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">f é uma redução: A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">como A<sub>MT</sub> é indecidível, HALT<sub>MT</sub> é indecidível</span>
+          </div>
+          <strong>Conclusão.</strong> Os três comportamentos possíveis de
+          <span class="formula">M</span> sobre <span class="formula">w</span> foram
+          verificados e em todos vale
+          <span class="formula">⟨M, w⟩ ∈ A<sub>MT</sub> ⟺ ⟨M′, w⟩ ∈ HALT<sub>MT</sub></span>.
+          Como <span class="formula">f</span> é computável, ela é uma redução por mapeamento
+          e <span class="formula">A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></span>.
+          Se <span class="formula">HALT<sub>MT</sub></span> fosse decidível,
+          <span class="formula">A<sub>MT</sub></span> também seria: logo
+          <span class="formula">HALT<sub>MT</sub></span> é indecidível.
+        </div>
         <p class="demo-text small">
           💡 A transformação de <span class="formula">⟨M⟩</span> em
           <span class="formula">⟨M′⟩</span> é um procedimento mecânico sobre a descrição da
