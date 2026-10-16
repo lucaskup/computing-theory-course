@@ -64,13 +64,13 @@
 %--- Slide: motivação para CFGs e PDAs ---
 \begin{frame}{Introdução}
     \begin{itemize}
-        \item Diversas linguagens relativamente simples não são regulares
+        \item Há linguagens definidas por contagens de símbolos que não são regulares
             \begin{itemize}
                 \item Um exemplo é a seguinte linguagem $\{0^n\#1^n \mid n \geq 0\}$
             \end{itemize}
         \item Vamos introduzir agora {\color{MediumRed}\textbf{Gramáticas Livres de Contexto}} (GLC) e {\color{PastelBlue2}\textbf{Autômatos de Pilha}} (AP)
             \begin{itemize}
-                \item GLCs e APs são métodos mais poderosos, eles podem descrever algumas linguagens não-regulares
+                \item GLCs e APs descrevem todas as linguagens regulares e também algumas linguagens não regulares
             \end{itemize}
         \item Aplicações na construção de \textit{interpretadores}, \textit{parsers} e \textit{compiladores} para linguagens de programação
     \end{itemize}
@@ -466,7 +466,7 @@
 %--- Slide: introdução ao Autômato de Pilha (AP) ---
 \begin{frame}{AP}
     \begin{itemize}
-        \item O Autômato de Pilha (AP) é um modelo computacional similar ao AFN mas com acesso a um componente extra de memória chamado {\color{PastelOrange}\textbf{pilha}}
+        \item O Autômato de Pilha (AP) é um modelo computacional que estende o AFN com uma estrutura de memória chamada {\color{PastelOrange}\textbf{pilha}}
         \item A {\color{PastelOrange}\textbf{pilha}} provê ao autômato uma memória arbitrariamente grande, contudo possui restrições de acesso \textit{Last In, First Out} (LIFO)
             \begin{itemize}
                 \item {\color{PastelBlue2}\textbf{Escrever}} um símbolo na pilha é chamado de {\color{PastelBlue2}\textbf{push}}

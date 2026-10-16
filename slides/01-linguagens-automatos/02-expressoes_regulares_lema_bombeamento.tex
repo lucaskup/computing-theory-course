@@ -76,7 +76,7 @@
         \item $M = \{\varepsilon, 001\}$.
     \end{itemize}
     \vspace{0.3em}
-    Existem três \alert{operações regulares} fundamentais:
+    Existem três \alert{operações regulares}:
     \begin{itemize}
         \item \alert{União}: $L \cup M = \{\varepsilon, 10, 001, 111\}$, também escrita como $L + M$.
         \item \alert{Concatenação}: $LM = \{001, 10, 111, 001001, 10001, 111001\}$.
@@ -404,10 +404,10 @@
 \section{Lema do Bombeamento}
 %------------------------------------------------
 
-\begin{frame}{Ideia básica}
+\begin{frame}{Ideia do lema}
     \begin{itemize}
-        \item Para provar que uma linguagem não é regular usamos o \alert{Lema do Bombeamento}.
-        \item Ideia central:
+        \item O \alert{Lema do Bombeamento} permite provar que certas linguagens não são regulares.
+        \item Ideia:
         \begin{itemize}
             \item Se uma linguagem é regular, então existe um AFD com $n$ estados que a reconhece.
             \item Qualquer string da linguagem com tamanho maior do que $n$ obriga o autômato a repetir algum estado, ou seja, existe um \textcolor{blue}{ciclo} no AFD.

@@ -96,7 +96,7 @@
 \end{frame}
 
 \begin{frame}{Estados, transições e grafos}
-    Questões importantes:
+    Questões:
     \begin{itemize}
         \item Podemos representar autômatos como \textcolor{blue}{grafos}.
         \item Autômatos possuem \alert{estados}.
@@ -334,7 +334,7 @@
 %------------------------------------------------
 
 \begin{frame}{Operações Regulares}
-    Sejam $A$ e $B$ linguagens. Existem três \alert{operações regulares} fundamentais:
+    Sejam $A$ e $B$ linguagens. Existem três \alert{operações regulares}:
     \begin{itemize}
         \item \alert{União}:
         \[ A \cup B = \{x \mid x \in A \text{ ou } x \in B\}. \]
@@ -454,7 +454,7 @@
     \textbf{Prova (esboço).} Seja um AFN $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $A$. Construímos um AFD $M' = (Q', \Sigma, \delta', q_0', F')$ que reconhece a mesma linguagem.
     \vspace{0.4em}
 
-    \alert{Ideia central}: cada estado de $M'$ corresponde a um \textcolor{blue}{subconjunto} de estados de $M$ (uma combinação possível dos estados em que $M$ poderia estar).
+    \alert{Ideia}: cada estado de $M'$ corresponde a um \textcolor{blue}{subconjunto} de estados de $M$ (uma combinação possível dos estados em que $M$ poderia estar).
 \end{frame}
 
 \begin{frame}{Construção do AFD equivalente}

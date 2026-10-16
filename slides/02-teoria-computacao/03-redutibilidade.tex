@@ -90,12 +90,12 @@
 
 \begin{frame}{O problema da parada}
     \begin{itemize}
-        \item O problema indecidível mais famoso da computação: dado um programa e uma entrada, ele \textbf{para} ou entra em loop infinito?
+        \item Dado um programa e uma entrada, ele \textbf{para} ou entra em loop infinito?
         \item Como linguagem:
         \[
             \mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre a entrada } w\}
         \]
-        \item Repare na diferença para $A_{\text{MT}}$: aqui não importa se $M$ aceita ou rejeita $w$, importa apenas se a computação \textbf{termina}.
+        \item O problema pergunta se a computação \textbf{termina}, seja por aceitação ou rejeição. Já $A_{\text{MT}}$ pergunta se $M$ aceita $w$.
     \end{itemize}
 \end{frame}
 
@@ -215,7 +215,7 @@
             \end{cases}
         \]
         \item Ou seja: $L(M_w) \neq \emptyset \iff M$ aceita $w$.
-        \item Importante: não executamos $M_w$, apenas \textbf{escrevemos sua descrição}, isso um algoritmo consegue fazer.
+        \item A construção \textbf{escreve a descrição} de $M_w$ por um procedimento algorítmico. Ela dispensa executar $M_w$.
     \end{itemize}
 \end{frame}
 
@@ -274,7 +274,7 @@
             A_{\text{MT}} \;\longrightarrow\; E_{\text{MT}} \;\longrightarrow\; EQ_{\text{MT}}
         \]
         \item Uma única diagonalização (a de $A_{\text{MT}}$, na aula passada) sustenta toda a cascata.
-        \item Esse é o método padrão da área: quase nenhuma prova de indecidibilidade usa diagonalização diretamente, quase todas usam redução.
+        \item Esse é o método padrão da área: reduções permitem aproveitar resultados de indecidibilidade já demonstrados.
     \end{itemize}
 \end{frame}
 
@@ -424,7 +424,7 @@
     \end{itemize}
     \vspace{0.4em}
     \begin{itemize}
-        \item Agora temos um exemplo concreto: ``$M$ não aceita $w$'' é uma afirmação que nenhum algoritmo consegue confirmar em geral, nem mesmo sem limite de tempo.
+        \item Agora temos um exemplo: ``$M$ não aceita $w$'' é uma afirmação que nenhum algoritmo consegue confirmar em geral, nem mesmo sem limite de tempo.
     \end{itemize}
 \end{frame}
 
