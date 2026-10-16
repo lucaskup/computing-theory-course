@@ -147,10 +147,10 @@
             \node[right=1cm of a, circle, draw, minimum size=6mm] (b) {};
             \draw[->] (a) -- node[above] {$1$} (b);
             \node[below=0.1cm of a] {transição};
-            \draw[->] (3.5,0) -- ++(0.6,0) node[circle, draw, minimum size=6mm, right=0pt] {};
-            \node[below=0.1cm] at (4.0,-0.1) {inicial};
-            \node[circle, draw, double, double distance=1.5pt, minimum size=6mm] at (5.7,0) {};
-            \node[below=0.1cm] at (5.7,-0.1) {aceite};
+            \draw[->] (2.7,0) -- ++(0.6,0) node[circle, draw, minimum size=6mm, right=0pt] {};
+            \node[below=0.1cm] at (3.2,-0.1) {inicial};
+            \node[circle, draw, double, double distance=1.5pt, minimum size=6mm] at (4.7,0) {};
+            \node[below=0.1cm] at (4.7,-0.1) {aceite};
         \end{tikzpicture}
     \end{columns}
 \end{frame}
@@ -161,8 +161,8 @@
         \begin{center}
             \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
                 \node[circle, draw, minimum size=9mm] (q1) {$q_1$};
-                \node[circle, draw, minimum size=9mm, right=1.6cm of q1] (q2) {$q_2$};
-                \node[circle, draw, double, double distance=1.2pt, minimum size=8mm, right=1.6cm of q2] (q3) {$q_3$};
+                \node[circle, draw, minimum size=9mm, right=1.3cm of q1] (q2) {$q_2$};
+                \node[circle, draw, double, double distance=1.2pt, minimum size=8mm, right=1.3cm of q2] (q3) {$q_3$};
                 \node[left=0.3cm of q1] {$M_1$};
                 \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
                 \path (q1) edge[loop above] node {0} (q1)
@@ -172,23 +172,25 @@
                       (q3) edge[loop above] node {0,1} (q3);
             \end{tikzpicture}
         \end{center}
+        \vspace{1em}
+        \textbf{Exemplos:}
+        \begin{itemize}
+            \item \texttt{01101} $\to$ \textcolor{blue}{Aceita}.
+            \item \texttt{00101} $\to$ \textcolor{red}{Rejeita}.
+        \end{itemize}
         \column{0.55\textwidth}
         \textbf{Entrada:} string finita. \\
-        \textbf{Saída:} \textcolor{blue}{Aceitar} ou \textcolor{red}{Rejeitar}.
+        \textbf{Saída:} \textcolor{blue}{Aceitar} ou \textcolor{red}{Rejeitar}.\par
         \vspace{0.4em}
         \textbf{Processo:}
         \begin{itemize}
             \item Inicia no estado inicial.
             \item Lê um símbolo da entrada.
             \item Segue a transição correspondente.
-            \item Repete os dois passos anteriores até o final da string.
-            \item Aceita caso o estado final seja um estado de aceite, rejeita caso contrário.
+            \item Repete a leitura e a transição até o fim da string.
+            \item Aceita se terminar em um estado de aceite; caso contrário, rejeita.
         \end{itemize}
-        \textbf{Exemplos:}
-        \begin{itemize}
-            \item \texttt{01101} $\to$ \textcolor{blue}{Aceita}.
-            \item \texttt{00101} $\to$ \textcolor{red}{Rejeita}.
-        \end{itemize}
+
     \end{columns}
 \end{frame}
 
@@ -470,15 +472,11 @@
     \textit{Observação}: o tratamento de $\varepsilon$-transições adiciona o \textcolor{blue}{fecho-$\varepsilon$} de cada conjunto $R$.
 \end{frame}
 
-\begin{frame}{Construção: ilustração}
-    Um AFN com 3 estados pode gerar um AFD com até $2^3 = 8$ estados (subconjuntos de $\{1, 2, 3\}$).
-    \vspace{0.4em}
-    \begin{columns}[T]
-        \column{0.45\textwidth}
-        \centering
-        \textbf{AFN}
-        \begin{center}
-            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+\begin{frame}{Construção: AFN de origem}
+    Um AFN com 3 estados pode gerar um AFD com até $2^3 = 8$ estados
+    (subconjuntos de $\{1,2,3\}$).
+    \begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, x=1.4cm, y=1.4cm, every node/.style={font=\small}]
                 \node[circle, draw, double, double distance=1pt, minimum size=7mm] (n1) at (0, 1.5) {$1$};
                 \node[circle, draw, minimum size=7mm] (n2) at (-1.2, 0) {$2$};
                 \node[circle, draw, minimum size=7mm] (n3) at (1.2, 0) {$3$};
@@ -489,12 +487,13 @@
                       (n3) edge[bend left=25] node[right] {a} (n1)
                       (n1) edge[bend left=25] node[left] {$\varepsilon$} (n3);
             \end{tikzpicture}
-        \end{center}
-        \column{0.55\textwidth}
-        \centering
-        \textbf{AFD equivalente (subconjuntos)}
-        \begin{center}
-            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, every node/.style={font=\scriptsize}]
+    \end{center}
+\end{frame}
+
+\begin{frame}{Construção: AFD equivalente}
+    Cada estado representa um subconjunto dos estados do AFN.
+    \begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, x=1.6cm, y=1.5cm, every node/.style={font=\small}]
                 \node[ellipse, draw, double, double distance=1pt, minimum width=11mm] (s13)  at (0, 1.4) {$\{1,3\}$};
                 \node[ellipse, draw, minimum width=8mm]                                (s3)   at (2.4, 1.4) {$\{3\}$};
                 \node[ellipse, draw, minimum width=8mm]                                (sV)   at (4.6, 1.4) {$\emptyset$};
@@ -514,8 +513,7 @@
                       (s123) edge[bend left=18] node[above] {b} (s23)
                       (sV) edge[loop above] node {a, b} (sV);
             \end{tikzpicture}
-        \end{center}
-    \end{columns}
+    \end{center}
 \end{frame}
 
 %------------------------------------------------

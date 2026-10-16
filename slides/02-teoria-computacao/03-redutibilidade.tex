@@ -134,11 +134,11 @@
         \begin{tikzpicture}[
             >={Latex[length=2mm]},
             box/.style={draw, thick, rounded corners=2pt, minimum width=2.2cm, minimum height=1.0cm, font=\small, align=center},
-            lbl/.style={font=\scriptsize}
+            lbl/.style={font=\small}
         ]
             % caixas internas
-            \node[box, fill=PastelGreen!40] (R) at (0, 0) {$R$ \\ \scriptsize decide $\mathit{HALT}_{\text{MT}}$};
-            \node[box, fill=PastelBlue!40] (sim) at (4.6, 0) {simula $M$ \\ \scriptsize sobre $w$};
+            \node[box, fill=PastelGreen!40] (R) at (0, 0) {$R$ \\ \small decide $\mathit{HALT}_{\text{MT}}$};
+            \node[box, fill=PastelBlue!40] (sim) at (4.6, 0) {simula $M$ \\ \small sobre $w$};
 
             % caixa externa S
             \node[draw, very thick, rounded corners=4pt, fit={(R) (sim)}, inner sep=16pt] (S) {};
@@ -437,7 +437,7 @@
 
             % reconhecíveis (esquerda) e co-reconhecíveis (direita)
             \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (-1.3, 0) ellipse (3.4cm and 1.9cm);
-            \draw[thick, draw=PastelOrange, fill=PastelOrange, fill opacity=0.12] (1.3, 0) ellipse (3.4cm and 1.9cm);
+            \draw[thick, draw=TextOrange, fill=PastelOrange, fill opacity=0.12] (1.3, 0) ellipse (3.4cm and 1.9cm);
 
             \node[text=PastelBlue2] at (-3.0, 1.45) {\scriptsize \textbf{Turing-reconhecíveis}};
             \node[text=PastelOrange!50!black] at (3.1, 1.45) {\scriptsize \textbf{co-Turing-reconhecíveis}};

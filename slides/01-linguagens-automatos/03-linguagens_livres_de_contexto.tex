@@ -68,7 +68,7 @@
             \begin{itemize}
                 \item Um exemplo é a seguinte linguagem $\{0^n\#1^n \mid n \geq 0\}$
             \end{itemize}
-        \item Vamos introduzir agora {\color{MediumRed}\textbf{Gramáticas Livres de Contexto}} (GLC) e {\color{PastelBlue2}\textbf{Autômatos de Pilha}} (AP)
+        \item Vamos introduzir agora {\color{TextRed}\textbf{Gramáticas Livres de Contexto}} (GLC) e {\color{PastelBlue2}\textbf{Autômatos de Pilha}} (AP)
             \begin{itemize}
                 \item GLCs e APs descrevem todas as linguagens regulares e também algumas linguagens não regulares
             \end{itemize}
@@ -84,7 +84,7 @@
 %--- Slide: definição informal de GLC com produções ---
 \begin{frame}{GLC}
     \begin{itemize}
-        \item Uma CFG consiste em uma série de {\color{MediumRed}\textbf{regras de substituição}}, também chamadas de {\color{PastelOrange}\textbf{produções}}
+        \item Uma CFG consiste em uma série de {\color{TextRed}\textbf{regras de substituição}}, também chamadas de {\color{TextOrange}\textbf{produções}}
         \item As produções abaixo definem a CFG $G_1$:
             \begin{itemize}
                 \item $A \to 0A1$
@@ -148,7 +148,7 @@
                         \item $A \to B$
                         \item $B \to \#$
                     \end{itemize}
-                \item Outra forma de mostrar como $G_1$ produz a cadeia $000\#111$ é usando uma {\color{MediumRed}\textbf{árvore de parse}}
+                \item Outra forma de mostrar como $G_1$ produz a cadeia $000\#111$ é usando uma {\color{TextRed}\textbf{árvore de parse}}
             \end{itemize}
         \end{column}
         \begin{column}{0.55\textwidth}
@@ -262,16 +262,10 @@
 \end{frame}
 
 %--- Slide: árvores de parse para a+axa e (a+a)xa em G_3 (TikZ) ---
-\begin{frame}{GLC, Árvores de Parse de $G_3$}
+\begin{frame}{Árvore de parse de $a+a\times a$}
     \centering
-    \resizebox{0.95\linewidth}{!}{%
-    \begin{tikzpicture}[
-        every node/.style={font=\scriptsize, inner sep=1pt},
-        edge from parent/.style={draw, thin},
-        yscale=0.7
-    ]
-        % ===== Árvore esquerda: a + a x a =====
-        \begin{scope}
+    \begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt,fill=white},x=1.5cm,y=0.65cm]
+\begin{scope}
             \node (a1)  at (0, 0)   {$a$};
             \node (op1) at (1, 0)   {$+$};
             \node (a2)  at (2, 0)   {$a$};
@@ -285,17 +279,26 @@
             \node (F3)  at (4, 2)   {$\langle \text{FACTOR} \rangle$};
             \node (T2)  at (3, 3)   {$\langle \text{TERM} \rangle$};
             \node (E)   at (2, 4)   {$\langle \text{EXPR} \rangle$};
-            \draw (a1) -- (F1) -- (T1) -- (E1);
+            \draw (a1) -- (F1);
+\draw (F1) -- (T1);
+\draw (T1) -- (E1);
             \draw (E1) -- (E);
             \draw (op1) -- (E);
-            \draw (a2) -- (F2) -- (T2a) -- (T2);
+            \draw (a2) -- (F2);
+\draw (F2) -- (T2a);
+\draw (T2a) -- (T2);
             \draw (op2) -- (T2);
-            \draw (a3) -- (F3) -- (T2);
+            \draw (a3) -- (F3);
+\draw (F3) -- (T2);
             \draw (T2) -- (E);
         \end{scope}
+    \end{tikzpicture}
+\end{frame}
 
-        % ===== Árvore direita: (a + a) x a =====
-        \begin{scope}[xshift=6.5cm]
+\begin{frame}{Árvore de parse de $(a+a)\times a$}
+    \centering
+    \begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt,fill=white},x=1.5cm,y=0.65cm]
+\begin{scope}
             \node (lp)  at (0, 0)   {$($};
             \node (a1)  at (1, 0)   {$a$};
             \node (op1) at (2, 0)   {$+$};
@@ -315,23 +318,26 @@
             \node (Tt)  at (2, 6)   {$\langle \text{TERM} \rangle$};
             \node (T)   at (4, 7)   {$\langle \text{TERM} \rangle$};
             \node (E)   at (3, 8)   {$\langle \text{EXPR} \rangle$};
-            \draw (a1) -- (F1) -- (T1a) -- (E1l);
-            \draw (a2) -- (F2) -- (T2a) -- (E1r);
+            \draw (a1) -- (F1);
+\draw (F1) -- (T1a);
+\draw (T1a) -- (E1l);
+            \draw (a2) -- (F2);
+\draw (F2) -- (T2a);
+\draw (T2a) -- (E1r);
             \draw (E1l) -- (Eint);
             \draw (op1) -- (Eint);
             \draw (E1r) -- (Eint);
             \draw (Eint) -- (Fp);
-            \draw (lp) -- (Fp);
-            \draw (rp) -- (Fp);
-            \draw (Fp) -- (Tt) -- (T);
+            \draw (lp) to[out=90,in=180,looseness=1.8] (Fp);
+            \draw (rp) to[out=90,in=0,looseness=1.8] (Fp);
+            \draw (Fp) -- (Tt);
+\draw (Tt) -- (T);
             \draw (op2) -- (T);
-            \draw (a3) -- (F4) -- (T);
+            \draw (a3) -- (F4);
+\draw (F4) -- (T);
             \draw (T) -- (E);
         \end{scope}
-    \end{tikzpicture}%
-    }
-
-    {\scriptsize Árvores de parse para as cadeias $a + a \times a$ e $(a + a) \times a$ em $G_3$.}
+    \end{tikzpicture}
 \end{frame}
 
 %--- Slide: exercício, CFG para união de duas linguagens ---
@@ -371,7 +377,7 @@
     \end{itemize}
     \vspace{0.2em}
 
-    Essa gramática é {\color{MediumRed}\textbf{ambígua}}, pois ela gera certas cadeias com mais de uma {\color{MediumRed}\textbf{árvore de parse}}, por exemplo $a + a \times a$.
+    Essa gramática é {\color{TextRed}\textbf{ambígua}}, pois ela gera certas cadeias com mais de uma {\color{TextRed}\textbf{árvore de parse}}, por exemplo $a + a \times a$.
     \vspace{0.4em}
 
     \centering
@@ -433,7 +439,7 @@
 %--- Slide: G_3 não-ambígua para a mesma linguagem ---
 \begin{frame}{GLC, Ambiguidade}
     \begin{itemize}
-        \item A gramática abaixo gera a mesma linguagem mas sem {\color{MediumRed}\textbf{árvores de parse}} ambíguas
+        \item A gramática abaixo gera a mesma linguagem mas sem {\color{TextRed}\textbf{árvores de parse}} ambíguas
     \end{itemize}
     \[
         G_3 = (\{\langle \text{EXPR} \rangle, \langle \text{TERM} \rangle, \langle \text{FACTOR} \rangle\}, \{a, +, \times, (, )\}, R, \langle \text{EXPR} \rangle)
@@ -449,11 +455,11 @@
 %--- Slide: definição formal de derivação ambígua e linguagens inerentemente ambíguas ---
 \begin{frame}{GLC, Ambiguidade}
     \begin{itemize}
-        \item Uma cadeia $w$ é derivada de maneira {\color{MediumRed}\textbf{ambígua}} por uma CFG se ela possui duas ou mais {\color{PastelBlue2}\textbf{derivações à esquerda}} diferentes
-        \item Uma gramática é {\color{PastelOrange}\textbf{ambígua}} se ela gera alguma cadeia de maneira {\color{PastelOrange}\textbf{ambígua}}
-        \item Para algumas linguagens conseguimos remover a ambiguidade, outras são {\color{MediumRed}\textbf{inerentemente ambíguas}}
+        \item Uma cadeia $w$ é derivada de maneira {\color{TextRed}\textbf{ambígua}} por uma CFG se ela possui duas ou mais {\color{PastelBlue2}\textbf{derivações à esquerda}} diferentes
+        \item Uma gramática é {\color{TextOrange}\textbf{ambígua}} se ela gera alguma cadeia de maneira {\color{TextOrange}\textbf{ambígua}}
+        \item Para algumas linguagens conseguimos remover a ambiguidade, outras são {\color{TextRed}\textbf{inerentemente ambíguas}}
             \begin{itemize}
-                \item A linguagem $\{a^i b^j c^k \mid i = j \text{ ou } j = k\}$ é um exemplo de linguagem livre de contexto {\color{MediumRed}\textbf{inerentemente ambígua}}
+                \item A linguagem $\{a^i b^j c^k \mid i = j \text{ ou } j = k\}$ é um exemplo de linguagem livre de contexto {\color{TextRed}\textbf{inerentemente ambígua}}
             \end{itemize}
     \end{itemize}
 \end{frame}
@@ -466,8 +472,8 @@
 %--- Slide: introdução ao Autômato de Pilha (AP) ---
 \begin{frame}{AP}
     \begin{itemize}
-        \item O Autômato de Pilha (AP) é um modelo computacional que estende o AFN com uma estrutura de memória chamada {\color{PastelOrange}\textbf{pilha}}
-        \item A {\color{PastelOrange}\textbf{pilha}} provê ao autômato uma memória arbitrariamente grande, contudo possui restrições de acesso \textit{Last In, First Out} (LIFO)
+        \item O Autômato de Pilha (AP) é um modelo computacional que estende o AFN com uma estrutura de memória chamada {\color{TextOrange}\textbf{pilha}}
+        \item A {\color{TextOrange}\textbf{pilha}} provê ao autômato uma memória arbitrariamente grande, contudo possui restrições de acesso \textit{Last In, First Out} (LIFO)
             \begin{itemize}
                 \item {\color{PastelBlue2}\textbf{Escrever}} um símbolo na pilha é chamado de {\color{PastelBlue2}\textbf{push}}
                 \item {\color{PastelBlue2}\textbf{Remover}} (Ler) um símbolo da pilha é chamado de {\color{PastelBlue2}\textbf{pop}}
@@ -484,7 +490,7 @@
         every node/.style={font=\small},
         stackbox/.style={draw=StackBorder, line width=1.6pt},
         cell/.style={draw=StackBorder, fill=StackBlue, line width=1pt, rounded corners=2pt,
-                     minimum width=0.9cm, minimum height=0.7cm, text=white, font=\bfseries},
+                     minimum width=0.9cm, minimum height=0.7cm, text=black, font=\bfseries},
         arr/.style={->, thick, gray!70, line width=1pt}
     ]
         % stack 1: empty
@@ -558,62 +564,50 @@
 \end{frame}
 
 %--- Slide: definição formal com observações sobre não-determinismo e épsilon-transições ---
-\begin{frame}{AP, Definição Formal}
-    \begin{columns}[T]
-        \begin{column}{0.55\textwidth}
-            \small
-            Um AP é uma 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$, sendo:
-            \begin{itemize}
-                \item $Q$: conjunto de estados
-                \item $\Sigma$: alfabeto da cadeia de entrada
-                \item $\Gamma$: alfabeto da pilha
-                \item $\delta : Q \times \Sigma_\epsilon \times \Gamma_\epsilon \to P(Q \times \Gamma_\epsilon)$
-                \item $q_0$: estado inicial
-                \item $F \subseteq Q$: conjunto de estados de aceite
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.43\textwidth}
-            \begin{block}{\textcolor{white}{Observações}}
-                \scriptsize
-                \begin{enumerate}
-                    \item AP possui não-determinismo. Repare que o contradomínio de $\delta$ é um conjunto das partes
-                    \item Transições espontâneas $\epsilon$ podem ser realizadas tanto na entrada quanto na pilha
-                    \item Repare que os alfabetos da entrada e da pilha podem ser diferentes
-                    \item Não há nenhuma exigência sobre o estado da pilha para o AP aceitar ou rejeitar uma cadeia. Aceitar ou recusar uma cadeia depende apenas do estado final
-                \end{enumerate}
-            \end{block}
-        \end{column}
-    \end{columns}
+\begin{frame}{AP: observações sobre a definição}
+    \begin{enumerate}
+        \item O AP permite não determinismo: o contradomínio de $\delta$ é um conjunto das partes.
+        \item Transições com $\varepsilon$ podem dispensar a leitura da entrada,
+              a remoção do topo da pilha, ou ambas.
+        \item Os alfabetos da entrada e da pilha podem ser diferentes.
+        \item O aceite exige consumir toda a entrada e alcançar um estado final.
+              A pilha pode conter símbolos nesse momento.
+    \end{enumerate}
 \end{frame}
 
 %--- Slide: AP que reconhece 0^n 1^n, definição e diagrama de estados ---
-\begin{frame}{AP, Exemplo}
+\begin{frame}{AP para $\{0^n1^n\}$: definição}
+    $M_1 = (Q, \Sigma, \Gamma, \delta, q_1, F)$ reconhece $\{0^n1^n \mid n\geq0\}$.
     \begin{columns}[T]
-        \begin{column}{0.5\textwidth}
-            \small
-            O AP abaixo reconhece a linguagem $\{0^n 1^n \mid n \geq 0\}$.
-            \begin{itemize}
-                \item $M_1 = (Q, \Sigma, \Gamma, \delta, q_1, F)$
-                \item $Q = \{q_1, q_2, q_3, q_4\}$
-                \item $\Sigma = \{0, 1\}$
-                \item $\Gamma = \{\$, 0\}$
-                \item $F = \{q_1, q_4\}$
-            \end{itemize}
-            \scriptsize
-            $\delta = \{((q_1, \epsilon, \epsilon), (q_2, \$)),$
-                     $((q_2, 0, \epsilon), (q_2, 0)),$
-                     $((q_2, 1, 0), (q_3, \epsilon)),$
-                     $((q_3, 1, 0), (q_3, \epsilon)),$
-                     $((q_3, \epsilon, \$), (q_4, \epsilon))\}$
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \centering
-            \resizebox{\linewidth}{!}{%
-            \begin{tikzpicture}[
+        \column{0.40\textwidth}
+        \begin{itemize}
+            \item $Q=\{q_1,q_2,q_3,q_4\}$
+            \item $\Sigma=\{0,1\}$
+            \item $\Gamma=\{\$,0\}$
+            \item $F=\{q_1,q_4\}$
+        \end{itemize}
+        \column{0.58\textwidth}
+        \textbf{Transições de $\delta$:}
+        \[
+        \begin{array}{ccc|cc}
+            q & \text{entrada} & \text{topo} & q' & \text{empilha} \\\hline
+            q_1 & \varepsilon & \varepsilon & q_2 & \$ \\
+            q_2 & 0 & \varepsilon & q_2 & 0 \\
+            q_2 & 1 & 0 & q_3 & \varepsilon \\
+            q_3 & 1 & 0 & q_3 & \varepsilon \\
+            q_3 & \varepsilon & \$ & q_4 & \varepsilon
+        \end{array}
+        \]
+    \end{columns}
+\end{frame}
+
+\begin{frame}{AP para $\{0^n1^n\}$: diagrama}
+    \begin{center}
+\begin{tikzpicture}[
                 ->, >={Latex[length=2mm]},
-                node distance=2.4cm,
+                node distance=2.0cm,
                 every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
-                every node/.style={font=\scriptsize}
+                every node/.style={font=\small}
             ]
                 \node[state, accepting, initial, initial text=] (q1) {$q_1$};
                 \node[state, right=of q1] (q2) {$q_2$};
@@ -626,19 +620,14 @@
                     (q2) edge node[right] {$1, 0 \to \varepsilon$} (q3)
                     (q3) edge[loop right] node {$1, 0 \to \varepsilon$} (q3)
                     (q3) edge node[below] {$\varepsilon, \$ \to \varepsilon$} (q4);
-            \end{tikzpicture}%
-            }
-        \end{column}
-    \end{columns}
+            \end{tikzpicture}
+    \end{center}
 \end{frame}
 
 %--- Slide: traço de execução do AP para 0011 ---
-\begin{frame}{AP, Exemplo}
-    \begin{columns}[T]
-        \begin{column}{0.55\textwidth}
-            \scriptsize
-            Traço de execução para a cadeia $0011$:
-            \[
+\begin{frame}{AP: execução sobre \texttt{0011}}
+    Traço de execução para a cadeia $0011$:
+    \[
                 \begin{aligned}
                     &[(q_1, \,), (q_2, \$)]\,0011 \\
                     &\quad \to 0[(q_2, 0\$)]\,011 \\
@@ -647,31 +636,6 @@
                     &\quad \to 0011[(q_3, \$), (q_4, \,)]
                 \end{aligned}
             \]
-        \end{column}
-        \begin{column}{0.43\textwidth}
-            \centering
-            \resizebox{\linewidth}{!}{%
-            \begin{tikzpicture}[
-                ->, >={Latex[length=2mm]},
-                node distance=2.4cm,
-                every state/.style={draw=black, fill=gray!10, minimum size=0.9cm, font=\small},
-                every node/.style={font=\scriptsize}
-            ]
-                \node[state, accepting, initial, initial text=] (q1) {$q_1$};
-                \node[state, right=of q1] (q2) {$q_2$};
-                \node[state, below=of q2] (q3) {$q_3$};
-                \node[state, accepting, left=of q3] (q4) {$q_4$};
-
-                \path
-                    (q1) edge node[above] {$\varepsilon, \varepsilon \to \$$} (q2)
-                    (q2) edge[loop above] node {$0, \varepsilon \to 0$} (q2)
-                    (q2) edge node[right] {$1, 0 \to \varepsilon$} (q3)
-                    (q3) edge[loop right] node {$1, 0 \to \varepsilon$} (q3)
-                    (q3) edge node[below] {$\varepsilon, \$ \to \varepsilon$} (q4);
-            \end{tikzpicture}%
-            }
-        \end{column}
-    \end{columns}
 \end{frame}
 
 %--- Slide: exercício, AP para a^i b^j c^k com i=j ou i=k ---
@@ -787,10 +751,10 @@
 %--- Slide: ideia da construção GLC -> AP ---
 \begin{frame}{Da GLC para o AP, ideia da construção}
     \begin{itemize}
-        \item O AP simula uma {\color{MediumRed}\textbf{derivação}} da gramática usando a pilha para guardar a parte da forma sentencial que ainda não foi confirmada com a entrada
+        \item O AP simula uma {\color{TextRed}\textbf{derivação}} da gramática usando a pilha para guardar a parte da forma sentencial que ainda não foi confirmada com a entrada
         \item O AP empilha a variável inicial e repete dois tipos de passo:
             \begin{itemize}
-                \item Se o topo da pilha é uma {\color{PastelOrange}\textbf{variável}} $A$, substitui $A$ pelo lado direito de alguma produção $A \to w$ (o não-determinismo ``adivinha'' a produção correta)
+                \item Se o topo da pilha é uma {\color{TextOrange}\textbf{variável}} $A$, substitui $A$ pelo lado direito de alguma produção $A \to w$ (o não-determinismo ``adivinha'' a produção correta)
                 \item Se o topo da pilha é um {\color{PastelBlue2}\textbf{terminal}} $a$, compara com o próximo símbolo da entrada: se forem iguais, consome ambos; se forem diferentes, esse ramo da computação morre
             \end{itemize}
         \item Se a pilha esvazia exatamente quando a entrada termina, a cadeia foi derivada pela gramática e o AP aceita
@@ -798,26 +762,26 @@
 \end{frame}
 
 %--- Slide: diagrama de estados do AP construído a partir de uma GLC (TikZ) ---
-\begin{frame}{Da GLC para o AP, diagrama de estados}
-    \begin{columns}[T]
-        \begin{column}{0.5\textwidth}
-            \small
+\begin{frame}{Da GLC para o AP: transições}
+
+
             \vspace{1.2em}
             O AP possui apenas três estados, toda a informação fica na pilha:
             \begin{itemize}
-                \item uma transição $\epsilon, A \to w$ para {\color{PastelOrange}\textbf{cada produção}} $A \to w$ da gramática
+                \item uma transição $\epsilon, A \to w$ para {\color{TextOrange}\textbf{cada produção}} $A \to w$ da gramática
                 \item uma transição $a, a \to \epsilon$ para {\color{PastelBlue2}\textbf{cada terminal}} $a$
                 \item o símbolo $\$$ marca o fundo da pilha e libera o aceite
             \end{itemize}
-        \end{column}
-        \begin{column}{0.48\textwidth}
-            \centering
-            \resizebox{0.62\linewidth}{!}{%
-            \begin{tikzpicture}[
+
+\end{frame}
+
+\begin{frame}{Da GLC para o AP: diagrama de estados}
+    \begin{center}
+\begin{tikzpicture}[
                 ->, >={Latex[length=2mm]},
-                node distance=2.2cm,
+                node distance=1.6cm,
                 every state/.style={draw=black, fill=gray!10, minimum size=1.0cm, font=\small},
-                every node/.style={font=\scriptsize}
+                every node/.style={font=\small}
             ]
                 \node[state, initial, initial text=] (qi) {$q_{\text{ini}}$};
                 \node[state, below=of qi] (ql) {$q_{\text{loop}}$};
@@ -827,10 +791,8 @@
                     (qi) edge node[right] {$\varepsilon, \varepsilon \to S\$$} (ql)
                     (ql) edge[loop right] node[align=left] {$\varepsilon, A \to w$ \ p/ regra $A \to w$ \\ $a, a \to \varepsilon$ \ p/ terminal $a$} (ql)
                     (ql) edge node[right] {$\varepsilon, \$ \to \varepsilon$} (qa);
-            \end{tikzpicture}%
-            }
-        \end{column}
-    \end{columns}
+            \end{tikzpicture}
+    \end{center}
 \end{frame}
 
 %--- Slide: consequência, hierarquia regular ⊂ LLC (TikZ) ---
@@ -855,7 +817,7 @@
                 \node[anchor=north west] at (-3.3, 2.25) {\scriptsize Todas as linguagens};
                 \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (0, -0.1) ellipse (3.0cm and 1.85cm);
                 \node[text=PastelBlue2] at (0, 1.35) {\scriptsize \textbf{Livres de contexto}};
-                \draw[thick, draw=PastelOrange, fill=PastelOrange, fill opacity=0.15] (0, -0.55) ellipse (1.9cm and 0.95cm);
+                \draw[thick, draw=TextOrange, fill=PastelOrange, fill opacity=0.15] (0, -0.55) ellipse (1.9cm and 0.95cm);
                 \node[text=PastelOrange!50!black] at (0, -0.25) {\scriptsize \textbf{Regulares}};
                 \node at (0, -0.95) {\scriptsize $(0 \cup 1)^*$};
                 \node at (0, 0.6) {\scriptsize $\{0^n 1^n\}$};
@@ -875,13 +837,13 @@
 \begin{frame}{A pilha tem limites}
     \begin{itemize}
         \item A pilha dá ao autômato uma memória ilimitada, mas com acesso restrito: só conseguimos ler o que está no topo
-        \item Intuitivamente, isso permite ``casar'' {\color{MediumRed}\textbf{um}} par de contagens, como em $\{0^n 1^n\}$, mas não duas contagens simultâneas
+        \item Intuitivamente, isso permite ``casar'' {\color{TextRed}\textbf{um}} par de contagens, como em $\{0^n 1^n\}$, mas não duas contagens simultâneas
         \item Duas candidatas a linguagens não livres de contexto:
             \begin{itemize}
                 \item $B = \{a^n b^n c^n \mid n \geq 0\}$, ao desempilhar os $a$'s para conferir os $b$'s, perdemos a contagem para conferir os $c$'s
                 \item $C = \{ww \mid w \in \{0,1\}^*\}$, a pilha devolve os símbolos na ordem inversa, ela ``naturalmente'' reconhece $w w^R$ e não $ww$
             \end{itemize}
-        \item Assim como fizemos com as linguagens regulares, precisamos de uma ferramenta para {\color{MediumRed}\textbf{provar}} que uma linguagem não é livre de contexto
+        \item Assim como fizemos com as linguagens regulares, precisamos de uma ferramenta para {\color{TextRed}\textbf{provar}} que uma linguagem não é livre de contexto
     \end{itemize}
 \end{frame}
 
@@ -897,7 +859,7 @@
     \end{block}
     \vspace{0.3em}
     \begin{itemize}
-        \item A diferença para o caso regular: agora bombeamos {\color{MediumRed}\textbf{duas}} partes ($v$ e $y$) de forma sincronizada
+        \item A diferença para o caso regular: agora bombeamos {\color{TextRed}\textbf{duas}} partes ($v$ e $y$) de forma sincronizada
         \item A condição 2 garante que $v$ e $y$ não são ambas vazias, a condição 3 limita a janela onde elas vivem
     \end{itemize}
 \end{frame}
@@ -908,8 +870,8 @@
         \begin{column}{0.46\textwidth}
             \small
             \begin{itemize}
-                \item Se $s$ é suficientemente longa, toda árvore de parse de $s$ é {\color{MediumRed}\textbf{alta}}
-                \item Em um caminho longo da raiz até uma folha, alguma variável $R$ se {\color{PastelOrange}\textbf{repete}} (a gramática tem um número finito de variáveis)
+                \item Se $s$ é suficientemente longa, toda árvore de parse de $s$ é {\color{TextRed}\textbf{alta}}
+                \item Em um caminho longo da raiz até uma folha, alguma variável $R$ se {\color{TextOrange}\textbf{repete}} (a gramática tem um número finito de variáveis)
                 \item A repetição divide $s$ em $uvxyz$: o $R$ de cima gera $vxy$ e o $R$ de baixo gera apenas $x$
             \end{itemize}
         \end{column}
@@ -926,11 +888,11 @@
                 \draw (S) -- (0, 0);
                 \draw (S) -- (7, 0);
                 % subárvore do R de cima
-                \draw[PastelOrange!70!black] (R1) -- (1.7, 0);
-                \draw[PastelOrange!70!black] (R1) -- (5.3, 0);
+                \draw[TextOrange] (R1) -- (1.7, 0);
+                \draw[TextOrange] (R1) -- (5.3, 0);
                 % subárvore do R de baixo
-                \draw[PastelOrange!70!black] (R2) -- (2.9, 0);
-                \draw[PastelOrange!70!black] (R2) -- (4.1, 0);
+                \draw[TextOrange] (R2) -- (2.9, 0);
+                \draw[TextOrange] (R2) -- (4.1, 0);
                 % caminho repetido
                 \draw[dashed] (S) -- (R1) -- (R2);
                 \draw[dashed] (R2) -- (3.5, 0);
@@ -953,12 +915,11 @@
 \end{frame}
 
 %--- Slide: cirurgia na árvore, bombeando para cima e para baixo (TikZ) ---
-\begin{frame}{Cirurgia na árvore: trocando subárvores de $R$}
-    \centering
-    \resizebox{0.62\linewidth}{!}{%
-    \begin{tikzpicture}[every node/.style={font=\small}]
-        % ===== árvore bombeada: u v v x y y z =====
-        \begin{scope}
+\begin{frame}{Bombeando a árvore: $uv^2xy^2z$}
+    Substituir a subárvore do $R$ de baixo pela do $R$ de cima duplica $v$ e $y$.
+    \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\small},x=1.4cm,y=0.65cm]
+\begin{scope}
             \node (S)  at (3.5, 5.6) {$S$};
             \node[text=PastelOrange!50!black] (R1) at (3.5, 4.0) {$\boldsymbol{R}$};
             \node[text=PastelOrange!50!black] (R2) at (3.5, 2.5) {$\boldsymbol{R}$};
@@ -966,12 +927,12 @@
 
             \draw (S) -- (0, 0);
             \draw (S) -- (7, 0);
-            \draw[PastelOrange!70!black] (R1) -- (1.2, 0);
-            \draw[PastelOrange!70!black] (R1) -- (5.8, 0);
-            \draw[PastelOrange!70!black] (R2) -- (2.2, 0);
-            \draw[PastelOrange!70!black] (R2) -- (4.8, 0);
-            \draw[PastelOrange!70!black] (R3) -- (3.0, 0);
-            \draw[PastelOrange!70!black] (R3) -- (4.0, 0);
+            \draw[TextOrange] (R1) -- (1.2, 0);
+            \draw[TextOrange] (R1) -- (5.8, 0);
+            \draw[TextOrange] (R2) -- (2.2, 0);
+            \draw[TextOrange] (R2) -- (4.8, 0);
+            \draw[TextOrange] (R3) -- (3.0, 0);
+            \draw[TextOrange] (R3) -- (4.0, 0);
             \draw[dashed] (S) -- (R1) -- (R2) -- (R3);
 
             \node at (0.6, -0.55)  {$u$};
@@ -983,16 +944,22 @@
             \node at (6.4, -0.55)  {$z$};
             \node at (3.5, -1.3) {$u v^2 x y^2 z$};
         \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{frame}
 
-        % ===== árvore podada: u x z =====
-        \begin{scope}[xshift=9.5cm]
+\begin{frame}{Podando a árvore: $uxz$}
+    Substituir a subárvore do $R$ de cima pela do $R$ de baixo remove $v$ e $y$ ($i=0$).
+    \begin{center}
+    \begin{tikzpicture}[every node/.style={font=\small},x=1.4cm,y=0.65cm]
+\begin{scope}
             \node (S)  at (2.5, 5.6) {$S$};
             \node[text=PastelOrange!50!black] (R2) at (2.5, 2.5) {$\boldsymbol{R}$};
 
             \draw (S) -- (0, 0);
             \draw (S) -- (5, 0);
-            \draw[PastelOrange!70!black] (R2) -- (1.8, 0);
-            \draw[PastelOrange!70!black] (R2) -- (3.2, 0);
+            \draw[TextOrange] (R2) -- (1.8, 0);
+            \draw[TextOrange] (R2) -- (3.2, 0);
             \draw[dashed] (S) -- (R2);
 
             \node at (0.8, -0.55) {$u$};
@@ -1000,14 +967,8 @@
             \node at (4.2, -0.55) {$z$};
             \node at (2.5, -1.3) {$u x z \quad (i = 0)$};
         \end{scope}
-    \end{tikzpicture}%
-    }
-    \vspace{0.2em}
-
-    \begin{itemize}
-        \item Trocando a subárvore do $R$ de baixo pela do $R$ de cima, obtemos $u v^2 x y^2 z$ (e, repetindo, todo $i \geq 1$)
-        \item Trocando a subárvore do $R$ de cima pela do $R$ de baixo, obtemos $uxz$, o caso $i = 0$
-    \end{itemize}
+    \end{tikzpicture}
+    \end{center}
 \end{frame}
 
 %--- Slide: exemplo, a^n b^n c^n não é LLC ---
@@ -1017,8 +978,8 @@
         \item Escolhemos $s = a^p b^p c^p$, como $|s| \geq p$, existe divisão $s = uvxyz$ satisfazendo as três condições
         \item Analisamos os casos possíveis para $v$ e $y$:
             \begin{itemize}
-                \item Se $v$ ou $y$ contém {\color{MediumRed}\textbf{mais de um tipo}} de símbolo, então $uv^2xy^2z$ tem símbolos fora de ordem (um $b$ antes de um $a$, por exemplo) e não pertence a $B$
-                \item Se $v$ e $y$ contêm {\color{MediumRed}\textbf{no máximo um tipo}} de símbolo cada, então pelo menos um dos três símbolos não aparece em $v$ nem em $y$; como $|vy| > 0$, a cadeia $uv^2xy^2z$ aumenta a contagem de até dois símbolos e mantém a do terceiro, quebrando a igualdade
+                \item Se $v$ ou $y$ contém {\color{TextRed}\textbf{mais de um tipo}} de símbolo, então $uv^2xy^2z$ tem símbolos fora de ordem (um $b$ antes de um $a$, por exemplo) e não pertence a $B$
+                \item Se $v$ e $y$ contêm {\color{TextRed}\textbf{no máximo um tipo}} de símbolo cada, então pelo menos um dos três símbolos não aparece em $v$ nem em $y$; como $|vy| > 0$, a cadeia $uv^2xy^2z$ aumenta a contagem de até dois símbolos e mantém a do terceiro, quebrando a igualdade
             \end{itemize}
         \item Em ambos os casos $uv^2xy^2z \notin B$, contradizendo a condição 1. Logo $B$ não é livre de contexto \qed
     \end{itemize}
@@ -1030,9 +991,9 @@
         \item A escolha da cadeia importa: com $s = 0^p 1^p 0^p 1^p$ o argumento funciona, com $s = 0^p 0^p$ não (essa cadeia pode ser bombeada sem sair de $C$)
         \item Pela condição 3, $|vxy| \leq p$, então $vxy$ é uma ``janela'' curta dentro de $s = 0^p 1^p 0^p 1^p$:
             \begin{itemize}
-                \item Se a janela está na {\color{MediumRed}\textbf{primeira metade}}, bombear para cima empurra um $1$ para a posição inicial da segunda metade, e a cadeia resultante não é da forma $ww$
-                \item Se a janela está na {\color{MediumRed}\textbf{segunda metade}}, o argumento é simétrico
-                \item Se a janela {\color{MediumRed}\textbf{cruza o meio}}, bombear para baixo ($i = 0$) produz $0^p 1^j 0^k 1^p$ com $j < p$ ou $k < p$, que não pertence a $C$
+                \item Se a janela está na {\color{TextRed}\textbf{primeira metade}}, bombear para cima empurra um $1$ para a posição inicial da segunda metade, e a cadeia resultante não é da forma $ww$
+                \item Se a janela está na {\color{TextRed}\textbf{segunda metade}}, o argumento é simétrico
+                \item Se a janela {\color{TextRed}\textbf{cruza o meio}}, bombear para baixo ($i = 0$) produz $0^p 1^j 0^k 1^p$ com $j < p$ ou $k < p$, que não pertence a $C$
             \end{itemize}
         \item Compare com $\{w w^R\}$: vimos hoje um AP que a reconhece. A pilha lê de trás para frente, por isso $w w^R$ é ``fácil'' e $ww$ é impossível
     \end{itemize}
@@ -1046,11 +1007,11 @@
 %--- Slide: fechamento sob união, concatenação e estrela ---
 \begin{frame}{Fechamento: união, concatenação e estrela}
     \begin{itemize}
-        \item A classe das linguagens livres de contexto é {\color{PastelGreen}\textbf{fechada}} sob as operações regulares. Sejam $G_1$ (inicial $S_1$) e $G_2$ (inicial $S_2$) gramáticas com variáveis disjuntas:
+        \item A classe das linguagens livres de contexto é {\color{TextGreen}\textbf{fechada}} sob as operações regulares. Sejam $G_1$ (inicial $S_1$) e $G_2$ (inicial $S_2$) gramáticas com variáveis disjuntas:
             \begin{itemize}
-                \item {\color{MediumRed}\textbf{União}}: nova variável inicial $S$ com a produção $S \to S_1 \mid S_2$
-                \item {\color{MediumRed}\textbf{Concatenação}}: $S \to S_1 S_2$
-                \item {\color{MediumRed}\textbf{Estrela}}: $S \to S S_1 \mid \epsilon$
+                \item {\color{TextRed}\textbf{União}}: nova variável inicial $S$ com a produção $S \to S_1 \mid S_2$
+                \item {\color{TextRed}\textbf{Concatenação}}: $S \to S_1 S_2$
+                \item {\color{TextRed}\textbf{Estrela}}: $S \to S S_1 \mid \epsilon$
             \end{itemize}
         \item Já usamos a construção da união nesta aula, no exercício $\{0^n 1^n\} \cup \{1^n 0^n\}$
     \end{itemize}
@@ -1059,7 +1020,7 @@
 %--- Slide: não fechamento sob interseção ---
 \begin{frame}{Não fechamento: interseção}
     \begin{itemize}
-        \item Diferente das linguagens regulares, as LLCs {\color{MediumRed}\textbf{não}} são fechadas sob interseção
+        \item Diferente das linguagens regulares, as LLCs {\color{TextRed}\textbf{não}} são fechadas sob interseção
         \item Considere as linguagens:
             \begin{itemize}
                 \item $A_1 = \{a^n b^n c^m \mid n, m \geq 0\}$, livre de contexto (casa $a$'s com $b$'s e ignora os $c$'s)
@@ -1076,13 +1037,13 @@
 %--- Slide: não fechamento sob complemento, fato útil com regulares ---
 \begin{frame}{Não fechamento: complemento}
     \begin{itemize}
-        \item As LLCs também {\color{MediumRed}\textbf{não}} são fechadas sob complemento
+        \item As LLCs também {\color{TextRed}\textbf{não}} são fechadas sob complemento
         \item O argumento usa De Morgan: $A_1 \cap A_2 = \overline{\overline{A_1} \cup \overline{A_2}}$
             \begin{itemize}
                 \item Se a classe fosse fechada sob complemento, como ela é fechada sob união, ela seria fechada sob interseção
                 \item Vimos no slide anterior que não é
             \end{itemize}
-        \item Um fato útil que {\color{PastelGreen}\textbf{vale}}: a interseção de uma linguagem livre de contexto com uma linguagem {\color{PastelOrange}\textbf{regular}} é livre de contexto
+        \item Um fato útil que {\color{TextGreen}\textbf{vale}}: a interseção de uma linguagem livre de contexto com uma linguagem {\color{TextOrange}\textbf{regular}} é livre de contexto
             \begin{itemize}
                 \item Ideia: rodar o AP e o AFD ``em paralelo'' no mesmo autômato, a construção de produto da aula de linguagens regulares com uma pilha
             \end{itemize}
@@ -1122,11 +1083,11 @@
 
 \begin{frame}{Resumo}
     \begin{itemize}
-        \item {\color{MediumRed}\textbf{GLCs}} descrevem linguagens por regras de substituição, derivações e árvores de parse; algumas gramáticas são ambíguas
+        \item {\color{TextRed}\textbf{GLCs}} descrevem linguagens por regras de substituição, derivações e árvores de parse; algumas gramáticas são ambíguas
         \item {\color{PastelBlue2}\textbf{APs}} são AFNs com uma pilha, memória ilimitada com acesso LIFO
-        \item GLCs e APs são {\color{PastelOrange}\textbf{equivalentes}}: descrevem exatamente as linguagens livres de contexto, que incluem todas as regulares
-        \item O {\color{MediumRed}\textbf{lema do bombeamento para LLCs}} bombeia duas partes sincronizadas ($v$ e $y$) e prova que $\{a^n b^n c^n\}$ e $\{ww\}$ não são livres de contexto
-        \item As LLCs são fechadas sob {\color{PastelGreen}\textbf{união, concatenação e estrela}}, mas não sob {\color{MediumRed}\textbf{interseção e complemento}}; a interseção com uma linguagem regular preserva a classe
+        \item GLCs e APs são {\color{TextOrange}\textbf{equivalentes}}: descrevem exatamente as linguagens livres de contexto, que incluem todas as regulares
+        \item O {\color{TextRed}\textbf{lema do bombeamento para LLCs}} bombeia duas partes sincronizadas ($v$ e $y$) e prova que $\{a^n b^n c^n\}$ e $\{ww\}$ não são livres de contexto
+        \item As LLCs são fechadas sob {\color{TextGreen}\textbf{união, concatenação e estrela}}, mas não sob {\color{TextRed}\textbf{interseção e complemento}}; a interseção com uma linguagem regular preserva a classe
     \end{itemize}
 \end{frame}
 

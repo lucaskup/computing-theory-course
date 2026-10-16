@@ -76,7 +76,7 @@
         \item Ambos os modelos têm \alert{limitações computacionais}.
     \end{itemize}
     \vspace{0.4em}
-    {\tiny *Um modelo computacional é robusto a uma modificação se o seu poder computacional não muda ao realizar tal modificação.}
+    {\footnotesize *Um modelo computacional é robusto a uma modificação se o seu poder computacional não muda ao realizar tal modificação.}
 \end{frame}
 
 \begin{frame}{Em busca de um modelo universal}
@@ -161,7 +161,7 @@
         \item Mover a cabeça para a direita ou esquerda.
     \end{itemize}
     \vspace{0.3em}
-    {\tiny Como o símbolo $\sqcup$ não faz parte da cadeia de entrada, a presença de um $\sqcup$ indica o final da fita.}
+    {\footnotesize Como o símbolo $\sqcup$ não faz parte da cadeia de entrada, a presença de um $\sqcup$ indica o final da fita.}
 \end{frame}
 
 \begin{frame}{Configuração}
@@ -238,9 +238,7 @@
 %------------------------------------------------
 
 \begin{frame}{$\mathit{MT}_1$: definição formal}
-    \begin{columns}[T]
-        \column{0.38\textwidth}
-        \begin{align*}
+    \begin{align*}
             \mathit{MT}_1 &= (Q, \Sigma, \Gamma, \delta, q_1, q_{a}, q_{r}) \\
             Q &= \{q_1, \ldots, q_8, q_a, q_r\} \\
             \Sigma &= \{0, 1, \#\} \\
@@ -248,9 +246,11 @@
         \end{align*}
         \vspace{0.4em}
         $\delta$ representado pelo diagrama; $q_r$ ocultado para simplificar.
-        \column{0.62\textwidth}
-        \begin{center}
-            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\tiny}, scale=0.95, transform shape]
+        \end{frame}
+
+\begin{frame}{$\mathit{MT}_1$: diagrama de transições}
+    \begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, x=1.2cm, y=0.9cm]
                 \node[circle, draw, minimum size=7mm] (q1) at (0, 4) {$q_1$};
                 \node[circle, draw, minimum size=7mm] (q2) at (-2.6, 2.4) {$q_2$};
                 \node[circle, draw, minimum size=7mm] (q8) at (0, 2.4) {$q_8$};
@@ -278,10 +278,11 @@
                     (q6) edge[loop right] node {$0,1,x\!\to\! L$} (q6)
                     (q6) edge node[below] {$\#\!\to\! L$} (q7)
                     (q7) edge[loop below] node {$0,1\!\to\! L$} (q7)
-                    (q7) edge[bend left=70] node[left, pos=0.18] {$x\!\to\! R$} (q1);
+                    ;
+                \draw[->] (q7.west) .. controls (-6.2,-1.0) and (-6.2,5.0) ..
+                    node[pos=0.2,left] {$x\!\to\! R$} (q1.north west);
             \end{tikzpicture}
-        \end{center}
-    \end{columns}
+    \end{center}
 \end{frame}
 
 \begin{frame}{$\mathit{MT}_1$ em \texttt{01\#01}: sequência de configurações}
@@ -374,9 +375,7 @@
 \end{frame}
 
 \begin{frame}{$\mathit{MT}_2$: definição formal}
-    \begin{columns}[T]
-        \column{0.32\textwidth}
-        \begin{align*}
+    \begin{align*}
             Q &= \{q_1, q_2, q_3, q_4, q_5,\\
               & \quad q_a, q_r\} \\
             \Sigma &= \{0\} \\
@@ -384,9 +383,11 @@
         \end{align*}
         \vspace{0.3em}
         $q_a$ e $q_r$ são os estados de aceite e rejeição.
-        \column{0.68\textwidth}
-        \begin{center}
-            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\tiny}, scale=0.95, transform shape]
+        \end{frame}
+
+\begin{frame}{$\mathit{MT}_2$: diagrama de transições}
+    \begin{center}
+\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}, x=1.2cm, y=0.9cm]
                 \node[circle, draw, minimum size=7mm] (q1) at (-3.8, 0) {$q_1$};
                 \node[circle, draw, minimum size=7mm] (q2) at (-1.4, 0) {$q_2$};
                 \node[circle, draw, minimum size=7mm] (q3) at (1.0, 0) {$q_3$};
@@ -398,20 +399,19 @@
                 \path
                     (q1) edge node[above] {$0\!\to\!\sqcup,R$} (q2)
                     (q1) edge node[sloped, above] {$\sqcup,x\!\to\!R$} (qr)
-                    (q2) edge[loop above] node {$x\!\to\!R$} (q2)
+                    (q2) edge[loop above] node[above left=5pt] {$x\!\to\!R$} (q2)
                     (q2) edge node[above] {$0\!\to\!x,R$} (q3)
                     (q2) edge node[sloped, above] {$\sqcup\!\to\!R$} (qa)
-                    (q3) edge[loop above] node {$x\!\to\!R$} (q3)
+                    (q3) edge[loop above] node[above right=5pt] {$x\!\to\!R$} (q3)
                     (q3) edge[bend left=18] node[above] {$0\!\to\!R$} (q4)
                     (q4) edge[bend left=18] node[below] {$0\!\to\!x,R$} (q3)
-                    (q3) edge node[sloped, above] {$\sqcup\!\to\!L$} (q5)
+                    (q3) edge node[sloped, above, pos=0.7] {$\sqcup\!\to\!L$} (q5)
                     (q4) edge[loop below] node {$x\!\to\!R$} (q4)
                     (q4) edge[bend left=45] node[sloped, above, pos=0.7] {$\sqcup\!\to\!R$} (qr)
                     (q5) edge[loop above] node {$0,x\!\to\!L$} (q5)
-                    (q5) edge node[sloped, above] {$\sqcup\!\to\!R$} (q2);
+                    (q5) edge node[sloped, above, pos=0.3] {$\sqcup\!\to\!R$} (q2);
             \end{tikzpicture}
-        \end{center}
-    \end{columns}
+    \end{center}
 \end{frame}
 
 \begin{frame}{$\mathit{MT}_2$ em \texttt{0000}: sequência de configurações}

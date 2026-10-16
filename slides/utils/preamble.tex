@@ -69,7 +69,10 @@
 \definecolor{PastelOrange}{HTML}{FFDAB4}
 
 
-\renewcommand{\footnotesize}{\tiny}
+% Text colors must remain readable on the white slide background.
+\colorlet{TextOrange}{PastelOrange!40!black}
+\colorlet{TextGreen}{PastelGreen!40!black}
+\colorlet{TextRed}{MediumRed!70!black}
 
 \newcommand{\mespor}{
   \ifcase\month
