@@ -10,7 +10,7 @@ Before planning or executing a task, ask clarifying questions whenever any aspec
 
 LaTeX source for a Brazilian (Portuguese) "Teoria da Computação" course at PUCRS, taught by Prof. Lucas S. Kupssinskü. Three artifact families coexist:
 
-- `slides/` — Beamer presentations, one `.tex` per lecture, organised by unit (`00-intro`, `01-linguagens-automatos`, `02-teoria-computacao`). Original PowerPoint sources live under `slides/ppt/<unit>/` and are not compiled.
+- `slides/` — Beamer presentations, one `.tex` per lecture, organised by unit (`00-intro`, `01-linguagens-automatos`, `02-teoria-computacao`).
 - `problems/` — Problem sets (`listaNN_*.tex`), organised by the same unit numbering.
 - `exams/` — Provas. Each prova has a paired `_gabarito.tex` (answer key) that CI builds locally but excludes from the public deploy.
 
@@ -32,39 +32,16 @@ PDFs land in `build/` (set by `latexmkrc`'s `$out_dir = 'build'`). The same `lat
 
 There is no `make slides` target, slides are compiled individually or through CI. CI compiles slides, problems, and exams in one pass (`.github/workflows/latex-ci.yml`).
 
-## Rendering PDFs and PPTX to PNG (visual inspection)
+## Rendering PDFs to PNG (visual inspection)
 
-When the user asks for a visual inspection of a compiled deck or a legacy `.pptx`, render to PNG and use the `Read` tool on the resulting file (it accepts images).
-
-**PDF → PNG**, use `pdftoppm` (poppler, ships with TeX Live 2025, already on PATH):
+Render compiled PDFs with `pdftoppm` and inspect the resulting PNG files with the available image-viewing tool:
 
 ```bash
-# all pages
-pdftoppm -png -r 120 build/01-automatos.pdf /tmp/out/automatos
-# specific range (first arg after -f / -l is 1-indexed)
-pdftoppm -png -r 120 -f 1 -l 3 build/01-automatos.pdf /tmp/out/automatos
+pdftoppm -png -r 120 build/01-linguagens_regulares.pdf /tmp/automatos
+pdftoppm -png -r 120 -f 1 -l 3 build/01-linguagens_regulares.pdf /tmp/automatos
 ```
 
-Output filenames are `<prefix>-NN.png` (zero-padded). `-r 120` is a good default DPI for inspection, bump to 150 for fine detail.
-
-**PPTX → PNG**, no LibreOffice on this machine, use Microsoft PowerPoint via COM from PowerShell. Run via the `PowerShell` tool:
-
-```powershell
-$ppt = New-Object -ComObject PowerPoint.Application
-$pres = $ppt.Presentations.Open("C:\absolute\path\to\file.pptx", $true, $true, $false)
-$out = "C:\absolute\path\to\out_dir"
-New-Item -ItemType Directory -Force -Path $out | Out-Null
-# single slide
-$pres.Slides.Item(1).Export("$out\slide1.png", "PNG", 1280, 720)
-# or all slides
-# foreach ($s in $pres.Slides) { $s.Export("$out\slide$($s.SlideIndex).png", "PNG", 1280, 720) }
-$pres.Close(); $ppt.Quit()
-[System.Runtime.InteropServices.Marshal]::ReleaseComObject($ppt) | Out-Null
-```
-
-Notes: `Open(file, ReadOnly, Untitled, WithWindow)` with `WithWindow=$false` keeps PowerPoint headless. Always pass absolute Windows paths (the COM call does not understand MSYS `/c/...` paths). Always `Close()` and `Quit()` to avoid orphaned PowerPoint processes.
-
-The legacy `.pptx` decks (each lecture's original source) live under `slides/ppt/<unit>/`. Authoring tasks frequently start by inspecting one of those decks visually before producing a Beamer rewrite under `slides/<unit>/`.
+Page numbers are 1-indexed. Output filenames have a page-number suffix. Use `-r 150` when finer detail is needed.
 
 ### Mandatory visual inspection after authoring TikZ
 
@@ -72,7 +49,7 @@ After authoring or editing any slide that contains non-trivial TikZ (Venn diagra
 
 1. Recompiled the deck with `latexmk -lualatex slides/<unit>/<file>.tex`.
 2. Rendered the affected page(s) to PNG with `pdftoppm -png -r 140 -f N -l N build/<file>.pdf build/preview/<name>` and read the PNG.
-3. Compared the result against the corresponding pptx slide rendered under `build/preview/aulaXX/slideNN.png`.
+3. Checked that the rendered diagram has legible labels, no overlaps, and the intended layout.
 
 LaTeX will compile syntactically valid TikZ that is visually broken (overlapping labels, nodes outside the expected region, illegible font sizes). Compiler success is not evidence of correctness for diagrams, only the rendered PNG is. Rule of thumb: if a slide was worth drawing in TikZ, it is worth one extra render+read cycle before marking the conversion complete.
 
@@ -92,7 +69,7 @@ LaTeX will compile syntactically valid TikZ that is visually broken (overlapping
 ```
 - `slides/utils/preamble.tex` is the single source of truth for fonts (XCharter via fontspec plus `newtxmath[xcharter]` for math, requires LuaLaTeX), the SimplePlus beamer theme (loaded from `slides/SimplePlusTheme/`), pgfplots/tikz libraries, the `vscode-light` listings style, and minted configuration. Don't re-`\usepackage` things already in the preamble.
 - `slides/reference.bib` is the unified bibliography. `biber` is configured with `--input-directory slides` so all decks resolve it.
-- `slides/img/` is the shared figure root, `slides/code/` holds code snippets referenced from `\lstinputlisting`, `slides/ppt/` holds source PowerPoint originals (not compiled).
+- `slides/img/` is the shared figure root, `slides/code/` holds code snippets referenced from `\lstinputlisting`.
 
 **Problems** (`problems/**/*.tex`) use `\documentclass{tcproblemset}` (`problems/style/tcproblemset.cls`, a KOMA `scrartcl` class with XCharter fonts, running header from `\title`/`\subtitle`, footer with the professor's name). Each lista sets `\title{<topic>}` and `\subtitle{Lista de Exercícios NN}` before `\begin{document}`; the body starts directly with content (no `\chapter`/`\maketitle`).
 

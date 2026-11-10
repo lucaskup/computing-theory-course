@@ -1,4 +1,4 @@
-# `exams/` — Provas
+# `exams/`: Provas
 
 Provas (avaliações) da disciplina de Teoria da Computação. Diferente dos slides
 e das listas, cada prova é um documento `article` autônomo (sem classe

@@ -117,7 +117,7 @@
         \end{column}
     \end{columns}
     \vspace{0.4em}
-    Existe uma \textit{variável inicial}, toda a derivação de uma cadeia deve iniciar a partir da \textit{variável inicial}.
+    Toda derivação de uma cadeia começa na \textit{variável inicial} da gramática.
 \end{frame}
 
 %--- Slide: derivação da cadeia 000#111 em G_1 ---
@@ -744,7 +744,7 @@
                 \item ($\Leftarrow$) dado um AP $P$, é possível construir uma GLC que gera a linguagem reconhecida por $P$
             \end{itemize}
         \item Vamos apresentar a ideia da construção GLC $\to$ AP, que é a direção mais usada na prática (é a base dos \textit{parsers})
-        \item A direção AP $\to$ GLC é mais trabalhosa, a demonstração completa está no Sipser
+        \item A demonstração da direção AP $\to$ GLC está no Sipser
     \end{itemize}
 \end{frame}
 
@@ -995,7 +995,7 @@
                 \item Se a janela está na {\color{TextRed}\textbf{segunda metade}}, o argumento é simétrico
                 \item Se a janela {\color{TextRed}\textbf{cruza o meio}}, bombear para baixo ($i = 0$) produz $0^p 1^j 0^k 1^p$ com $j < p$ ou $k < p$, que não pertence a $C$
             \end{itemize}
-        \item Compare com $\{w w^R\}$: vimos hoje um AP que a reconhece. A pilha lê de trás para frente, por isso $w w^R$ é ``fácil'' e $ww$ é impossível
+        \item Um AP reconhece $\{w w^R\}$, como vimos no exercício desta aula; nenhum AP reconhece $\{ww\}$
     \end{itemize}
 \end{frame}
 
@@ -1043,7 +1043,7 @@
                 \item Se a classe fosse fechada sob complemento, como ela é fechada sob união, ela seria fechada sob interseção
                 \item Vimos no slide anterior que não é
             \end{itemize}
-        \item Um fato útil que {\color{TextGreen}\textbf{vale}}: a interseção de uma linguagem livre de contexto com uma linguagem {\color{TextOrange}\textbf{regular}} é livre de contexto
+        \item A interseção de uma linguagem livre de contexto com uma linguagem {\color{TextOrange}\textbf{regular}} é livre de contexto
             \begin{itemize}
                 \item Ideia: rodar o AP e o AFD ``em paralelo'' no mesmo autômato, a construção de produto da aula de linguagens regulares com uma pilha
             \end{itemize}
@@ -1072,16 +1072,16 @@
             \]
             seria livre de contexto
         \item Mas provamos com o lema do bombeamento que $\{a^n b^n c^n\}$ não é livre de contexto, contradição. Logo $L$ não é livre de contexto \qed
-        \item Moral: propriedades de fechamento transformam um problema novo em um problema já resolvido
+        \item Propriedades de fechamento transformam um problema novo em um problema já resolvido
     \end{itemize}
 \end{frame}
 
 %======================================================================
 % RESUMO
 %======================================================================
-\section{Resumo}
+\section{GLCs, APs e propriedades de fechamento}
 
-\begin{frame}{Resumo}
+\begin{frame}{GLCs, APs e propriedades de fechamento}
     \begin{itemize}
         \item {\color{TextRed}\textbf{GLCs}} descrevem linguagens por regras de substituição, derivações e árvores de parse; algumas gramáticas são ambíguas
         \item {\color{PastelBlue2}\textbf{APs}} são AFNs com uma pilha, memória ilimitada com acesso LIFO

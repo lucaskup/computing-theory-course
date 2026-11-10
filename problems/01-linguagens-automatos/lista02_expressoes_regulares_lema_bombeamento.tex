@@ -141,13 +141,13 @@ Qual classificação é correta?
 % ------------------------------------------------------------------
 % Q10 — Hard (pumping lemma applied to {a^n b^n c^n})
 % ------------------------------------------------------------------
-\item \emoji{skull-and-crossbones} Para provar que $L = \{a^n b^n c^n \mid n \geq 0\}$ não é regular pelo lema do bombeamento, considera-se a string $w = a^p b^p c^p$, em que $p$ é o tamanho de bombeamento. Qual conclusão decorre da decomposição $w = xyz$ exigida pelo lema?
+\item \emoji{skull-and-crossbones} Para provar que $L = \{a^n b^n c^n \mid n \geq 0\}$ não é regular pelo lema do bombeamento, considera-se a string $w = a^p b^p c^p$, em que $p$ é o tamanho de bombeamento. Qual é a forma do fator $y$ em uma decomposição $w = xyz$ que satisfaz $|xy| \leq p$ e $|y| \geq 1$?
 
 \begin{enumerate}[a)]
-    \item O fator $y$ contém somente o símbolo $a$, levando a uma contradição quando $y$ é bombeado.
-    \item O fator $y$ pode conter $a$s, $b$s ou $c$s, o que invalida o argumento de bombeamento.
-    \item O fator $y$ contém os três símbolos em proporções iguais, mantendo a string em $L$.
-    \item Não há contradição possível, pois o lema é incompatível com alfabetos de três símbolos.
+    \item $y = a^k$, com $1 \leq k \leq p$.
+    \item $y = b^k$, com $1 \leq k \leq p$.
+    \item $y = c^k$, com $1 \leq k \leq p$.
+    \item $y = a^k b^k$, com $1 \leq k \leq p$.
 \end{enumerate}
 % R: a
 
@@ -165,7 +165,7 @@ Qual classificação é correta?
     \item (c). O lema é uma condição necessária para regularidade (regular implica a propriedade), portanto se a propriedade falha, a linguagem não é regular. As alternativas (a) e (b) afirmam a recíproca ou negação errada; (d) é falsa, o lema vale também para linguagens finitas (de forma trivial).
     \item (d). Como discutido em aula, $C$ exige memória ilimitada para contar $\mathtt{0}$s e $\mathtt{1}$s, enquanto $D$ pode ser reconhecida por um AFD que rastreia apenas o último símbolo lido.
     \item (b). $(0 \cup 10)^*$ exige que toda string termine em $\mathtt{0}$, deixando de fora, por exemplo, a string $\mathtt{1}$. O fator $(\varepsilon \cup 1)$ adiciona um $\mathtt{1}$ final opcional. As alternativas (c) e (d) geram apenas pares específicos.
-    \item (a). A condição força que $y$ esteja entre os primeiros $p$ símbolos de $w$, o que é fundamental ao escolher $w$ de modo que esse trecho contenha apenas um tipo de símbolo (estratégia padrão das demonstrações de não regularidade).
+    \item (a). A condição força que $y$ esteja entre os primeiros $p$ símbolos de $w$. Isso permite escolher $w$ com um prefixo de comprimento $p$ formado por um único símbolo, restringindo a forma de $y$.
     \item (c). A construção produz 2 estados para $\mathtt{0}$, +1 estado para o fechamento ($0^*$, totalizando 3) e 2 estados para $\mathtt{1}$. Na concatenação não se acrescentam estados, apenas $\varepsilon$-transições. Total: $3 + 2 = 5$.
     \item (a). Como $|xy| \leq p$ e os primeiros $p$ símbolos de $w$ são todos $a$, o fator $y$ é da forma $a^k$ com $k \geq 1$. Bombear ($i = 2$) gera $a^{p+k} b^p c^p$, que possui mais $a$s do que $b$s, fora de $L$.
 \end{enumerate}
@@ -339,7 +339,7 @@ Portanto, $L$ não é regular.
 % --- Diss-V ---
 \item Suponha, com o intuito de obter uma contradição, que $L = \{0^n 1^n 0^n \mid n \geq 0\}$ é regular. Pelo lema do bombeamento, existe um tamanho de bombeamento $p \geq 1$. Considere $w = 0^p\,1^p\,0^p$. Como $|w| = 3p \geq p$ e $w \in L$, podemos escrever $w = xyz$ satisfazendo $|xy| \leq p$, $|y| \geq 1$ e $xy^iz \in L$ para todo $i \geq 0$.
 
-A condição $|xy| \leq p$ implica que tanto $x$ quanto $y$ estão contidos no prefixo formado pelos primeiros $p$ símbolos de $w$, que são todos $\mathtt{0}$. Logo, $y = 0^k$ com $1 \leq k \leq p$. Esse é o ponto central da escolha de $w$: o prefixo $0^p$ tem comprimento exatamente $p$ e impede que $y$ contenha qualquer $\mathtt{1}$ ou qualquer $\mathtt{0}$ do bloco final.
+A condição $|xy| \leq p$ implica que tanto $x$ quanto $y$ estão contidos no prefixo formado pelos primeiros $p$ símbolos de $w$, que são todos $\mathtt{0}$. Logo, $y = 0^k$ com $1 \leq k \leq p$. O prefixo $0^p$ tem comprimento exatamente $p$ e impede que $y$ contenha qualquer $\mathtt{1}$ ou qualquer $\mathtt{0}$ do bloco final.
 
 Tomando $i = 2$, obtemos $xy^2z = 0^{p+k}\,1^p\,0^p$. Para essa string pertencer a $L$ precisaríamos que o número de $\mathtt{0}$s do primeiro bloco fosse igual ao dos demais, ou seja, $p+k = p$, o que implicaria $k = 0$. Como $k \geq 1$, obtemos uma contradição.
 

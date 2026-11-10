@@ -52,7 +52,7 @@
         é \textcolor{blue}{Turing-reconhecível} mas \alert{não é decidível}.
         \item $A_{\text{MT}}$ é a única linguagem indecidível que conhecemos até agora.
         \item Será que precisamos de uma nova diagonalização para cada novo problema indecidível?
-        \item \alert{Não}: nesta aula veremos a técnica que espalha a indecidibilidade de $A_{\text{MT}}$ para outros problemas, a \textbf{redução}.
+        \item A \textbf{redução} permite demonstrar a indecidibilidade de outros problemas a partir de $A_{\text{MT}}$.
     \end{itemize}
 \end{frame}
 
@@ -285,7 +285,7 @@
 \begin{frame}{Formalizando a redução}
     \begin{itemize}
         \item Até aqui usamos reduções de modo \textbf{informal}: ``use o decisor de $B$ como subrotina para decidir $A$''.
-        \item Existe uma definição formal que captura a maioria dessas construções: a \textbf{redutibilidade por mapeamento}.
+        \item A \textbf{redutibilidade por mapeamento} formaliza construções que traduzem instâncias preservando a resposta.
         \item A ideia: traduzir, por meio de uma função computável, instâncias do problema $A$ em instâncias do problema $B$, preservando a resposta.
     \end{itemize}
 \end{frame}
@@ -464,10 +464,10 @@
 \end{frame}
 
 %------------------------------------------------
-\section{Resumo}
+\section{Reduções, indecidibilidade e co-reconhecibilidade}
 %------------------------------------------------
 
-\begin{frame}{Resumo}
+\begin{frame}{Reduções, indecidibilidade e co-reconhecibilidade}
     \begin{itemize}
         \item \textbf{Redução}: usar a solução de um problema $B$ para resolver um problema $A$; se $A$ é indecidível, $B$ também é.
         \item O \textbf{problema da parada} $\mathit{HALT}_{\text{MT}}$ é indecidível (redução de $A_{\text{MT}}$).

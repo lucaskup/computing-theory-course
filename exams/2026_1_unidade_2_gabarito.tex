@@ -25,7 +25,7 @@
 %% =============================================================
 %%  Header
 %% =============================================================
-{\Large\bfseries Teoria da Computação \textemdash{} Gabarito} \hfill \textbf{Prova, Unidade 2}\\
+{\Large\bfseries Teoria da Computação: Gabarito} \hfill \textbf{Prova, Unidade 2}\\
 Prof. Lucas S. Kupssinskü
 
 \rule{\linewidth}{0.8pt}
@@ -46,13 +46,13 @@ c & a & a & a & b & b \\\hline
 
 \color{blue}
 
-\subsection*{Questão 1 \textemdash{} Resposta: (c)}
+\subsection*{Questão 1: resposta (c)}
 A afirmação incorreta é (c). Por definição formal da Máquina de Turing, exige-se que $q_{\text{accept}} \neq q_{\text{reject}}$, pois caso contrário a MT poderia simultaneamente aceitar e rejeitar a mesma cadeia, contrariando a semântica de aceitação/rejeição.\\
 \textbf{(a)} verdadeira: por convenção, $\Sigma$ é o alfabeto da cadeia de entrada e exclui $\sqcup$, justamente para que a presença de $\sqcup$ funcione como delimitador de fim da entrada na fita.
 \textbf{(b)} verdadeira: $\Gamma$ é o alfabeto da fita, contém $\sqcup$ e estende $\Sigma$ com símbolos auxiliares; em particular, $\Sigma \subseteq \Gamma$.
 \textbf{(d)} verdadeira: a função de transição relaciona o estado e o símbolo lido com o próximo estado, o símbolo a escrever e a direção da cabeça (Esquerda ou Direita).
 
-\subsection*{Questão 2 \textemdash{} Resposta: (a)}
+\subsection*{Questão 2: resposta (a)}
 A configuração $1\,q_2\,001$ corresponde à fita $1001$ com a cabeça sobre o segundo símbolo (o primeiro $0$) e estado $q_2$. Aplicando $\delta(q_2, 0) = (q_3, 1, D)$:
 \begin{itemize}
     \item escreve-se $1$ na célula sob a cabeça (a fita passa a $1101$);
@@ -64,7 +64,7 @@ A nova configuração é, portanto, $11\,q_3\,01$.\\
 \textbf{(c)} desloca a cabeça para a esquerda em vez de para a direita.
 \textbf{(d)} omite a escrita de $1$ na célula sob a cabeça, mas registra o movimento.
 
-\subsection*{Questão 3 \textemdash{} Resposta: (a)}
+\subsection*{Questão 3: resposta (a)}
 $M$ varre a fita da esquerda para a direita. Em $q_1$ a máquina permanece enquanto lê $1$ (autolaço) e transita para $q_2$ ao ler $0$, registrando assim que ``acabou de ver um $0$''. Em $q_2$, autolaço em $0$ mantém o registro até que se leia $1$, momento em que $M$ aceita (existe um $0$ imediatamente seguido de $1$ na fita). Se em $q_1$ ou $q_2$ a cabeça atinge $\sqcup$, a entrada terminou sem que a substring $01$ aparecesse e $M$ rejeita.
 
 Verificações de borda:
@@ -77,7 +77,7 @@ Verificações de borda:
 \textbf{(c)} é falsa: a cadeia $\mathtt{10}$ contém ao menos um $0$ e ao menos um $1$, mas $M$ rejeita.
 \textbf{(d)} é falsa: a cadeia $\mathtt{0}$ começa com $0$ mas $M$ rejeita (sem $1$ depois do $0$).
 
-\subsection*{Questão 4 \textemdash{} Resposta: (a)}
+\subsection*{Questão 4: resposta (a)}
 As variantes (I), (II) e (III) foram tratadas em aula como equivalentes em poder à MT padrão, sendo possível simular cada uma delas com uma MT determinística de uma fita:
 \begin{itemize}
     \item (I) MT com $k$ fitas: simulada por uma MT de uma fita usando $\#$ como separador entre os blocos correspondentes às $k$ fitas.
@@ -87,13 +87,13 @@ As variantes (I), (II) e (III) foram tratadas em aula como equivalentes em poder
 A variante (IV), com cabeça apenas para a direita, restringe o modelo a uma única passagem pela fita sem revisitar células, equivalendo a um autômato finito; portanto ela é estritamente mais fraca e não preserva a classe das linguagens Turing-reconhecíveis.\\
 \textbf{(b)}, \textbf{(c)} e \textbf{(d)} ou incluem (IV) (que enfraquece o modelo), ou excluem alguma das variantes (I), (II), (III) que comprovadamente preservam o poder.
 
-\subsection*{Questão 5 \textemdash{} Resposta: (b)}
+\subsection*{Questão 5: resposta (b)}
 A Tese de Church-Turing identifica a noção informal de algoritmo com aquilo que pode ser computado por uma Máquina de Turing.\\
 \textbf{(a)} é falsa: existem funções não computáveis (por exemplo, a função característica do problema da parada). Como $|2^{\Sigma^{*}}| > |L_{\text{MT}}|$, há, em geral, mais funções do que MTs.
 \textbf{(c)} é falsa: como o conjunto das linguagens Turing-reconhecíveis é, no máximo, contável, e $2^{\Sigma^{*}}$ é incontável, existem linguagens não reconhecíveis por nenhuma MT.
 \textbf{(d)} é falsa: a Tese de Church-Turing é uma \emph{tese} (uma afirmação informal sobre a coincidência entre uma noção intuitiva e um modelo formal), não um teorema demonstrável.
 
-\subsection*{Questão 6 \textemdash{} Resposta: (b)}
+\subsection*{Questão 6: resposta (b)}
 A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução de $M$ sobre $w$. Se $M$ aceita, $U$ aceita; se $M$ rejeita, $U$ rejeita; se $M$ entra em loop sobre $w$, a simulação realizada por $U$ também entra em loop. Logo, $U$ \textbf{reconhece} $A_{\text{MT}}$, mas não é decisor.\\
 \textbf{(a)} é falsa: $U$ não para sobre $\langle M, w \rangle$ quando $M$ permanece em loop sobre $w$.
 \textbf{(c)} é falsa: $U$ é uma MT que reconhece $A_{\text{MT}}$. Além disso, ``ser incontável'' é uma propriedade de conjuntos, e $A_{\text{MT}} \subseteq \Sigma^{*}$ é, na pior hipótese, contável.
@@ -109,7 +109,7 @@ A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução d
 
 \color{blue}
 
-\subsection*{Questão 7 \textemdash{} MT que reconhece ``contém a substring $11$''}
+\subsection*{Questão 7: MT que reconhece ``contém a substring $11$''}
 
 \textbf{Ideia.} A MT precisa rastrear o maior prefixo de $11$ recém observado nos símbolos lidos. Os possíveis estados refletem o ``progresso'' atual em direção à substring $11$:
 \begin{itemize}
@@ -166,7 +166,7 @@ Observe que, em $q_2$, ler $0$ retorna a $q_1$, pois o $0$ recém lido invalida 
 \end{align*}
 A computação termina em $q_a$, portanto $M$ aceita $w = 1011$. De fato, $1011$ contém $11$ como substring (posições 3 e 4).
 
-\subsection*{Questão 8 \textemdash{} $A_{\text{MT}}$ não é Turing-decidível}
+\subsection*{Questão 8: $A_{\text{MT}}$ não é Turing-decidível}
 
 \textbf{(a) Hipótese inicial.} Suponha, com o intuito de obter contradição, que existe uma MT $H$ que decide $A_{\text{MT}}$, ou seja:
 \[
@@ -197,7 +197,7 @@ Analise os dois casos possíveis:
 
 \textbf{(d) Conclusão.} Em ambos os casos chega-se a uma contradição, logo a hipótese inicial sobre a existência de $H$ é falsa. Portanto, não existe decisor para $A_{\text{MT}}$, ou seja, $A_{\text{MT}}$ não é Turing-decidível. \hfill $\square$
 
-\subsection*{Questão 9 \textemdash{} Cardinalidade e linguagens não Turing-reconhecíveis}
+\subsection*{Questão 9: Cardinalidade e linguagens não Turing-reconhecíveis}
 
 \textbf{(a) $L_{\text{MT}}$ é contável.} Cada Máquina de Turing pode ser codificada como uma cadeia binária finita, conforme a codificação vista em aula (cada estado, símbolo e direção é representado por inteiros positivos em unário, separadores $11$ entre transições). Portanto, $L_{\text{MT}} \subseteq \Sigma^{*}$ com $\Sigma = \{0, 1\}$.
 

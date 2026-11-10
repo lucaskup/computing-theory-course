@@ -1,4 +1,4 @@
-# `problems/` — Listas de Exercícios
+# `problems/`: Listas de Exercícios
 
 Listas de exercícios da disciplina de Teoria da Computação, organizadas pela
 mesma numeração de unidades dos slides. Cada lista usa

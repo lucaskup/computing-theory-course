@@ -59,7 +59,6 @@ computing-theory-course/
 │   ├── SimplePlusTheme/             Tema Beamer customizado
 │   ├── code/                        Trechos de código referenciados nos slides
 │   ├── img/                         Figuras e diagramas
-│   ├── ppt/                         Materiais de origem (PowerPoint, PDFs antigos)
 │   ├── utils/                       Preâmbulo e comandos LaTeX compartilhados
 │   └── reference.bib                Bibliografia unificada do curso
 │

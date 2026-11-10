@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Demonstrações interativas de Máquina de Turing: um decisor simples para {w0}, o ziguezague de MT₁ em {w#w} e o decisor MT₂ para cadeias de 0 com comprimento potência de 2." />
-  <title>Máquina de Turing — Demo Interativa</title>
+  <meta name="description" content="Demonstrações interativas de Máquina de Turing: um decisor para cadeias terminadas em 0, {w0}, o ziguezague de MT₁ em {w#w} e o decisor MT₂ para cadeias de 0 com comprimento potência de 2." />
+  <title>Máquina de Turing: Demo Interativa</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -87,7 +87,7 @@
     <span class="nav-brand">Teoria da Computação</span>
     <ul class="nav-links">
       <li><a href="../index.html">← Voltar ao curso</a></li>
-      <li><a href="#s1">MT simples</a></li>
+      <li><a href="#s1">MT para cadeias terminadas em 0</a></li>
       <li><a href="#s2">w#w</a></li>
       <li><a href="#s3">0<sup>2ⁿ</sup></a></li>
       <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
@@ -99,7 +99,7 @@
       <h1 class="course-title">Máquina de <span>Turing</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de Máquina de Turing</p>
       <p class="course-desc">
-        Três máquinas dos slides executando passo a passo sobre a fita: o decisor simples da
+        A demonstração executa três máquinas dos slides passo a passo sobre a fita: o decisor da
         lista 02 para <span class="formula">{w0 | w ∈ {0,1}*}</span>, a
         <span class="formula">MT₁</span> que reconhece
         <span class="formula">B = {w#w | w ∈ {0,1}*}</span> por ziguezague e a
@@ -117,7 +117,7 @@
   <!-- ════════ Seção 1: decisor simples para {w0} ════════ -->
   <section id="s1" class="demo-section">
     <div class="container">
-      <h2 class="section-title">1 · Uma MT simples: decidir {w0 | w ∈ {0,1}*}</h2>
+      <h2 class="section-title">1 · Uma MT para decidir {w0 | w ∈ {0,1}*}</h2>
       <p class="demo-text">
         A máquina <span class="formula">M</span> abaixo é a da lista de exercícios 02. Ela decide
         a linguagem <span class="formula">{w0 | w ∈ {0,1}*}</span>, as cadeias binárias que

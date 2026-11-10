@@ -134,11 +134,11 @@
 
 \item (a). Por definição, $A_{\text{MT}}$ trata de \emph{aceitação} e $\mathit{HALT}_{\text{MT}}$ trata de \emph{parada}. Uma máquina pode parar rejeitando, então parar não implica aceitar; e uma máquina que aceita necessariamente parou. As alternativas (b), (c) e (d) trocam ou distorcem as duas perguntas.
 
-\item (c). O ponto delicado de simular $M$ sobre $w$ é que a simulação pode não terminar. A consulta prévia a $R$ separa os casos: se $R$ rejeita, $M$ entra em loop e a simulação nunca é feita; se $R$ aceita, a parada de $M$ sobre $w$ está garantida e a simulação termina em tempo finito. A alternativa (a) está errada porque $R$ informa apenas se $M$ para, não se aceita: a simulação continua necessária para descobrir a resposta. A alternativa (b) confunde parar com aceitar. A alternativa (d) atribui a $R$ um papel de desempenho que não existe na prova.
+\item (c). A simulação de $M$ sobre $w$ pode não terminar. A consulta prévia a $R$ separa os casos: se $R$ rejeita, $M$ entra em loop e a simulação nunca é feita; se $R$ aceita, a parada de $M$ sobre $w$ está garantida e a simulação termina em tempo finito. A alternativa (a) está errada porque $R$ informa apenas se $M$ para, não se aceita: a simulação continua necessária para descobrir a resposta. A alternativa (b) confunde parar com aceitar. A alternativa (d) atribui a $R$ um papel de desempenho que não existe na prova.
 
 \item (b). Pela construção, $M_w$ rejeita toda entrada diferente de $w$, e aceita $w$ apenas no caso de $M$ aceitar $w$. Se $M$ não aceita $w$ (rejeitando ou entrando em loop), nenhuma entrada é aceita por $M_w$ e $L(M_w) = \emptyset$. A alternativa (a) descreve o caso oposto, em que $M$ aceita $w$. As alternativas (c) e (d) não são possíveis na hipótese da questão: se $M$ não aceita $w$, a máquina $M_w$ não aceita entrada alguma, então sua linguagem não pode conter cadeia nenhuma.
 
-\item (c). A definição exige a equivalência $w \in A \iff f(w) \in B$ para \textbf{toda} cadeia $w$: membros vão em membros e não-membros vão em não-membros. A alternativa (a) só cobre a ida, permitindo que um não-membro de $A$ caia dentro de $B$. A alternativa (b) enfraquece a condição para ``alguma cadeia'', o que não define nada útil. A alternativa (d) inverte os papéis de $A$ e $B$ em relação à direção da função.
+\item (c). A definição exige a equivalência $w \in A \iff f(w) \in B$ para \textbf{toda} cadeia $w$: membros vão em membros e não-membros vão em não-membros. A alternativa (a) só cobre a ida, permitindo que um não-membro de $A$ caia dentro de $B$. A alternativa (b) exige a implicação para apenas uma cadeia, enquanto a definição exige equivalência para toda cadeia. A alternativa (d) inverte os papéis de $A$ e $B$ em relação à direção da função.
 
 \item (a). Como $A_{\text{MT}}$ é indecidível, o corolário visto em aula (se $A \leq_m B$ e $A$ é indecidível, então $B$ é indecidível) dá imediatamente a indecidibilidade de $B$. A alternativa (b) contraria esse corolário. As alternativas (c) e (d) não seguem da hipótese: a redução transfere reconhecibilidade de $B$ para $A_{\text{MT}}$, e não o contrário, então nada se conclui sobre $B$ ser reconhecível ou co-reconhecível.
 
@@ -209,7 +209,7 @@
 
 \begin{enumerate}[(a)]
     \item Descreva, em alto nível, um reconhecedor para $\overline{E_{\text{MT}}}$. Sua descrição deve deixar claro como todas as cadeias de $\Sigma^{*}$ são consideradas sem que a máquina fique presa em uma simulação infinita.
-    \item Explique por que a estratégia ingênua, simular $M$ até o fim sobre cada cadeia $s_1, s_2, s_3, \ldots$ em sequência, pode falhar em reconhecer um $\langle M \rangle$ com $L(M) \neq \emptyset$.
+    \item Explique por que a simulação sequencial de $M$ até o fim sobre cada cadeia $s_1, s_2, s_3, \ldots$ pode falhar em reconhecer um $\langle M \rangle$ com $L(M) \neq \emptyset$.
     \item Seu reconhecedor para quando $L(M) = \emptyset$? Explique por que isso não impede $\overline{E_{\text{MT}}}$ de ser Turing-reconhecível.
 \end{enumerate}
 
@@ -275,7 +275,7 @@
 
 \begin{enumerate}[(a)]
     \item Seja $s_1, s_2, s_3, \ldots$ a enumeração canônica de $\Sigma^{*}$ (por comprimento e, dentro de cada comprimento, em ordem lexicográfica). Definimos o reconhecedor $N$ = ``Sobre a entrada $\langle M \rangle$: para $i = 1, 2, 3, \ldots$: simule $M$ por até $i$ passos sobre cada uma das cadeias $s_1, s_2, \ldots, s_i$; se alguma dessas simulações aceitar, aceite.'' Essa técnica de intercalar simulações limitadas é chamada de \emph{dovetailing}: nenhuma simulação individual é executada sem limite de passos, então nenhuma rodada do laço dura para sempre. Se $L(M) \neq \emptyset$, existe uma cadeia $s_j$ aceita por $M$ em, digamos, $k$ passos; na rodada $i = \max(j, k)$ essa simulação aceita e $N$ aceita $\langle M \rangle$. Logo $N$ reconhece $\overline{E_{\text{MT}}}$.
-    \item Na estratégia ingênua, a simulação de $M$ sobre $s_1$ é executada até o fim antes de passar a $s_2$. Se $M$ entra em loop sobre $s_1$ mas aceita $s_2$, a máquina fica presa para sempre na primeira simulação e nunca descobre que $L(M) \neq \emptyset$. O dovetailing evita exatamente isso, limitando cada simulação a um número finito de passos por rodada.
+    \item Na execução sequencial, $M$ é simulada sobre $s_1$ até o fim antes de passar a $s_2$. Se $M$ entra em loop sobre $s_1$ mas aceita $s_2$, a máquina fica presa para sempre na primeira simulação e nunca descobre que $L(M) \neq \emptyset$. O dovetailing evita exatamente isso, limitando cada simulação a um número finito de passos por rodada.
     \item Não: se $L(M) = \emptyset$, nenhuma simulação aceita jamais e $N$ executa o laço para sempre. Isso não é um problema porque a definição de reconhecedor exige parada (com aceite) apenas sobre os \emph{membros} da linguagem. Cadeias fora de $\overline{E_{\text{MT}}}$ podem levar $N$ a um loop infinito sem violar a definição. É precisamente por isso que obtemos um \emph{reconhecedor} e não um decisor; aliás, um decisor não poderia existir, pois $E_{\text{MT}}$ é indecidível. \qed
 \end{enumerate}
 

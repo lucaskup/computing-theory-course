@@ -140,14 +140,16 @@ Qual relação é correta entre $L(G_a)$ e $L(G_b)$?
 % ------------------------------------------------------------------
 % Q8 — Medium (PDA non-determinism for ww^R)
 % ------------------------------------------------------------------
-\item No AP visto em aula que reconhece $L = \{w w^R \mid w \in \{0, 1\}^*\}$, qual aspecto do modelo é \emph{essencial} para que a linguagem seja reconhecida?
+\begin{samepage}
+\item No AP visto em aula que reconhece $L = \{w w^R \mid w \in \{0, 1\}^*\}$, qual transição permite passar da fase de empilhar para a fase de comparar os símbolos?
 
 \begin{enumerate}[a)]
-    \item O determinismo nas transições, com cada movimento unicamente determinado pelo símbolo lido e pelo topo da pilha.
-    \item O não-determinismo, que permite ao AP escolher quando começar a desempilhar os símbolos memorizados.
-    \item A capacidade do AP de ler dois símbolos da entrada simultaneamente em uma transição.
-    \item O uso simultâneo de duas pilhas independentes para comparar os dois lados da cadeia.
+    \item $\delta(q_1, \epsilon, \epsilon) = \{(q_2, \$)\}$.
+    \item $\delta(q_2, \epsilon, \epsilon) = \{(q_3, \epsilon)\}$.
+    \item $\delta(q_3, 0, 0) = \{(q_3, \epsilon)\}$.
+    \item $\delta(q_3, \epsilon, \$) = \{(q_4, \epsilon)\}$.
 \end{enumerate}
+\end{samepage}
 % R: b
 
 % ------------------------------------------------------------------
@@ -215,13 +217,13 @@ Quantas dessas produções violam a CNF?
     \end{align*}
     Após processar o prefixo $0001$, a pilha tem conteúdo $00\$$ (do topo à base). (a) ignora todos os \textit{pushes}; (b) erra a contagem de \textit{pushes} ou \textit{pops}; (d) esquece que a leitura do $1$ desempilha um $0$.
 
-    \item (d). $L_1$ e $L_2$ são livres de contexto e não regulares (vistas em aula com gramáticas e APs próprios; a não-regularidade de $L_1$ é demonstrada pelo lema do bombeamento). $L_3 = \{0^n 1^m\}$ corresponde à expressão regular $0^*\,1^*$, portanto é regular. $L_4 = (0 \cup 1)^*$ é trivialmente regular. Logo, apenas $\{L_1, L_2\}$ contém linguagens livres de contexto não regulares.
+    \item (d). $L_1$ e $L_2$ são livres de contexto e não regulares (vistas em aula com gramáticas e APs próprios; a não-regularidade de $L_1$ é demonstrada pelo lema do bombeamento). $L_3 = \{0^n 1^m\}$ corresponde à expressão regular $0^*\,1^*$, portanto é regular. $L_4$ é descrita pela expressão regular $(0 \cup 1)^*$, portanto é regular. Logo, apenas $\{L_1, L_2\}$ contém linguagens livres de contexto não regulares.
 
     \item (c). $L(G_a) = \{a^n b^n \mid n \geq 0\}$. Já $L(G_b)$ permite, por exemplo, derivar $abab$ via $S \Rightarrow SS \Rightarrow aSb\,aSb \Rightarrow ab\,ab$. Toda cadeia em $L(G_a)$ também está em $L(G_b)$ (basta não usar a produção $SS$), portanto $L(G_a) \subseteq L(G_b)$. Como $abab \in L(G_b) \setminus L(G_a)$, a inclusão é estrita. $L(G_b)$ é a linguagem dos parênteses balanceados (com $a$ no papel de \texttt{(} e $b$ no papel de \texttt{)}).
 
     \item (c). A propriedade de admitir uma gramática não-ambígua é uma característica da \emph{linguagem} $L$, não da gramática $G$ exibida. Algumas linguagens (como $\{a^n b^n \mid n \geq 0\}$) admitem gramáticas não-ambíguas mesmo que existam apresentações ambíguas; outras (linguagens \emph{inerentemente ambíguas}, como $\{a^i b^j c^k \mid i = j$ ou $j = k\}$ vista em aula) não admitem nenhuma gramática não-ambígua. (d) é falsa porque $\{a^n b^n\}$ admite gramática não-ambígua sem ser regular.
 
-    \item (b). Para reconhecer $w w^R$, o AP precisa empilhar os símbolos durante a leitura de $w$ e compará-los na leitura de $w^R$. Como o AP não consegue medir o comprimento da entrada, ele \emph{escolhe} não-deterministicamente o ponto em que troca a fase de empilhar pela fase de desempilhar (via uma transição $\epsilon$ que muda de estado). (a) impossibilita esse palpite e levaria a um modelo determinístico estritamente mais fraco. (c) e (d) descrevem capacidades que o modelo de AP padrão não possui.
+    \item (b). Para reconhecer $w w^R$, o AP precisa empilhar os símbolos durante a leitura de $w$ e compará-los na leitura de $w^R$. Como o AP não consegue medir o comprimento da entrada, ele \emph{escolhe} não-deterministicamente o ponto em que troca a fase de empilhar pela fase de desempilhar (via uma transição $\epsilon$ que muda de estado). A transição (b) passa de $q_2$, que empilha, para $q_3$, que compara os símbolos, sem ler a entrada nem alterar a pilha. A transição (a) inicializa a pilha com $\$$; (c) compara e desempilha um $0$ durante a segunda fase; (d) remove o marcador de fundo e alcança o estado de aceite.
 
     \item (b). As produções $1$ ($S \to AB$), $2$ ($A \to BC$) e $3$ ($A \to a$) estão na CNF. A produção $4$ ($A \to aB$) viola a CNF porque mistura terminal e variável no lado direito. A produção $5$ ($C \to \epsilon$) viola a CNF porque $C$ não é a variável inicial. Total: 2 violações.
 

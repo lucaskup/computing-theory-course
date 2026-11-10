@@ -25,7 +25,7 @@
 %% =============================================================
 %%  Header
 %% =============================================================
-{\Large\bfseries Teoria da Computação \textemdash{} Gabarito} \hfill \textbf{Prova, Unidades 0 e 1}\\
+{\Large\bfseries Teoria da Computação: Gabarito} \hfill \textbf{Prova, Unidades 0 e 1}\\
 Prof. Lucas S. Kupssinskü
 
 \rule{\linewidth}{0.8pt}
@@ -46,20 +46,20 @@ b & a & c & c & a & d \\\hline
 
 \color{blue}
 
-\subsection*{Questão 1 \textemdash{} Resposta: (b)}
+\subsection*{Questão 1: resposta (b)}
 A afirmação incorreta é (b). A linguagem vazia $\emptyset$ é o conjunto sem nenhuma string, com cardinalidade $0$. Já a linguagem $\{\varepsilon\}$ contém exatamente uma string, a string vazia $\varepsilon$, e portanto tem cardinalidade $1$. Em particular, $\emptyset \neq \{\varepsilon\}$, do mesmo modo que $\emptyset \neq \{\emptyset\}$ no contexto de conjuntos.\\
 \textbf{(a)} verdadeira: $\varepsilon$ é, por definição, a string de tamanho zero sobre qualquer alfabeto.
 \textbf{(c)} verdadeira: $\varepsilon$ é o elemento neutro da operação de concatenação.
 \textbf{(d)} verdadeira: por definição, $\Sigma^{*}$ é o conjunto de \emph{todas} as strings finitas sobre $\Sigma$, e linguagens são quaisquer subconjuntos desse conjunto, podendo ter cardinalidade finita ou infinita.
 
-\subsection*{Questão 2 \textemdash{} Resposta: (a)}
+\subsection*{Questão 2: resposta (a)}
 O AFD aceita uma string somente se ela termina no estado $q_2$. Para chegar a $q_2$, é necessário ler um $b$ a partir de $q_1$, e $q_1$ é alcançado lendo um $a$ a partir de $q_0$ ou $q_2$, ou permanecendo em $q_1$ via auto-laço. Em $q_2$, ler $a$ retorna a $q_1$ (perdendo a aceitação) e ler $b$ retorna a $q_0$. Em outras palavras, o autômato termina em $q_2$ se e somente se os dois últimos símbolos lidos são $a$ seguido de $b$, ou seja, $w$ termina em $ab$.\\
 Verificações de borda: $\mathtt{ab}$ percorre $q_0 \to q_1 \to q_2$ (aceita). $\mathtt{abb}$ percorre $q_0 \to q_1 \to q_2 \to q_0$ (rejeita; termina em $bb$, não em $ab$). $\mathtt{abab}$ percorre $q_0 \to q_1 \to q_2 \to q_1 \to q_2$ (aceita).\\
 \textbf{(b)} é falsa: a string $\mathtt{abb}$ contém $ab$ como substring mas é rejeitada (termina em $q_0$).
 \textbf{(c)} é falsa: a string $\mathtt{ab}$ começa com $ab$ e é aceita, mas $\mathtt{aab}$ não começa com $ab$ e também é aceita.
 \textbf{(d)} é falsa: a string $\mathtt{aa}$ tem dois $a$s (par) mas é rejeitada (termina em $q_1$).
 
-\subsection*{Questão 3 \textemdash{} Resposta: (c)}
+\subsection*{Questão 3: resposta (c)}
 Por definição da construção de subconjuntos, para $R \subseteq Q$ e $\sigma \in \Sigma$,
 \[
     \delta'(R, \sigma) = \bigcup_{r \in R} \delta(r, \sigma).
@@ -72,20 +72,20 @@ Aplicando a $R = \{q_0, q_1\}$ e $\sigma = a$:
 \textbf{(b)} ignora a contribuição de $\delta(q_0, a) = \{q_0, q_1\}$.
 \textbf{(d)} esquece o estado $q_0$ presente em $\delta(q_0, a)$.
 
-\subsection*{Questão 4 \textemdash{} Resposta: (c)}
+\subsection*{Questão 4: resposta (c)}
 A expressão $a\,(a \cup b)^{*}\,a$ exige um $a$ explícito no início, seguido por uma string qualquer em $\{a, b\}^{*}$ (possivelmente vazia), seguida por um $a$ explícito no final. Portanto, $w \in L(r)$ se e somente se $w$ começa com $a$, termina com $a$ e contém pelo menos os dois $a$s explícitos, o que força $|w| \geq 2$.\\
-\textbf{(a)} omite a restrição $|w| \geq 2$. A string $w = a$ começa e termina com $a$ (ela é igual ao seu único símbolo), mas \emph{não} é gerada por $r$, pois $r$ exige dois $a$s explícitos no padrão.
-\textbf{(b)} é falsa: a string $\mathtt{aab}$ contém dois $a$s mas não termina com $a$, logo $\mathtt{aab} \notin L(r)$. Por outro lado, todo $w \in L(r)$ contém pelo menos dois $a$s, mas a recíproca não vale.
-\textbf{(d)} a string $\mathtt{aba}$ tem comprimento ímpar e está em $L(r)$.
+\textbf{(a)} descreve cadeias que começam com $b$ e terminam com $a$. A cadeia $\mathtt{ba}$ satisfaz essa descrição, mas não pertence a $L(r)$.
+\textbf{(b)} descreve cadeias que começam com $a$ e terminam com $b$. A cadeia $\mathtt{ab}$ satisfaz essa descrição, mas não pertence a $L(r)$.
+\textbf{(d)} descreve cadeias que começam e terminam com $b$. A cadeia $\mathtt{bb}$ satisfaz essa descrição, mas não pertence a $L(r)$.
 
-\subsection*{Questão 5 \textemdash{} Resposta: (a)}
+\subsection*{Questão 5: resposta (a)}
 A condição $|xy| \leq p$ exige que o prefixo $xy$ esteja inteiramente contido nos primeiros $p$ símbolos de $w = 0^{p}\,1^{p}$, que são todos $\mathtt{0}$. Portanto, qualquer decomposição válida tem $y = 0^{k}$ com $1 \leq k \leq |xy| \leq p$.\\
 A alternativa (a), com $x = 0^{p-2}$, $y = 00$ e $z = 1^{p}$, satisfaz $|xy| = (p - 2) + 2 = p \leq p$ e $|y| = 2 \geq 1$.\\
 \textbf{(b)} $|xy| = (p - 1) + 2 = p + 1 > p$.
 \textbf{(c)} $|xy| = 0 + (p + 1) = p + 1 > p$. Além disso, $y$ contém um $\mathtt{1}$, o que mostra que o prefixo se estende além do bloco de $\mathtt{0}$s.
 \textbf{(d)} $|xy| = p + 1 > p$. O fator $y = 1$ está integralmente no bloco de $\mathtt{1}$s, longe do prefixo de tamanho $p$ exigido.
 
-\subsection*{Questão 6 \textemdash{} Resposta: (d)}
+\subsection*{Questão 6: resposta (d)}
 $L_2 = (00)^{*}$ é descrita por uma expressão regular, logo é regular (e, por consequência, também livre de contexto).
 
 $L_1 = \{0^{n}\,1^{n} \mid n \geq 0\}$ é gerada pela GLC $S \to 0\,S\,1 \mid \varepsilon$ e reconhecida pelo AP visto em aula, mas pelo Lema do Bombeamento prova-se que $L_1$ não é regular (escolhendo $w = 0^{p}\,1^{p}$, qualquer decomposição válida tem $y = 0^{k}$ com $k \geq 1$, e $xy^{2}z$ deixa de ter o mesmo número de $\mathtt{0}$s e $\mathtt{1}$s).
@@ -107,7 +107,7 @@ Logo, $L_2$ é regular, e $L_1$ e $L_3$ são livres de contexto mas não regular
 
 \color{blue}
 
-\subsection*{Questão 7 \textemdash{} Construção de AFD para ``contém $abb$''}
+\subsection*{Questão 7: Construção de AFD para ``contém $abb$''}
 
 \textbf{Ideia.} O AFD precisa rastrear o maior prefixo de $abb$ recém observado nos símbolos lidos. Os possíveis estados refletem o ``progresso'' atual em direção à substring $abb$:
 \begin{itemize}
@@ -161,7 +161,7 @@ Observe que, em $s_2$, ler $a$ retorna a $s_1$, pois o $a$ recém lido invalida 
 \]
 O estado final atingido é $s_3 \in F$, portanto $M$ aceita $w$. De fato, $w = baabba$ contém $abb$ como substring (entre as posições 3 e 5: $b\textcolor{red}{abb}a$). Logo, $w \in L$.
 
-\subsection*{Questão 8 \textemdash{} Lema do Bombeamento aplicado a $L = \{0^{n}\,1^{m} \mid n > m \geq 0\}$}
+\subsection*{Questão 8: Lema do Bombeamento aplicado a $L = \{0^{n}\,1^{m} \mid n > m \geq 0\}$}
 
 \textbf{Hipótese de regularidade.} Suponha, com o intuito de obter uma contradição, que $L$ é regular. Pelo Lema do Bombeamento, existe um tamanho de bombeamento $p \geq 1$ tal que toda string $w \in L$ com $|w| \geq p$ pode ser escrita como $w = xyz$ satisfazendo:
 \begin{itemize}
@@ -182,9 +182,9 @@ Para que $xy^{0}z \in L$ seria preciso $(p + 1) - k > p$, ou seja, $k < 1$. Mas 
 
 \textbf{Conclusão.} A suposição inicial é falsa. Portanto, $L = \{0^{n}\,1^{m} \mid n > m \geq 0\}$ não é regular. \hfill $\square$
 
-\subsection*{Questão 9 \textemdash{} GLC para $L = \{a^{n}\,b^{m} \mid n \geq m \geq 0\}$}
+\subsection*{Questão 9: GLC para $L = \{a^{n}\,b^{m} \mid n \geq m \geq 0\}$}
 
-\textbf{(a) Construção da gramática.} Várias formulações equivalentes são aceitas. Uma escolha natural é separar a parte ``casada'' ($a^{m}\,b^{m}$) do excedente de $a$s à esquerda:
+\textbf{(a) Construção da gramática.} Várias formulações equivalentes são aceitas. Podemos separar a parte ``casada'' ($a^{m}\,b^{m}$) do excedente de $a$s à esquerda:
 \[
     G = (\{S, A\}, \{a, b\}, R, S),
 \]

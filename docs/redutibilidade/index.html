@@ -129,7 +129,7 @@
       <h1 class="course-title"><span>Redutibilidade</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de Redutibilidade</p>
       <p class="course-desc">
-        Três visualizações que acompanham os slides: a construção do decisor
+        A demonstração reúne três visualizações que acompanham os slides: a construção do decisor
         <span class="formula">S</span> que usa um decisor hipotético do problema da parada
         para decidir <span class="formula">A<sub>MT</sub></span> (provando que
         <span class="formula">HALT<sub>MT</sub></span> é indecidível), a definição de
@@ -204,7 +204,7 @@
             <span class="verdict-arrow">⟹</span>
             <span class="chain-chip verdict">HALT<sub>MT</sub> é indecidível</span>
           </div>
-          <strong>Conclusão.</strong> Em todos os cenários <span class="formula">S</span> para
+          Em todos os cenários <span class="formula">S</span> para
           e responde corretamente se <span class="formula">M</span> aceita
           <span class="formula">w</span>, ou seja, <span class="formula">S</span> decide
           <span class="formula">A<sub>MT</sub></span>. Mas
@@ -268,7 +268,7 @@
           <span class="formula">A</span> é indecidível, <span class="formula">B</span> também é.
         </p>
 
-        <h3 class="sub-title">Exemplo concreto: A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></h3>
+        <h3 class="sub-title">Redução de A<sub>MT</sub> a HALT<sub>MT</sub></h3>
         <p class="demo-text">
           A redução da seção 1 vira um mapeamento: definimos
           <span class="formula">f(⟨M, w⟩) = ⟨M′, w⟩</span>, sendo
@@ -296,7 +296,7 @@
             <span class="verdict-arrow">⟹</span>
             <span class="chain-chip verdict">como A<sub>MT</sub> é indecidível, HALT<sub>MT</sub> é indecidível</span>
           </div>
-          <strong>Conclusão.</strong> Os três comportamentos possíveis de
+          Os três comportamentos possíveis de
           <span class="formula">M</span> sobre <span class="formula">w</span> foram
           verificados e em todos vale
           <span class="formula">⟨M, w⟩ ∈ A<sub>MT</sub> ⟺ ⟨M′, w⟩ ∈ HALT<sub>MT</sub></span>.
@@ -326,13 +326,13 @@
         <strong>co-Turing-reconhecível</strong> quando o complemento
         <span class="formula">A̅</span> é Turing-reconhecível: existe um procedimento que
         confirma, em tempo finito, os não-membros de <span class="formula">A</span>.
-        O teorema central da seção diz que
+        O teorema estabelece que
         <span class="formula">A</span> é decidível <span class="formula">⟺</span>
         <span class="formula">A</span> é reconhecível <strong>e</strong> co-reconhecível.
-        A direção interessante é a volta: com um reconhecedor
+        Para provar a volta, executamos um reconhecedor
         <span class="formula">M₁</span> de <span class="formula">A</span> e um reconhecedor
-        <span class="formula">M₂</span> de <span class="formula">A̅</span> rodando
-        <strong>em paralelo</strong> (um passo de cada, alternadamente), um dos dois sempre
+        <span class="formula">M₂</span> de <span class="formula">A̅</span>
+        <strong>em paralelo</strong> (um passo de cada, alternadamente). Um dos dois sempre
         aceita em tempo finito, porque toda cadeia pertence a
         <span class="formula">A</span> ou a <span class="formula">A̅</span>.
       </p>
@@ -393,7 +393,7 @@
           <span class="formula">HALT<sub>MT</sub></span>,
           <span class="formula">E<sub>MT</sub></span> e
           <span class="formula">EQ<sub>MT</sub></span>, e o teorema da co-reconhecibilidade
-          entrega <span class="formula">A̅<sub>MT</sub></span> como primeiro exemplo concreto
+          entrega <span class="formula">A̅<sub>MT</sub></span> como primeiro exemplo
           de linguagem que nenhuma MT reconhece.
         </p>
       </div>

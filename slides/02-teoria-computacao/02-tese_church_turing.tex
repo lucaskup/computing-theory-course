@@ -58,7 +58,7 @@
 
 \begin{frame}{Robustez a modificações}
     \begin{itemize}
-        \item Máquinas de Turing são bastante \alert{robustas} a modificações.
+        \item Máquinas de Turing são \alert{robustas} a modificações.
         \item Uma modificação é permitir que a cabeça \textbf{fique parada} sobre a fita.
         \begin{itemize}
             \item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{E, D, P\}$
@@ -69,7 +69,7 @@
 
 \begin{frame}{Variante: cabeça parada}
     \begin{itemize}
-        \item \alert{Não}, conseguimos simular esse comportamento com duas transições, uma movendo para a esquerda e outra para a direita.
+        \item Uma MT padrão simula a variante com cabeça parada sem alterar a classe das linguagens reconhecidas.
     \end{itemize}
     \vspace{0.8em}
     \begin{center}
@@ -189,7 +189,7 @@
 
 \begin{frame}{Outros modelos computacionais}
     \begin{itemize}
-        \item Diversos outros modelos computacionais foram propostos:
+        \item Os modelos computacionais equivalentes à MT incluem:
         \begin{itemize}
             \item Cálculo Lambda
             \item Funções $\mu$-recursivas
@@ -264,7 +264,7 @@
 
 \begin{frame}{Problemas como linguagens}
     \begin{itemize}
-        \item No estudo da decidibilidade é útil pensarmos em decidibilidade ou não \textbf{sobre linguagens}.
+        \item Representamos problemas de decisão por \textbf{linguagens}.
         \begin{itemize}
             \item Como já trabalhamos com linguagens, essas noções já foram desenvolvidas.
         \end{itemize}
@@ -408,7 +408,7 @@
         \item Verificar que o conjunto das cadeias que representam MTs é \alert{contável}.
         \item Verificar que o conjunto de todas as linguagens \alert{não é contável}.
         \begin{itemize}
-            \item Conclusão parcial: existem mais linguagens que MTs, logo existem problemas que não podem ser resolvidos.
+            \item Existem mais linguagens que MTs, logo existem problemas que não podem ser resolvidos.
         \end{itemize}
         \item Definir a linguagem $A_{\text{MT}}$.
         \item Provar por contradição que $A_{\text{MT}}$ não é decidível.
@@ -561,7 +561,7 @@
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Conclusão parcial}
+\begin{frame}{Linguagens que nenhuma MT reconhece}
     \begin{itemize}
         \item $L_{\text{MT}}$, a linguagem de todas as MTs, é um conjunto \textcolor{blue}{contável}.
         \item $2^{\Sigma^{*}}$, o conjunto de todas as linguagens sobre cadeias binárias, é \alert{incontável}.
@@ -651,10 +651,10 @@
 \end{frame}
 
 %------------------------------------------------
-\section{Resumo}
+\section{Equivalência de modelos e limites da computação}
 %------------------------------------------------
 
-\begin{frame}{Resumo}
+\begin{frame}{Equivalência de modelos e limites da computação}
     \begin{itemize}
         \item Máquinas de Turing são \alert{robustas} a modificações como cabeça parada, múltiplas fitas e não-determinismo.
         \item Diversos modelos computacionais são equivalentes à MT (cálculo lambda, funções $\mu$-recursivas, máquinas de registradores, Post-Turing).

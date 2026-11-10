@@ -85,7 +85,7 @@
       btn: 's3-l-coamt', x: 0.81, y: 0.44, label: 'A_{MT}', overline: true, name: 'A̅<sub>MT</sub>',
       expl: 'Co-reconhecível por definição (seu complemento, A<sub>MT</sub>, é reconhecível). ' +
         'Se também fosse reconhecível, A<sub>MT</sub> seria decidível pelo teorema, contradição: ' +
-        'é o primeiro exemplo concreto de linguagem que nenhuma MT reconhece.',
+        'é o primeiro exemplo de linguagem que nenhuma MT reconhece.',
     },
     emt: {
       btn: 's3-l-emt', x: 0.78, y: 0.65, label: 'E_{MT}', name: 'E<sub>MT</sub>',
