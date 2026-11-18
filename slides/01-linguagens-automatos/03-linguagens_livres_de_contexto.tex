@@ -41,27 +41,21 @@
     \titlepage
 \end{frame}
 
-\begin{frame}{Visão Geral}
+\begin{frame}{Agenda}
     \tableofcontents
 \end{frame}
 
 %======================================================================
 % SECTION 1: INTRODUÇÃO
 %======================================================================
+% A agenda acima já lista todas as seções: a página automática de seção
+% (\AtBeginSection do preamble) fica desligada apenas para a primeira seção.
+\begingroup
+\AtBeginSection[]{}
 \section{Introdução}
+\endgroup
 
-%--- Slide: agenda da aula ---
-\begin{frame}{Agenda}
-    \begin{itemize}
-        \item Gramáticas Livres de Contexto
-        \item Autômato de Pilha
-        \item Equivalência entre GLCs e APs
-        \item Linguagens não livres de contexto
-        \item Propriedades de fechamento
-    \end{itemize}
-\end{frame}
-
-%--- Slide: motivação para CFGs e PDAs ---
+%--- Slide: motivação para GLCs e APs ---
 \begin{frame}{Introdução}
     \begin{itemize}
         \item Há linguagens definidas por contagens de símbolos que não são regulares
@@ -84,8 +78,8 @@
 %--- Slide: definição informal de GLC com produções ---
 \begin{frame}{GLC}
     \begin{itemize}
-        \item Uma CFG consiste em uma série de {\color{TextRed}\textbf{regras de substituição}}, também chamadas de {\color{TextOrange}\textbf{produções}}
-        \item As produções abaixo definem a CFG $G_1$:
+        \item Uma GLC consiste em uma série de {\color{TextRed}\textbf{regras de substituição}}, também chamadas de {\color{TextOrange}\textbf{produções}}
+        \item As produções abaixo definem a GLC $G_1$:
             \begin{itemize}
                 \item $A \to 0A1$
                 \item $A \to B$
@@ -99,7 +93,7 @@
     \begin{columns}[T]
         \begin{column}{0.4\textwidth}
             \begin{itemize}
-                \item As produções abaixo definem a CFG $G_1$:
+                \item As produções abaixo definem a GLC $G_1$:
                     \begin{itemize}
                         \item $\colorbox{PastelOrange}{$A$} \to \colorbox{PastelBlue}{$0$}\colorbox{PastelOrange}{$A$}\colorbox{PastelBlue}{$1$}$
                         \item $\colorbox{PastelOrange}{$A$} \to \colorbox{PastelOrange}{$B$}$
@@ -123,7 +117,7 @@
 %--- Slide: derivação da cadeia 000#111 em G_1 ---
 \begin{frame}{GLC, exemplo de derivação}
     \begin{itemize}
-        \item As produções abaixo definem a CFG $G_1$:
+        \item As produções abaixo definem a GLC $G_1$:
             \begin{itemize}
                 \item $A \to 0A1$
                 \item $A \to B$
@@ -222,7 +216,7 @@
             \begin{itemize}
                 \item $V$ um conjunto finito de variáveis
                 \item $\Sigma$ um conjunto finito de terminais disjunto de $V$
-                \item $R$ um conjunto de pares ordenados, sendo o elemento à esquerda uma variável e o elemento à direita uma cadeia formada por variáveis e/ou terminais ou pela cadeia vazia $\epsilon$
+                \item $R$ um conjunto finito de pares ordenados (as produções), sendo o elemento à esquerda uma variável e o elemento à direita uma cadeia formada por variáveis e/ou terminais ou pela cadeia vazia $\varepsilon$
                 \item $S \in V$, a variável inicial
             \end{itemize}
     \end{itemize}
@@ -233,9 +227,9 @@
     \begin{itemize}
         \item Considere a gramática $G_2 = (\{S\}, \{a, b\}, R, S)$, sendo que $R$:
             \begin{itemize}
-                \item $S \to aSb \mid SS \mid \epsilon$
+                \item $S \to aSb \mid SS \mid \varepsilon$
             \end{itemize}
-        \item Essa gramática gera cadeias de caractere como $abab$ e $aabb$
+        \item Essa gramática gera cadeias de caracteres como $abab$ e $aabb$
         \item Repare que essa linguagem é muito semelhante à linguagem de expressões com parênteses balanceados
             \begin{itemize}
                 \item $a = ($ e $b = )$
@@ -264,7 +258,7 @@
 %--- Slide: árvores de parse para a+axa e (a+a)xa em G_3 (TikZ) ---
 \begin{frame}{Árvore de parse de $a+a\times a$}
     \centering
-    \begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt,fill=white},x=1.5cm,y=0.65cm]
+    \begin{tikzpicture}[every node/.style={font=\normalsize,inner sep=2pt,fill=white},x=2.3cm,y=1.05cm]
 \begin{scope}
             \node (a1)  at (0, 0)   {$a$};
             \node (op1) at (1, 0)   {$+$};
@@ -297,7 +291,7 @@
 
 \begin{frame}{Árvore de parse de $(a+a)\times a$}
     \centering
-    \begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt,fill=white},x=1.5cm,y=0.65cm]
+    \begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt,fill=white},x=1.75cm,y=0.72cm]
 \begin{scope}
             \node (lp)  at (0, 0)   {$($};
             \node (a1)  at (1, 0)   {$a$};
@@ -309,9 +303,8 @@
             \node (F1)  at (1, 1)   {$\langle \text{FACTOR} \rangle$};
             \node (T1a) at (1, 2)   {$\langle \text{TERM} \rangle$};
             \node (E1l) at (1, 3)   {$\langle \text{EXPR} \rangle$};
-            \node (F2)  at (3, 1)   {$\langle \text{FACTOR} \rangle$};
-            \node (T2a) at (3, 2)   {$\langle \text{TERM} \rangle$};
-            \node (E1r) at (3, 3)   {$\langle \text{EXPR} \rangle$};
+            \node (F2)  at (3, 2)   {$\langle \text{FACTOR} \rangle$};
+            \node (T2a) at (3, 3)   {$\langle \text{TERM} \rangle$};
             \node (Eint) at (2, 4)  {$\langle \text{EXPR} \rangle$};
             \node (Fp)  at (2, 5)   {$\langle \text{FACTOR} \rangle$};
             \node (F4)  at (6, 1)   {$\langle \text{FACTOR} \rangle$};
@@ -323,10 +316,9 @@
 \draw (T1a) -- (E1l);
             \draw (a2) -- (F2);
 \draw (F2) -- (T2a);
-\draw (T2a) -- (E1r);
             \draw (E1l) -- (Eint);
             \draw (op1) -- (Eint);
-            \draw (E1r) -- (Eint);
+            \draw (T2a) -- (Eint);
             \draw (Eint) -- (Fp);
             \draw (lp) to[out=90,in=180,looseness=1.8] (Fp);
             \draw (rp) to[out=90,in=0,looseness=1.8] (Fp);
@@ -340,23 +332,23 @@
     \end{tikzpicture}
 \end{frame}
 
-%--- Slide: exercício, CFG para união de duas linguagens ---
+%--- Slide: exercício, GLC para união de duas linguagens ---
 \begin{frame}{GLC, Exercício}
     \begin{itemize}
-        \item Crie uma CFG que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
+        \item Crie uma GLC que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
     \end{itemize}
 \end{frame}
 
 %--- Slide: solução do exercício anterior ---
 \begin{frame}{GLC, Exercício, possível solução}
     \begin{itemize}
-        \item Crie uma CFG que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
+        \item Crie uma GLC que gere a linguagem $\{0^n 1^n \mid n \geq 0\} \cup \{1^n 0^n \mid n \geq 0\}$
         \item $(\{A, B, C\}, \{0, 1\}, R, A)$
         \item $R$:
             \begin{itemize}
                 \item $A \to B \mid C$
-                \item $B \to 0B1 \mid \epsilon$
-                \item $C \to 1C0 \mid \epsilon$
+                \item $B \to 0B1 \mid \varepsilon$
+                \item $C \to 1C0 \mid \varepsilon$
             \end{itemize}
     \end{itemize}
 \end{frame}
@@ -383,7 +375,7 @@
     \centering
     \resizebox{0.85\linewidth}{!}{%
     \begin{tikzpicture}[
-        every node/.style={font=\scriptsize, inner sep=1pt},
+        every node/.style={font=\small, inner sep=1.5pt},
     ]
         % Árvore 1: (a + a) x a interpretation
         \begin{scope}
@@ -455,12 +447,204 @@
 %--- Slide: definição formal de derivação ambígua e linguagens inerentemente ambíguas ---
 \begin{frame}{GLC, Ambiguidade}
     \begin{itemize}
-        \item Uma cadeia $w$ é derivada de maneira {\color{TextRed}\textbf{ambígua}} por uma CFG se ela possui duas ou mais {\color{PastelBlue2}\textbf{derivações à esquerda}} diferentes
+        \item Uma {\color{PastelBlue2}\textbf{derivação mais à esquerda}} substitui, em cada passo, a variável mais à esquerda da cadeia intermediária
+            \begin{itemize}
+                \item Cada árvore de parse corresponde a exatamente uma derivação mais à esquerda
+            \end{itemize}
+        \item Uma cadeia $w$ é derivada de maneira {\color{TextRed}\textbf{ambígua}} por uma GLC se ela possui duas ou mais {\color{PastelBlue2}\textbf{derivações mais à esquerda}} diferentes
         \item Uma gramática é {\color{TextOrange}\textbf{ambígua}} se ela gera alguma cadeia de maneira {\color{TextOrange}\textbf{ambígua}}
         \item Para algumas linguagens conseguimos remover a ambiguidade, outras são {\color{TextRed}\textbf{inerentemente ambíguas}}
             \begin{itemize}
                 \item A linguagem $\{a^i b^j c^k \mid i = j \text{ ou } j = k\}$ é um exemplo de linguagem livre de contexto {\color{TextRed}\textbf{inerentemente ambígua}}
             \end{itemize}
+    \end{itemize}
+\end{frame}
+
+%======================================================================
+% SECTION: FORMA NORMAL DE CHOMSKY
+%======================================================================
+\section{Forma Normal de Chomsky}
+
+%--- Slide: definição de FNC e Teorema 2.9 ---
+\begin{frame}{Forma Normal de Chomsky (FNC)}
+    \begin{block}{\textcolor{white}{Definição}}
+        Uma GLC está na {\color{TextRed}\textbf{Forma Normal de Chomsky}} se toda produção tem uma das formas:
+        \begin{itemize}
+            \item $A \to BC$, sendo $B$ e $C$ variáveis diferentes da variável inicial
+            \item $A \to a$, sendo $a$ um terminal
+            \item $S \to \varepsilon$, permitida apenas para a variável inicial $S$
+        \end{itemize}
+    \end{block}
+    \begin{block}{\textcolor{white}{Teorema (Sipser, Teorema 2.9)}}
+        Toda linguagem livre de contexto é gerada por uma GLC na Forma Normal de Chomsky.
+    \end{block}
+    \begin{itemize}
+        \item Na FNC, a variável inicial nunca aparece no lado direito de uma produção
+        \item Na FNC, toda derivação de uma cadeia $w$ com $|w| = n \geq 1$ tem exatamente $2n - 1$ passos
+    \end{itemize}
+\end{frame}
+
+%--- Slide: procedimento de conversão em quatro passos (ordem do Sipser) ---
+\begin{frame}{Conversão para a FNC: procedimento}
+    \small
+    \begin{enumerate}
+        \item {\color{TextRed}\textbf{Nova variável inicial}}: adicione a variável $S_0$ e a produção $S_0 \to S$, sendo $S$ a variável inicial original
+        \item {\color{TextRed}\textbf{Eliminar produções $\varepsilon$}}: remova uma produção $A \to \varepsilon$ com $A \neq S_0$ e, para cada ocorrência de $A$ em um lado direito, adicione uma cópia da produção sem essa ocorrência
+            \begin{itemize}
+                \item $R \to uAv$ gera $R \to uv$, e $R \to A$ gera $R \to \varepsilon$ (exceto se $R \to \varepsilon$ já foi removida)
+                \item Repita até que a única produção $\varepsilon$ possível seja $S_0 \to \varepsilon$
+            \end{itemize}
+        \item {\color{TextRed}\textbf{Eliminar produções unitárias}}: remova uma produção $A \to B$ e, para cada produção $B \to u$, adicione $A \to u$ (exceto se $A \to u$ é uma produção unitária já removida)
+        \item {\color{TextRed}\textbf{Ajustar os lados direitos}} com dois ou mais símbolos:
+            \begin{itemize}
+                \item Troque cada terminal $a$ por uma nova variável $U_a$, com a produção $U_a \to a$
+                \item Quebre $A \to u_1 u_2 \cdots u_k$, com $k \geq 3$, em $A \to u_1 A_1$, $A_1 \to u_2 A_2$, \ldots, $A_{k-2} \to u_{k-1} u_k$
+            \end{itemize}
+    \end{enumerate}
+\end{frame}
+
+%--- Slide: exemplo, gramática original e passo 1 ---
+\begin{frame}{Conversão para a FNC, exemplo: nova variável inicial}
+    \begin{itemize}
+        \item Considere a gramática $G_5$, com variável inicial $S$ e $L(G_5) = \{a^n c^m b^n \mid n, m \geq 0\}$
+    \end{itemize}
+    \vspace{0.6em}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{$G_5$ original}
+            \[
+                \begin{array}{rcl}
+                    S & \to & aSb \mid T \\
+                    T & \to & cT \mid \varepsilon
+                \end{array}
+            \]
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{Após o passo 1}
+            \[
+                \begin{array}{rcl}
+                    {\color{TextRed}S_0} & {\color{TextRed}\to} & {\color{TextRed}S} \\
+                    S & \to & aSb \mid T \\
+                    T & \to & cT \mid \varepsilon
+                \end{array}
+            \]
+        \end{column}
+    \end{columns}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item A variável $S$ aparece no lado direito de $S \to aSb$, por isso a FNC exige a nova variável inicial $S_0$
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo, passo 2 (produções épsilon) ---
+\begin{frame}{Conversão para a FNC, exemplo: produções $\varepsilon$}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{Removendo $T \to \varepsilon$}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & S \\
+                    S & \to & aSb \mid T \mid {\color{TextRed}\varepsilon} \\
+                    T & \to & cT \mid {\color{TextRed}c}
+                \end{array}
+            \]
+            \begin{itemize}
+                \item $T \to cT$ gera $T \to c$
+                \item $S \to T$ gera $S \to \varepsilon$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{Removendo $S \to \varepsilon$}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & S \mid {\color{TextRed}\varepsilon} \\
+                    S & \to & aSb \mid {\color{TextRed}ab} \mid T \\
+                    T & \to & cT \mid c
+                \end{array}
+            \]
+            \begin{itemize}
+                \item $S \to aSb$ gera $S \to ab$
+                \item $S_0 \to S$ gera $S_0 \to \varepsilon$
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item A produção $S_0 \to \varepsilon$ permanece, pois $S_0$ é a variável inicial
+    \end{itemize}
+\end{frame}
+
+%--- Slide: exemplo, passo 3 (produções unitárias) ---
+\begin{frame}{Conversão para a FNC, exemplo: produções unitárias}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{Removendo $S \to T$}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & S \mid \varepsilon \\
+                    S & \to & aSb \mid ab \mid {\color{TextRed}cT} \mid {\color{TextRed}c} \\
+                    T & \to & cT \mid c
+                \end{array}
+            \]
+            \begin{itemize}
+                \item $S$ recebe as produções de $T$
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \textbf{Removendo $S_0 \to S$}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & {\color{TextRed}aSb} \mid {\color{TextRed}ab} \mid {\color{TextRed}cT} \mid {\color{TextRed}c} \mid \varepsilon \\
+                    S & \to & aSb \mid ab \mid cT \mid c \\
+                    T & \to & cT \mid c
+                \end{array}
+            \]
+            \begin{itemize}
+                \item $S_0$ recebe as produções de $S$
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%--- Slide: exemplo, passo 4 (terminais e lados direitos longos) e gramática final ---
+\begin{frame}{Conversão para a FNC, exemplo: lados direitos}
+    \begin{columns}[T]
+        \begin{column}{0.46\textwidth}
+            \centering
+            \textbf{Trocando terminais por variáveis}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & {\color{TextRed}ASB} \mid {\color{TextRed}AB} \mid {\color{TextRed}CT} \mid c \mid \varepsilon \\
+                    S & \to & {\color{TextRed}ASB} \mid {\color{TextRed}AB} \mid {\color{TextRed}CT} \mid c \\
+                    T & \to & {\color{TextRed}CT} \mid c \\
+                    {\color{TextRed}A} & {\color{TextRed}\to} & {\color{TextRed}a} \qquad {\color{TextRed}B \to b} \qquad {\color{TextRed}C \to c}
+                \end{array}
+            \]
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \textbf{Quebrando $ASB$ (gramática final)}
+            \[
+                \begin{array}{rcl}
+                    S_0 & \to & {\color{TextRed}AX} \mid AB \mid CT \mid c \mid \varepsilon \\
+                    S & \to & {\color{TextRed}AX} \mid AB \mid CT \mid c \\
+                    T & \to & CT \mid c \\
+                    {\color{TextRed}X} & {\color{TextRed}\to} & {\color{TextRed}SB} \\
+                    A & \to & a \qquad B \to b \qquad C \to c
+                \end{array}
+            \]
+        \end{column}
+    \end{columns}
+    \vspace{0.4em}
+    \begin{itemize}
+        \item A produção $T \to c$ fica como está: o lado direito tem um único terminal
+        \item Conferindo com $acb$, em $2 \cdot 3 - 1 = 5$ passos: $S_0 \Rightarrow AX \Rightarrow aX \Rightarrow aSB \Rightarrow acB \Rightarrow acb$
     \end{itemize}
 \end{frame}
 
@@ -494,17 +678,12 @@
         arr/.style={->, thick, gray!70, line width=1pt}
     ]
         % stack 1: empty
-        \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
-        \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
-        \draw[stackbox] (0, 0) -- (2.4, 0);
-        \node at (1.2, -0.5) {\textbf{empty}};
-        \node at (1.2, -0.95) {\textbf{stack}};
+        \draw[stackbox] (0, 2.6) -- (0, 0) -- (2.4, 0) -- (2.4, 2.6);
+        \node at (1.2, -0.7) {\textbf{pilha vazia}};
 
         % stack 2: push 1
         \begin{scope}[xshift=3.2cm]
-            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
-            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
-            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \draw[stackbox] (0, 2.6) -- (0, 0) -- (2.4, 0) -- (2.4, 2.6);
             \node[cell] at (1.2, 1.2) {1};
             \draw[arr] (1.2, 2.6) to[out=-90, in=90] (1.2, 1.7);
             \node at (1.2, -0.7) {\textbf{push}};
@@ -512,9 +691,7 @@
 
         % stack 3: push 2 (1 below, 2 on top)
         \begin{scope}[xshift=6.4cm]
-            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
-            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
-            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \draw[stackbox] (0, 2.6) -- (0, 0) -- (2.4, 0) -- (2.4, 2.6);
             \node[cell] at (1.2, 0.45) {1};
             \node[cell] at (1.2, 1.2) {2};
             \draw[arr] (1.2, 2.6) to[out=-90, in=90] (1.2, 1.7);
@@ -523,25 +700,21 @@
 
         % stack 4: push 3
         \begin{scope}[xshift=9.6cm]
-            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
-            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
-            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \draw[stackbox] (0, 2.6) -- (0, 0) -- (2.4, 0) -- (2.4, 2.6);
             \node[cell] at (1.2, 0.45) {1};
             \node[cell] at (1.2, 1.2) {2};
             \node[cell] at (1.2, 1.95) {3};
-            \draw[arr] (0.4, 3.0) to[out=-30, in=120] (1.0, 2.4);
+            \draw[arr] (1.2, 3.3) to[out=-90, in=90] (1.2, 2.45);
             \node at (1.2, -0.7) {\textbf{push}};
         \end{scope}
 
         % stack 5: pop 3
         \begin{scope}[xshift=12.8cm]
-            \draw[stackbox] (0, 0) -- (0, 2) -- (1.2, 2);
-            \draw[stackbox] (2.4, 2) -- (2.4, 0) -- (1.2, 0);
-            \draw[stackbox] (0, 0) -- (2.4, 0);
+            \draw[stackbox] (0, 2.6) -- (0, 0) -- (2.4, 0) -- (2.4, 2.6);
             \node[cell] at (1.2, 0.45) {1};
             \node[cell] at (1.2, 1.2) {2};
-            \node[cell] at (1.2, 2.7) {3};
-            \draw[arr] (1.4, 2.4) to[out=60, in=-150] (2.0, 3.0);
+            \node[cell] at (1.2, 3.0) {3};
+            \draw[arr] (1.2, 1.7) to[out=90, in=-90] (1.2, 2.55);
             \node at (1.2, -0.7) {\textbf{pop}};
         \end{scope}
     \end{tikzpicture}%
@@ -551,19 +724,19 @@
 %--- Slide: definição formal do AP ---
 \begin{frame}{AP, Definição Formal}
     \begin{itemize}
-        \item Um AP é uma 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$, sendo que $Q, \Sigma, \Gamma, \delta$ e $F$ são conjuntos finitos e:
+        \item Um AP é uma 6-upla $(Q, \Sigma, \Gamma, \delta, q_0, F)$, sendo que $Q$, $\Sigma$, $\Gamma$ e $F$ são conjuntos finitos e:
             \begin{itemize}
                 \item $Q$: é o conjunto de estados
                 \item $\Sigma$: é o alfabeto da cadeia de entrada
                 \item $\Gamma$: é o alfabeto da pilha
-                \item $\delta : Q \times \Sigma_\epsilon \times \Gamma_\epsilon \to P(Q \times \Gamma_\epsilon)$: é a função de transição
-                \item $q_0$: é o estado inicial
+                \item $\delta : Q \times \Sigma_\varepsilon \times \Gamma_\varepsilon \to P(Q \times \Gamma_\varepsilon)$: é a função de transição
+                \item $q_0 \in Q$: é o estado inicial
                 \item $F \subseteq Q$: é o conjunto de estados de aceite
             \end{itemize}
     \end{itemize}
 \end{frame}
 
-%--- Slide: definição formal com observações sobre não-determinismo e épsilon-transições ---
+%--- Slide: definição formal com observações sobre não determinismo e épsilon-transições ---
 \begin{frame}{AP: observações sobre a definição}
     \begin{enumerate}
         \item O AP permite não determinismo: o contradomínio de $\delta$ é um conjunto das partes.
@@ -636,6 +809,11 @@
                     &\quad \to 0011[(q_3, \$), (q_4, \,)]
                 \end{aligned}
             \]
+    \begin{itemize}
+        \item Cada linha mostra a entrada já lida, o conjunto de pares (estado, pilha) em que o AP pode estar e a entrada restante
+        \item A pilha é escrita com o topo à esquerda
+        \item A cadeia é aceita: ao final da entrada, o par $(q_4, \,)$ contém um estado de aceite
+    \end{itemize}
 \end{frame}
 
 %--- Slide: exercício, AP para a^i b^j c^k com i=j ou i=k ---
@@ -754,7 +932,7 @@
         \item O AP simula uma {\color{TextRed}\textbf{derivação}} da gramática usando a pilha para guardar a parte da forma sentencial que ainda não foi confirmada com a entrada
         \item O AP empilha a variável inicial e repete dois tipos de passo:
             \begin{itemize}
-                \item Se o topo da pilha é uma {\color{TextOrange}\textbf{variável}} $A$, substitui $A$ pelo lado direito de alguma produção $A \to w$ (o não-determinismo ``adivinha'' a produção correta)
+                \item Se o topo da pilha é uma {\color{TextOrange}\textbf{variável}} $A$, substitui $A$ pelo lado direito de alguma produção $A \to w$ (o não determinismo ``adivinha'' a produção correta)
                 \item Se o topo da pilha é um {\color{PastelBlue2}\textbf{terminal}} $a$, compara com o próximo símbolo da entrada: se forem iguais, consome ambos; se forem diferentes, esse ramo da computação morre
             \end{itemize}
         \item Se a pilha esvazia exatamente quando a entrada termina, a cadeia foi derivada pela gramática e o AP aceita
@@ -766,11 +944,12 @@
 
 
             \vspace{1.2em}
-            O AP possui apenas três estados, toda a informação fica na pilha:
+            O AP possui os estados $q_{\text{ini}}$, $q_{\text{loop}}$ e $q_{\text{ac}}$, a informação da derivação fica na pilha:
             \begin{itemize}
-                \item uma transição $\epsilon, A \to w$ para {\color{TextOrange}\textbf{cada produção}} $A \to w$ da gramática
-                \item uma transição $a, a \to \epsilon$ para {\color{PastelBlue2}\textbf{cada terminal}} $a$
+                \item uma transição $\varepsilon, A \to w$ para {\color{TextOrange}\textbf{cada produção}} $A \to w$ da gramática
+                \item uma transição $a, a \to \varepsilon$ para {\color{PastelBlue2}\textbf{cada terminal}} $a$
                 \item o símbolo $\$$ marca o fundo da pilha e libera o aceite
+                \item empilhar uma cadeia inteira ($S\$$ ou $w$) abrevia uma sequência de estados auxiliares, cada transição empilha um símbolo, do último para o primeiro
             \end{itemize}
 
 \end{frame}
@@ -813,7 +992,7 @@
             \vspace{1.0em}
             \resizebox{0.95\linewidth}{!}{%
             \begin{tikzpicture}[every node/.style={font=\small}]
-                \draw[rounded corners=6pt, thick] (-3.4, -2.1) rectangle (3.4, 2.3);
+                \draw[rounded corners=6pt, thick] (-3.4, -2.55) rectangle (3.4, 2.3);
                 \node[anchor=north west] at (-3.3, 2.25) {\scriptsize Todas as linguagens};
                 \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (0, -0.1) ellipse (3.0cm and 1.85cm);
                 \node[text=PastelBlue2] at (0, 1.35) {\scriptsize \textbf{Livres de contexto}};
@@ -821,7 +1000,7 @@
                 \node[text=PastelOrange!50!black] at (0, -0.25) {\scriptsize \textbf{Regulares}};
                 \node at (0, -0.95) {\scriptsize $(0 \cup 1)^*$};
                 \node at (0, 0.6) {\scriptsize $\{0^n 1^n\}$};
-                \node at (2.45, -1.75) {\scriptsize $\{a^n b^n c^n\}$?};
+                \node at (2.2, -2.2) {\scriptsize $\{a^n b^n c^n\}$?};
             \end{tikzpicture}%
             }
         \end{column}
@@ -1007,11 +1186,11 @@
 %--- Slide: fechamento sob união, concatenação e estrela ---
 \begin{frame}{Fechamento: união, concatenação e estrela}
     \begin{itemize}
-        \item A classe das linguagens livres de contexto é {\color{TextGreen}\textbf{fechada}} sob as operações regulares. Sejam $G_1$ (inicial $S_1$) e $G_2$ (inicial $S_2$) gramáticas com variáveis disjuntas:
+        \item A classe das linguagens livres de contexto é {\color{TextGreen}\textbf{fechada}} sob as operações regulares. Sejam $H_1$ (inicial $S_1$) e $H_2$ (inicial $S_2$) gramáticas com variáveis disjuntas:
             \begin{itemize}
                 \item {\color{TextRed}\textbf{União}}: nova variável inicial $S$ com a produção $S \to S_1 \mid S_2$
                 \item {\color{TextRed}\textbf{Concatenação}}: $S \to S_1 S_2$
-                \item {\color{TextRed}\textbf{Estrela}}: $S \to S S_1 \mid \epsilon$
+                \item {\color{TextRed}\textbf{Estrela}}: $S \to S S_1 \mid \varepsilon$
             \end{itemize}
         \item Já usamos a construção da união nesta aula, no exercício $\{0^n 1^n\} \cup \{1^n 0^n\}$
     \end{itemize}
@@ -1084,6 +1263,7 @@
 \begin{frame}{GLCs, APs e propriedades de fechamento}
     \begin{itemize}
         \item {\color{TextRed}\textbf{GLCs}} descrevem linguagens por regras de substituição, derivações e árvores de parse; algumas gramáticas são ambíguas
+        \item Toda GLC pode ser convertida para a {\color{TextOrange}\textbf{Forma Normal de Chomsky}}, com produções $A \to BC$ e $A \to a$
         \item {\color{PastelBlue2}\textbf{APs}} são AFNs com uma pilha, memória ilimitada com acesso LIFO
         \item GLCs e APs são {\color{TextOrange}\textbf{equivalentes}}: descrevem exatamente as linguagens livres de contexto, que incluem todas as regulares
         \item O {\color{TextRed}\textbf{lema do bombeamento para LLCs}} bombeia duas partes sincronizadas ($v$ e $y$) e prova que $\{a^n b^n c^n\}$ e $\{ww\}$ não são livres de contexto

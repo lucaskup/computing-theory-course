@@ -1,5 +1,5 @@
-/* Seção 3: o jogo do bombeamento para A = {aⁿbⁿ | n ≥ 0}.
-   w = aᵖbᵖ é decomposta em w = xyz com |xy| ≤ p e |y| ≥ 1 (sliders),
+/* Seção 3: o jogo do bombeamento para B = {0ⁿ1ⁿ | n ≥ 0}.
+   w = 0ᵖ1ᵖ é decomposta em w = xyz com |xy| ≤ p e |y| ≥ 1 (sliders),
    e xyⁱz é renderizada com as cópias de y agrupadas. Como |xy| ≤ p,
    y contém apenas o símbolo a, e qualquer i ≠ 1 sai da linguagem. */
 (function () {
@@ -41,10 +41,10 @@
       return el;
     }
 
-    /* Pedaços da decomposição: x e y só contêm a (pois |xy| ≤ p ≤ #a). */
+    /* Pedaços da decomposição: x e y só contêm 0 (pois |xy| ≤ p ≤ #0). */
     function pieces() {
       const P = p(), X = lx(), Y = ly();
-      const w = 'a'.repeat(P) + 'b'.repeat(P);
+      const w = '0'.repeat(P) + '1'.repeat(P);
       return { x: w.slice(0, X), y: w.slice(X, X + Y), z: w.slice(X + Y) };
     }
 
@@ -85,25 +85,25 @@
 
       const s = x + y.repeat(i) + z;
       let na = 0, nb = 0;
-      for (const ch of s) { if (ch === 'a') na++; else nb++; }
-      counts.textContent = '#a = ' + na + ', #b = ' + nb;
+      for (const ch of s) { if (ch === '0') na++; else nb++; }
+      counts.textContent = '#0 = ' + na + ', #1 = ' + nb;
 
-      /* xyⁱz ∈ A ⇔ a string tem a forma aᵐbᵐ. */
-      const inA = /^a*b*$/.test(s) && na === nb;
+      /* xyⁱz ∈ B ⇔ a string tem a forma 0ᵐ1ᵐ. */
+      const inA = /^0*1*$/.test(s) && na === nb;
       const tag = 'xy' + SUP[i] + 'z';
       verdictEl.innerHTML = inA
-        ? '<span class="verdict-ok">' + tag + ' ∈ A ✓ (i = ' + i + ' preserva #a = #b)</span>'
-        : '<span class="verdict-bad">' + tag + ' ∉ A ✗ (' +
-          (na > nb ? 'mais a do que b' : 'menos a do que b') + ')</span>';
+        ? '<span class="verdict-ok">' + tag + ' ∈ B ✓ (i = ' + i + ' preserva #0 = #1)</span>'
+        : '<span class="verdict-bad">' + tag + ' ∉ B ✗ (' +
+          (na > nb ? 'mais 0s do que 1s' : 'menos 0s do que 1s') + ')</span>';
 
       if (challenge) {
         challengeEl.innerHTML = inA
           ? 'Desafio: o adversário escolheu esta decomposição. Mova o slider de ' +
-            '<span class="formula">i</span> e encontre um valor que produza uma string fora de A.'
-          : '<span class="celebrate">🎉 Contradição encontrada! A não é regular.</span> ' +
+            '<span class="formula">i</span> e encontre um valor que produza uma string fora de B.'
+          : '<span class="celebrate">🎉 Contradição encontrada! B não é regular.</span> ' +
             'A decomposição do adversário não resistiu ao bombeamento, e nenhuma outra resistiria.';
       } else if (inA) {
-        challengeEl.textContent = 'Com i = ' + i + ' a string continua em A, mas isso não basta: ' +
+        challengeEl.textContent = 'Com i = ' + i + ' a string continua em B, mas isso não basta: ' +
           'experimente i = 0 ou i = 2 para ver xyⁱz sair da linguagem.';
       } else {
         challengeEl.textContent = '';

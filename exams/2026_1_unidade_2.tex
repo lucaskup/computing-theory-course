@@ -57,11 +57,15 @@ Nome: \rule{12cm}{0.4pt}
 \begin{enumerate}[1)]
 
 %% ---------- Q1: TM formal definition (incorrect statement) ----------
-\item (1{,}0) Considere a definição formal de uma Máquina de Turing como uma 7-upla $(Q, \Sigma, \Gamma, \delta, q_0, q_{\text{accept}}, q_{\text{reject}})$. Qual afirmação é \textbf{incorreta}?
+\item (1{,}0) Considere a definição formal de uma Máquina de Turing como uma 7-upla
+\[
+    (Q, \Sigma, \Gamma, \delta, q_0, q_a, q_r).
+\]
+Qual afirmação é \textbf{incorreta}?
 \begin{enumerate}[a)]
     \item $\Sigma$ é o alfabeto de entrada e, por convenção, não contém o símbolo em branco $\sqcup$.
     \item $\Gamma$ é o alfabeto da fita; contém o símbolo em branco $\sqcup$ e satisfaz $\Sigma \subseteq \Gamma$.
-    \item Os estados $q_{\text{accept}}$ e $q_{\text{reject}}$ podem coincidir, dependendo da MT considerada.
+    \item Os estados $q_a$ e $q_r$ podem coincidir, dependendo da MT considerada.
     \item $\delta : Q \times \Gamma \to Q \times \Gamma \times \{E, D\}$ associa a um estado e um símbolo lido um novo estado, um símbolo a escrever e a direção da cabeça.
 \end{enumerate}
 %R: c
@@ -76,52 +80,54 @@ Nome: \rule{12cm}{0.4pt}
 \end{enumerate}
 %R: a
 
+\newpage
+
 %% ---------- Q3: Identify L(M) for a given TM diagram ----------
-\item (1{,}0) Considere a MT $M$ com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$, estado inicial $q_1$, $F = \{q_a\}$, definida pelo diagrama abaixo (transições para $q_r$ omitem o símbolo escrito; em todas elas a cabeça move para a direita).
+\item (1{,}0) Considere a MT $M$ com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$, estado inicial $q_1$, estado de aceite $q_a$ e estado de rejeição $q_r$, definida pelo diagrama abaixo.
 
 \begin{center}
 \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
     \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_1$};
     \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_2$};
     \node[circle, draw, double, double distance=1.2pt, minimum size=10mm] (qa) at (8, 0) {$q_a$};
-    \node[circle, draw, minimum size=11mm] (qr) at (2, -2.2) {$q_r$};
+    \node[circle, draw, minimum size=11mm] (qr) at (2, -2.6) {$q_r$};
     \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
     \path
         (q1) edge[loop above] node[font=\scriptsize] {$1 \to 1, D$} ()
         (q1) edge node[above, font=\scriptsize] {$0 \to 0, D$} (q2)
-        (q1) edge[bend right=10] node[left, font=\scriptsize, sloped, pos=0.6] {$\sqcup \to D$} (qr)
+        (q1) edge node[left, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr)
         (q2) edge[loop above] node[font=\scriptsize] {$0 \to 0, D$} ()
         (q2) edge node[above, font=\scriptsize] {$1 \to 1, D$} (qa)
-        (q2) edge[bend left=10] node[right, font=\scriptsize, sloped, pos=0.6] {$\sqcup \to D$} (qr);
+        (q2) edge node[right, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr);
 \end{tikzpicture}
 \end{center}
 
 Qual é a linguagem $L(M)$?
 \begin{enumerate}[a)]
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém a substring } 01\}$.
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ começa com } 0\}$.
     \item $\{w \in \{0, 1\}^{*} \mid w \text{ termina com } 1\}$.
     \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém pelo menos um } 0 \text{ e pelo menos um } 1\}$.
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ começa com } 0\}$.
+    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém a substring } 01\}$.
 \end{enumerate}
-%R: a
+%R: d
 
 %% ---------- Q4: TM variants ----------
 \item (1{,}0) Considere as seguintes variantes da Máquina de Turing padrão (determinística, com uma fita):
 \begin{enumerate}[(I)]
     \item MT com $k$ fitas independentes, cada uma com cabeça própria.
-    \item MT não-determinística.
+    \item MT não determinística.
     \item MT cuja cabeça pode ficar parada (movimento $P$, além de $E$ e $D$).
     \item MT cuja cabeça só pode mover-se para a direita.
 \end{enumerate}
 
 Quais dessas variantes reconhecem exatamente a mesma classe de linguagens da MT padrão?
 \begin{enumerate}[a)]
-    \item Apenas (I), (II) e (III).
     \item Apenas (II) e (IV).
+    \item Apenas (I), (II) e (III).
     \item (I), (II), (III) e (IV).
     \item Apenas (II) e (III).
 \end{enumerate}
-%R: a
+%R: b
 
 %% ---------- Q5: Church-Turing thesis ----------
 \item (1{,}0) Sobre a Tese de Church-Turing, qual afirmação é \textbf{correta}?
@@ -134,14 +140,14 @@ Quais dessas variantes reconhecem exatamente a mesma classe de linguagens da MT 
 %R: b
 
 %% ---------- Q6: A_MT and the universal TM ----------
-\item (1{,}0) Considere a linguagem $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT que aceita } w\}$ e a Máquina de Turing universal $U$ vista em aula. Qual afirmação é \textbf{correta}?
+\item (1{,}0) Considere a linguagem $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT que aceita } w\}$ e a Máquina de Turing universal $U$ vista em aula, que recebe $\langle M, w \rangle$ e simula $M$ sobre $w$. Qual alternativa descreve o comportamento de $U$?
 \begin{enumerate}[a)]
-    \item $U$ é um decisor para $A_{\text{MT}}$, isto é, sempre para sobre toda entrada $\langle M, w \rangle$.
-    \item $U$ reconhece $A_{\text{MT}}$, mas pode não parar caso $M$ entre em loop sobre $w$.
-    \item Não existe MT que reconheça $A_{\text{MT}}$, pois $A_{\text{MT}}$ contém um número incontável de cadeias.
-    \item $A_{\text{MT}}$ é Turing-decidível, sendo decidida pela varredura única da cadeia $\langle M, w \rangle$.
+    \item Se $M$ aceita $w$, $U$ aceita; se $M$ rejeita $w$, $U$ rejeita; se $M$ entra em loop sobre $w$, $U$ rejeita.
+    \item Se $M$ aceita $w$, $U$ aceita; se $M$ rejeita $w$, $U$ não para; se $M$ entra em loop sobre $w$, $U$ rejeita.
+    \item Se $M$ aceita $w$, $U$ aceita; se $M$ rejeita $w$, $U$ não para; se $M$ entra em loop sobre $w$, $U$ não para.
+    \item Se $M$ aceita $w$, $U$ aceita; se $M$ rejeita $w$, $U$ rejeita; se $M$ entra em loop sobre $w$, $U$ não para.
 \end{enumerate}
-%R: b
+%R: d
 
 \end{enumerate}
 

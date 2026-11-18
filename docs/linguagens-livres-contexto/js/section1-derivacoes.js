@@ -165,8 +165,11 @@
         b.type = 'button';
         b.className = 'btn-ctl';
         b.textContent = prodLabel(p);
-        b.disabled = animating || capped;
-        if (capped) b.title = 'limite de ' + MAX_SYMBOLS + ' símbolos atingido';
+        /* No limite, só ficam bloqueadas as produções que aumentam a forma
+           sentencial; as demais permitem concluir a derivação. */
+        const grows = p.rhs.length > 1;
+        b.disabled = animating || (capped && grows);
+        if (capped && grows) b.title = 'limite de ' + MAX_SYMBOLS + ' símbolos atingido';
         b.addEventListener('click', () => { apply(p); render(); });
         elProds.appendChild(b);
       }
@@ -180,7 +183,7 @@
       const lm = leftmostVar();
       const capped = formLen() >= MAX_SYMBOLS && lm;
       let cue = '';
-      if (capped) cue = ' · limite de ' + MAX_SYMBOLS + ' atingido';
+      if (capped) cue = ' · limite de ' + MAX_SYMBOLS + ' atingido: conclua com as produções que não aumentam a forma';
       else if (lm && !animating) cue = ' · escolha uma produção acima';
       elReadout.textContent = 'passos: ' + (hist.length - 1) +
         ' · símbolos: ' + formLen() + cue;

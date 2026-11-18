@@ -1,0 +1,358 @@
+\documentclass{tcproblemset}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{booktabs}
+\usepackage{needspace}
+
+\title{Tese de Church-Turing e Decidibilidade}
+\subtitle{Lista de Exercícios 02}
+
+\begin{document}
+
+\paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
+
+\paragraph{Notação.} As direções de movimento da cabeça são $E$ (esquerda), $D$ (direita) e, quando permitido, $P$ (parada). Os estados de aceite e de rejeição são $q_a$ e $q_r$.
+
+% ============================================================
+\subsection*{Questões de Múltipla Escolha.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Q1 — Medium (TM variants and computational power)
+% ------------------------------------------------------------------
+\item \begin{samepage}Considere quatro modificações propostas a uma Máquina de Turing determinística:
+\begin{enumerate}[(I)]
+    \item Permitir que a cabeça fique parada (movimento $P$ além de $E$ e $D$).
+    \item Adicionar $k$ fitas independentes, cada uma com cabeça própria.
+    \item Permitir que a função de transição produza um conjunto de movimentos possíveis (não determinismo).
+    \item Restringir a cabeça a se mover apenas para a direita.
+\end{enumerate}
+Quais dessas modificações \textbf{não alteram} a classe das linguagens Turing-reconhecíveis?
+
+\begin{enumerate}[a)]
+    \item Apenas (I).
+    \item Apenas (II) e (III).
+    \item (I), (II) e (III).
+    \item (I), (II), (III) e (IV).
+\end{enumerate}
+\end{samepage}
+% R: c
+
+% ------------------------------------------------------------------
+% Q2 — Medium (Church-Turing thesis)
+% ------------------------------------------------------------------
+\item \begin{samepage}Qual afirmação descreve corretamente a Tese de Church-Turing?
+
+\begin{enumerate}[a)]
+    \item A noção intuitiva de algoritmo coincide com aquilo que pode ser computado por Máquinas de Turing.
+    \item Toda função matemática pode ser computada por alguma Máquina de Turing.
+    \item Toda linguagem é Turing-reconhecível por alguma Máquina de Turing.
+    \item Algoritmos expressos em linguagens de programação são estritamente mais poderosos que Máquinas de Turing.
+\end{enumerate}
+\end{samepage}
+% R: a
+
+% ------------------------------------------------------------------
+% Q3 — Medium (hierarchy of language classes)
+% ------------------------------------------------------------------
+\item \begin{samepage}Considere as classes de linguagens estudadas no curso: regulares, livres de contexto, Turing-decidíveis e Turing-reconhecíveis. Qual relação de inclusão é correta?
+
+\begin{enumerate}[a)]
+    \item Regulares $\subseteq$ Livres de contexto $\subseteq$ Turing-reconhecíveis $\subseteq$ Turing-decidíveis.
+    \item Regulares $\subseteq$ Livres de contexto $\subseteq$ Turing-decidíveis $\subseteq$ Turing-reconhecíveis.
+    \item Turing-decidíveis $\subseteq$ Turing-reconhecíveis $\subseteq$ Livres de contexto $\subseteq$ Regulares.
+    \item Livres de contexto $\subseteq$ Regulares $\subseteq$ Turing-decidíveis $\subseteq$ Turing-reconhecíveis.
+\end{enumerate}
+\end{samepage}
+% R: b
+
+% ------------------------------------------------------------------
+% Q4 — Easy (which set is uncountable)
+% ------------------------------------------------------------------
+\item \begin{samepage}Qual dos conjuntos abaixo é incontável?
+
+\begin{enumerate}[a)]
+    \item O conjunto dos números naturais pares.
+    \item O conjunto $\mathbb{Q}$ dos números racionais.
+    \item O conjunto $\{0, 1\}^{*}$ das cadeias binárias.
+    \item O conjunto $\mathbb{R}$ dos números reais.
+\end{enumerate}
+\end{samepage}
+% R: d
+
+% ------------------------------------------------------------------
+% Q5 — Medium (decode one transition)
+% ------------------------------------------------------------------
+\item \begin{samepage}Na codificação binária de MTs vista em aula, $q_1$ é o estado inicial, $q_2$ é o estado de aceite e $q_3$ é o estado de rejeição. Os símbolos são numerados como $X_1 = 0$, $X_2 = 1$ e $X_3 = \sqcup$, e as direções como $D_1 = E$ e $D_2 = D$. Uma transição $\delta(q_i, X_j) = (q_k, X_l, D_m)$ é codificada pela cadeia $0^{i}\,1\,0^{j}\,1\,0^{k}\,1\,0^{l}\,1\,0^{m}$. Qual transição é codificada pela cadeia $\mathtt{0\,1\,000\,1\,0000\,1\,000\,1\,0}$?
+
+\begin{enumerate}[a)]
+    \item $\delta(q_1, \sqcup) = (q_4, \sqcup, D)$.
+    \item $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$.
+    \item $\delta(q_1, 1) = (q_4, 1, E)$.
+    \item $\delta(q_4, \sqcup) = (q_1, \sqcup, E)$.
+\end{enumerate}
+\end{samepage}
+% R: b
+
+% ------------------------------------------------------------------
+% Q6 — Medium (why the set of TMs is countable)
+% ------------------------------------------------------------------
+\item \begin{samepage}Qual fato justifica que o conjunto de todas as Máquinas de Turing é contável?
+
+\begin{enumerate}[a)]
+    \item Toda MT pode ser codificada por uma cadeia binária finita.
+    \item Toda MT possui um número finito de estados.
+    \item Toda MT reconhece exatamente uma linguagem.
+    \item Toda MT pode ser simulada pela MT universal.
+\end{enumerate}
+\end{samepage}
+% R: a
+
+% ------------------------------------------------------------------
+% Q7 — Medium (cardinality conclusion)
+% ------------------------------------------------------------------
+\item \begin{samepage}O conjunto das Máquinas de Turing é contável e o conjunto $2^{\Sigma^{*}}$ de todas as linguagens sobre $\Sigma = \{0, 1\}$ é incontável. Qual conclusão segue diretamente dessas duas afirmações?
+
+\begin{enumerate}[a)]
+    \item Toda linguagem sobre $\Sigma$ é decidida por alguma Máquina de Turing.
+    \item O conjunto das linguagens Turing-reconhecíveis é incontável.
+    \item Toda linguagem Turing-decidível é também Turing-reconhecível.
+    \item Existem linguagens sobre $\Sigma$ que não são reconhecidas por nenhuma Máquina de Turing.
+\end{enumerate}
+\end{samepage}
+% R: d
+
+% ------------------------------------------------------------------
+% Q8 — Medium (diagonalization construction)
+% ------------------------------------------------------------------
+\item \begin{samepage}Aplica-se a diagonalização de Cantor para mostrar que $2^{\Sigma^{*}}$ é incontável. Suponha, por contradição, que $2^{\Sigma^{*}}$ é contável e que existe uma listagem $t_1, t_2, t_3, \ldots$, em que cada $t_i$ é representado por uma cadeia binária infinita $b_{i,1}\,b_{i,2}\,b_{i,3}\,\ldots$. Qual cadeia $d = d_1\,d_2\,d_3\,\ldots$ se constrói para obter contradição?
+
+\begin{enumerate}[a)]
+    \item $d_i = 1 - b_{i,i}$ para todo $i \geq 1$.
+    \item $d_i = b_{i,i}$ para todo $i \geq 1$.
+    \item $d_i = b_{1,i}$ para todo $i \geq 1$.
+    \item $d_i = b_{i,1}$ para todo $i \geq 1$.
+\end{enumerate}
+\end{samepage}
+% R: a
+
+% ------------------------------------------------------------------
+% Q9 — Medium (behaviour of the universal TM)
+% ------------------------------------------------------------------
+\item \begin{samepage}A MT universal $U$ vista em aula recebe uma entrada $\langle M, w \rangle$ e simula $M$ sobre $w$. Qual é o comportamento de $U$ sobre uma entrada $\langle M, w \rangle$ em que $M$ entra em loop sobre $w$?
+
+\begin{enumerate}[a)]
+    \item $U$ aceita $\langle M, w \rangle$.
+    \item $U$ rejeita $\langle M, w \rangle$.
+    \item $U$ entra em loop sobre $\langle M, w \rangle$.
+    \item $U$ para sobre $\langle M, w \rangle$ sem aceitar nem rejeitar.
+\end{enumerate}
+\end{samepage}
+% R: c
+
+% ------------------------------------------------------------------
+% Q10 — Medium (A_MT classification)
+% ------------------------------------------------------------------
+\item \begin{samepage}Sobre a linguagem $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT que aceita } w\}$, qual afirmação é correta?
+
+\begin{enumerate}[a)]
+    \item $A_{\text{MT}}$ é regular e Turing-decidível.
+    \item $A_{\text{MT}}$ é Turing-decidível, mas não é regular.
+    \item $A_{\text{MT}}$ é Turing-reconhecível, mas não é Turing-decidível.
+    \item $A_{\text{MT}}$ não é Turing-reconhecível nem Turing-decidível.
+\end{enumerate}
+\end{samepage}
+% R: c
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito das Objetivas}
+% ============================================================
+
+\begin{enumerate}[I)]
+    \item (c). As três modificações (I), (II) e (III) foram tratadas em aula como variantes equivalentes em poder à MT padrão, podendo ser simuladas por uma MT determinística de uma fita. A modificação (IV), que restringe a cabeça a um único sentido, transforma o modelo em algo equivalente a um autômato finito (não há como revisitar células previamente escritas), reduzindo o poder computacional.
+    \item (a). A Tese de Church-Turing identifica a noção informal de algoritmo com a computação por Máquinas de Turing. (b) é falsa, pois existem funções não computáveis; (c) é falsa, pois existem linguagens não reconhecíveis (como vimos pelo argumento de cardinalidade); (d) é falsa, pois linguagens de programação Turing-completas têm o mesmo poder computacional que MTs.
+    \item (b). A hierarquia segue da expressividade crescente dos modelos: AFD para regulares, AP para livres de contexto, MT decisora para decidíveis, MT geral para reconhecíveis. (a) inverte os dois últimos níveis; (c) inverte toda a ordem; (d) coloca livres de contexto antes de regulares.
+    \item (d). A diagonalização vista em aula mostra que $\mathbb{R}$ é incontável. Os demais conjuntos são contáveis: (a) os pares estão em bijeção com $\mathbb{N}$ por $n \mapsto 2n$; (b) os racionais admitem uma enumeração, como visto em aula; (c) as cadeias binárias podem ser listadas por comprimento e, dentro de cada comprimento, em ordem lexicográfica.
+    \item (b). Os blocos de $0$s têm comprimentos $1$, $3$, $4$, $3$ e $1$, logo $i = 1$, $j = 3$, $k = 4$, $l = 3$ e $m = 1$. A transição é $\delta(q_1, X_3) = (q_4, X_3, D_1)$, isto é, $\delta(q_1, \sqcup) = (q_4, \sqcup, E)$. (a) lê o último bloco como $D_2$, que exigiria $00$; (c) lê os blocos $000$ como $X_2$, que exigiria $00$; (d) troca a ordem do primeiro e do terceiro blocos.
+    \item (a). A codificação associa a cada MT uma cadeia de $\{0, 1\}^{*}$, e MTs distintas recebem cadeias distintas. Como $\{0, 1\}^{*}$ é contável, o conjunto das MTs também é. As afirmações (b), (c) e (d) são verdadeiras, mas nenhuma delas limita a quantidade de MTs existentes: (b) trata do tamanho de cada máquina individualmente, (c) associa uma linguagem a cada MT e (d) descreve a capacidade de $U$.
+    \item (d). O conjunto das MTs é contável e cada MT reconhece uma única linguagem; logo, a coleção das linguagens Turing-reconhecíveis é, no máximo, contável. Como $2^{\Sigma^{*}}$ é incontável, há linguagens fora dessa coleção. (a) afirma o oposto; (c) é verdadeira, mas segue das definições de decisor e reconhecedor, sem uso da cardinalidade; (b) é falsa, pois cada linguagem Turing-reconhecível é reconhecida por alguma MT, e há apenas uma quantidade contável de MTs.
+    \item (a). A diagonalização exige que $d$ difira de cada $t_i$ na posição $i$. Tomando $d_i = 1 - b_{i,i}$ (complemento da diagonal), garante-se essa diferença. (b) coincide com a diagonal; (c) e (d) tomam linhas ou colunas fixas, não a diagonal, e portanto não diferem necessariamente de cada $t_i$.
+    \item (c). $U$ reproduz a computação de $M$ sobre $w$ passo a passo e só para quando a simulação alcança o estado de aceite ou o de rejeição de $M$. Se $M$ entra em loop sobre $w$, a simulação nunca termina e $U$ também entra em loop. Por isso $U$ reconhece $A_{\text{MT}}$ sem decidi-la. (a) e (b) exigiriam que $U$ detectasse o loop; (d) descreve um resultado inexistente, pois uma MT que para está no estado de aceite ou no de rejeição.
+    \item (c). A MT universal reconhece $A_{\text{MT}}$ simulando $M$ sobre $w$, portanto $A_{\text{MT}}$ é Turing-reconhecível. A prova por contradição vista em aula, que executa a MT $D$ sobre a própria descrição $\langle D \rangle$, mostra que $A_{\text{MT}}$ não é decidível. (a) e (b) afirmam decidibilidade; (d) nega o reconhecimento.
+\end{enumerate}
+
+\newpage
+
+% ============================================================
+\subsection*{Questões Dissertativas.}
+% ============================================================
+
+\begin{enumerate}[I)]
+
+% ------------------------------------------------------------------
+% Diss-I — Multi-tape simulation
+% ------------------------------------------------------------------
+\item \begin{samepage}Esboce a simulação de uma Máquina de Turing $N$ com $k$ fitas usando uma Máquina de Turing $M$ com uma única fita.
+
+\begin{enumerate}[(a)]
+    \item Descreva como o conteúdo das $k$ fitas de $N$ é codificado na fita única de $M$, indicando como a posição de cada cabeça virtual é representada.
+    \item Descreva, em alto nível, como $M$ simula um único passo de computação de $N$.
+    \item Justifique por que essa simulação prova o teorema visto em aula: \emph{toda linguagem reconhecida por uma MT de $k$ fitas também é reconhecida por uma MT de uma única fita}.
+\end{enumerate}
+\end{samepage}
+
+% ------------------------------------------------------------------
+% Diss-II — Binary encoding of TMs
+% ------------------------------------------------------------------
+\item \begin{samepage}Considere a codificação binária de MTs vista em aula. Os estados são numerados de modo que $q_1$ é o estado inicial, $q_2$ é o estado de aceite e $q_3$ é o estado de rejeição. Os símbolos são numerados como $X_1 = 0$, $X_2 = 1$ e $X_3 = \sqcup$, e as direções como $D_1 = E$ e $D_2 = D$. Uma transição $\delta(q_i, X_j) = (q_k, X_l, D_m)$ é codificada pela cadeia $T = 0^{i}\,1\,0^{j}\,1\,0^{k}\,1\,0^{l}\,1\,0^{m}$, e uma MT com transições $T_1, \ldots, T_n$ é codificada por $11\,T_1\,11\,T_2\,11 \ldots 11\,T_n$.
+
+\begin{enumerate}[(a)]
+    \item Codifique a transição $\delta(q_4, \sqcup) = (q_3, \sqcup, D)$.
+    \item Liste as transições da MT codificada pela cadeia abaixo.
+    \[
+        \mathtt{1101001010010011000010100101001100001001000100100}
+    \]
+    \item Explique por que a cadeia $11$ pode ser usada como separador entre transições sem ambiguidade.
+\end{enumerate}
+\end{samepage}
+
+% ------------------------------------------------------------------
+% Diss-III — Cardinality / diagonalization
+% ------------------------------------------------------------------
+\item \begin{samepage}Resolva os itens a seguir.
+
+\begin{enumerate}[(a)]
+    \item Mostre que o conjunto $\Sigma^{*}$, com $\Sigma = \{0, 1\}$, é contável, exibindo uma enumeração explícita dos seus elementos.
+    \item Mostre que $2^{\Sigma^{*}}$, o conjunto de todas as linguagens binárias, é incontável. Use o argumento da diagonalização de Cantor visto em aula.
+\end{enumerate}
+\end{samepage}
+
+% ------------------------------------------------------------------
+% Diss-IV — Prove A_MT undecidable (skull)
+% ------------------------------------------------------------------
+\item \begin{samepage}\emoji{skull-and-crossbones} Reconstrua a prova por contradição de que $A_{\text{MT}}$ não é Turing-decidível. Estruture a demonstração nos seguintes passos:
+
+\begin{enumerate}[(a)]
+    \item Hipótese inicial: descreva o comportamento do decisor $H$ que se assume existir para $A_{\text{MT}}$.
+    \item Construção de $D$: defina, a partir de $H$, uma MT $D$ cuja entrada é a descrição $\langle M \rangle$ de uma MT $M$. Justifique por que $D$ é também um decisor.
+    \item Avaliação de $D(\langle D \rangle)$: derive a contradição analisando os dois casos possíveis ($D$ aceita $\langle D \rangle$ e $D$ rejeita $\langle D \rangle$).
+    \item Conclua, a partir da contradição, que $A_{\text{MT}}$ não é Turing-decidível.
+\end{enumerate}
+\end{samepage}
+
+\end{enumerate}
+
+% ============================================================
+\subsection*{Gabarito}
+% ============================================================
+\color{blue}
+
+\begin{enumerate}[I)]
+
+% --- Diss-I ---
+\item Esboço da simulação.
+
+\begin{enumerate}[(a)]
+    \item \textbf{Codificação na fita única.} Use o símbolo $\#$ como separador. A fita de $M$ inicia no formato:
+    \[
+        \#\,\dot{w}_1\,w_2\,\ldots\,w_n\,\#\,\dot{\sqcup}\,\#\,\dot{\sqcup}\,\#\,\ldots\,\#
+    \]
+    Cada bloco entre dois $\#$ corresponde ao conteúdo de uma das $k$ fitas de $N$. O alfabeto da fita de $M$ é $\Gamma_{N} \cup \dot{\Gamma}_{N} \cup \{\#\}$, em que $\dot{\Gamma}_{N}$ é uma cópia de $\Gamma_{N}$ na qual cada símbolo $X$ aparece com um ponto, $\dot{X}$. O ponto sobre um símbolo indica a posição da cabeça virtual sobre aquela fita; em cada bloco há exatamente um símbolo pontuado.
+
+    \item \textbf{Simulação de um passo.} Para simular um único passo de $N$, $M$ executa:
+    \begin{enumerate}
+        \item Varre a fita do primeiro $\#$ até o $(k+1)$-ésimo $\#$, lendo os símbolos pontuados ao longo do caminho e armazenando-os no controle finito (o estado interno tem informação suficiente para guardar uma combinação de $k$ símbolos de $\Gamma_{N}$).
+        \item Consulta a função de transição $\delta_{N}$ com base no estado atual de $N$ e nos $k$ símbolos lidos, obtendo o próximo estado de $N$, os $k$ símbolos a escrever e as $k$ direções de movimento.
+        \item Faz uma segunda passagem pela fita, atualizando cada bloco: substitui o símbolo pontuado pela versão sem ponto do novo símbolo e move o ponto uma posição para o lado indicado.
+        \item Se ao mover uma cabeça virtual o ponto cair sobre um $\#$ (final do bloco), $M$ desloca todo o conteúdo à direita uma posição e escreve $\dot{\sqcup}$ na nova posição livre, simulando uma fita virtualmente infinita à direita.
+    \end{enumerate}
+
+    \item \textbf{Justificativa do teorema.} Define-se o invariante: após simular os primeiros $t$ passos de $N$ sobre $w$, o estado de controle de $M$ codifica o estado de $N$ no instante $t$, e os $k$ blocos da fita de $M$ contêm exatamente o conteúdo das $k$ fitas de $N$ nesse instante, com cada cabeça virtual representada por um símbolo pontuado na posição correta. Por indução em $t$:
+    \begin{itemize}
+        \item \emph{Base} ($t = 0$). A configuração inicial de $M$, descrita em (a), codifica $w$ na fita 1 de $N$ e $\sqcup$ nas demais, com cada cabeça sobre o primeiro símbolo, refletindo a configuração inicial de $N$.
+        \item \emph{Passo}. Se o invariante vale após $t$ passos de $N$, o procedimento descrito em (b) lê os $k$ símbolos pontuados, consulta $\delta_N$ e atualiza cada bloco para refletir o $(t+1)$-ésimo passo de $N$, preservando o invariante.
+    \end{itemize}
+    Em particular, $M$ atinge um estado de aceite se e somente se $N$ atinge um estado de aceite no mesmo instante; logo, $L(N) = L(M)$. Como $w$ foi arbitrário, conclui-se que toda linguagem reconhecida por uma MT de $k$ fitas também é reconhecida por uma MT de uma única fita.
+\end{enumerate}
+
+% --- Diss-II ---
+\item Codificação binária de MTs.
+\begin{enumerate}[(a)]
+    \item Temos $i = 4$, $j = 3$ (símbolo $\sqcup$), $k = 3$ (estado de rejeição), $l = 3$ e $m = 2$ (direção $D$). A codificação é
+    \[
+        0^{4}\,1\,0^{3}\,1\,0^{3}\,1\,0^{3}\,1\,0^{2} = \mathtt{0000\,1\,000\,1\,000\,1\,000\,1\,00}.
+    \]
+
+    \item Separando a cadeia nos separadores $\mathtt{11}$, obtemos três transições:
+    \begin{itemize}
+        \item $\mathtt{0\,1\,00\,1\,0\,1\,00\,1\,00}$, com $(i, j, k, l, m) = (1, 2, 1, 2, 2)$: $\delta(q_1, 1) = (q_1, 1, D)$.
+        \item $\mathtt{0000\,1\,0\,1\,00\,1\,0\,1\,00}$, com $(i, j, k, l, m) = (4, 1, 2, 1, 2)$: $\delta(q_4, 0) = (q_2, 0, D)$.
+        \item $\mathtt{0000\,1\,00\,1\,000\,1\,00\,1\,00}$, com $(i, j, k, l, m) = (4, 2, 3, 2, 2)$: $\delta(q_4, 1) = (q_3, 1, D)$.
+    \end{itemize}
+    Em palavras: em $q_1$ a máquina avança sobre um $1$, e em $q_4$ ela aceita ao ler $0$ e rejeita ao ler $1$.
+
+    \item Na codificação de uma transição, os expoentes $i, j, k, l, m$ são todos maiores ou iguais a $1$. Assim, dentro de $T$ cada $1$ fica entre dois blocos não vazios de $0$s, e $T$ começa e termina com $0$. A cadeia $11$ nunca aparece dentro da codificação de uma transição, e toda ocorrência de $11$ na codificação da MT marca o início de uma nova transição.
+\end{enumerate}
+
+% --- Diss-III ---
+\item
+\begin{enumerate}[(a)]
+    \item \textbf{$\Sigma^{*}$ é contável.} Construímos uma enumeração ordenando as cadeias por comprimento e, dentro de cada comprimento, por ordem lexicográfica:
+    \[
+        \varepsilon,\; 0,\; 1,\; 00,\; 01,\; 10,\; 11,\; 000,\; 001,\; 010,\; 011,\; 100,\; 101,\; 110,\; 111,\; 0000,\; \ldots
+    \]
+    Cada cadeia binária aparece exatamente uma vez nessa lista, definindo uma bijeção entre $\mathbb{N}^{+}$ e $\Sigma^{*}$. Logo, $\Sigma^{*}$ é contável.
+
+    \item \textbf{$2^{\Sigma^{*}}$ é incontável.} Suponha, por contradição, que $2^{\Sigma^{*}}$ é contável. Então existe uma listagem $L_1, L_2, L_3, \ldots$ de todas as linguagens binárias.
+
+    Fixe a enumeração $s_1, s_2, s_3, \ldots$ de $\Sigma^{*}$ obtida no item (a). Cada $L_i$ pode ser representada pela cadeia binária infinita $b_i = b_{i,1}\,b_{i,2}\,b_{i,3}\,\ldots$, em que $b_{i,j} = 1$ se $s_j \in L_i$ e $b_{i,j} = 0$ caso contrário.
+
+    Construa a cadeia $d = d_1\,d_2\,d_3\,\ldots$ tomando $d_i = 1 - b_{i,i}$ para todo $i \geq 1$ (complemento da diagonal). Por construção, $d$ difere de $b_i$ na $i$-ésima posição, para todo $i$, portanto a linguagem $L_d$ associada a $d$ não coincide com nenhuma $L_i$ da listagem. Logo, $L_d \notin \{L_1, L_2, \ldots\}$, contradizendo a hipótese de que a listagem cobre todas as linguagens.
+
+    Concluímos que $2^{\Sigma^{*}}$ é incontável.
+\end{enumerate}
+
+\textbf{Linguagens não Turing-reconhecíveis.} Como o conjunto das MTs é contável (cada MT é codificada por uma cadeia binária finita) e $2^{\Sigma^{*}}$ é incontável, existem linguagens que não são reconhecidas por nenhuma Máquina de Turing.
+
+% --- Diss-IV ---
+\item Prova por contradição de que $A_{\text{MT}}$ não é Turing-decidível.
+
+\begin{enumerate}[(a)]
+    \item \textbf{Hipótese inicial.} Suponha, com o intuito de obter contradição, que existe uma MT $H$ que decide $A_{\text{MT}}$, ou seja:
+    \[
+        H(\langle M, w \rangle) = \begin{cases}
+            \text{aceita}, & \text{se } M \text{ aceita } w, \\
+            \text{rejeita}, & \text{se } M \text{ não aceita } w.
+        \end{cases}
+    \]
+    Como $H$ é decisor, $H$ \textbf{para} em toda entrada $\langle M, w \rangle$, mesmo que $M$ entre em loop sobre $w$.
+
+    \item \textbf{Construção de $D$.} A partir de $H$, define-se a MT $D$ que recebe a descrição $\langle M \rangle$ de uma MT e procede:
+    \begin{enumerate}
+        \item Executa $H$ sobre a entrada $\langle M, \langle M \rangle \rangle$.
+        \item Se $H$ aceita, $D$ \textbf{rejeita}.
+        \item Se $H$ rejeita, $D$ \textbf{aceita}.
+    \end{enumerate}
+    Como $H$ é decisor, $H$ sempre para em $\langle M, \langle M \rangle \rangle$, e $D$ termina logo em seguida ao inverter a resposta. Logo, $D$ também é decisor.
+
+    \item \textbf{Avaliação de $D(\langle D \rangle)$.} Por definição de $D$:
+    \[
+        D(\langle D \rangle) \text{ aceita} \iff H(\langle D, \langle D \rangle \rangle) \text{ rejeita} \iff D \text{ não aceita } \langle D \rangle.
+    \]
+    Analise os dois casos:
+    \begin{itemize}
+        \item \emph{Caso 1: $D$ aceita $\langle D \rangle$.} Então $H(\langle D, \langle D \rangle \rangle)$ rejeitou; pela definição de $H$, isso significa que $D$ não aceita $\langle D \rangle$. Contradição.
+        \item \emph{Caso 2: $D$ rejeita $\langle D \rangle$.} Então $H(\langle D, \langle D \rangle \rangle)$ aceitou; pela definição de $H$, isso significa que $D$ aceita $\langle D \rangle$. Contradição.
+    \end{itemize}
+    Em qualquer dos casos, $D(\langle D \rangle)$ leva a uma contradição.
+
+    \item \textbf{Conclusão.} A contradição mostra que a hipótese sobre a existência de $H$ é falsa. Portanto, não existe decisor para $A_{\text{MT}}$, ou seja, $A_{\text{MT}}$ \textbf{não é Turing-decidível}.
+\end{enumerate}
+
+\end{enumerate}
+
+\end{document}

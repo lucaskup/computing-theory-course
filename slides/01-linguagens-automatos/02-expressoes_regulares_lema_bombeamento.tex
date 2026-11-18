@@ -98,19 +98,23 @@
 \begin{frame}{Definição indutiva: indução}
     \begin{block}{Indução}
         \begin{itemize}
-            \item Se $E$ e $F$ são expressões regulares, então $E + F$ denota a união entre $L(E)$ e $L(F)$.
+            \item Se $E$ e $F$ são expressões regulares, então $E \cup F$ denota a união entre $L(E)$ e $L(F)$.
             \item Se $E$ e $F$ são expressões regulares, então $EF$ denota a concatenação entre $L(E)$ e $L(F)$.
-            \item Se $E$ é uma expressão regular, então $E^*$ denota o fechamento de Kleene de $L(E)$.
+            \item Se $E$ é uma expressão regular, então $E^*$ denota o fecho de Kleene de $L(E)$.
             \item Se $E$ é uma expressão regular, então $(E)$ denota a própria $L(E)$.
         \end{itemize}
     \end{block}
+    \begin{itemize}
+        \item \alert{Precedência}: primeiro a estrela, depois a concatenação, depois a união. Parênteses alteram essa ordem. Exemplo: $ab^* \cup c = (a(b^*)) \cup c$.
+        \item \alert{Abreviação}: $E^+ = EE^*$ (uma ou mais repetições de $E$).
+    \end{itemize}
 \end{frame}
 
 \begin{frame}{Exercício: identifique as linguagens}
-    \begin{block}{Considere $\Sigma$ como a linguagem formada por um dos símbolos do alfabeto $\{0, 1\}$}
-    \end{block}
+    Nas expressões abaixo, o alfabeto é $\{0, 1\}$ e $\Sigma$ abrevia a expressão $(0 \cup 1)$.
+
     \vspace{0.4em}
-    Identifique as linguagens descritas pelas expressões regulares abaixo:
+    Identifique as linguagens descritas pelas expressões regulares:
     \begin{columns}[T]
         \column{0.5\textwidth}
         \begin{enumerate}
@@ -150,18 +154,18 @@
 \section{Equivalência entre ER e AF}
 %------------------------------------------------
 
-\begin{frame}{Equivalência entre ER e AFD}
+\begin{frame}{Equivalência entre ER e AF}
     \begin{itemize}
-        \item ER e AFD reconhecem exatamente a mesma classe de linguagens.
+        \item Expressões regulares e autômatos finitos descrevem exatamente a mesma classe de linguagens.
         \item Para provar essa equivalência precisamos realizar duas construções:
         \begin{enumerate}
-            \item A partir de uma ER, construir um AFD que reconhece a mesma linguagem.
-            \item A partir de um AFD, construir uma ER que reconhece a mesma linguagem.
+            \item A partir de uma ER, construir um autômato finito que reconhece a mesma linguagem (ER $\to$ AFN).
+            \item A partir de um AFD, construir uma ER que descreve a mesma linguagem (AFD $\to$ AFNG $\to$ ER, por eliminação de estados).
         \end{enumerate}
     \end{itemize}
 \end{frame}
 
-\begin{frame}{ER $\to$ AFD}
+\begin{frame}{ER $\to$ AF}
     \begin{itemize}
         \item Como já vimos, AFD e AFN possuem o mesmo poder computacional.
         \item Por conveniência, vamos mostrar como converter uma ER em \textcolor{blue}{AFN}.
@@ -211,7 +215,7 @@
     \end{center}
 \end{frame}
 
-\begin{frame}{ER $\to$ AFN: união $E + F$}
+\begin{frame}{ER $\to$ AFN: união $E \cup F$}
     Dados $N_1$ e $N_2$ que reconhecem $L(E)$ e $L(F)$, construímos $N$ para a união.
     \vspace{0.4em}
     \begin{center}
@@ -246,39 +250,39 @@
             \node at (0.45,0.85) {$N_1$};
             \node[circle, draw, minimum size=4mm] (n1s) at (0.9, 0.2) {};
             \draw[->] ($(n1s.west)+(-0.3,0)$) -- (n1s.west);
-            \node[circle, draw, minimum size=4mm] (n1f1) at (2.9, 0.6) {};
-            \node[circle, draw, minimum size=4mm] (n1f2) at (2.9, 0.0) {};
-            \node[circle, draw, minimum size=4mm] (n1f3) at (2.9, -0.4) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f1) at (2.9, 0.7) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f2) at (2.9, 0.2) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f3) at (2.9, -0.3) {};
             \draw[rounded corners=3pt] (3.9,-0.6) rectangle (7.0,1.0);
             \node at (4.15,0.85) {$N_2$};
             \node[circle, draw, minimum size=4mm] (n2s) at (4.6, 0.2) {};
             \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f1) at (6.6, 0.6) {};
             \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f2) at (6.6, -0.2) {};
-            \path (n1f1) edge node[above] {$\varepsilon$} (n2s)
-                  (n1f2) edge node[above] {$\varepsilon$} (n2s)
-                  (n1f3) edge node[below] {$\varepsilon$} (n2s);
+            \path (n1f1) edge node[above, pos=0.35, inner sep=1.5pt] {$\varepsilon$} (n2s)
+                  (n1f2) edge node[above, pos=0.3, inner sep=1.5pt] {$\varepsilon$} (n2s)
+                  (n1f3) edge node[below, pos=0.35, inner sep=1.5pt] {$\varepsilon$} (n2s);
         \end{tikzpicture}
     \end{center}
     Os antigos estados de aceite de $N_1$ deixam de ser de aceite e ganham $\varepsilon$-transições para o estado inicial de $N_2$.
 \end{frame}
 
-\begin{frame}{ER $\to$ AFN: fechamento de Kleene $E^*$}
+\begin{frame}{ER $\to$ AFN: fecho de Kleene $E^*$}
     Dado $N_1$ que reconhece $L(E)$, construímos $N$ que reconhece $L(E)^*$.
     \vspace{0.4em}
     \begin{center}
         \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
-            \draw[rounded corners=4pt] (-0.4,-1.0) rectangle (5.8,1.4);
-            \node[font=\small] at (-0.1,1.1) {$N$};
+            \draw[rounded corners=4pt] (-0.5,-1.55) rectangle (6.3,1.95);
+            \node[font=\small] at (-0.15,1.62) {$N$};
             \node[circle, draw, double, double distance=0.6pt, minimum size=4mm] (s) at (0.4,0.2) {};
             \draw[->] ($(s.west)+(-0.4,0)$) -- (s.west);
-            \draw[rounded corners=3pt] (1.4,-0.6) rectangle (5.6,1.0);
-            \node at (1.65,0.85) {$N_1$};
-            \node[circle, draw, minimum size=4mm] (n1s) at (2.0, 0.2) {};
-            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f1) at (5.0, 0.6) {};
-            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f2) at (5.0, -0.2) {};
+            \draw[rounded corners=3pt] (1.4,-1.2) rectangle (6.0,1.6);
+            \node at (1.75,1.35) {$N_1$};
+            \node[circle, draw, minimum size=4mm] (n1s) at (2.1, 0.2) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f1) at (5.3, 0.6) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n1f2) at (5.3, -0.2) {};
             \path (s) edge node[above] {$\varepsilon$} (n1s)
-                  (n1f1) edge[bend right=40] node[above] {$\varepsilon$} (n1s)
-                  (n1f2) edge[bend right=55] node[below] {$\varepsilon$} (n1s);
+                  (n1f1) edge[bend right=32] node[above] {$\varepsilon$} (n1s)
+                  (n1f2) edge[bend left=32] node[below] {$\varepsilon$} (n1s);
         \end{tikzpicture}
     \end{center}
     Um novo estado inicial, também de aceite (para reconhecer $\varepsilon$), liga-se via $\varepsilon$ ao estado inicial de $N_1$. Cada antigo estado de aceite ganha uma $\varepsilon$-transição de volta a $N_1$.
@@ -317,8 +321,8 @@
     \end{center}
 \end{frame}
 
-\begin{frame}{Exemplo: união e fechamento de Kleene}
-    Aplicamos a união (parte superior) e em seguida o fechamento de Kleene (parte inferior).
+\begin{frame}{Exemplo: união e fecho de Kleene}
+    Aplicamos a união (parte superior) e em seguida o fecho de Kleene (parte inferior).
     \begin{center}
         \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\scriptsize}]
             % ab ∪ a
@@ -346,39 +350,197 @@
             \node at (-1.4, 0.4) {$(ab \cup a)^*$};
             \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (ks) at (0.4, 0.4) {};
             \draw[->] ($(ks.west)+(-0.4,0)$) -- (ks.west);
-            \node[circle, draw, minimum size=5mm, fill=gray!10] (kus) at (1.6, 0.4) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (kus) at (1.8, 0.4) {};
             \draw[->] (ks) -- node[above] {$\varepsilon$} (kus);
-            \node[circle, draw, minimum size=5mm, fill=gray!10] (k1) at (2.8, 1.0) {};
-            \node[circle, draw, minimum size=5mm, fill=gray!10] (k2) at (4.0, 1.0) {};
-            \node[circle, draw, minimum size=5mm, fill=gray!10] (k3) at (5.2, 1.0) {};
-            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (k4) at (6.4, 1.0) {};
-            \draw[->] (kus) edge[bend left=15] node[above] {$\varepsilon$} (k1);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k1) at (3.4, 1.1) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k2) at (4.7, 1.1) {};
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (k3) at (6.0, 1.1) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (k4) at (7.3, 1.1) {};
+            \draw[->] (kus) -- node[below, pos=0.6, inner sep=2pt] {$\varepsilon$} (k1);
             \draw[->] (k1) -- node[above] {$a$} (k2);
             \draw[->] (k2) -- node[above] {$\varepsilon$} (k3);
             \draw[->] (k3) -- node[above] {$b$} (k4);
-            \node[circle, draw, minimum size=5mm, fill=gray!10] (kv1) at (2.8, -0.2) {};
-            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (kv2) at (4.0, -0.2) {};
-            \draw[->] (kus) edge[bend right=15] node[below] {$\varepsilon$} (kv1);
+            \node[circle, draw, minimum size=5mm, fill=gray!10] (kv1) at (3.4, -0.3) {};
+            \node[circle, draw, double, double distance=0.6pt, minimum size=5mm, fill=gray!10] (kv2) at (4.7, -0.3) {};
+            \draw[->] (kus) -- node[above, pos=0.6, inner sep=2pt] {$\varepsilon$} (kv1);
             \draw[->] (kv1) -- node[above] {$a$} (kv2);
-            \draw[->] (k4) edge[bend right=40] node[above] {$\varepsilon$} (kus);
-            \draw[->] (kv2) edge[bend left=35] node[below] {$\varepsilon$} (kus);
+            \draw[->] (k4) to[out=120, in=75, looseness=0.7] node[above, pos=0.5] {$\varepsilon$} (kus);
+            \draw[->] (kv2) to[out=-120, in=-75, looseness=0.8] node[below, pos=0.5] {$\varepsilon$} (kus);
         \end{tikzpicture}
     \end{center}
 \end{frame}
 
 \begin{frame}{AFD $\to$ ER}
     \begin{itemize}
-        \item A construção da expressão regular a partir de um AFD é mais elaborada.
-        \item A ideia padrão consiste em converter o AFD em um \textcolor{blue}{autômato finito generalizado} e eliminar estados gradualmente, registrando os rótulos como expressões regulares.
-        \item Demonstração detalhada: Teorema 1.6 de \cite{sipser2013introduction}.
+        \item A conversão usa um modelo intermediário, o \textcolor{blue}{autômato finito não determinístico generalizado} (AFNG).
+        \item Em um AFNG, o rótulo de cada aresta é uma \alert{expressão regular}. Uma aresta com rótulo $R$ é percorrida lendo um bloco da entrada que pertence a $L(R)$.
+        \item Roteiro da conversão:
+        \begin{enumerate}
+            \item Transformar o AFD em um AFNG.
+            \item Eliminar os estados um a um, ajustando os rótulos para preservar a linguagem.
+            \item Parar quando restarem dois estados. O rótulo da única aresta é a ER procurada.
+        \end{enumerate}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{AFNG: forma usada na conversão}
+    \begin{block}{Condições}
+        \begin{itemize}
+            \item Estado inicial $s$: arestas para todos os outros estados, nenhuma aresta de entrada.
+            \item Estado de aceite $f$, único e diferente de $s$: arestas vindas de todos os outros estados, nenhuma aresta de saída.
+            \item Demais estados: uma aresta para cada um dos demais e para si mesmo.
+        \end{itemize}
+    \end{block}
+    \textbf{Do AFD ao AFNG:}
+    \begin{itemize}
+        \item Novo estado inicial $s$, com $\varepsilon$-transição para o antigo estado inicial.
+        \item Novo estado de aceite $f$, com $\varepsilon$-transições vindas dos antigos estados de aceite.
+        \item Arestas paralelas viram uma aresta com a união dos rótulos (por exemplo, $0 \cup 1$).
+        \item Arestas ausentes recebem o rótulo $\emptyset$ e ficam fora do desenho.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Regra de eliminação de um estado}
+    Para eliminar o estado $q_{\mathrm{rem}}$ (diferente de $s$ e de $f$), atualizamos o rótulo de cada par $(q_i, q_j)$ de estados restantes:
+    \begin{center}
+        \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+            \node[circle, draw, fill=gray!10, minimum size=10mm] (qi) at (0, 0) {$q_i$};
+            \node[circle, draw, fill=gray!10, minimum size=10mm] (qj) at (4, 0) {$q_j$};
+            \node[circle, draw, fill=gray!10, minimum size=10mm] (qr) at (2, 1.5) {$q_{\mathrm{rem}}$};
+            \path (qi) edge node[above left] {$R_1$} (qr)
+                  (qr) edge[loop above] node {$R_2$} (qr)
+                  (qr) edge node[above right] {$R_3$} (qj)
+                  (qi) edge node[below] {$R_4$} (qj);
+            \node[font=\Large] at (5.6, 0.6) {$\Longrightarrow$};
+            \node[circle, draw, fill=gray!10, minimum size=10mm] (pi) at (7.2, 0.6) {$q_i$};
+            \node[circle, draw, fill=gray!10, minimum size=10mm] (pj) at (11.6, 0.6) {$q_j$};
+            \path (pi) edge node[above] {$R_1 R_2^* R_3 \cup R_4$} (pj);
+        \end{tikzpicture}
+    \end{center}
+    \begin{itemize}
+        \item $R_1 R_2^* R_3$ cobre os caminhos que passavam por $q_{\mathrm{rem}}$, e $R_4$ é a aresta direta que já existia.
+        \item A regra vale para todo par com $q_i \neq f$ e $q_j \neq s$, inclusive quando $q_i = q_j$ (laço).
+        \item Simplificações: $R\,\emptyset = \emptyset\,R = \emptyset$, \quad $R \cup \emptyset = R$, \quad $R\,\varepsilon = \varepsilon\,R = R$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: do AFD ao AFNG}
+    \begin{columns}[T]
+        \column{0.42\textwidth}
+        \begin{center}
+            \textbf{AFD $M$}\\[0.4em]
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=9mm] (q1) at (0, 0) {$q_1$};
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (q2) at (2.6, 0) {$q_2$};
+                \draw[->] ($(q1.west)+(-0.6,0)$) -- (q1.west);
+                \path (q1) edge[loop above] node {$0$} (q1)
+                      (q2) edge[loop above] node {$0$} (q2)
+                      (q1) edge[bend left=22] node[above] {$1$} (q2)
+                      (q2) edge[bend left=22] node[below] {$1$} (q1);
+            \end{tikzpicture}
+        \end{center}
+        \column{0.55\textwidth}
+        \begin{center}
+            \textbf{AFNG equivalente}\\[0.4em]
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (s) at (0, 0) {$s$};
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (q1) at (2.4, 0) {$q_1$};
+                \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=9mm] (f) at (4.8, 0) {$f$};
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (q2) at (2.4, 2.2) {$q_2$};
+                \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+                \path (s) edge node[above] {$\varepsilon$} (q1)
+                      (q1) edge node[above] {$\varepsilon$} (f)
+                      (q1) edge[loop below] node {$0$} (q1)
+                      (q2) edge[loop right] node {$0$} (q2)
+                      (q1) edge[bend left=25] node[left] {$1$} (q2)
+                      (q2) edge[bend left=25] node[right] {$1$} (q1);
+            \end{tikzpicture}
+        \end{center}
+    \end{columns}
+    \vspace{0.3em}
+    \begin{itemize}
+        \item $L(M) = \{w \mid w \text{ tem um número par de } \mathtt{1}\text{s}\}$.
+        \item As arestas fora do desenho, como $(s, q_2)$, $(s, f)$ e $(q_2, f)$, têm rótulo $\emptyset$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: eliminando $q_2$}
+    \begin{columns}[T]
+        \column{0.45\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (s) at (0, 0) {$s$};
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (q1) at (2.4, 0) {$q_1$};
+                \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=9mm] (f) at (4.8, 0) {$f$};
+                \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+                \path (s) edge node[above] {$\varepsilon$} (q1)
+                      (q1) edge node[above] {$\varepsilon$} (f)
+                      (q1) edge[loop above] node {$1 0^* 1 \cup 0$} (q1);
+            \end{tikzpicture}
+        \end{center}
+        \column{0.55\textwidth}
+        Regra $R_1 R_2^* R_3 \cup R_4$ com $q_{\mathrm{rem}} = q_2$ e $R_2 = 0$:
+        \vspace{0.3em}
+        \begin{center}
+            \begin{tabular}{cl}
+                \toprule
+                Par & Novo rótulo \\
+                \midrule
+                $(q_1, q_1)$ & $1\,0^*\,1 \cup 0$ \\
+                $(q_1, f)$ & $1\,0^*\,\emptyset \cup \varepsilon = \varepsilon$ \\
+                $(s, q_1)$ & $\emptyset\,0^*\,1 \cup \varepsilon = \varepsilon$ \\
+                $(s, f)$ & $\emptyset\,0^*\,\emptyset \cup \emptyset = \emptyset$ \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+    \end{columns}
+    \vspace{0.6em}
+    \begin{itemize}
+        \item O laço em $q_1$ agora registra as duas formas de sair de $q_1$ e voltar: ler um $0$, ou passar por $q_2$ lendo $1\,0^*\,1$.
+        \item Os pares $(q_1, f)$ e $(s, q_1)$ mantêm o rótulo $\varepsilon$, porque $q_2$ tinha rótulo $\emptyset$ para $f$ e a partir de $s$.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: eliminando $q_1$}
+    \begin{columns}[T]
+        \column{0.5\textwidth}
+        \begin{center}
+            \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
+                \node[circle, draw, fill=gray!10, minimum size=10mm] (s) at (0, 0) {$s$};
+                \node[circle, draw, double, double distance=1.2pt, fill=gray!10, minimum size=9mm] (f) at (4.2, 0) {$f$};
+                \draw[->] ($(s.west)+(-0.6,0)$) -- (s.west);
+                \path (s) edge node[above] {$(1 0^* 1 \cup 0)^*$} (f);
+            \end{tikzpicture}
+        \end{center}
+        Com $q_{\mathrm{rem}} = q_1$, $R_1 = \varepsilon$, $R_2 = 1 0^* 1 \cup 0$, $R_3 = \varepsilon$ e $R_4 = \emptyset$:
+        \[ \varepsilon\,(1 0^* 1 \cup 0)^*\,\varepsilon \cup \emptyset = (1 0^* 1 \cup 0)^*. \]
+        \column{0.46\textwidth}
+        \begin{center}
+            \begin{tabular}{lcc}
+                \toprule
+                String & AFD $M$ & ER \\
+                \midrule
+                $\varepsilon$ & aceita & gera \\
+                $\mathtt{0110}$ & aceita & gera \\
+                $\mathtt{1001}$ & aceita & gera \\
+                $\mathtt{10}$ & rejeita & não gera \\
+                $\mathtt{111}$ & rejeita & não gera \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+    \end{columns}
+    \vspace{0.5em}
+    \begin{itemize}
+        \item $L(M)$ é descrita por $(1 0^* 1 \cup 0)^*$: blocos $0$ ou blocos com exatamente dois $\mathtt{1}$s.
+        \item Prova de que a eliminação de estados preserva a linguagem para qualquer AFD: Lema 1.60 de \cite{sipser2013introduction}.
     \end{itemize}
 \end{frame}
 
 %------------------------------------------------
-\section{Linguagens não-regulares}
+\section{Linguagens não regulares}
 %------------------------------------------------
 
-\begin{frame}{Linguagens não-regulares}
+\begin{frame}{Linguagens não regulares}
     Considere a linguagem:
     \[ B = \{0^n 1^n \mid n \geq 0\}. \]
     \begin{itemize}
@@ -409,18 +571,18 @@
         \item O \alert{Lema do Bombeamento} permite provar que certas linguagens não são regulares.
         \item Ideia:
         \begin{itemize}
-            \item Se uma linguagem é regular, então existe um AFD com $n$ estados que a reconhece.
-            \item Qualquer string da linguagem com tamanho maior do que $n$ obriga o autômato a repetir algum estado, ou seja, existe um \textcolor{blue}{ciclo} no AFD.
+            \item Se uma linguagem é regular, então existe um AFD com $p$ estados que a reconhece.
+            \item Ao ler uma string da linguagem com tamanho pelo menos $p$, o autômato visita pelo menos $p + 1$ estados e, portanto, repete algum: o caminho contém um \textcolor{blue}{ciclo}.
             \item Esse ciclo pode ser percorrido qualquer número de vezes, gerando outras strings que também pertencem à linguagem.
         \end{itemize}
     \end{itemize}
 \end{frame}
 
 \begin{frame}{Decomposição $w = xyz$}
-    Toda string suficientemente longa da linguagem pode ser separada em três pedaços:
+    Toda string $w$ da linguagem com $|w| \geq p$ pode ser separada em três pedaços:
     \begin{itemize}
         \item $w = xyz$.
-        \item $|xy| \leq n$.
+        \item $|xy| \leq p$.
         \item $|y| \geq 1$.
         \item Para todo $i \geq 0$, $xy^iz$ pertence à linguagem.
     \end{itemize}
@@ -474,18 +636,18 @@
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Exemplo: $A = \{a^n b^n \mid n \geq 0\}$ não é regular}
+\begin{frame}{Exemplo: $B = \{0^n 1^n \mid n \geq 0\}$ não é regular}
     \begin{itemize}
-        \item Suponha, com o intuito de obter uma contradição, que $A$ é regular.
-        \item Existe então um AFD com $p$ estados que reconhece $A$.
-        \item Considere $w = a^p b^p$. Como $w \in A$ e $|w| \geq p$, pelo Lema do Bombeamento podemos escrever $w = xyz$ com:
+        \item Suponha, com o intuito de obter uma contradição, que $B$ é regular.
+        \item Seja $p$ o tamanho do bombeamento dado pelo lema.
+        \item Considere $w = 0^p 1^p$. Como $w \in B$ e $|w| \geq p$, pelo Lema do Bombeamento podemos escrever $w = xyz$ com:
         \begin{itemize}
             \item $|xy| \leq p$ e $|y| \geq 1$.
-            \item Para todo $i \geq 0$, $xy^iz \in A$.
+            \item Para todo $i \geq 0$, $xy^iz \in B$.
         \end{itemize}
-        \item Como $|xy| \leq p$, $y$ é formado apenas pelo símbolo $a$.
-        \item Tome $i = 2$: a string $xy^2z$ tem mais $a$s do que $b$s, logo $xy^2z \notin A$. \alert{Absurdo!}
-        \item Portanto, $A$ não é regular.
+        \item Como $|xy| \leq p$, $y$ é formado apenas por $\mathtt{0}$s.
+        \item Tome $i = 2$: a string $xy^2z$ tem mais $\mathtt{0}$s do que $\mathtt{1}$s, logo $xy^2z \notin B$. \alert{Absurdo!}
+        \item Portanto, $B$ não é regular.
     \end{itemize}
 \end{frame}
 

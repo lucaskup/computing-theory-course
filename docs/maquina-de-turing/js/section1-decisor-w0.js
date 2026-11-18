@@ -1,4 +1,4 @@
-/* Seção 1: a MT M da lista 02, que decide {w0 | w ∈ {0,1}*}.
+/* Seção 1: a MT M da lista 01, que decide {w0 | w ∈ {0,1}*}.
    δ é total (todas as combinações estão definidas), então M é um decisor. */
 (function () {
   'use strict';
@@ -6,7 +6,7 @@
   TC.sections = TC.sections || [];
 
   const M = {
-    states: ['q₁', 'q₄', 'qₐ', 'qᵣ'],
+    states: ['q₁', 'q₂', 'qₐ', 'qᵣ'],
     sigma: ['0', '1'],
     gamma: ['0', '1', '⊔'],
     blank: '⊔',
@@ -14,8 +14,8 @@
     accept: 'qₐ',
     reject: 'qᵣ',
     delta: {
-      'q₁': { '0': ['q₁', '0', 'R'], '1': ['q₁', '1', 'R'], '⊔': ['q₄', '⊔', 'L'] },
-      'q₄': { '0': ['qₐ', '0', 'R'], '1': ['qᵣ', '1', 'R'], '⊔': ['qᵣ', '⊔', 'R'] },
+      'q₁': { '0': ['q₁', '0', 'D'], '1': ['q₁', '1', 'D'], '⊔': ['q₂', '⊔', 'E'] },
+      'q₂': { '0': ['qₐ', '0', 'D'], '1': ['qᵣ', '1', 'D'], '⊔': ['qᵣ', '⊔', 'D'] },
     },
   };
   const MAX_STEPS = 500;

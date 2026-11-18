@@ -100,14 +100,14 @@
       <p class="course-subtitle">Demonstrações interativas da aula de Máquina de Turing</p>
       <p class="course-desc">
         A demonstração executa três máquinas dos slides passo a passo sobre a fita: o decisor da
-        lista 02 para <span class="formula">{w0 | w ∈ {0,1}*}</span>, a
+        lista 01 para <span class="formula">{w0 | w ∈ {0,1}*}</span>, a
         <span class="formula">MT₁</span> que reconhece
         <span class="formula">B = {w#w | w ∈ {0,1}*}</span> por ziguezague e a
         <span class="formula">MT₂</span> que decide
         <span class="formula">A = {0<sup>2ⁿ</sup> | n ≥ 0}</span>.
-        Notação da aula: <span class="formula">M = (Q, Σ, Γ, δ, q₀, q<sub>accept</sub>, q<sub>reject</sub>)</span>,
+        Notação da aula: <span class="formula">M = (Q, Σ, Γ, δ, q₀, q<sub>a</sub>, q<sub>r</sub>)</span>,
         símbolo em branco <span class="formula">⊔</span>, função de transição
-        <span class="formula">δ : Q × Γ → Q × Γ × {L, R}</span> e configurações escritas como
+        <span class="formula">δ : Q × Γ → Q × Γ × {E, D}</span> e configurações escritas como
         <span class="formula">uqv</span>, com o estado imediatamente antes do símbolo sob a
         cabeça (por exemplo <span class="formula">x1 q₆ #x1</span>).
       </p>
@@ -119,17 +119,15 @@
     <div class="container">
       <h2 class="section-title">1 · Uma MT para decidir {w0 | w ∈ {0,1}*}</h2>
       <p class="demo-text">
-        A máquina <span class="formula">M</span> abaixo é a da lista de exercícios 02. Ela decide
+        A máquina <span class="formula">M</span> abaixo é a da lista de exercícios 01. Ela decide
         a linguagem <span class="formula">{w0 | w ∈ {0,1}*}</span>, as cadeias binárias que
         terminam em 0. A estratégia: no estado <span class="formula">q₁</span> a cabeça percorre
         a entrada para a direita sem alterar nada até encontrar o primeiro
         <span class="formula">⊔</span>, que marca o fim da cadeia; a transição
-        <span class="formula">δ(q₁, ⊔) = (q₄, ⊔, L)</span> volta uma célula e
-        <span class="formula">q₄</span> inspeciona o último símbolo: 0 leva a
+        <span class="formula">δ(q₁, ⊔) = (q₂, ⊔, E)</span> volta uma célula e
+        <span class="formula">q₂</span> inspeciona o último símbolo: 0 leva a
         <span class="formula">qₐ</span>, enquanto 1 ou <span class="formula">⊔</span>
         (cadeia vazia) leva a <span class="formula">qᵣ</span>.
-        Os movimentos seguem a convenção da aula, <span class="formula">L</span> (esquerda) e
-        <span class="formula">R</span> (direita); a lista 02 escreve E e D com o mesmo significado.
       </p>
       <div class="panel">
         <div class="controls">
@@ -167,7 +165,7 @@
         </div>
         <p class="demo-text small">
           💡 Rode o preset <span class="formula">11</span> e compare com o traço da lista:
-          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₄ 1 → 11 qᵣ ⊔</span>,
+          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₂ 1 → 11 qᵣ ⊔</span>,
           quatro passos até a rejeição. Como toda entrada leva a cabeça ao primeiro
           <span class="formula">⊔</span> em <span class="formula">|w|</span> passos e depois a
           máquina para em no máximo dois passos, <span class="formula">M</span> para sobre
@@ -251,7 +249,7 @@
   <!-- ════════ Seção 3: MT₂ decide A = {0^(2ⁿ)} ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · MT₂ decide A = {0<sup>2ⁿ</sup> | n ≥ 0}</h2>
+      <h2 class="section-title"><span>3 · MT₂ decide A = {0<sup>2ⁿ</sup> | n ≥ 0}</span></h2>
       <p class="demo-text">
         <span class="formula">MT₂</span> decide se a quantidade de zeros da entrada é uma
         potência de 2 cortando essa quantidade pela metade em varreduras sucessivas: em cada
@@ -263,11 +261,6 @@
         O primeiro 0 é apagado para <span class="formula">⊔</span> por
         <span class="formula">δ(q₁, 0)</span> e serve de sentinela do início da fita:
         <span class="formula">q₅</span> rebobina a cabeça até ele antes de cada nova varredura.
-      </p>
-      <p class="demo-text small">
-        Observação: o laço <span class="formula">δ(q₃, x) = (q₃, x, R)</span> não aparece no
-        diagrama dos slides, mas é exigido pela própria sequência de configurações da aula
-        (<span class="formula">⊔xx q₃ x → ⊔xxx q₃ ⊔</span>); aqui ele está incluído na tabela.
       </p>
       <div class="panel">
         <div class="controls">

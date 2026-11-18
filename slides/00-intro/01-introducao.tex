@@ -171,7 +171,7 @@
         \item Para denotar que um \textcolor{blue}{elemento} pertence a um \alert{conjunto} usamos $\in$:
         \[ S = \{7, 21, 57\}, \quad 7 \in S, \quad 333 \notin S \]
         \item Dizemos que um \alert{conjunto $A$} está contido em um \textcolor{blue}{conjunto $B$} se todos os elementos de $A$ pertencem a $B$:
-        \[ A = \{u, e\}, \quad B = \{a, e, i, o, u\}, \quad A \subset B \]
+        \[ A = \{u, e\}, \quad B = \{a, e, i, o, u\}, \quad A \subseteq B \]
     \end{itemize}
 \end{frame}
 
@@ -214,16 +214,16 @@
                 \fill[blue!50!white]  (-1.2, 0) circle (1.8);
                 \fill[red!50!white]   ( 1.2, 0) circle (1.8);
             \end{scope}
-            \node[font=\bfseries\small, blue!60!black] at (-1.2, 2.2) {começa\_a};
+            \node[font=\bfseries\small, blue!60!black] at (-1.2, 2.2) {comeca\_a};
             \node[font=\bfseries\small, red!60!black]  at ( 1.2, 2.2) {termina\_e};
             \node[font=\small] at (-2.0,  0.8) {autômato};
             \node[font=\small] at (-2.4,  0.0) {avestruz};
             \node[font=\small] at (-2.0, -0.8) {atroz};
             \node[font=\small] at ( 2.0,  0.8) {mãe};
             \node[font=\small] at ( 2.4,  0.0) {elefante};
-            \node[font=\small] at ( 2.0, -0.8) {complexidade};
+            \node[font=\small] at ( 1.7, -0.8) {complexidade};
             \node[font=\small] at ( 0.0,  0.45) {alface};
-            \node[font=\small] at ( 0.0, -0.45) {árvore};
+            \node[font=\small] at ( 0.0, -0.45) {abacate};
         \end{tikzpicture}
     \end{center}
 \end{frame}
@@ -246,7 +246,7 @@
         \item Conjuntos e sequências também podem aparecer como elementos de outros conjuntos.
         \item Um exemplo é o \alert{conjunto das partes} (\textit{power set}).
         \item Considere $A = \{0, 1\}$:
-        \[ P(A) = \{\emptyset,\ \{0\},\ \{1\},\ \{0, 1\}\} \]
+        \[ \mathcal{P}(A) = \{\emptyset,\ \{0\},\ \{1\},\ \{0, 1\}\} \]
     \end{itemize}
 \end{frame}
 
@@ -275,13 +275,18 @@
 \end{frame}
 
 \begin{frame}{Domínio, codomínio e imagem}
-    Funções possuem \alert{domínio}, \textcolor{blue}{codomínio} e \alert{imagem}.
+    Seja $f: \textcolor{red}{A} \to \textcolor{blue}{B}$ uma função.
+    \begin{itemize}
+        \item O \alert{domínio} é o conjunto $\textcolor{red}{A}$ das entradas de $f$.
+        \item O \textcolor{blue}{codomínio} é o conjunto $\textcolor{blue}{B}$ ao qual as saídas pertencem.
+        \item A \alert{imagem} é o conjunto das saídas produzidas: $\mathit{Im}(f) = \{f(x) \mid x \in \textcolor{red}{A}\} \subseteq \textcolor{blue}{B}$.
+    \end{itemize}
     \begin{itemize}
         \item Exemplo 1: \textcolor{red}{$A = \{0,1,2,3\}$}, \textcolor{blue}{$B = \{a,b,c,d\}$}
         \[ f: \textcolor{red}{A} \to \textcolor{blue}{B}, \quad f(\textcolor{red}{2}) = \textcolor{blue}{c} \]
         \item Exemplo 2: $A = \{-1, 1\}$
         \[ f: \textcolor{red}{A} \to \textcolor{blue}{A}, \quad f(x) = x^{2} \]
-        A imagem de $f$ é $\mathit{Im} = \{1\}$.
+        O codomínio é $\{-1, 1\}$ e a imagem é $\mathit{Im}(f) = \{1\}$.
     \end{itemize}
 \end{frame}
 
@@ -330,17 +335,17 @@
 \end{frame}
 
 \begin{frame}{Predicados}
-    Predicados são funções cuja imagem é $\mathit{Im} = \{\textit{true}, \textit{false}\}$.
+    Predicados são funções cujo codomínio é $\{\textit{True}, \textit{False}\}$.
     Sejam \textcolor{red}{$A = \{\text{pedra}, \text{papel}, \text{tesoura}\}$} e \textcolor{blue}{$B = \{\textit{True}, \textit{False}\}$}.
     \[ \text{vence}: \textcolor{red}{A} \times \textcolor{red}{A} \to \textcolor{blue}{B}, \quad \text{vence}(\text{pedra}, \text{tesoura}) = \textit{True} \]
     \begin{center}
         \begin{tabular}{c|ccc}
             \toprule
-            \textbf{vence} & Pedra & Papel & Tesoura \\
+            \textbf{vence} & pedra & papel & tesoura \\
             \midrule
-            Pedra   & F & F & \cellcolor{blue!20}\textbf{T} \\
-            Papel   & T & F & F \\
-            Tesoura & F & T & F \\
+            pedra   & F & F & \cellcolor{blue!20}\textbf{T} \\
+            papel   & T & F & F \\
+            tesoura & F & T & F \\
             \bottomrule
         \end{tabular}
     \end{center}
@@ -440,7 +445,7 @@
                 \draw (b1) -- (b2); \draw (b2) -- (b3); \draw (b3) -- (b1);
                 \draw (b3) edge[loop right] (b3);
             \end{tikzpicture} \\
-            \footnotesize O vértice 3 tem grau de entrada 1 e grau de saída 2.
+            \footnotesize O vértice 3 tem grau de entrada 2 e grau de saída 2 (o laço conta nos dois).
         \end{minipage}
     \end{center}
 \end{frame}
@@ -449,7 +454,7 @@
     Um grafo $G$ pode ser descrito pelo par ordenado $(V, E)$:
     \begin{itemize}
         \item $V$ é um conjunto que representa os \alert{vértices}.
-        \item $E$ é um conjunto de pares ordenados que representa as \alert{arestas}.
+        \item $E$ é um conjunto de pares de vértices que representa as \alert{arestas}. Em grafos não direcionados a ordem do par é irrelevante: $(1,3)$ e $(3,1)$ são a mesma aresta.
     \end{itemize}
     \[ G = (\{1, 2, 3, 4, 5\},\ \{(1,3),(3,5),(5,2),(2,4),(4,1)\}) \]
     \begin{center}
@@ -465,6 +470,7 @@
 \end{frame}
 
 \begin{frame}{Grafo direcionado: notação}
+    Em grafos direcionados, $E$ é um conjunto de \alert{pares ordenados}: $(1,2)$ é a aresta que sai de $1$ e chega em $2$.
     \[ H = (\{1, 2, 3\},\ \{(1,2),(2,3),(3,1),(3,3)\}) \]
     \begin{center}
         \begin{tikzpicture}[scale=1.2, every node/.style={circle, draw, fill=cyan!30, minimum size=6mm, inner sep=0pt},
@@ -632,15 +638,15 @@
         \begin{minipage}{0.45\textwidth}
             \centering
             \begin{tikzpicture}[scale=0.55, every node/.style={circle, draw, fill=cyan!30, minimum size=5mm, inner sep=0pt, font=\small}]
-                \node (a1) at (90:1.5)  {};
-                \node (a2) at (162:1.5) {};
-                \node (a3) at (234:1.5) {};
-                \node (a4) at (306:1.5) {};
-                \node (a5) at (18:1.5)  {};
+                \node (a1) at (90:1.5)  {1};
+                \node (a2) at (162:1.5) {2};
+                \node (a3) at (234:1.5) {3};
+                \node (a4) at (306:1.5) {4};
+                \node (a5) at (18:1.5)  {5};
                 \draw (a1) -- (a3); \draw (a3) -- (a5); \draw (a5) -- (a2); \draw (a2) -- (a4); \draw (a4) -- (a1);
-                \draw (a1) -- (a4);
+                \draw (a1) -- (a2);
             \end{tikzpicture} \\
-            \footnotesize $3+2+2+3+2 = 12$
+            \footnotesize $3+3+2+2+2 = 12$
         \end{minipage}
         \begin{minipage}{0.45\textwidth}
             \centering
@@ -762,7 +768,7 @@
 \end{frame}
 
 \begin{frame}{Prova: $\sqrt{2}$ é irracional}
-    \textbf{Prova.} Assuma, com o intuito de obter uma contradição, que $\sqrt{2} = \frac{m}{n}$ é racional, com $m$ e $n$ inteiros. Caso $m$ e $n$ sejam divisíveis pelo mesmo inteiro maior que $1$, dividimos por esse inteiro (isso não altera o valor da fração). Logo, ou $m$ ou $n$ é ímpar.
+    \textbf{Prova.} Assuma, com o intuito de obter uma contradição, que $\sqrt{2} = \frac{m}{n}$ é racional, com $m$ e $n$ inteiros. Caso $m$ e $n$ tenham divisores comuns maiores que $1$, dividimos ambos pelo maior deles (isso não altera o valor da fração). Logo, pelo menos um entre $m$ e $n$ é ímpar.
 
     \vspace{0.4em}
     \begin{columns}[t]
@@ -772,7 +778,7 @@
             n\sqrt{2} &= m \\
             2n^{2} &= m^{2}
         \end{align*}
-        \alert{Logo, $m$ é par. Reescrevendo $m = 2k$:}
+        \alert{Logo, $m$ é par (se $m$ fosse ímpar, $m^2$ seria ímpar). Seja $m = 2k$:}
 
         \column{0.45\textwidth}
         \begin{align*}
@@ -810,7 +816,7 @@
 
 \begin{frame}{Indução: passo}
     Assumindo $P(k)$ verdadeiro:
-    \[ \underbrace{1 + 2 + 3 + \cdots + k}_{\textcolor{red}{\frac{k(k+1)}{2}}} + (k+1) \]
+    \[ \underbrace{1 + 2 + 3 + \cdots + k}_{\textcolor{red}{\textstyle k(k+1)/2}} + (k+1) \]
     \pause
     Manipulando algebricamente:
     \begin{align*}
@@ -823,10 +829,11 @@
 \end{frame}
 
 %------------------------------------------------
-\section{Autômatos, computabilidade e complexidade}
+\section{Próximos passos}
 %------------------------------------------------
 
-\begin{frame}{Autômatos, computabilidade e complexidade}
+\begin{frame}{Próximos passos}
+    A disciplina percorre as três áreas nesta ordem:
     \begin{itemize}
         \item Teoria da Computação
         \begin{itemize}
@@ -839,7 +846,7 @@
 
 \begin{frame}{Leitura indicada}
     \begin{itemize}
-        \item Capítulo 1, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
+        \item Capítulo 0, \textsc{Sipser, Michael}. \textit{Introduction to the Theory of Computation}. 3.~ed., Cengage Learning, 2013.\ \cite{sipser2013introduction}
     \end{itemize}
     \printbibliography
 \end{frame}

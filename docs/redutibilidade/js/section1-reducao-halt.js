@@ -85,7 +85,7 @@
     function updateStatus() {
       const done = Object.values(explored).filter(Boolean).length;
       if (done < 3) status.textContent = 'explore os três cenários (' + done + ' de 3)';
-      else status.textContent = 'S para nos três cenários: S decide A_MT';
+      else status.innerHTML = 'S para nos três cenários: S decide A<sub>MT</sub>';
     }
 
     function play(key) {

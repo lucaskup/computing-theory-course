@@ -79,7 +79,7 @@
     \begin{itemize}
         \item Dois estados possíveis: $\{$\textcolor{blue}{Aberto}, \textcolor{red}{Fechado}$\}$.
         \item Do estado \textcolor{red}{Fechado} podemos ir para o estado \textcolor{blue}{Aberto} caso seja identificada uma \textit{pessoa na frente}.
-        \item Do estado \textcolor{blue}{Aberto}, caso \textit{não tem ninguém}, a porta vai para o estado \textcolor{red}{Fechado}.
+        \item Do estado \textcolor{blue}{Aberto}, com o sinal \textit{não tem ninguém}, a porta vai para o estado \textcolor{red}{Fechado}.
     \end{itemize}
     \vspace{0.4em}
     \begin{center}
@@ -90,13 +90,13 @@
             \path (closed) edge[bend left=25] node[above] {pessoa na frente} (open)
                   (open) edge[bend left=25] node[below] {não tem ninguém} (closed)
                   (closed) edge[loop left] node {não tem ninguém} (closed)
-                  (open) edge[loop right] node {pessoa passando} (open);
+                  (open) edge[loop right] node {pessoa na frente} (open);
         \end{tikzpicture}
     \end{center}
 \end{frame}
 
 \begin{frame}{Estados, transições e grafos}
-    Questões:
+    Observações:
     \begin{itemize}
         \item Podemos representar autômatos como \textcolor{blue}{grafos}.
         \item Autômatos possuem \alert{estados}.
@@ -111,7 +111,7 @@
             \path (closed) edge[bend left=25] node[above] {pessoa na frente} (open)
                   (open) edge[bend left=25] node[below] {não tem ninguém} (closed)
                   (closed) edge[loop left] node {não tem ninguém} (closed)
-                  (open) edge[loop right] node {pessoa passando} (open);
+                  (open) edge[loop right] node {pessoa na frente} (open);
         \end{tikzpicture}
     \end{center}
 \end{frame}
@@ -123,7 +123,7 @@
             \node[circle, draw, minimum size=11mm] (q1) {$q_1$};
             \node[circle, draw, minimum size=11mm, right=2cm of q1] (q2) {$q_2$};
             \node[circle, draw, double, double distance=1.5pt, minimum size=10mm, right=2cm of q2] (q3) {$q_3$};
-            \node[left=0.4cm of q1] {$M_1$};
+            \node[left=0.75cm of q1] {$M_1$};
             \draw[->, shorten >=1pt] ($(q1.west)+(-0.6,0)$) -- (q1.west);
             \path (q1) edge[loop above] node {0} (q1)
                   (q1) edge[bend left=25] node[above] {1} (q2)
@@ -146,11 +146,11 @@
             \node[circle, draw, minimum size=6mm] (a) at (0,0) {};
             \node[right=1cm of a, circle, draw, minimum size=6mm] (b) {};
             \draw[->] (a) -- node[above] {$1$} (b);
-            \node[below=0.1cm of a] {transição};
+            \node at ($(a)!0.5!(b)+(0,-0.6)$) {transição};
             \draw[->] (2.7,0) -- ++(0.6,0) node[circle, draw, minimum size=6mm, right=0pt] {};
-            \node[below=0.1cm] at (3.2,-0.1) {inicial};
+            \node at (3.3,-0.6) {inicial};
             \node[circle, draw, double, double distance=1.5pt, minimum size=6mm] at (4.7,0) {};
-            \node[below=0.1cm] at (4.7,-0.1) {aceite};
+            \node at (4.7,-0.6) {aceite};
         \end{tikzpicture}
     \end{columns}
 \end{frame}
@@ -163,7 +163,7 @@
                 \node[circle, draw, minimum size=9mm] (q1) {$q_1$};
                 \node[circle, draw, minimum size=9mm, right=1.3cm of q1] (q2) {$q_2$};
                 \node[circle, draw, double, double distance=1.2pt, minimum size=8mm, right=1.3cm of q2] (q3) {$q_3$};
-                \node[left=0.3cm of q1] {$M_1$};
+                \node[left=0.6cm of q1] {$M_1$};
                 \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
                 \path (q1) edge[loop above] node {0} (q1)
                       (q1) edge[bend left=22] node[above] {1} (q2)
@@ -233,7 +233,7 @@
                 \node[circle, draw, minimum size=10mm] (q1) {$q_1$};
                 \node[circle, draw, minimum size=10mm, right=1.6cm of q1] (q2) {$q_2$};
                 \node[circle, draw, double, double distance=1.2pt, minimum size=9mm, right=1.6cm of q2] (q3) {$q_3$};
-                \node[left=0.3cm of q1] {$M_1$};
+                \node[left=0.6cm of q1] {$M_1$};
                 \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
                 \path (q1) edge[loop above] node {0} (q1)
                       (q1) edge[bend left=22] node[above] {1} (q2)
@@ -251,8 +251,7 @@
         \end{align*}
         \column{0.45\textwidth}
         \begin{center}
-            \textbf{Tabela de transição $\delta$}
-            \vspace{0.4em}
+            \textbf{Tabela de transição $\delta$}\\[0.6em]
             \begin{tabular}{c|cc}
                 \toprule
                 $\delta$ & $0$ & $1$ \\
@@ -306,7 +305,7 @@
             \node[circle, draw, minimum size=11mm] (q1) {$q_1$};
             \node[circle, draw, minimum size=11mm, right=2cm of q1] (q2) {$q_2$};
             \node[circle, draw, double, double distance=1.5pt, minimum size=10mm, right=2cm of q2] (q3) {$q_3$};
-            \node[left=0.4cm of q1] {$M_1$};
+            \node[left=0.75cm of q1] {$M_1$};
             \draw[->] ($(q1.west)+(-0.6,0)$) -- (q1.west);
             \path (q1) edge[loop above] node {0} (q1)
                   (q1) edge[bend left=25] node[above] {1} (q2)
@@ -377,7 +376,7 @@
             \node[circle, draw, minimum size=10mm, right=1.8cm of q1] (q2) {$q_2$};
             \node[circle, draw, minimum size=10mm, right=1.8cm of q2] (q3) {$q_3$};
             \node[circle, draw, double, double distance=1.5pt, minimum size=9mm, right=1.8cm of q3] (q4) {$q_4$};
-            \node[left=0.4cm of q1] {$N_1$};
+            \node[left=0.6cm of q1] {$N_1$};
             \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
             \path (q1) edge[loop above] node {a} (q1)
                   (q1) edge[bend left=25] node[above] {a} (q2)
@@ -405,7 +404,7 @@
                 \node[circle, draw, minimum size=8mm, right=1.2cm of q1] (q2) {$q_2$};
                 \node[circle, draw, minimum size=8mm, right=1.2cm of q2] (q3) {$q_3$};
                 \node[circle, draw, double, double distance=1pt, minimum size=7mm, right=1.2cm of q3] (q4) {$q_4$};
-                \node[left=0.2cm of q1] {$N_1$};
+                \node[left=0.45cm of q1] {$N_1$};
                 \draw[->] ($(q1.west)+(-0.4,0)$) -- (q1.west);
                 \path (q1) edge[loop above] node {a} (q1)
                       (q1) edge[bend left=25] node[above] {a} (q2)
@@ -445,6 +444,19 @@
     \[ \delta(q_1, \mathtt{a}) = \{q_1, q_2\}, \qquad \delta(q_1, \mathtt{b}) = \emptyset. \]
 \end{frame}
 
+\begin{frame}{AFN: aceitação}
+    \begin{block}{Definição: aceitação}
+        $N$ \textcolor{blue}{aceita} a string $w$ se podemos escrever $w = y_1 y_2 \ldots y_m$, com cada $y_i \in \Sigma_{\varepsilon}$, e existe uma sequência de estados $r_0, r_1, \ldots, r_m \in Q$ tal que:
+        \begin{itemize}
+            \item $r_0 = q_0$.
+            \item $r_i \in \delta(r_{i-1}, y_i)$ para $1 \leq i \leq m$.
+            \item $r_m \in F$.
+        \end{itemize}
+    \end{block}
+    \vspace{0.3em}
+    \textbf{No exemplo $N_1$:} $\mathtt{ab} = \mathtt{a}\,\mathtt{b}\,\varepsilon$ é aceita pela sequência $q_1, q_2, q_3, q_4$.
+\end{frame}
+
 %------------------------------------------------
 \section{Equivalência entre AFDs e AFNs}
 %------------------------------------------------
@@ -463,18 +475,21 @@
     \begin{block}{Componentes de $M'$}
         \begin{itemize}
             \item $Q' = \mathcal{P}(Q)$.
-            \item $\delta'(R, a) = \{q \mid q \in \delta(r, a) \text{ para algum } r \in R\}$.
-            \item $q_0' = \{q_0\}$.
+            \item $\delta'(R, a) = E\Bigl(\,\bigcup_{r \in R} \delta(r, a)\Bigr)$.
+            \item $q_0' = E(\{q_0\})$.
             \item $F' = \{R \in Q' \mid R \cap F \neq \emptyset\}$.
         \end{itemize}
     \end{block}
-    \vspace{0.3em}
-    \textit{Observação}: o tratamento de $\varepsilon$-transições adiciona o \textcolor{blue}{fecho-$\varepsilon$} de cada conjunto $R$.
+    \begin{block}{Fecho-$\varepsilon$}
+        Para $R \subseteq Q$, o \textcolor{blue}{fecho-$\varepsilon$} de $R$ é
+        \[ E(R) = \{q \mid q \text{ é alcançável a partir de algum } r \in R \text{ usando zero ou mais } \varepsilon\text{-transições}\}. \]
+    \end{block}
+    Em um AFN sem $\varepsilon$-transições, $E(R) = R$.
 \end{frame}
 
 \begin{frame}{Construção: AFN de origem}
     Um AFN com 3 estados pode gerar um AFD com até $2^3 = 8$ estados
-    (subconjuntos de $\{1,2,3\}$).
+    (subconjuntos de $\{1,2,3\}$). Neste AFN, $E(\{1\}) = \{1, 3\}$, por causa da $\varepsilon$-transição de $1$ para $3$.
     \begin{center}
 \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, x=1.4cm, y=1.4cm, every node/.style={font=\small}]
                 \node[circle, draw, double, double distance=1pt, minimum size=7mm] (n1) at (0, 1.5) {$1$};
@@ -484,14 +499,14 @@
                 \path (n1) edge[bend right=15] node[left] {b} (n2)
                       (n2) edge[loop left] node {a} (n2)
                       (n2) edge node[below] {a, b} (n3)
-                      (n3) edge[bend left=25] node[right] {a} (n1)
-                      (n1) edge[bend left=25] node[left] {$\varepsilon$} (n3);
+                      (n3) edge[bend left=25] node[left] {a} (n1)
+                      (n1) edge[bend left=25] node[right] {$\varepsilon$} (n3);
             \end{tikzpicture}
     \end{center}
 \end{frame}
 
 \begin{frame}{Construção: AFD equivalente}
-    Cada estado representa um subconjunto dos estados do AFN.
+    Cada estado representa um subconjunto dos estados do AFN. Estado inicial: $E(\{1\}) = \{1,3\}$. Exemplo de transição: $\delta'(\{3\}, a) = E(\{1\}) = \{1,3\}$.
     \begin{center}
 \begin{tikzpicture}[->, >=stealth, shorten >=1pt, auto, x=1.6cm, y=1.5cm, every node/.style={font=\small}]
                 \node[ellipse, draw, double, double distance=1pt, minimum width=11mm] (s13)  at (0, 1.4) {$\{1,3\}$};
@@ -504,16 +519,17 @@
                 \path (s13) edge[loop above] node {a} (s13)
                       (s13) edge node[left] {b} (s2)
                       (s2) edge node[below] {a} (s23)
-                      (s2) edge[bend left=12] node[pos=0.28, right] {b} (s3)
+                      (s2) edge node[pos=0.3, above left, inner sep=1pt] {b} (s3)
                       (s23) edge[bend left=18] node[below] {a} (s123)
                       (s23) edge node[right] {b} (s3)
-                      (s3) edge[bend left=30] node[above] {a} (s13)
+                      (s3) edge[bend right=30] node[above] {a} (s13)
                       (s3) edge node[above] {b} (sV)
                       (s123) edge[loop right] node {a} (s123)
                       (s123) edge[bend left=18] node[above] {b} (s23)
                       (sV) edge[loop above] node {a, b} (sV);
             \end{tikzpicture}
     \end{center}
+    Os subconjuntos $\{1\}$ e $\{1,2\}$ são inalcançáveis a partir do estado inicial e foram omitidos.
 \end{frame}
 
 %------------------------------------------------
@@ -524,15 +540,15 @@
     \begin{block}{Teorema}
         Se $A_1$ e $A_2$ são linguagens regulares, então $A_1 \cup A_2$ também é regular.
     \end{block}
-    \textbf{Prova (esboço).} Sejam AFDs $M_1$ e $M_2$ que reconhecem $A_1$ e $A_2$. Construímos $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $A_1 \cup A_2$.
+    \textbf{Prova (esboço).} Sejam AFDs $D_1 = (Q_1, \Sigma, \delta_1, s_1, F_1)$ e $D_2 = (Q_2, \Sigma, \delta_2, s_2, F_2)$ que reconhecem $A_1$ e $A_2$. Construímos $M = (Q, \Sigma, \delta, q_0, F)$ que reconhece $A_1 \cup A_2$.
 
     \vspace{0.3em}
-    $M$ deve aceitar $w$ caso $M_1$ ou $M_2$ aceite $w$. Cada estado de $M$ rastreia simultaneamente os dois autômatos.
+    $M$ deve aceitar $w$ caso $D_1$ ou $D_2$ aceite $w$. Cada estado de $M$ rastreia simultaneamente os dois autômatos.
     \vspace{0.4em}
     \begin{block}{Componentes de $M$}
         \begin{itemize}
             \item $Q = Q_1 \times Q_2 = \{(q, r) \mid q \in Q_1 \text{ e } r \in Q_2\}$.
-            \item $q_0 = (q_{1}, q_{2})$ (estados iniciais de $M_1$ e $M_2$).
+            \item $q_0 = (s_1, s_2)$.
             \item $\delta((q, r), a) = (\delta_1(q, a),\ \delta_2(r, a))$.
             \item $F = (F_1 \times Q_2) \cup (Q_1 \times F_2)$.
         \end{itemize}
@@ -580,9 +596,9 @@
             \node at (0.45,0.85) {$N_1$};
             \node[circle, draw, minimum size=4mm] (n1s) at (0.8, 0.2) {};
             \draw[->] ($(n1s.west)+(-0.3,0)$) -- (n1s.west);
-            \node[circle, draw, minimum size=4mm] (n1f1) at (2.7, 0.6) {};
-            \node[circle, draw, minimum size=4mm] (n1f2) at (2.7, 0.0) {};
-            \node[circle, draw, minimum size=4mm] (n1f3) at (2.7, -0.4) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f1) at (2.7, 0.7) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f2) at (2.7, 0.2) {};
+            \node[circle, draw, minimum size=3.5mm] (n1f3) at (2.7, -0.3) {};
             % N2 inside
             \draw[rounded corners=3pt] (3.8,-0.6) rectangle (6.8,1.0);
             \node at (4.05,0.85) {$N_2$};
@@ -590,9 +606,9 @@
             \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f1) at (6.4, 0.6) {};
             \node[circle, draw, double, double distance=0.6pt, minimum size=3.5mm] (n2f2) at (6.4, -0.2) {};
             % epsilon transitions
-            \path (n1f1) edge node[above] {$\varepsilon$} (n2s)
-                  (n1f2) edge node[above] {$\varepsilon$} (n2s)
-                  (n1f3) edge node[below] {$\varepsilon$} (n2s);
+            \path (n1f1) edge node[above, pos=0.35, inner sep=1.5pt] {$\varepsilon$} (n2s)
+                  (n1f2) edge node[above, pos=0.3, inner sep=1.5pt] {$\varepsilon$} (n2s)
+                  (n1f3) edge node[below, pos=0.35, inner sep=1.5pt] {$\varepsilon$} (n2s);
         \end{tikzpicture}
     \end{center}
     Os antigos estados de aceite de $N_1$ deixam de ser de aceite e ganham $\varepsilon$-transições para o estado inicial de $N_2$. Os estados de aceite de $N$ são os de $N_2$.

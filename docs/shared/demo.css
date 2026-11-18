@@ -31,6 +31,8 @@
   white-space: nowrap;
 }
 .formula-lines { white-space: normal; line-height: 1.8; }
+/* Em telas estreitas uma fórmula longa quebra de linha em vez de alargar a página. */
+@media (max-width: 600px) { .formula { white-space: normal; } }
 .demo-text .formula { font-size: .98em; }
 
 .panel {

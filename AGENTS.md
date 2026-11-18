@@ -57,7 +57,7 @@ LaTeX will compile syntactically valid TikZ that is visually broken (overlapping
 
 - The compile loop in `latex-ci.yml` finds candidates with `find … -name '*.tex' | xargs grep -l '\documentclass'`, then **excludes** `slides/deprecated/`, `slides/teste.tex`, `slides/testetikz.tex`, and any `*_gabarito.tex`. New scratch files matching those patterns won't be built; new top-level `.tex` files anywhere else will.
 - Lint step parses every `build/*.log` for undefined references, undefined citations, and overfull hboxes. These are advisory (`::warning`) only, they never fail the build. Only a non-zero `latexmk` exit fails CI.
-- On `push` to `main`, compiled PDFs deploy to `gh-pages` from `deploy/` (slides flat, problems grouped by module subdir, exams flat, gabaritos excluded).
+- A `push` to `main` or a pull request only compiles, to validate the sources. Publishing happens when a GitHub release is published: compiled PDFs deploy to `gh-pages` from `deploy/` (slides flat, problems grouped by module subdir, exams flat, gabaritos excluded).
 
 ## Document architecture
 
@@ -102,7 +102,7 @@ A fourth skill, `course-review`, covers the review of batch changes: after a cha
 
 ### Prose style for course content
 
-Avoid `-` and `---` as parenthetical or explanatory punctuation in slide body text, problem statements, exam questions, and gabarito explanations. Introduce clarifications with a comma, with parentheses, or after a colon. This rule applies to authored prose only, hyphens in compound terms (`livre-de-contexto`, `não-determinístico`), filenames, code listings, math, and numeric ranges stay as written.
+Avoid `-` and `---` as parenthetical or explanatory punctuation in slide body text, problem statements, exam questions, and gabarito explanations. Introduce clarifications with a comma, with parentheses, or after a colon. This rule applies to authored prose only, hyphens in compound terms (`livre-de-contexto`, `Turing-reconhecível`), filenames, code listings, math, and numeric ranges stay as written.
 
 Avoid constructions that first state what something is not and only then state what it is ("X não é A, é B", "não se trata de A, mas de B", "mais do que A, é B"). State the positive claim directly ("X é B"). If contrasting with a common misconception is pedagogically necessary, make it a separate sentence after the direct statement rather than the lead-in.
 

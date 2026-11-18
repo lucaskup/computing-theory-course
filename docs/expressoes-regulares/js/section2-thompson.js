@@ -97,7 +97,7 @@
     {
       title: 'Etapa 4 de 5: união ab ∪ a',
       rule: 'União: um novo estado inicial conecta-se via transições ε aos estados iniciais ' +
-        'dos AFNs de ab (ramo de cima) e de a (ramo de baixo). O não-determinismo "aposta" nos ' +
+        'dos AFNs de ab (ramo de cima) e de a (ramo de baixo). O não determinismo "aposta" nos ' +
         'dois ramos ao mesmo tempo.',
       layout: (w, h, X) => ({
         states: [
@@ -216,7 +216,7 @@
           (hasAccept
             ? 'o conjunto ativo contém um estado de aceitação.'
             : 'nenhum estado de aceitação ativo no momento.') +
-          ' Avance os símbolos restantes para obter o veredito.';
+          ' Avance os símbolos restantes para obter o veredicto.';
       }
     }
 

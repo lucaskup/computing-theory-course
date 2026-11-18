@@ -9,6 +9,10 @@
 
 \usetikzlibrary{positioning, fit, arrows.meta}
 
+% Language names with more than one letter, typeset in the same italic as A and E
+\newcommand{\HALT}{\text{\normalfont\itshape HALT}}
+\newcommand{\EQ}{\text{\normalfont\itshape EQ}}
+
 %----------------------------------------------------------------------------------------
 %    TITLE PAGE
 %----------------------------------------------------------------------------------------
@@ -93,7 +97,7 @@
         \item Dado um programa e uma entrada, ele \textbf{para} ou entra em loop infinito?
         \item Como linguagem:
         \[
-            \mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre a entrada } w\}
+            \HALT_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre a entrada } w\}
         \]
         \item O problema pergunta se a computação \textbf{termina}, seja por aceitação ou rejeição. Já $A_{\text{MT}}$ pergunta se $M$ aceita $w$.
     \end{itemize}
@@ -101,12 +105,12 @@
 
 \begin{frame}{Teorema}
     \begin{block}{Teorema}
-        $\mathit{HALT}_{\text{MT}}$ é \alert{indecidível}.
+        $\HALT_{\text{MT}}$ é \alert{indecidível}.
     \end{block}
     \vspace{0.6em}
     \textbf{Prova por contradição (via redução):}
     \begin{itemize}
-        \item Suponha que exista um decisor $R$ para $\mathit{HALT}_{\text{MT}}$.
+        \item Suponha que exista um decisor $R$ para $\HALT_{\text{MT}}$.
         \item Vamos usar $R$ para construir um decisor $S$ para $A_{\text{MT}}$.
         \item Como sabemos que $A_{\text{MT}}$ é indecidível, tal $S$ não pode existir, logo $R$ também não.
     \end{itemize}
@@ -137,7 +141,7 @@
             lbl/.style={font=\small}
         ]
             % caixas internas
-            \node[box, fill=PastelGreen!40] (R) at (0, 0) {$R$ \\ \small decide $\mathit{HALT}_{\text{MT}}$};
+            \node[box, fill=PastelGreen!40] (R) at (0, 0) {$R$ \\ \small decide $\HALT_{\text{MT}}$};
             \node[box, fill=PastelBlue!40] (sim) at (4.6, 0) {simula $M$ \\ \small sobre $w$};
 
             % caixa externa S
@@ -145,22 +149,22 @@
             \node[font=\small, anchor=south west] at (S.north west) {$S$, decisor para $A_{\text{MT}}$};
 
             % entrada
-            \draw[->] (-3.6, 0) -- node[lbl, above] {$\langle M, w \rangle$} (R.west);
+            \draw[->] (-3.4, 0) -- node[lbl, above, pos=0.32] {$\langle M, w \rangle$} (R.west);
 
             % R aceita -> simulação
             \draw[->] (R.east) -- node[lbl, above] {$R$ aceita} (sim.west);
 
             % simulação -> aceita
-            \draw[->] (sim.east) -- (8.0, 0) node[lbl, anchor=west, text=blue!70!black] {\textbf{aceita}};
-            \node[lbl, above] at (7.0, 0.08) {$M$ aceita};
+            \draw[->] (sim.east) -- (9.0, 0) node[lbl, anchor=west, text=blue!70!black] {\textbf{aceita}};
+            \node[lbl, above] at (7.75, 0.05) {$M$ aceita};
 
             % simulação -> rejeita
-            \draw[->] (sim.south) -- (4.6, -1.45) -- (8.0, -1.45) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
-            \node[lbl, above] at (6.9, -1.4) {$M$ rejeita};
+            \draw[->] (sim.south) -- (4.6, -1.6) -- (9.0, -1.6) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
+            \node[lbl, above] at (7.75, -1.58) {$M$ rejeita};
 
             % R rejeita -> rejeita
-            \draw[->] (R.south) -- (0, -2.2) -- (8.0, -2.2) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
-            \node[lbl, above] at (4.9, -2.15) {$R$ rejeita ($M$ entra em loop, logo não aceita $w$)};
+            \draw[->] (R.south) -- (0, -2.5) -- (9.0, -2.5) node[lbl, anchor=west, text=red!70!black] {\textbf{rejeita}};
+            \node[lbl, above] at (4.3, -2.48) {$R$ rejeita ($M$ entra em loop, logo não aceita $w$)};
         \end{tikzpicture}
     \end{center}
     \begin{itemize}
@@ -170,7 +174,7 @@
 
 \begin{frame}{O que acabamos de fazer}
     \begin{itemize}
-        \item Reduzimos $A_{\text{MT}}$ a $\mathit{HALT}_{\text{MT}}$: mostramos que \textbf{se} soubéssemos decidir a parada, \textbf{então} saberíamos decidir a aceitação.
+        \item Reduzimos $A_{\text{MT}}$ a $\HALT_{\text{MT}}$: mostramos que \textbf{se} soubéssemos decidir a parada, \textbf{então} saberíamos decidir a aceitação.
         \item O padrão das próximas provas é sempre o mesmo:
         \begin{enumerate}
             \item suponha um decisor $R$ para o problema novo $B$;
@@ -187,7 +191,7 @@
 
 \begin{frame}{O problema da vacuidade}
     \begin{itemize}
-        \item Dada uma MT, ela aceita \textbf{alguma} cadeia?
+        \item Dada uma MT, a linguagem que ela reconhece é \textbf{vazia}?
         \[
             E_{\text{MT}} = \{\langle M \rangle \mid M \text{ é uma MT e } L(M) = \emptyset\}
         \]
@@ -241,7 +245,7 @@
     \begin{itemize}
         \item Duas MTs reconhecem a mesma linguagem?
         \[
-            EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid M_1, M_2 \text{ são MTs e } L(M_1) = L(M_2)\}
+            \EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid M_1, M_2 \text{ são MTs e } L(M_1) = L(M_2)\}
         \]
         \item Esse problema aparece disfarçado em questões práticas: dois programas são equivalentes? Uma otimização do compilador preserva o comportamento?
     \end{itemize}
@@ -249,7 +253,7 @@
 
 \begin{frame}{Teorema}
     \begin{block}{Teorema}
-        $EQ_{\text{MT}}$ é \alert{indecidível}.
+        $\EQ_{\text{MT}}$ é \alert{indecidível}.
     \end{block}
     \vspace{0.6em}
     \textbf{Prova por contradição (via redução de $E_{\text{MT}}$):}
@@ -257,7 +261,7 @@
         \item Desta vez reduzimos a partir de $E_{\text{MT}}$, que acabamos de provar indecidível.
         \item Seja $M_{\emptyset}$ uma MT fixa que rejeita toda entrada, então $L(M_{\emptyset}) = \emptyset$.
         \item Testar se $L(M) = \emptyset$ é o mesmo que testar se $L(M) = L(M_{\emptyset})$.
-        \item Suponha que $R$ decide $EQ_{\text{MT}}$. Construímos $S$ que decide $E_{\text{MT}}$:
+        \item Suponha que $R$ decide $\EQ_{\text{MT}}$. Construímos $S$ que decide $E_{\text{MT}}$:
         \begin{enumerate}
             \item Sobre a entrada $\langle M \rangle$, executa $R$ sobre $\langle M, M_{\emptyset} \rangle$.
             \item Responde o que $R$ responder.
@@ -270,9 +274,10 @@
     \begin{itemize}
         \item Repare na cadeia de reduções que construímos:
         \[
-            A_{\text{MT}} \;\longrightarrow\; \mathit{HALT}_{\text{MT}} \qquad
-            A_{\text{MT}} \;\longrightarrow\; E_{\text{MT}} \;\longrightarrow\; EQ_{\text{MT}}
+            A_{\text{MT}} \;\longrightarrow\; \HALT_{\text{MT}} \qquad
+            A_{\text{MT}} \;\longrightarrow\; E_{\text{MT}} \;\longrightarrow\; \EQ_{\text{MT}}
         \]
+        \item Cada seta indica uma redução no sentido informal: um decisor para o problema da direita serve de subrotina para decidir o problema da esquerda.
         \item Uma única diagonalização (a de $A_{\text{MT}}$, na aula passada) sustenta toda a cascata.
         \item Esse é o método padrão da área: reduções permitem aproveitar resultados de indecidibilidade já demonstrados.
     \end{itemize}
@@ -284,8 +289,8 @@
 
 \begin{frame}{Formalizando a redução}
     \begin{itemize}
-        \item Até aqui usamos reduções de modo \textbf{informal}: ``use o decisor de $B$ como subrotina para decidir $A$''.
-        \item A \textbf{redutibilidade por mapeamento} formaliza construções que traduzem instâncias preservando a resposta.
+        \item Até aqui usamos reduções de modo \textbf{informal}: ``use o decisor de $B$ como subrotina para decidir $A$''. Nessa forma, o decisor construído pode até inverter a resposta da subrotina, como na prova de $E_{\text{MT}}$.
+        \item A \textbf{redutibilidade por mapeamento} formaliza as construções que traduzem instâncias preservando a resposta.
         \item A ideia: traduzir, por meio de uma função computável, instâncias do problema $A$ em instâncias do problema $B$, preservando a resposta.
     \end{itemize}
 \end{frame}
@@ -321,19 +326,23 @@
             % universo da esquerda
             \draw[rounded corners=8pt, thick] (-3.2, -1.9) rectangle (0.2, 1.9);
             \node[anchor=north] at (-1.5, 1.85) {$\Sigma^*$};
-            \draw[thick, fill=PastelGreen, fill opacity=0.4] (-1.5, -0.25) ellipse (1.05cm and 0.85cm);
-            \node at (-1.5, -0.25) {$A$};
+            \draw[thick, fill=PastelGreen, fill opacity=0.4] (-1.5, 0.15) ellipse (1.05cm and 0.85cm);
+            \node at (-2.0, 0.15) {$A$};
 
             % universo da direita
             \draw[rounded corners=8pt, thick] (3.0, -1.9) rectangle (6.4, 1.9);
             \node[anchor=north] at (4.7, 1.85) {$\Sigma^*$};
-            \draw[thick, fill=PastelBlue, fill opacity=0.4] (4.7, -0.25) ellipse (1.05cm and 0.85cm);
-            \node at (4.7, -0.25) {$B$};
+            \draw[thick, fill=PastelBlue, fill opacity=0.4] (4.7, 0.15) ellipse (1.05cm and 0.85cm);
+            \node at (5.2, 0.15) {$B$};
 
-            % setas de dentro para dentro
-            \draw[->, thick, PastelGreen!40!black] (-1.1, 0.1) to[bend left=12] node[above, font=\scriptsize] {$f$} (4.3, 0.15);
-            % setas de fora para fora
-            \draw[->, thick, gray] (-1.4, 1.45) to[bend left=10] node[above, font=\scriptsize] {$f$} (4.4, 1.45);
+            % membro de A vai para membro de B
+            \fill (-1.2, 0.15) circle (1.6pt);
+            \fill (4.4, 0.15) circle (1.6pt);
+            \draw[->, thick, shorten <=3pt, shorten >=3pt] (-1.2, 0.15) to[bend left=10] node[above] {$f$} (4.4, 0.15);
+            % não-membro de A vai para não-membro de B
+            \fill (-1.5, -1.35) circle (1.6pt);
+            \fill (4.7, -1.35) circle (1.6pt);
+            \draw[->, thick, shorten <=3pt, shorten >=3pt] (-1.5, -1.35) to[bend left=10] node[above] {$f$} (4.7, -1.35);
         \end{tikzpicture}
     \end{center}
     \begin{itemize}
@@ -356,17 +365,31 @@
     O mesmo argumento, trocando decisor por reconhecedor, mostra: se $A \leq_m B$ e $B$ é \textcolor{blue}{Turing-reconhecível}, então $A$ é \textcolor{blue}{Turing-reconhecível}.
 \end{frame}
 
-\begin{frame}{Exemplo: $A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$}
+\begin{frame}{Exemplo: $A_{\text{MT}} \leq_m \HALT_{\text{MT}}$}
     Vamos refazer a prova do problema da parada, agora como redução por mapeamento.
     \begin{itemize}
-        \item Precisamos de $f$ computável com $\langle M, w \rangle \in A_{\text{MT}} \iff f(\langle M, w \rangle) \in \mathit{HALT}_{\text{MT}}$.
-        \item Definimos $f(\langle M, w \rangle) = \langle M', w \rangle$, sendo $M'$ a máquina $M$ modificada: toda transição que levaria ao estado de \alert{rejeição} é trocada por um \textbf{loop infinito}.
+        \item Precisamos de $f$ computável com $\langle M, w \rangle \in A_{\text{MT}} \iff f(\langle M, w \rangle) \in \HALT_{\text{MT}}$.
+        \item Definimos $f(\langle M, w \rangle) = \langle M', w \rangle$, sendo $M'$ a máquina $M$ modificada: toda transição que levaria ao estado de \alert{rejeição} é trocada por um \textbf{loop infinito}. Cadeias que não têm a forma $\langle M, w \rangle$ são levadas a uma cadeia fixa fora de $\HALT_{\text{MT}}$.
         \item Assim $M'$ para sobre $w$ apenas aceitando:
         \begin{itemize}
             \item $M$ aceita $w$ $\implies$ $M'$ aceita $w$, em particular $M'$ \textbf{para};
             \item $M$ rejeita ou entra em loop sobre $w$ $\implies$ $M'$ entra em \textbf{loop}.
         \end{itemize}
-        \item Logo $\langle M, w \rangle \in A_{\text{MT}} \iff \langle M', w \rangle \in \mathit{HALT}_{\text{MT}}$, e a transformação de $\langle M \rangle$ em $\langle M' \rangle$ é um procedimento mecânico sobre a descrição da máquina. \qed
+        \item Logo $\langle M, w \rangle \in A_{\text{MT}} \iff \langle M', w \rangle \in \HALT_{\text{MT}}$, e a transformação de $\langle M \rangle$ em $\langle M' \rangle$ é um procedimento mecânico sobre a descrição da máquina. \qed
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{Exemplo: $A_{\text{MT}} \leq_m \overline{E_{\text{MT}}}$}
+    A construção de $M_w$ também é uma redução por mapeamento. O alvo dela é o \textbf{complemento} de $E_{\text{MT}}$.
+    \begin{itemize}
+        \item A função $f(\langle M, w \rangle) = \langle M_w \rangle$ é computável e
+        \[
+            \langle M, w \rangle \in A_{\text{MT}} \iff L(M_w) \neq \emptyset \iff \langle M_w \rangle \in \overline{E_{\text{MT}}}.
+        \]
+        \item Logo $A_{\text{MT}} \leq_m \overline{E_{\text{MT}}}$, e $\overline{E_{\text{MT}}}$ é indecidível.
+        \item Uma linguagem é decidível exatamente quando o seu complemento é decidível (basta inverter as respostas do decisor). Portanto $E_{\text{MT}}$ é indecidível.
+        \item Na prova informal, $S$ \textbf{inverteu} a resposta de $R$. Uma redução por mapeamento repassa a resposta sem alterá-la, e por isso a construção de $M_w$ chega a $\overline{E_{\text{MT}}}$.
+        \item Pode-se provar que nenhuma função computável reduz $A_{\text{MT}}$ a $E_{\text{MT}}$ por mapeamento.
     \end{itemize}
 \end{frame}
 
@@ -433,33 +456,33 @@
     \begin{center}
         \begin{tikzpicture}[every node/.style={font=\small}]
             \draw[rounded corners=8pt, thick] (-5.6, -2.5) rectangle (5.6, 2.7);
-            \node[anchor=north west] at (-5.5, 2.65) {\scriptsize Todas as linguagens};
+            \node[anchor=south west] at (-5.5, -2.45) {\scriptsize Todas as linguagens};
 
             % reconhecíveis (esquerda) e co-reconhecíveis (direita)
             \draw[thick, draw=PastelBlue2, fill=PastelBlue2, fill opacity=0.12] (-1.3, 0) ellipse (3.4cm and 1.9cm);
             \draw[thick, draw=TextOrange, fill=PastelOrange, fill opacity=0.12] (1.3, 0) ellipse (3.4cm and 1.9cm);
 
-            \node[text=PastelBlue2] at (-3.0, 1.45) {\scriptsize \textbf{Turing-reconhecíveis}};
-            \node[text=PastelOrange!50!black] at (3.1, 1.45) {\scriptsize \textbf{co-Turing-reconhecíveis}};
+            \node[text=PastelBlue2] at (-2.9, 2.25) {\footnotesize \textbf{Turing-reconhecíveis}};
+            \node[text=PastelOrange!50!black] at (2.9, 2.25) {\footnotesize \textbf{co-Turing-reconhecíveis}};
 
             % interseção = decidíveis
-            \node at (0, 0.75) {\scriptsize \textbf{decidíveis}};
-            \node at (0, 0.1) {\scriptsize $\{a^n b^n c^n\}$};
-            \node at (0, -0.5) {\scriptsize $\{0^{2^n}\}$};
+            \node at (0, 0.75) {\footnotesize \textbf{decidíveis}};
+            \node at (0, 0.1) {\footnotesize $\{0^n 1^n 2^n\}$};
+            \node at (0, -0.5) {\footnotesize $\{0^{2^n}\}$};
 
             % exemplos exclusivos
-            \node at (-3.0, -0.3) {\scriptsize $A_{\text{MT}}$};
-            \node at (-3.0, -0.9) {\scriptsize $\mathit{HALT}_{\text{MT}}$};
-            \node at (3.0, -0.3) {\scriptsize $\overline{A_{\text{MT}}}$};
-            \node at (3.0, -0.9) {\scriptsize $E_{\text{MT}}$};
+            \node at (-3.3, 0.3) {\footnotesize $A_{\text{MT}}$};
+            \node at (-3.3, -0.3) {\footnotesize $\HALT_{\text{MT}}$};
+            \node at (3.3, 0.3) {\footnotesize $\overline{A_{\text{MT}}}$};
+            \node at (3.3, -0.3) {\footnotesize $E_{\text{MT}}$};
 
             % fora das duas classes
-            \node at (0, -2.2) {\scriptsize $EQ_{\text{MT}}$};
+            \node at (0, -2.2) {\footnotesize $\EQ_{\text{MT}}$};
         \end{tikzpicture}
     \end{center}
     \begin{itemize}
         \item A interseção das duas classes é \textbf{exatamente} a classe das linguagens decidíveis.
-        \item $E_{\text{MT}}$ é co-reconhecível (simule $M$ sobre todas as cadeias, em paralelo, e aceite o complemento se alguma for aceita); pode-se provar que $EQ_{\text{MT}}$ não está em \alert{nenhuma} das duas classes.
+        \item $E_{\text{MT}}$ é co-reconhecível: para reconhecer $\overline{E_{\text{MT}}}$, simule $M$ sobre todas as cadeias em paralelo e aceite $\langle M \rangle$ se $M$ aceitar alguma. Pode-se provar que $\EQ_{\text{MT}}$ está \alert{fora} das duas classes.
     \end{itemize}
 \end{frame}
 
@@ -470,11 +493,11 @@
 \begin{frame}{Reduções, indecidibilidade e co-reconhecibilidade}
     \begin{itemize}
         \item \textbf{Redução}: usar a solução de um problema $B$ para resolver um problema $A$; se $A$ é indecidível, $B$ também é.
-        \item O \textbf{problema da parada} $\mathit{HALT}_{\text{MT}}$ é indecidível (redução de $A_{\text{MT}}$).
-        \item $E_{\text{MT}}$ e $EQ_{\text{MT}}$ são indecidíveis: uma única diagonalização sustenta uma cascata de reduções.
-        \item \textbf{Redutibilidade por mapeamento} ($A \leq_m B$): uma função computável traduz instâncias preservando a resposta; é a forma rigorosa das reduções.
+        \item O \textbf{problema da parada} $\HALT_{\text{MT}}$ é indecidível (redução de $A_{\text{MT}}$).
+        \item $E_{\text{MT}}$ e $\EQ_{\text{MT}}$ são indecidíveis: uma única diagonalização sustenta uma cascata de reduções.
+        \item \textbf{Redutibilidade por mapeamento} ($A \leq_m B$): uma função computável traduz instâncias preservando a resposta. Exemplos: $A_{\text{MT}} \leq_m \HALT_{\text{MT}}$ e $A_{\text{MT}} \leq_m \overline{E_{\text{MT}}}$.
         \item $A$ é decidível $\iff$ $A$ é reconhecível e \textbf{co-reconhecível}; em consequência, $\overline{A_{\text{MT}}}$ não é reconhecível.
-        \item O mapa final: decidíveis $=$ reconhecíveis $\cap$ co-reconhecíveis, com $A_{\text{MT}}$, $\overline{A_{\text{MT}}}$ e $EQ_{\text{MT}}$ como marcos fora da interseção.
+        \item O mapa final: decidíveis $=$ reconhecíveis $\cap$ co-reconhecíveis, com $A_{\text{MT}}$, $\overline{A_{\text{MT}}}$ e $\EQ_{\text{MT}}$ como marcos fora da interseção.
     \end{itemize}
 \end{frame}
 

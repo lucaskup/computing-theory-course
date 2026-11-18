@@ -5,9 +5,10 @@
   window.TC = window.TC || {};
   TC.sections = TC.sections || [];
 
-  /* Passos do argumento, com o mesmo texto da aula. */
+  /* Passos do argumento, com o mesmo texto da aula. São HTML fixo deste
+     arquivo (permitem <sub>), inseridos com innerHTML em addStep. */
   const STEPS = [
-    'Suponha que H é um decisor para A_MT: H(⟨M, w⟩) aceita caso M aceite w e ' +
+    'Suponha que H é um decisor para A<sub>MT</sub>: H(⟨M, w⟩) aceita caso M aceite w e ' +
     'rejeita caso M não aceite w. Como H é um decisor, ele sempre para, mesmo se ' +
     'M entrar em loop sobre w.',
     'De posse de H, construímos uma MT D que faz o oposto. Dada uma descrição ⟨M⟩ ' +
@@ -26,14 +27,14 @@
     acc: [
       { text: 'D recebe a própria descrição como entrada: D(⟨D⟩).' },
       { text: 'D chama H, passando a máquina D e a entrada ⟨D⟩: H(⟨D, ⟨D⟩⟩).' },
-      { text: 'H simula D com entrada ⟨D⟩ e responde: aceita. Ou seja, H afirma que D aceita ⟨D⟩.' },
+      { text: 'H analisa ⟨D, ⟨D⟩⟩ e responde: aceita. Ou seja, H afirma que D aceita ⟨D⟩.' },
       { text: 'D inverte a saída de H: como H aceitou, D rejeita ⟨D⟩.' },
       { text: 'Contradição: H afirmou que D aceita ⟨D⟩, mas a execução terminou com D rejeitando ⟨D⟩. O decisor H respondeu errado.', bad: true },
     ],
     rej: [
       { text: 'D recebe a própria descrição como entrada: D(⟨D⟩).' },
       { text: 'D chama H, passando a máquina D e a entrada ⟨D⟩: H(⟨D, ⟨D⟩⟩).' },
-      { text: 'H simula D com entrada ⟨D⟩ e responde: rejeita. Ou seja, H afirma que D não aceita ⟨D⟩.' },
+      { text: 'H analisa ⟨D, ⟨D⟩⟩ e responde: rejeita. Ou seja, H afirma que D não aceita ⟨D⟩.' },
       { text: 'D inverte a saída de H: como H rejeitou, D aceita ⟨D⟩.' },
       { text: 'Contradição: H afirmou que D não aceita ⟨D⟩, mas a execução terminou com D aceitando ⟨D⟩. O decisor H respondeu errado.', bad: true },
     ],
@@ -73,7 +74,9 @@
       const strong = document.createElement('strong');
       strong.textContent = 'Passo ' + (n + 1) + '. ';
       div.appendChild(strong);
-      div.appendChild(document.createTextNode(STEPS[n]));
+      const body = document.createElement('span');
+      body.innerHTML = STEPS[n];
+      div.appendChild(body);
       stepsBox.appendChild(div);
     }
 

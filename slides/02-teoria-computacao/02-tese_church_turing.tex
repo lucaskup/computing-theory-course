@@ -70,30 +70,34 @@
 \begin{frame}{Variante: cabeça parada}
     \begin{itemize}
         \item Uma MT padrão simula a variante com cabeça parada sem alterar a classe das linguagens reconhecidas.
+        \item Cada transição com $P$ vira duas transições, com um estado intermediário novo $q'$: a primeira escreve e move para a direita, a segunda volta para a esquerda sem alterar a fita.
     \end{itemize}
     \vspace{0.8em}
     \begin{center}
         \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
             % Left diagram (with P)
             \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q2a) at (0,0) {$q_2$};
-            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3a) at (3.2,0) {$q_3$};
-            \draw[->] (q2a) to[bend left=30] node[above, font=\scriptsize] {$Q \to \Gamma, P$} (q3a);
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3a) at (2.8,0) {$q_3$};
+            \draw[->] (q2a) -- node[above] {$a \to b, P$} (q3a);
 
             % Separator
-            \node at (5.0,0) {\Large $\Longleftrightarrow$};
+            \node at (4.3,0) {\Large $\Longleftrightarrow$};
 
-            % Right diagram (with E + self-loop D)
-            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q2b) at (7.0,0) {$q_2$};
-            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3b) at (10.2,0) {$q_3$};
-            \draw[->] (q2b) to[bend left=30] node[above, font=\scriptsize] {$Q \to \Gamma, E$} (q3b);
-            \draw[->] (q3b) to[loop right] node[right, font=\scriptsize] {$Q \to D$} (q3b);
+            % Right diagram (D into the intermediate state, then E)
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q2b) at (5.8,0) {$q_2$};
+            \node[circle, draw, fill=PastelYellow, minimum size=10mm] (qi) at (8.6,0) {$q'$};
+            \node[circle, draw, fill=PastelGreen, minimum size=10mm] (q3b) at (11.4,0) {$q_3$};
+            \draw[->] (q2b) -- node[above] {$a \to b, D$} (qi);
+            \draw[->] (qi) -- node[above] {$x \to x, E$} (q3b);
+            \node[font=\footnotesize] at (10.0,-0.75) {para todo $x \in \Gamma$};
         \end{tikzpicture}
     \end{center}
+    {\footnotesize A ordem $D$ e depois $E$ funciona também na primeira célula da fita, onde um movimento para a esquerda deixa a cabeça parada.}
 \end{frame}
 
 \begin{frame}{MT com múltiplas fitas}
     \begin{itemize}
-        \item Outra modificação possível, adicionar $k$ fitas e cabeças de leitura ao invés de apenas uma.
+        \item Outra modificação possível: adicionar $k$ fitas e cabeças de leitura em vez de apenas uma.
         \item A entrada inicia na primeira fita; as demais fitas começam em branco.
         \begin{itemize}
             \item $\delta : Q \times \Gamma^{k} \to Q \times \Gamma^{k} \times \{E, D\}^{k}$, sendo $k$ o número de fitas.
@@ -111,7 +115,7 @@
     \end{itemize}
     \vspace{0.4em}
     \begin{center}
-        \begin{tikzpicture}[scale=0.85, transform shape]
+        \begin{tikzpicture}[scale=1.12, transform shape]
             % M block on the left
             \node[draw, thick, minimum width=10mm, minimum height=10mm] (M) at (0,1.5) {$M$};
             % Three tapes
@@ -124,7 +128,7 @@
 
             % Arrows from M to each tape, routed cleanly
             \draw[->, thick] (M.east) -- (0.9,1.5) -- (0.9,2.65) -- (1.55,2.65);
-            \draw[->, thick] (M.east) -- (1.55,1.75);
+            \draw[->, thick] (M.east) -- (0.9,1.5) -- (0.9,1.75) -- (1.55,1.75);
             \draw[->, thick] (M.east) -- (0.9,1.5) -- (0.9,0.85) -- (1.55,0.85);
 
             % S block below
@@ -149,10 +153,10 @@
             \node[font=\scriptsize] at (\sx+7.7,-1.1) {$\cdots$};
             \draw[->, thick] (S.east) -- (\sx,-1.1);
 
-            % Dots indicating virtual head positions (over second 1, last a, and b)
-            \node[font=\large, PastelBlue2] at (\sx+1.25,-0.92) {$\bullet$};
-            \node[font=\large, PastelBlue2] at (\sx+4.75,-0.92) {$\bullet$};
-            \node[font=\large, PastelBlue2] at (\sx+5.75,-0.92) {$\bullet$};
+            % Dots indicating virtual head positions (over the first 1, the last a, and b)
+            \node[font=\small, PastelBlue2] at (\sx+1.25,-0.72) {$\bullet$};
+            \node[font=\small, PastelBlue2] at (\sx+4.75,-0.72) {$\bullet$};
+            \node[font=\small, PastelBlue2] at (\sx+5.75,-0.72) {$\bullet$};
         \end{tikzpicture}
     \end{center}
 \end{frame}
@@ -170,9 +174,9 @@
     \end{enumerate}
 \end{frame}
 
-\begin{frame}{Variante: não-determinismo}
+\begin{frame}{Variante: não determinismo}
     \begin{itemize}
-        \item Outra mudança que podemos adicionar à MT é o \alert{não-determinismo}.
+        \item Outra mudança que podemos adicionar à MT é o \alert{não determinismo}.
         \[
             \delta : Q \times \Gamma \to \mathcal{P}(Q \times \Gamma \times \{E, D\})
         \]
@@ -227,7 +231,7 @@
         \end{itemize}
     \end{itemize}
     \vspace{0.5em}
-    {\footnotesize TURING, Alan M. \emph{On computable numbers, with an application to the Entscheidungsproblem}. Proc.\ London Math.\ Soc., v.~58, p.~345--363, 1936.}
+    {\footnotesize TURING, Alan M. \emph{On computable numbers, with an application to the Entscheidungsproblem}. Proc.\ London Math.\ Soc., s.~2, v.~42, p.~230--265, 1936.}
     \vspace{0.4em}
 
     {\footnotesize CHURCH, Alonzo. \emph{An unsolvable problem of elementary number theory}. American Journal of Mathematics, v.~58, p.~345--363, 1936.}
@@ -268,6 +272,7 @@
         \begin{itemize}
             \item Como já trabalhamos com linguagens, essas noções já foram desenvolvidas.
         \end{itemize}
+        \item Notação: $\langle O \rangle$ denota a codificação do objeto $O$ como cadeia, e $\langle O_1, O_2 \rangle$ codifica o par de objetos em uma única cadeia.
         \item Por exemplo, considere a tarefa: \textit{avaliar se um AFD $B$ aceita a cadeia $w$}.
         \item Agora considere o problema de reconhecer a linguagem:
         \[
@@ -276,6 +281,7 @@
         \item Resolver a primeira tarefa é equivalente a verificar se $\langle B, w \rangle \in A_{\text{AFD}}$.
         \begin{itemize}
             \item Mostrar que um \textbf{problema} é decidível é o mesmo que mostrar que uma \textbf{linguagem} é decidível.
+            \item $A_{\text{AFD}}$ é \textcolor{blue}{decidível}: uma MT simula $B$ sobre $w$ e aceita se a simulação termina em um estado de aceite de $B$.
         \end{itemize}
     \end{itemize}
 \end{frame}
@@ -331,20 +337,20 @@
     \begin{itemize}
         \item Considere o conjunto dos racionais positivos $\mathbb{Q}^{+} = \left\{ \tfrac{m}{n} \mid m, n \in \mathbb{N}^{+} \right\}$.
         \item Apesar de parecer maior que $\mathbb{N}$, eles possuem exatamente o mesmo tamanho.
-        \item Pareamento: organize $\mathbb{Q}^{+}$ em uma matriz e percorra suas \alert{diagonais secundárias}.
+        \item Pareamento: organize $\mathbb{Q}^{+}$ em uma matriz e percorra suas \alert{diagonais secundárias}, pulando frações de valor repetido (como $\tfrac{2}{2} = \tfrac{1}{1}$).
     \end{itemize}
-    \vspace{0.4em}
+    \vspace{0.2em}
     \begin{center}
-        \begin{tikzpicture}[x=1.5cm, y=0.75cm, every node/.style={font=\normalsize}]
+        \begin{tikzpicture}[x=1.5cm, y=1.05cm, every node/.style={font=\normalsize}]
             \foreach \i in {1,...,4} {
                 \foreach \j in {1,...,4} {
-                    \node (n\i\j) at (\j*1.4, -\i*1.0) {$\frac{\i}{\j}$};
+                    \node[inner sep=2pt] (n\i\j) at (\j*1.4, -\i*1.0) {$\frac{\i}{\j}$};
                 }
             }
             \node at (5*1.4, -1.0) {$\cdots$};
             \node at (5*1.4, -2.0) {$\cdots$};
-            \node at (1.4, -5*1.0) {$\vdots$};
-            \node at (2.8, -5*1.0) {$\vdots$};
+            \node at (1.4, -4.75) {$\vdots$};
+            \node at (2.8, -4.75) {$\vdots$};
             % diagonals (secondary)
             \draw[->, thick, PastelBlue2] (n11) -- (n21);
             \draw[->, thick, PastelBlue2] (n21) -- (n12);
@@ -372,13 +378,13 @@
 \begin{frame}{$\mathbb{R}$ é incontável: prova}
     \textbf{Prova por contradição:}
     \begin{enumerate}
-        \item Suponha que $\mathbb{R}$ é contável. Logo, existe um pareamento $f : \mathbb{N} \to \mathbb{R}$.
-        \item Esse pareamento pode ser exibido como uma lista numerada pelos naturais.
+        \item Suponha que $\mathbb{R}$ é contável. Logo, existe uma listagem $f(1), f(2), f(3), \ldots$ que contém todos os números reais.
         \item Vamos construir um número $x \in [0,1]$ assim: a $i$-ésima casa decimal de $x$ é diferente da $i$-ésima casa de $f(i)$.
+        \item Escolhemos sempre dígitos diferentes de $0$ e $9$, pois $0{,}1999\ldots$ e $0{,}2000\ldots$ são o mesmo número.
         \item Por construção, $x \neq f(i)$ para todo $i$, ou seja, $x$ \alert{não está na lista}.
         \item Contradição! Logo $\mathbb{R}$ é \textbf{incontável}.
     \end{enumerate}
-    \vspace{0.5em}
+    \vspace{-0.2em}
     \begin{center}
         \begin{tabular}{c|l}
             $n$ & $f(n)$ \\
@@ -420,7 +426,7 @@
 %------------------------------------------------
 
 \begin{frame}{MT de exemplo}
-    Considere a MT abaixo, que aceita cadeias terminadas em $0$ e rejeita cadeias terminadas em $1$.
+    Considere a MT abaixo, que aceita cadeias terminadas em $0$ e rejeita as demais. As transições omitidas no diagrama levam a $q_r$.
     \vspace{0.4em}
     \begin{center}
         \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
@@ -442,12 +448,12 @@
 \begin{frame}{Convenções de codificação}
     Vamos codificar cada elemento usando um número inteiro positivo:
     \begin{itemize}
-        \item \textbf{Estado.} $q_1$ é o estado inicial, $q_2$ é o estado de aceite e $q_3$ é o estado de rejeição. Os demais estados $q_r$ são identificados pelo inteiro $r$.
+        \item \textbf{Estado.} $q_1$ é o estado inicial, $q_2$ é o estado de aceite e $q_3$ é o estado de rejeição. Cada um dos demais estados $q_i$ é identificado pelo inteiro $i$.
         \item \textbf{Símbolo.} $0$ codifica como $1$, $1$ codifica como $2$, $\sqcup$ codifica como $3$, e os demais símbolos da fita seguem como $4, 5, 6, \ldots$
         \item \textbf{Direção.} $E$ codifica como $1$ e $D$ codifica como $2$.
     \end{itemize}
     \vspace{0.4em}
-    {\footnotesize Como $q_2$ ficou reservado para aceite e $q_3$ para rejeição, o estado intermediário do exemplo passa a ser chamado de $q_4$.}
+    {\footnotesize Na MT do exemplo, $q_a$ passa a ser $q_2$, $q_r$ passa a ser $q_3$ e o antigo $q_2$ passa a ser $q_4$.}
 \end{frame}
 
 \begin{frame}{Codificando uma transição}
@@ -470,7 +476,7 @@
         11\,T_1\,11\,T_2\,11\,\ldots\,11\,T_{n-1}\,11\,T_n
     \]
     \vspace{0.3em}
-    Vamos codificar as transições da MT do exemplo (com $q_2$ relabel para $q_4$):
+    Transições desenhadas na MT do exemplo (com $q_2$ renomeado para $q_4$):
     \begin{itemize}
         \item $\delta(q_1, 0) = (q_1, 0, D) \;\Rightarrow\; 0^1\,1\,0^1\,1\,0^1\,1\,0^1\,1\,0^2 \;\Rightarrow\; \mathtt{11\,01\,01\,01\,01\,00}$.
         \item $\delta(q_1, 1) = (q_1, 1, D) \;\Rightarrow\; \mathtt{11\,01\,001\,01\,001\,00}$.
@@ -479,7 +485,7 @@
         \item $\delta(q_4, 1) = (q_3, 1, D) \;\Rightarrow\; \mathtt{11\,00001\,001\,0001\,001\,00}$.
     \end{itemize}
     \vspace{0.3em}
-    {\footnotesize Concatenando todas as transições obtemos uma única cadeia binária que descreve a MT por completo.}
+    {\footnotesize Concatenando todas as transições obtemos a cadeia binária $\langle M \rangle$, que descreve a MT por completo. O par $\langle M, w \rangle$ é a cadeia $\langle M \rangle\,111\,w$: como $111$ nunca ocorre dentro de $\langle M \rangle$, ele marca onde começa $w$.}
 \end{frame}
 
 \begin{frame}{Linguagem $L_{\text{MT}}$}
@@ -656,7 +662,7 @@
 
 \begin{frame}{Equivalência de modelos e limites da computação}
     \begin{itemize}
-        \item Máquinas de Turing são \alert{robustas} a modificações como cabeça parada, múltiplas fitas e não-determinismo.
+        \item Máquinas de Turing são \alert{robustas} a modificações como cabeça parada, múltiplas fitas e não determinismo.
         \item Diversos modelos computacionais são equivalentes à MT (cálculo lambda, funções $\mu$-recursivas, máquinas de registradores, Post-Turing).
         \item \textbf{Tese de Church-Turing}: a noção intuitiva de algoritmo coincide com aquilo que uma MT pode computar.
         \item Existem mais linguagens que MTs:

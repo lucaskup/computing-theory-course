@@ -2,6 +2,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, calc, positioning}
 \usepackage{booktabs}
+\usepackage{needspace}
 
 \title{Introdução à Teoria da Computação}
 \subtitle{Lista de Exercícios 01}
@@ -19,7 +20,7 @@
 % ------------------------------------------------------------------
 % Q1 — Easy (cardinality with duplicates and nested sets)
 % ------------------------------------------------------------------
-\item Considere o conjunto $A = \{1,\ 2,\ 2,\ \{1, 2\},\ \emptyset,\ \{\emptyset\}\}$. Qual a cardinalidade de $A$?
+\item \begin{samepage}Considere o conjunto $A = \{1,\ 2,\ 2,\ \{1, 2\},\ \emptyset,\ \{\emptyset\}\}$. Qual a cardinalidade de $A$?
 
 \begin{enumerate}[a)]
     \item $3$.
@@ -27,12 +28,13 @@
     \item $5$.
     \item $6$.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
 % Q2 — Easy (power set listing)
 % ------------------------------------------------------------------
-\item Considere $A = \{x, y\}$. Qual conjunto representa o conjunto das partes $\mathcal{P}(A)$?
+\item \begin{samepage}Considere $A = \{x, y\}$. Qual conjunto representa o conjunto das partes $\mathcal{P}(A)$?
 
 \begin{enumerate}[a)]
     \item $\{x, y\}$.
@@ -40,12 +42,13 @@
     \item $\{\emptyset, \{x\}, \{y\}\}$.
     \item $\{\emptyset, \{x\}, \{y\}, \{x, y\}\}$.
 \end{enumerate}
+\end{samepage}
 % R: d
 
 % ------------------------------------------------------------------
 % Q3 — Easy/Medium (three pillars classification)
 % ------------------------------------------------------------------
-\item Considere as seguintes perguntas relacionadas à Teoria da Computação:
+\item \begin{samepage}Considere as seguintes perguntas relacionadas à Teoria da Computação:
 \begin{enumerate}[(I)]
     \item Quais são os modelos matemáticos mais simples de computadores?
     \item Existe algum problema que nenhum computador é capaz de resolver?
@@ -59,12 +62,13 @@ A qual pilar cada pergunta está principalmente associada?
     \item (I) Complexidade, (II) Autômatos, (III) Computabilidade.
     \item (I) Autômatos, (II) Complexidade, (III) Computabilidade.
 \end{enumerate}
+\end{samepage}
 % R: a
 
 % ------------------------------------------------------------------
 % Q4 — Medium (cartesian product, order matters)
 % ------------------------------------------------------------------
-\item Sejam $A = \{0, 1\}$ e $B = \{a, b, c\}$. Qual conjunto é igual a $B \times A$?
+\item \begin{samepage}Sejam $A = \{0, 1\}$ e $B = \{a, b, c\}$. Qual conjunto é igual a $B \times A$?
 
 \begin{enumerate}[a)]
     \item $\{(0, a),\ (0, b),\ (0, c),\ (1, a),\ (1, b),\ (1, c)\}$.
@@ -72,12 +76,13 @@ A qual pilar cada pergunta está principalmente associada?
     \item $\{(a, 0),\ (b, 1),\ (c, 0)\}$.
     \item $\{(0, a),\ (1, b),\ (0, c),\ (1, a)\}$.
 \end{enumerate}
+\end{samepage}
 % R: b
 
 % ------------------------------------------------------------------
 % Q5 — Medium (string length with concatenation and exponent)
 % ------------------------------------------------------------------
-\item Considere as strings $w = ab$ e $z = cd$ sobre o alfabeto $\Sigma = \{a, b, c, d\}$. Qual o valor de $|(wz)^{2}|$?
+\item \begin{samepage}Considere as strings $w = ab$ e $z = cd$ sobre o alfabeto $\Sigma = \{a, b, c, d\}$. Qual o valor de $|(wz)^{2}|$?
 
 \begin{enumerate}[a)]
     \item $4$.
@@ -85,12 +90,17 @@ A qual pilar cada pergunta está principalmente associada?
     \item $8$.
     \item $16$.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
 % Q6 — Medium (function image vs codomain vs domain)
 % ------------------------------------------------------------------
-\item Considere a função $f: A \to B$ com $A = \{1, 2, 3\}$ e $B = \{p, q, r, s\}$, definida por $f = \{(1, p),\ (2, p),\ (3, r)\}$. Qual afirmação é \textbf{correta}?
+\item \begin{samepage}Considere a função $f: A \to B$, com $A = \{1, 2, 3\}$ e $B = \{p, q, r, s\}$, definida por
+\[
+    f = \{(1, p),\ (2, p),\ (3, r)\}.
+\]
+Qual afirmação é \textbf{correta}?
 
 \begin{enumerate}[a)]
     \item A imagem de $f$ é $\{p, q, r, s\}$.
@@ -98,25 +108,27 @@ A qual pilar cada pergunta está principalmente associada?
     \item O codomínio de $f$ é $\{1, 2, 3\}$.
     \item $f$ não é uma função, pois dois elementos do domínio são associados ao mesmo elemento do codomínio.
 \end{enumerate}
+\end{samepage}
 % R: b
 
 % ------------------------------------------------------------------
 % Q7 — Medium (graph degree sequence / handshake)
 % ------------------------------------------------------------------
-\item Considere as seguintes sequências de graus, em ordem não crescente, propostas para um grafo não direcionado simples com $5$ vértices. Qual sequência \textbf{não pode} ser realizada por nenhum grafo simples?
+\item \begin{samepage}Considere as seguintes sequências de graus, em ordem não crescente, propostas para um grafo não direcionado com $5$ vértices, sem arestas de um vértice para ele mesmo e com no máximo uma aresta entre cada par de vértices. Qual sequência \textbf{não pode} ser realizada por nenhum grafo desse tipo?
 
 \begin{enumerate}[a)]
     \item $(4, 4, 4, 4, 4)$.
     \item $(2, 2, 2, 2, 2)$.
-    \item $(3, 3, 2, 2, 1)$.
     \item $(1, 1, 1, 1, 0)$.
+    \item $(3, 3, 2, 2, 1)$.
 \end{enumerate}
-% R: c
+\end{samepage}
+% R: d
 
 % ------------------------------------------------------------------
 % Q8 — Medium (count distinct prefixes)
 % ------------------------------------------------------------------
-\item Quantos prefixos distintos a string $w = abba$ possui (incluindo $\varepsilon$)?
+\item \begin{samepage}Quantos prefixos distintos a string $w = abba$ possui (incluindo $\varepsilon$)?
 
 \begin{enumerate}[a)]
     \item $3$.
@@ -124,12 +136,13 @@ A qual pilar cada pergunta está principalmente associada?
     \item $5$.
     \item $9$.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
 % Q9 — Medium (induction: identify the term added in the inductive step)
 % ------------------------------------------------------------------
-\item Para provar por indução matemática que $1 + 3 + 5 + \cdots + (2n - 1) = n^{2}$ para todo inteiro $n \geq 1$, no passo da indução assume-se $P(k)$ verdadeiro. Qual termo deve ser somado a ambos os lados da igualdade $P(k)$ para obter o lado esquerdo de $P(k + 1)$?
+\item \begin{samepage}Para provar por indução matemática que $1 + 3 + 5 + \cdots + (2n - 1) = n^{2}$ para todo inteiro $n \geq 1$, no passo da indução assume-se $P(k)$ verdadeiro. Qual termo deve ser somado a ambos os lados da igualdade $P(k)$ para obter o lado esquerdo de $P(k + 1)$?
 
 \begin{enumerate}[a)]
     \item $2k - 1$.
@@ -137,12 +150,13 @@ A qual pilar cada pergunta está principalmente associada?
     \item $k + 1$.
     \item $2(k + 1) + 1$.
 \end{enumerate}
+\end{samepage}
 % R: b
 
 % ------------------------------------------------------------------
 % Q10 — Hard (∅ ∈ vs ∅ ⊂ for a specific set)
 % ------------------------------------------------------------------
-\item \emoji{skull-and-crossbones} Sobre o conjunto $A = \{\emptyset,\ \{a, b\},\ c\}$, qual afirmação é \textbf{correta}?
+\item \begin{samepage}\emoji{skull-and-crossbones} Sobre o conjunto $A = \{\emptyset,\ \{a, b\},\ c\}$, qual afirmação é \textbf{correta}?
 
 \begin{enumerate}[a)]
     \item $\emptyset \in A$ e $\emptyset \subset A$.
@@ -150,6 +164,7 @@ A qual pilar cada pergunta está principalmente associada?
     \item $\emptyset \notin A$ mas $\emptyset \subset A$.
     \item $\emptyset \notin A$ e $\emptyset \not\subset A$.
 \end{enumerate}
+\end{samepage}
 % R: a
 
 \end{enumerate}
@@ -169,9 +184,9 @@ A qual pilar cada pergunta está principalmente associada?
 
     \item (c). A concatenação $wz = abcd$ tem $|wz| = 4$. Logo $(wz)^{2} = (abcd)(abcd) = abcdabcd$, com $|(wz)^{2}| = 8$. (a) ignora a operação $(\cdot)^{2}$ e devolve apenas $|wz|$. (b) confunde $(wz)^{2}$ com $w \cdot z^{2} = ab \cdot cdcd = abcdcd$, de tamanho $6$. (d) eleva o comprimento ao quadrado em vez de duplicá-lo.
 
-    \item (b). A imagem de $f$ é o conjunto dos valores efetivamente assumidos: $\mathit{Im}(f) = \{f(1), f(2), f(3)\} = \{p, p, r\} = \{p, r\}$. (a) confunde imagem com codomínio (que é $B$). (c) confunde codomínio com domínio. (d) é falsa, pois a definição de função permite que dois elementos do domínio sejam associados ao mesmo elemento do codomínio. O que não é permitido é o oposto, um elemento do domínio associado a dois elementos distintos do codomínio.
+    \item (b). A imagem de $f$ é o conjunto dos valores que $f$ assume, isto é, $\mathit{Im}(f) = \{f(1), f(2), f(3)\} = \{p, p, r\} = \{p, r\}$. (a) confunde a imagem com o codomínio $B$. (c) confunde o codomínio com o domínio. (d) é falsa, pois a definição de função permite que dois elementos do domínio sejam associados ao mesmo elemento do codomínio. O que não é permitido é o oposto, um elemento do domínio associado a dois elementos distintos do codomínio.
 
-    \item (c). Em todo grafo não direcionado simples, a soma dos graus dos vértices é igual a $2|E|$ e portanto par (resultado demonstrado em aula). A sequência $(3, 3, 2, 2, 1)$ tem soma $11$, ímpar, logo nenhum grafo simples a realiza. As demais sequências têm somas pares e são realizáveis: (a) soma $20$, realizada por $K_5$; (b) soma $10$, realizada pelo ciclo $C_5$; (d) soma $4$, realizada por dois pares de arestas e um vértice isolado.
+    \item (d). Em todo grafo não direcionado, a soma dos graus dos vértices é igual a $2|E|$ e portanto par (resultado demonstrado em aula). A sequência $(3, 3, 2, 2, 1)$ tem soma $11$, ímpar, logo nenhum grafo a realiza. As demais sequências têm somas pares e são realizáveis: (a) soma $20$, realizada pelo grafo em que cada par de vértices é ligado por uma aresta; (b) soma $10$, realizada por um ciclo que passa pelos $5$ vértices; (c) soma $4$, realizada por duas arestas sem vértice em comum e um vértice isolado.
 
     \item (c). Os prefixos de $w$ são as strings $x$ tais que existe $y$ com $xy = w$. Para $w = abba$, os prefixos são $\varepsilon$, $a$, $ab$, $abb$ e $abba$, totalizando $5$. Em geral, uma string de tamanho $n$ tem exatamente $n + 1$ prefixos. (a) exclui $\varepsilon$ e $abba$. (b) exclui apenas $\varepsilon$. (d) corresponde ao número de substrings distintas de $abba$, que é maior que o número de prefixos.
 
@@ -191,7 +206,7 @@ A qual pilar cada pergunta está principalmente associada?
 % ------------------------------------------------------------------
 % Diss-I — Set operations
 % ------------------------------------------------------------------
-\item Sejam $A = \{1, 2, 3, 4, 5\}$, $B = \{2, 4, 6, 8, 10\}$ e $C = \{x \in \mathbb{N} \mid x \leq 6 \text{ e } x \text{ é primo}\}$.
+\item \begin{samepage}Sejam $A = \{1, 2, 3, 4, 5\}$, $B = \{2, 4, 6, 8, 10\}$ e $C = \{x \in \mathbb{N} \mid x \leq 6 \text{ e } x \text{ é primo}\}$.
 
 \begin{enumerate}[(a)]
     \item Liste explicitamente os elementos de $C$.
@@ -200,11 +215,12 @@ A qual pilar cada pergunta está principalmente associada?
     \item Determine o produto cartesiano $C \times \{0, 1\}$, listando todos os seus elementos.
     \item Verifique se $C \subset A$, justificando a partir da definição de contenção.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-II — Functions and predicates
 % ------------------------------------------------------------------
-\item Considere a função $g: \{0, 1, 2, 3, 4\} \to \{0, 1, 2\}$ definida por $g(x) = x \bmod 3$ (resto da divisão de $x$ por $3$).
+\item \begin{samepage}Considere a função $g: \{0, 1, 2, 3, 4\} \to \{0, 1, 2\}$ definida por $g(x) = x \bmod 3$ (resto da divisão de $x$ por $3$).
 
 \begin{enumerate}[(a)]
     \item Apresente $g$ como tabela.
@@ -213,11 +229,12 @@ A qual pilar cada pergunta está principalmente associada?
     \item Considere o predicado $P: \{0, 1, 2, 3, 4\} \times \{0, 1, 2, 3, 4\} \to \{T, F\}$ definido por $P(x, y) = T$ se e somente se $g(x) = g(y)$. Apresente $P$ como tabela $5 \times 5$.
     \item $P$ é simétrico, isto é, $P(x, y) = P(y, x)$ para todos $x, y \in \{0, 1, 2, 3, 4\}$? Justifique a partir da definição de $P$.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-III — Graph notation, degrees, paths and cycles
 % ------------------------------------------------------------------
-\item Considere o grafo não direcionado $G = (V, E)$, com $V = \{1, 2, 3, 4, 5, 6\}$ e
+\item \begin{samepage}Considere o grafo não direcionado $G = (V, E)$, com $V = \{1, 2, 3, 4, 5, 6\}$ e
 \[
     E = \{(1, 2),\ (1, 3),\ (2, 3),\ (3, 4),\ (4, 5),\ (4, 6),\ (5, 6)\}.
 \]
@@ -229,20 +246,22 @@ A qual pilar cada pergunta está principalmente associada?
     \item Apresente um caminho de $1$ até $6$ em $G$, listando a sequência de vértices.
     \item Liste todos os ciclos de comprimento $3$ em $G$ (triângulos), apresentando cada um como sequência de vértices.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-IV — Induction proof: sum of squares
 % ------------------------------------------------------------------
-\item Use o princípio da indução matemática para provar que, para todo inteiro $n \geq 1$,
+\item \begin{samepage}Use o princípio da indução matemática para provar que, para todo inteiro $n \geq 1$,
 \[
     1^{2} + 2^{2} + 3^{2} + \cdots + n^{2} = \frac{n(n+1)(2n+1)}{6}.
 \]
 Estruture sua demonstração indicando: enunciado $P(n)$, base da indução, hipótese de indução e passo da indução. Apresente também a manipulação algébrica que conclui o passo.
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-V — Contradiction proof: infinitely many primes (skull)
 % ------------------------------------------------------------------
-\item \emoji{skull-and-crossbones} Use uma prova por contradição para demonstrar que existem infinitos números primos. Você pode utilizar, sem demonstrar, o seguinte fato: \emph{todo inteiro maior que $1$ possui pelo menos um divisor primo}.
+\item \begin{samepage}\emoji{skull-and-crossbones} Use uma prova por contradição para demonstrar que existem infinitos números primos. Você pode utilizar, sem demonstrar, o seguinte fato: \emph{todo inteiro maior que $1$ possui pelo menos um divisor primo}.
 
 Estruture a demonstração nos seguintes passos:
 \begin{enumerate}[(a)]
@@ -252,6 +271,7 @@ Estruture a demonstração nos seguintes passos:
     \item Aplique o fato sugerido a $N$ e derive a contradição.
     \item Conclua a demonstração.
 \end{enumerate}
+\end{samepage}
 
 \end{enumerate}
 
@@ -303,6 +323,7 @@ Estruture a demonstração nos seguintes passos:
 
     \item $\mathit{dom}(g) = \{0, 1, 2, 3, 4\}$, $\mathit{codom}(g) = \{0, 1, 2\}$ e $\mathit{Im}(g) = \{0, 1, 2\}$. Como $\mathit{Im}(g) = \mathit{codom}(g)$, $g$ é sobrejetora.
 
+    \needspace{5.5cm}
     \item Como $g(0) = g(3) = 0$, $g(1) = g(4) = 1$ e $g(2) = 2$, os pares $(x, y)$ tais que $P(x, y) = T$ são exatamente os pares dentro de cada classe $\{0, 3\}$, $\{1, 4\}$ e $\{2\}$. A tabela:
     \begin{center}
     \begin{tabular}{c|ccccc}

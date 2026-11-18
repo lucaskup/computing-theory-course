@@ -2,21 +2,41 @@
 
 Este diretório contém o site estático servido em
 [lucaskup.github.io/computing-theory-course](https://lucaskup.github.io/computing-theory-course/).
-A CI publica o conteúdo na branch `gh-pages` a cada push para `main`,
-copiando `index.html`, `style.css` e os arquivos de `assets/` (exceto
-`*.py`) para a raiz do site, junto com os PDFs compilados de
-`slides/`, `problems/` e `exams/`.
+A CI (`.github/workflows/latex-ci.yml`) compila o material a cada push
+para `main` e a cada pull request, e publica na branch `gh-pages`
+somente quando uma release do GitHub é publicada. Na publicação, todo
+o conteúdo de `docs/` (exceto `*.py`) é copiado para a raiz do site,
+junto com os PDFs compilados: slides em `slides/`, listas em
+`problems/<módulo>/` e provas em `exams/` (os `_gabarito` ficam fora).
 
 Estrutura:
 
 ```text
 docs/
-├── index.html                  Página principal (listagem de aulas e provas)
-├── style.css                   Estilos (paleta Dracula, Segoe UI)
-└── assets/
-    ├── og-image.png            Preview social (Open Graph / Twitter Card)
-    └── generate_og_image.py    Script Python que regenera og-image.png
+├── index.html                  Página principal (aulas, listas, demos e provas)
+├── style.css                   Estilos (paleta Dracula, temas escuro e claro)
+├── assets/
+│   ├── og-image.png            Preview social (Open Graph / Twitter Card)
+│   └── generate_og_image.py    Script Python que regenera og-image.png
+├── shared/                     Infraestrutura comum das demos
+│   ├── demo.css                Painéis, controles e layout dos canvas
+│   └── js/
+│       ├── plot.js             Helpers de canvas e cores do tema
+│       ├── automata.js         Desenho de diagramas de estados
+│       └── boot.js             Tema, laço de animação e inicialização (último script)
+├── linguagens-regulares/       Demo: AFD, AFN e construção de subconjuntos
+├── expressoes-regulares/       Demo: ER, ER → AFN e lema do bombeamento
+├── linguagens-livres-contexto/ Demo: derivações, ambiguidade e autômato de pilha
+├── maquina-de-turing/          Demo: três máquinas de Turing passo a passo
+├── church-turing/              Demo: codificação ⟨M⟩, diagonalização e A_MT
+└── redutibilidade/             Demo: reduções, mapeamento e mapa das classes
 ```
+
+Cada demo é uma pasta com `index.html` e um módulo `js/sectionN-*.js`
+por seção, em JavaScript puro e sem dependências externas. As seções se
+registram em `TC.sections` e são iniciadas por `shared/js/boot.js`. A
+pasta nova entra no site automaticamente; basta ligá-la ao card da aula
+em `index.html`.
 
 ## Imagem de preview social (Open Graph)
 

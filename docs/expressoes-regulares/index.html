@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Demonstrações interativas de Expressões Regulares e Lema do Bombeamento: teste de expressões regulares sobre {0,1}, construção do AFN de (ab ∪ a)* por indução estrutural e o jogo do bombeamento para A = {aⁿbⁿ}." />
+  <meta name="description" content="Demonstrações interativas de Expressões Regulares e Lema do Bombeamento: teste de expressões regulares sobre {0,1}, construção do AFN de (ab ∪ a)* por indução estrutural e o jogo do bombeamento para B = {0ⁿ1ⁿ}." />
   <title>Expressões Regulares e Lema do Bombeamento: Demo Interativa</title>
 
   <!-- Favicon (inline SVG, sigma as alphabet symbol from formal languages) -->
@@ -132,7 +132,7 @@
         <span class="formula">Σ = {0, 1}</span> com os nove exemplos vistos em aula, a construção do AFN de
         <span class="formula">(ab ∪ a)<sup>*</sup></span> por indução estrutural (base, concatenação, união e
         fechamento de Kleene) e o jogo do bombeamento que prova que
-        <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span> não é regular.
+        <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span> não é regular.
         Notação dos slides: <span class="formula">∪</span> para união,
         <span class="formula">E<sup>*</sup></span> para o fechamento de Kleene,
         <span class="formula">ε</span>, <span class="formula">∅</span> e
@@ -153,7 +153,7 @@
         <span class="formula">{0, 1}</span>, e <span class="formula">E⁺</span> abrevia uma ou mais repetições
         de <span class="formula">E</span>. Escolha uma das expressões do exercício da aula, digite uma string
         e veja na hora se ela pertence à linguagem. Por trás dos panos, cada expressão é convertida em um AFN
-        (pela construção de Thompson da Seção 2) e simulada por conjuntos de estados.
+        (pela construção da Seção 2) e simulada por conjuntos de estados.
       </p>
       <div class="panel">
         <div class="controls">
@@ -204,7 +204,7 @@
   <!-- ════════ Seção 2: Da expressão ao autômato ════════ -->
   <section id="s2" class="demo-section">
     <div class="container">
-      <h2 class="section-title">2 · Da expressão ao autômato: <span class="formula">(ab ∪ a)<sup>*</sup></span></h2>
+      <h2 class="section-title"><span>2 · Da expressão ao autômato: <span class="formula">(ab ∪ a)<sup>*</sup></span></span></h2>
       <p class="demo-text">
         ER e autômatos finitos reconhecem exatamente a mesma classe de linguagens. Uma das direções
         dessa equivalência é construtiva: toda ER vira um AFN por indução estrutural. Partimos dos
@@ -262,7 +262,7 @@
   <!-- ════════ Seção 3: O jogo do bombeamento ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · O jogo do bombeamento: <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span></h2>
+      <h2 class="section-title"><span>3 · O jogo do bombeamento: <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span></span></h2>
       <p class="demo-text">
         O Lema do Bombeamento, como enunciado em aula: se <span class="formula">A</span> é uma linguagem
         regular, então existe um número <span class="formula">p</span>, chamado tamanho do bombeamento,
@@ -270,8 +270,8 @@
         pode ser separada em três pedaços <span class="formula">w = xyz</span> satisfazendo:
         para todo <span class="formula">i ≥ 0</span>, <span class="formula">xyⁱz ∈ A</span>;
         <span class="formula">|xy| ≤ p</span>; e <span class="formula">|y| ≥ 1</span>.
-        Para provar que <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span> não é regular, supomos que ela
-        é regular, tomamos <span class="formula">w = aᵖbᵖ</span> e mostramos que nenhuma decomposição
+        Para provar que <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span> não é regular, supomos que ela
+        é regular, tomamos <span class="formula">w = 0ᵖ1ᵖ</span> e mostramos que nenhuma decomposição
         válida sobrevive ao bombeamento. Escolha a decomposição com os sliders (ou deixe o adversário
         escolher) e bombeie <span class="formula">y</span> variando <span class="formula">i</span>.
       </p>
@@ -288,7 +288,7 @@
           </label>
           <button class="btn-ctl" id="s3-adversary" type="button">🎲 Decomposição do adversário</button>
         </div>
-        <p class="canvas-caption">w = aᵖbᵖ com a decomposição w = xyz (restrições |xy| ≤ p e |y| ≥ 1):</p>
+        <p class="canvas-caption">w = 0ᵖ1ᵖ com a decomposição w = xyz (restrições |xy| ≤ p e |y| ≥ 1):</p>
         <div class="pump-cells" id="s3-w"></div>
         <p class="pump-legend" id="s3-legend"></p>
         <div class="controls">
@@ -304,17 +304,17 @@
         <p class="demo-text callout">
           <strong>Por que a prova funciona:</strong> como <span class="formula">|xy| ≤ p</span> e os
           primeiros <span class="formula">p</span> símbolos de <span class="formula">w</span> são todos
-          <span class="formula">a</span>, o pedaço <span class="formula">y</span> contém apenas
-          <span class="formula">a</span>. Logo <span class="formula">i = 2</span> produz mais
-          <span class="formula">a</span> do que <span class="formula">b</span>, e
-          <span class="formula">xy²z ∉ A</span>: contradição. Com <span class="formula">w = aᵖbᵖ</span>,
+          <span class="formula">0</span>, o pedaço <span class="formula">y</span> contém apenas
+          <span class="formula">0</span>. Logo <span class="formula">i = 2</span> produz mais
+          <span class="formula">0</span>s do que <span class="formula">1</span>s, e
+          <span class="formula">xy²z ∉ B</span>: contradição. Com <span class="formula">w = 0ᵖ1ᵖ</span>,
           toda decomposição válida falha para qualquer <span class="formula">i ≠ 1</span>: o adversário
           não tem escapatória, e é exatamente por isso que a prova funciona.
         </p>
         <p class="demo-text small">
           💡 Note que <span class="formula">i = 0</span> também gera contradição (bombear para baixo
-          remove símbolos <span class="formula">a</span> e deixa menos <span class="formula">a</span>
-          do que <span class="formula">b</span>). O lema só vale na direção "regular implica bombeável":
+          remove símbolos <span class="formula">0</span> e deixa menos <span class="formula">0</span>
+          do que <span class="formula">1</span>). O lema só vale na direção "regular implica bombeável":
           ele serve para provar que uma linguagem não é regular, nunca para provar que ela é regular.
         </p>
       </div>

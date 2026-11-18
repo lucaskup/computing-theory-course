@@ -223,12 +223,12 @@
         Convenções da aula: <span class="formula">q₁</span> é o estado inicial,
         <span class="formula">q₂</span> é o estado de aceite,
         <span class="formula">q₃</span> é o de rejeição e os demais estados
-        <span class="formula">q_r</span> usam <span class="formula">r ≥ 4</span>.
+        <span class="formula">q<sub>r</sub></span> usam <span class="formula">r ≥ 4</span>.
         Os símbolos da fita viram inteiros (<span class="formula">0 → 1</span>,
         <span class="formula">1 → 2</span>, <span class="formula">⊔ → 3</span>)
         e as direções também (<span class="formula">E → 1</span>,
         <span class="formula">D → 2</span>). Uma transição
-        <span class="formula">δ(q_i, X_j) = (q_k, X_l, D_m)</span> é codificada em unário:
+        <span class="formula">δ(q<sub>i</sub>, X<sub>j</sub>) = (q<sub>k</sub>, X<sub>l</sub>, D<sub>m</sub>)</span> é codificada em unário:
         <span class="formula">T = 0<sup>i</sup> 1 0<sup>j</sup> 1 0<sup>k</sup> 1 0<sup>l</sup> 1 0<sup>m</sup></span>.
         Como <span class="formula">i, j, k, l, m ≥ 1</span>, a cadeia nunca contém dois
         <span class="formula">1</span>s consecutivos, então <span class="formula">11</span>
@@ -237,7 +237,7 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <label class="slider-label">q<sub>i</sub>
+          <label class="slider-label"><span>q<sub>i</sub></span>
             <select id="s1-sel-i">
               <option value="1" selected>q₁ (inicial)</option>
               <option value="2">q₂ (aceita)</option>
@@ -246,14 +246,14 @@
               <option value="5">q₅</option>
             </select>
           </label>
-          <label class="slider-label">X<sub>j</sub>
+          <label class="slider-label"><span>X<sub>j</sub></span>
             <select id="s1-sel-j">
               <option value="1" selected>0</option>
               <option value="2">1</option>
               <option value="3">⊔</option>
             </select>
           </label>
-          <label class="slider-label">q<sub>k</sub>
+          <label class="slider-label"><span>q<sub>k</sub></span>
             <select id="s1-sel-k">
               <option value="1" selected>q₁ (inicial)</option>
               <option value="2">q₂ (aceita)</option>
@@ -262,14 +262,14 @@
               <option value="5">q₅</option>
             </select>
           </label>
-          <label class="slider-label">X<sub>l</sub>
+          <label class="slider-label"><span>X<sub>l</sub></span>
             <select id="s1-sel-l">
               <option value="1" selected>0</option>
               <option value="2">1</option>
               <option value="3">⊔</option>
             </select>
           </label>
-          <label class="slider-label">D<sub>m</sub>
+          <label class="slider-label"><span>D<sub>m</sub></span>
             <select id="s1-sel-m">
               <option value="1">E (esquerda)</option>
               <option value="2" selected>D (direita)</option>
@@ -358,7 +358,7 @@
   <!-- ════════ Seção 3: O paradoxo de D(⟨D⟩) ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · O paradoxo de D(⟨D⟩): A<sub>MT</sub> não é decidível</h2>
+      <h2 class="section-title"><span>3 · O paradoxo de D(⟨D⟩): A<sub>MT</sub> não é decidível</span></h2>
       <p class="demo-text">
         A linguagem <span class="formula">A<sub>MT</sub> = {⟨M, w⟩ | M é uma MT e M aceita w}</span>
         é Turing-reconhecível: a MT universal <span class="formula">U</span> simula

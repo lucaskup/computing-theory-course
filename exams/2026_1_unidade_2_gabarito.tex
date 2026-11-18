@@ -40,14 +40,14 @@ Prof. Lucas S. Kupssinskü
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 1 & 2 & 3 & 4 & 5 & 6 \\\hline
-c & a & a & a & b & b \\\hline
+c & a & d & b & b & d \\\hline
 \end{tabular}
 \end{center}
 
 \color{blue}
 
 \subsection*{Questão 1: resposta (c)}
-A afirmação incorreta é (c). Por definição formal da Máquina de Turing, exige-se que $q_{\text{accept}} \neq q_{\text{reject}}$, pois caso contrário a MT poderia simultaneamente aceitar e rejeitar a mesma cadeia, contrariando a semântica de aceitação/rejeição.\\
+A afirmação incorreta é (c). Por definição formal da Máquina de Turing, exige-se que $q_a \neq q_r$, pois caso contrário a MT poderia simultaneamente aceitar e rejeitar a mesma cadeia, contrariando a semântica de aceitação/rejeição.\\
 \textbf{(a)} verdadeira: por convenção, $\Sigma$ é o alfabeto da cadeia de entrada e exclui $\sqcup$, justamente para que a presença de $\sqcup$ funcione como delimitador de fim da entrada na fita.
 \textbf{(b)} verdadeira: $\Gamma$ é o alfabeto da fita, contém $\sqcup$ e estende $\Sigma$ com símbolos auxiliares; em particular, $\Sigma \subseteq \Gamma$.
 \textbf{(d)} verdadeira: a função de transição relaciona o estado e o símbolo lido com o próximo estado, o símbolo a escrever e a direção da cabeça (Esquerda ou Direita).
@@ -64,7 +64,7 @@ A nova configuração é, portanto, $11\,q_3\,01$.\\
 \textbf{(c)} desloca a cabeça para a esquerda em vez de para a direita.
 \textbf{(d)} omite a escrita de $1$ na célula sob a cabeça, mas registra o movimento.
 
-\subsection*{Questão 3: resposta (a)}
+\subsection*{Questão 3: resposta (d)}
 $M$ varre a fita da esquerda para a direita. Em $q_1$ a máquina permanece enquanto lê $1$ (autolaço) e transita para $q_2$ ao ler $0$, registrando assim que ``acabou de ver um $0$''. Em $q_2$, autolaço em $0$ mantém o registro até que se leia $1$, momento em que $M$ aceita (existe um $0$ imediatamente seguido de $1$ na fita). Se em $q_1$ ou $q_2$ a cabeça atinge $\sqcup$, a entrada terminou sem que a substring $01$ aparecesse e $M$ rejeita.
 
 Verificações de borda:
@@ -73,19 +73,19 @@ Verificações de borda:
     \item $\mathtt{10}$: $q_1$ (pelo $1$) $\to q_2$ (pelo $0$) $\to q_r$ (lê $\sqcup$). Rejeita.
     \item $\mathtt{1111}$: $q_1$ permanece, lê $\sqcup$, vai a $q_r$. Rejeita.
 \end{itemize}
+\textbf{(a)} é falsa: a cadeia $\mathtt{0}$ começa com $0$ mas $M$ rejeita (sem $1$ depois do $0$).
 \textbf{(b)} é falsa: a cadeia $\mathtt{1}$ termina em $1$ mas $M$ rejeita (não há $0$ que precede o $1$).
 \textbf{(c)} é falsa: a cadeia $\mathtt{10}$ contém ao menos um $0$ e ao menos um $1$, mas $M$ rejeita.
-\textbf{(d)} é falsa: a cadeia $\mathtt{0}$ começa com $0$ mas $M$ rejeita (sem $1$ depois do $0$).
 
-\subsection*{Questão 4: resposta (a)}
+\subsection*{Questão 4: resposta (b)}
 As variantes (I), (II) e (III) foram tratadas em aula como equivalentes em poder à MT padrão, sendo possível simular cada uma delas com uma MT determinística de uma fita:
 \begin{itemize}
     \item (I) MT com $k$ fitas: simulada por uma MT de uma fita usando $\#$ como separador entre os blocos correspondentes às $k$ fitas.
-    \item (II) MT não-determinística: simulada por uma MT determinística que percorre, em largura, a árvore de computação não-determinística.
+    \item (II) MT não determinística: simulada por uma MT determinística que percorre, em largura, a árvore de computação não determinística.
     \item (III) Cabeça parada: simulada por duas transições sucessivas (uma à direita, outra à esquerda) sem alterar o conteúdo da fita.
 \end{itemize}
 A variante (IV), com cabeça apenas para a direita, restringe o modelo a uma única passagem pela fita sem revisitar células, equivalendo a um autômato finito; portanto ela é estritamente mais fraca e não preserva a classe das linguagens Turing-reconhecíveis.\\
-\textbf{(b)}, \textbf{(c)} e \textbf{(d)} ou incluem (IV) (que enfraquece o modelo), ou excluem alguma das variantes (I), (II), (III) que comprovadamente preservam o poder.
+\textbf{(a)}, \textbf{(c)} e \textbf{(d)} ou incluem (IV) (que enfraquece o modelo), ou excluem alguma das variantes (I), (II), (III) que comprovadamente preservam o poder.
 
 \subsection*{Questão 5: resposta (b)}
 A Tese de Church-Turing identifica a noção informal de algoritmo com aquilo que pode ser computado por uma Máquina de Turing.\\
@@ -93,11 +93,11 @@ A Tese de Church-Turing identifica a noção informal de algoritmo com aquilo qu
 \textbf{(c)} é falsa: como o conjunto das linguagens Turing-reconhecíveis é, no máximo, contável, e $2^{\Sigma^{*}}$ é incontável, existem linguagens não reconhecíveis por nenhuma MT.
 \textbf{(d)} é falsa: a Tese de Church-Turing é uma \emph{tese} (uma afirmação informal sobre a coincidência entre uma noção intuitiva e um modelo formal), não um teorema demonstrável.
 
-\subsection*{Questão 6: resposta (b)}
-A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução de $M$ sobre $w$. Se $M$ aceita, $U$ aceita; se $M$ rejeita, $U$ rejeita; se $M$ entra em loop sobre $w$, a simulação realizada por $U$ também entra em loop. Logo, $U$ \textbf{reconhece} $A_{\text{MT}}$, mas não é decisor.\\
-\textbf{(a)} é falsa: $U$ não para sobre $\langle M, w \rangle$ quando $M$ permanece em loop sobre $w$.
-\textbf{(c)} é falsa: $U$ é uma MT que reconhece $A_{\text{MT}}$. Além disso, ``ser incontável'' é uma propriedade de conjuntos, e $A_{\text{MT}} \subseteq \Sigma^{*}$ é, na pior hipótese, contável.
-\textbf{(d)} é falsa: o argumento por diagonalização visto em aula mostra que $A_{\text{MT}}$ não é Turing-decidível.
+\subsection*{Questão 6: resposta (d)}
+A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução de $M$ sobre $w$ passo a passo. Se $M$ chega ao estado de aceite, $U$ aceita; se $M$ chega ao estado de rejeição, $U$ rejeita; se $M$ entra em loop sobre $w$, a simulação nunca termina e $U$ não para. Logo, $U$ \textbf{reconhece} $A_{\text{MT}}$ sem decidi-la.\\
+\textbf{(a)} é falsa: para rejeitar quando $M$ entra em loop, $U$ teria de detectar o loop em tempo finito. Uma MT com esse comportamento pararia sobre toda entrada e decidiria $A_{\text{MT}}$, que é indecidível.
+\textbf{(b)} é falsa: troca os dois casos. Quando $M$ rejeita $w$, a simulação termina e $U$ rejeita; quando $M$ entra em loop, $U$ não para.
+\textbf{(c)} é falsa: quando $M$ chega ao estado de rejeição, a simulação termina e $U$ rejeita.
 
 \color{black}
 \rule{\linewidth}{0.4pt}
@@ -113,8 +113,8 @@ A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução d
 
 \textbf{Ideia.} A MT precisa rastrear o maior prefixo de $11$ recém observado nos símbolos lidos. Os possíveis estados refletem o ``progresso'' atual em direção à substring $11$:
 \begin{itemize}
-    \item $q_1$: ainda não foi visto nenhum prefixo útil de $11$ (ou o último símbolo foi $0$);
-    \item $q_2$: o último símbolo lido foi $1$ (prefixo $1$ de $11$);
+    \item $q_0$: ainda não foi visto nenhum prefixo útil de $11$ (ou o último símbolo foi $0$);
+    \item $q_1$: o último símbolo lido foi $1$ (prefixo $1$ de $11$);
     \item $q_a$: a substring $11$ já foi observada (estado de aceite);
     \item $q_r$: a fita terminou sem que a substring $11$ aparecesse (estado de rejeição).
 \end{itemize}
@@ -122,8 +122,8 @@ A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução d
 \textbf{(a) Diagrama de transição.}
 \begin{center}
 \begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
-    \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_1$};
-    \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_2$};
+    \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_0$};
+    \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_1$};
     \node[circle, draw, double, double distance=1.2pt, minimum size=10mm] (qa) at (8, 0) {$q_a$};
     \node[circle, draw, minimum size=11mm] (qr) at (2, -2.6) {$q_r$};
     \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
@@ -139,9 +139,9 @@ A MT universal $U$, dada a entrada $\langle M, w \rangle$, simula a execução d
 
 \textbf{(b) Definição formal.}
 \[
-    M = (Q, \Sigma, \Gamma, \delta, q_1, q_a, q_r),
+    M = (Q, \Sigma, \Gamma, \delta, q_0, q_a, q_r),
 \]
-com $Q = \{q_1, q_2, q_a, q_r\}$, $\Sigma = \{0, 1\}$ e $\Gamma = \{0, 1, \sqcup\}$.
+com $Q = \{q_0, q_1, q_a, q_r\}$, $\Sigma = \{0, 1\}$ e $\Gamma = \{0, 1, \sqcup\}$.
 
 Tabela de transição $\delta$:
 \begin{center}
@@ -149,20 +149,20 @@ Tabela de transição $\delta$:
 \toprule
 $\delta$ & $0$ & $1$ & $\sqcup$ \\
 \midrule
-$q_1$ & $(q_1, 0, D)$ & $(q_2, 1, D)$ & $(q_r, \sqcup, D)$ \\
-$q_2$ & $(q_1, 0, D)$ & $(q_a, 1, D)$ & $(q_r, \sqcup, D)$ \\
+$q_0$ & $(q_0, 0, D)$ & $(q_1, 1, D)$ & $(q_r, \sqcup, D)$ \\
+$q_1$ & $(q_0, 0, D)$ & $(q_a, 1, D)$ & $(q_r, \sqcup, D)$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Observe que, em $q_2$, ler $0$ retorna a $q_1$, pois o $0$ recém lido invalida o prefixo $1$ acumulado.
+Observe que, em $q_1$, ler $0$ retorna a $q_0$, pois o $0$ recém lido invalida o prefixo $1$ acumulado.
 
-\textbf{(c) Sequência de configurações em $w = 1011$.} Aplicando $\delta$ símbolo a símbolo a partir de $q_1\,1011$:
+\textbf{(c) Sequência de configurações em $w = 1011$.} Aplicando $\delta$ símbolo a símbolo a partir de $q_0\,1011$:
 \begin{align*}
-    & q_1\,1011 \\
-    & \to 1\,q_2\,011 && \text{(}\delta(q_1, 1) = (q_2, 1, D)\text{)} \\
-    & \to 10\,q_1\,11 && \text{(}\delta(q_2, 0) = (q_1, 0, D)\text{; perde-se o prefixo)} \\
-    & \to 101\,q_2\,1 && \text{(}\delta(q_1, 1) = (q_2, 1, D)\text{)} \\
-    & \to 1011\,q_a\,\sqcup && \text{(}\delta(q_2, 1) = (q_a, 1, D)\text{; aceita)}.
+    & q_0\,1011 \\
+    & \to 1\,q_1\,011 && \text{(}\delta(q_0, 1) = (q_1, 1, D)\text{)} \\
+    & \to 10\,q_0\,11 && \text{(}\delta(q_1, 0) = (q_0, 0, D)\text{; perde-se o prefixo)} \\
+    & \to 101\,q_1\,1 && \text{(}\delta(q_0, 1) = (q_1, 1, D)\text{)} \\
+    & \to 1011\,q_a\,\sqcup && \text{(}\delta(q_1, 1) = (q_a, 1, D)\text{; aceita)}.
 \end{align*}
 A computação termina em $q_a$, portanto $M$ aceita $w = 1011$. De fato, $1011$ contém $11$ como substring (posições 3 e 4).
 

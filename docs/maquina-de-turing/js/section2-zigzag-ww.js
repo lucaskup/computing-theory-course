@@ -15,14 +15,14 @@
     accept: 'qₐ',
     reject: 'qᵣ',
     delta: {
-      'q₁': { '0': ['q₂', 'x', 'R'], '1': ['q₃', 'x', 'R'], '#': ['q₈', '#', 'R'] },
-      'q₂': { '0': ['q₂', '0', 'R'], '1': ['q₂', '1', 'R'], '#': ['q₄', '#', 'R'] },
-      'q₃': { '0': ['q₃', '0', 'R'], '1': ['q₃', '1', 'R'], '#': ['q₅', '#', 'R'] },
-      'q₄': { 'x': ['q₄', 'x', 'R'], '0': ['q₆', 'x', 'L'] },
-      'q₅': { 'x': ['q₅', 'x', 'R'], '1': ['q₆', 'x', 'L'] },
-      'q₆': { '0': ['q₆', '0', 'L'], '1': ['q₆', '1', 'L'], 'x': ['q₆', 'x', 'L'], '#': ['q₇', '#', 'L'] },
-      'q₇': { '0': ['q₇', '0', 'L'], '1': ['q₇', '1', 'L'], 'x': ['q₁', 'x', 'R'] },
-      'q₈': { 'x': ['q₈', 'x', 'R'], '⊔': ['qₐ', '⊔', 'R'] },
+      'q₁': { '0': ['q₂', 'x', 'D'], '1': ['q₃', 'x', 'D'], '#': ['q₈', '#', 'D'] },
+      'q₂': { '0': ['q₂', '0', 'D'], '1': ['q₂', '1', 'D'], '#': ['q₄', '#', 'D'] },
+      'q₃': { '0': ['q₃', '0', 'D'], '1': ['q₃', '1', 'D'], '#': ['q₅', '#', 'D'] },
+      'q₄': { 'x': ['q₄', 'x', 'D'], '0': ['q₆', 'x', 'E'] },
+      'q₅': { 'x': ['q₅', 'x', 'D'], '1': ['q₆', 'x', 'E'] },
+      'q₆': { '0': ['q₆', '0', 'E'], '1': ['q₆', '1', 'E'], 'x': ['q₆', 'x', 'E'], '#': ['q₇', '#', 'E'] },
+      'q₇': { '0': ['q₇', '0', 'E'], '1': ['q₇', '1', 'E'], 'x': ['q₁', 'x', 'D'] },
+      'q₈': { 'x': ['q₈', 'x', 'D'], '⊔': ['qₐ', '⊔', 'D'] },
     },
   };
   const MAX_STEPS = 5000;
@@ -46,23 +46,23 @@
         { id: 'qᵣ', label: 'q_r', x: X(0.85), y: 300 },
       ],
       edges: [
-        { from: 'q₁', to: 'q₂', label: '0→x,R' },
-        { from: 'q₁', to: 'q₃', label: '1→x,R' },
-        { from: 'q₁', to: 'q₈', label: '#→R' },
-        { from: 'q₂', to: 'q₂', label: '0,1→R', loopAngle: -Math.PI / 2 },
-        { from: 'q₂', to: 'q₄', label: '#→R' },
-        { from: 'q₃', to: 'q₃', label: '0,1→R', loopAngle: Math.PI / 2 },
-        { from: 'q₃', to: 'q₅', label: '#→R' },
-        { from: 'q₄', to: 'q₄', label: 'x→R', loopAngle: -Math.PI / 2 },
-        { from: 'q₄', to: 'q₆', label: '0→x,L' },
-        { from: 'q₅', to: 'q₅', label: 'x→R', loopAngle: Math.PI / 2 },
-        { from: 'q₅', to: 'q₆', label: '1→x,L' },
-        { from: 'q₆', to: 'q₆', label: '0,1,x→L', loopAngle: -Math.PI / 2 },
-        { from: 'q₆', to: 'q₇', label: '#→L' },
-        { from: 'q₇', to: 'q₇', label: '0,1→L', loopAngle: Math.PI / 2 },
-        { from: 'q₇', to: 'q₁', label: 'x→R' },
-        { from: 'q₈', to: 'q₈', label: 'x→R', loopAngle: Math.PI },
-        { from: 'q₈', to: 'qₐ', label: '⊔→R' },
+        { from: 'q₁', to: 'q₂', label: '0→x,D' },
+        { from: 'q₁', to: 'q₃', label: '1→x,D' },
+        { from: 'q₁', to: 'q₈', label: '#→D' },
+        { from: 'q₂', to: 'q₂', label: '0,1→D', loopAngle: -Math.PI / 2 },
+        { from: 'q₂', to: 'q₄', label: '#→D' },
+        { from: 'q₃', to: 'q₃', label: '0,1→D', loopAngle: Math.PI / 2 },
+        { from: 'q₃', to: 'q₅', label: '#→D' },
+        { from: 'q₄', to: 'q₄', label: 'x→D', loopAngle: -Math.PI / 2 },
+        { from: 'q₄', to: 'q₆', label: '0→x,E' },
+        { from: 'q₅', to: 'q₅', label: 'x→D', loopAngle: Math.PI / 2 },
+        { from: 'q₅', to: 'q₆', label: '1→x,E' },
+        { from: 'q₆', to: 'q₆', label: '0,1,x→E', loopAngle: -Math.PI / 2 },
+        { from: 'q₆', to: 'q₇', label: '#→E' },
+        { from: 'q₇', to: 'q₇', label: '0,1→E', loopAngle: Math.PI / 2 },
+        { from: 'q₇', to: 'q₁', label: 'x→D' },
+        { from: 'q₈', to: 'q₈', label: 'x→D', loopAngle: Math.PI },
+        { from: 'q₈', to: 'qₐ', label: '⊔→D' },
       ],
     };
   }
@@ -109,7 +109,7 @@
         verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
         verdictEl.className = 'verdict accept';
       } else {
-        verdictEl.textContent = '✘ rejeita em ' + config.steps + ' passos' +
+        verdictEl.textContent = '✘ rejeita em ' + config.steps + (config.steps === 1 ? ' passo' : ' passos') +
           (lastRule && lastRule.implicit ? ' (transição implícita para qᵣ)' : '');
         verdictEl.className = 'verdict reject';
       }

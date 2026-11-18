@@ -121,12 +121,12 @@ $N$ não possui $\varepsilon$-transições. Aplicando a construção de subconju
 %R: c
 
 %% ---------- Q5: Unit 1.2 — Pumping lemma decomposition ----------
-\item (1{,}0) Considere a tentativa de provar, pelo Lema do Bombeamento, que $L = \{0^{n}\,1^{n} \mid n \geq 0\}$ não é regular. Suponha $L$ regular com tamanho de bombeamento $p$ e considere $w = 0^{p}\,1^{p}$. Qual decomposição $w = xyz$ \textbf{satisfaz simultaneamente} as condições $|xy| \leq p$ e $|y| \geq 1$ exigidas pelo lema?
+\item (1{,}0) Considere a tentativa de provar, pelo Lema do Bombeamento, que $L = \{0^{n}\,1^{2n} \mid n \geq 0\}$ não é regular. Suponha $L$ regular com tamanho de bombeamento $p$ e considere $w = 0^{p}\,1^{2p}$. Qual decomposição $w = xyz$ \textbf{satisfaz simultaneamente} as condições $|xy| \leq p$ e $|y| \geq 1$ exigidas pelo lema?
 \begin{enumerate}[a)]
-    \item $x = 0^{p-2},\ y = 00,\ z = 1^{p}$.
-    \item $x = 0^{p-1},\ y = 0\,1,\ z = 1^{p-1}$.
-    \item $x = \varepsilon,\ y = 0^{p}\,1,\ z = 1^{p-1}$.
-    \item $x = 0^{p},\ y = 1,\ z = 1^{p-1}$.
+    \item $x = 0^{p-1},\ y = 0,\ z = 1^{2p}$.
+    \item $x = 0^{p-1},\ y = 0\,1,\ z = 1^{2p-1}$.
+    \item $x = \varepsilon,\ y = 0^{p}\,1,\ z = 1^{2p-1}$.
+    \item $x = 0^{p},\ y = 1,\ z = 1^{2p-1}$.
 \end{enumerate}
 %R: a
 
@@ -167,14 +167,16 @@ Construa um AFD $M$ que reconheça $L$.
 
 \begin{enumerate}[a)]
     \item (0{,}5) Apresente o diagrama de estados de $M$, indicando claramente o estado inicial e o(s) estado(s) de aceite.
-    \vspace{4cm}
+    \vspace{5cm}
 
     \item (0{,}5) Apresente formalmente $M$ como uma 5-upla $(Q, \Sigma, \delta, q_0, F)$, com a função de transição $\delta$ em forma de tabela.
-    \vspace{4cm}
+    \vspace{5cm}
 
     \item (0{,}5) Aplique $M$ à string $w = baabba$, indicando a sequência de estados visitados a cada símbolo lido. Conclua se $w \in L$ ou $w \notin L$, justificando a partir do estado final atingido.
-    \vspace{2.5cm}
+    \vspace{3cm}
 \end{enumerate}
+
+\newpage
 
 %% ---------- Q8: Pumping lemma (DISS-2) ----------
 \item (1{,}5) Use o Lema do Bombeamento para demonstrar que a linguagem

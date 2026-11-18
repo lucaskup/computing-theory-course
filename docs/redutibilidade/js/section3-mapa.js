@@ -66,10 +66,17 @@
 
   /* ── Painel 2: o mapa completo ── */
   const LANGS = {
-    anbncn: {
-      btn: 's3-l-anbncn', x: 0.50, y: 0.50, label: '{aⁿbⁿcⁿ}', name: '{aⁿbⁿcⁿ}',
+    l0n1n2n: {
+      btn: 's3-l-0n1n2n', x: 0.50, y: 0.42, label: '{0ⁿ1ⁿ2ⁿ}', name: '{0ⁿ1ⁿ2ⁿ}',
       expl: 'Decidível: uma MT pode verificar os três blocos e sempre parar. ' +
         'Mora na interseção, é Turing-reconhecível e co-Turing-reconhecível ao mesmo tempo.',
+    },
+    pot2: {
+      btn: 's3-l-pot2', x: 0.50, y: 0.60, name: '{0<sup>2ⁿ</sup>}',
+      /* Rótulo com sobrescrito: partes desenhadas por supText. */
+      parts: [{ t: '{0' }, { t: '2ⁿ', sup: true }, { t: '}' }],
+      expl: 'Decidível: a MT₂ da aula de Máquina de Turing marca metade dos zeros a cada ' +
+        'varredura e para sobre toda entrada. Também mora na interseção.',
     },
     amt: {
       btn: 's3-l-amt', x: 0.19, y: 0.44, label: 'A_{MT}', name: 'A<sub>MT</sub>',
@@ -77,7 +84,7 @@
         'Não é decidível, pela diagonalização da aula passada, então fica só na elipse da esquerda.',
     },
     halt: {
-      btn: 's3-l-halt', x: 0.22, y: 0.65, label: 'HALT_{MT}', name: 'HALT<sub>MT</sub>',
+      btn: 's3-l-halt', x: 0.22, y: 0.62, label: 'HALT_{MT}', name: 'HALT<sub>MT</sub>',
       expl: 'Reconhecível: simule M sobre w e aceite se a simulação parar. ' +
         'Indecidível pela redução da seção 1, então também fica só na esquerda.',
     },
@@ -88,13 +95,13 @@
         'é o primeiro exemplo de linguagem que nenhuma MT reconhece.',
     },
     emt: {
-      btn: 's3-l-emt', x: 0.78, y: 0.65, label: 'E_{MT}', name: 'E<sub>MT</sub>',
+      btn: 's3-l-emt', x: 0.78, y: 0.62, label: 'E_{MT}', name: 'E<sub>MT</sub>',
       expl: 'Co-reconhecível: simulando M sobre todas as cadeias em paralelo, um reconhecedor ' +
         'confirma L(M) ≠ ∅ quando alguma cadeia é aceita. Indecidível pela redução com a ' +
         'máquina auxiliar M<sub>w</sub>, então fica fora da interseção.',
     },
     eqmt: {
-      btn: 's3-l-eqmt', x: 0.50, y: 0.87, label: 'EQ_{MT}', name: 'EQ<sub>MT</sub>',
+      btn: 's3-l-eqmt', x: 0.50, y: 0.88, label: 'EQ_{MT}', name: 'EQ<sub>MT</sub>',
       expl: 'Fora das duas elipses: pode-se provar que EQ<sub>MT</sub> não é reconhecível nem ' +
         'co-reconhecível. Nem a resposta «sim» nem a resposta «não» podem ser confirmadas ' +
         'em tempo finito.',
@@ -128,8 +135,8 @@
 
       /* As duas elipses: reconhecíveis (esquerda) e co-reconhecíveis (direita). */
       const ells = [
-        { cx: 0.40 * w, cy: 0.52 * h, rx: 0.30 * w, ry: 0.31 * h, color: t.cyan },
-        { cx: 0.60 * w, cy: 0.52 * h, rx: 0.30 * w, ry: 0.31 * h, color: t.orange },
+        { cx: 0.40 * w, cy: 0.50 * h, rx: 0.30 * w, ry: 0.28 * h, color: t.cyan },
+        { cx: 0.60 * w, cy: 0.50 * h, rx: 0.30 * w, ry: 0.28 * h, color: t.orange },
       ];
       for (const e of ells) {
         ctx.save();
@@ -147,7 +154,7 @@
       }
       P.mathText(ctx, 'Turing-reconhecíveis', 0.24 * w, 0.16 * h, t.cyan, 'center', 12);
       P.mathText(ctx, 'co-Turing-reconhecíveis', 0.76 * w, 0.16 * h, t.orange, 'center', 12);
-      P.mathText(ctx, 'decidíveis', 0.50 * w, 0.32 * h, t.fg, 'center', 12);
+      P.mathText(ctx, 'decidíveis', 0.50 * w, 0.31 * h, t.fg, 'center', 12);
 
       /* Linguagens posicionadas. */
       for (const key of placed) {
@@ -166,16 +173,38 @@
           ctx.stroke();
         }
         const color = isCurrent ? t.purple : t.fg;
-        P.mathText(ctx, L.label, x, y + 20, color, 'center', 12);
+        if (L.parts) supText(ctx, L.parts, x, y + 20, color, 12);
+        else P.mathText(ctx, L.label, x, y + 20, color, 'center', 12);
         if (L.overline) {
-          /* Barra do complemento desenhada sobre o rótulo. */
+          /* Barra do complemento sobre o rótulo inteiro, com a largura medida
+             nas mesmas fontes usadas por mathText (base 12px, subscrito 9px). */
+          const m = L.label.match(/^(.*)_\{(.*)\}$/);
+          ctx.font = '12px sans-serif';
+          let lw = ctx.measureText(m ? m[1] : L.label).width;
+          if (m) { ctx.font = '9px sans-serif'; lw += ctx.measureText(m[2]).width; }
           ctx.strokeStyle = color;
           ctx.lineWidth = 1.2;
           ctx.beginPath();
-          ctx.moveTo(x - 16, y + 8);
-          ctx.lineTo(x + 10, y + 8);
+          ctx.moveTo(x - lw / 2, y + 8.5);
+          ctx.lineTo(x + lw / 2, y + 8.5);
           ctx.stroke();
         }
+      }
+    }
+
+    /* Texto centrado em x com trechos em sobrescrito (fonte menor, elevada). */
+    function supText(ctx, parts, x, y, color, size) {
+      const supSize = Math.round(size * 0.75);
+      const font = (p) => (p.sup ? supSize : size) + 'px sans-serif';
+      let total = 0;
+      for (const p of parts) { ctx.font = font(p); total += ctx.measureText(p.t).width; }
+      let cx = x - total / 2;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      for (const p of parts) {
+        ctx.font = font(p);
+        ctx.fillText(p.t, cx, y - (p.sup ? size * 0.4 : 0));
+        cx += ctx.measureText(p.t).width;
       }
     }
 

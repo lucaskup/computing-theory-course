@@ -2,6 +2,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, calc, positioning}
 \usepackage{booktabs}
+\usepackage{needspace}
 
 \title{Redutibilidade}
 \subtitle{Lista de Exercícios 03}
@@ -10,7 +11,7 @@
 
 \paragraph{Instruções:} A lista contém duas partes. Na primeira, cada questão objetiva possui exatamente uma alternativa correta. Na segunda, as questões dissertativas exigem construção, demonstração ou justificativa. Os respectivos gabaritos seguem cada conjunto.
 
-\paragraph{Notação.} Ao longo da lista, $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ aceita } w\}$, $\mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre } w\}$, $E_{\text{MT}} = \{\langle M \rangle \mid M \text{ é uma MT e } L(M) = \emptyset\}$ e $EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid L(M_1) = L(M_2)\}$.
+\paragraph{Notação.} Ao longo da lista, $A_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ aceita } w\}$, $\mathit{HALT}_{\text{MT}} = \{\langle M, w \rangle \mid M \text{ é uma MT e } M \text{ para sobre } w\}$, $E_{\text{MT}} = \{\langle M \rangle \mid M \text{ é uma MT e } L(M) = \emptyset\}$ e $EQ_{\text{MT}} = \{\langle M_1, M_2 \rangle \mid M_1 \text{ e } M_2 \text{ são MTs e } L(M_1) = L(M_2)\}$.
 
 % ============================================================
 \subsection*{Questões de Múltipla Escolha.}
@@ -21,7 +22,7 @@
 % ------------------------------------------------------------------
 % Q1 — Easy (logic of reduction)
 % ------------------------------------------------------------------
-\item Suponha que o problema $A$ se reduz ao problema $B$. Qual das afirmações é uma consequência correta dessa relação?
+\item \begin{samepage}Suponha que o problema $A$ se reduz ao problema $B$. Qual das afirmações é uma consequência correta dessa relação?
 
 \begin{enumerate}[a)]
     \item Se $B$ é decidível, então $A$ é decidível.
@@ -29,25 +30,27 @@
     \item Se $B$ é indecidível, então $A$ é indecidível.
     \item Se $A$ é decidível, então $B$ é indecidível.
 \end{enumerate}
+\end{samepage}
 % R: a
 
 % ------------------------------------------------------------------
 % Q2 — Easy (A_MT vs HALT_MT)
 % ------------------------------------------------------------------
-\item Sobre as linguagens $A_{\text{MT}}$ e $\mathit{HALT}_{\text{MT}}$, qual alternativa descreve corretamente a pergunta feita por cada um dos dois problemas a respeito de uma entrada $\langle M, w \rangle$?
+\item \begin{samepage}Sobre as linguagens $A_{\text{MT}}$ e $\mathit{HALT}_{\text{MT}}$, qual alternativa descreve corretamente a pergunta feita por cada um dos dois problemas a respeito de uma entrada $\langle M, w \rangle$?
 
 \begin{enumerate}[a)]
-    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ para sobre $w$.
+    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ rejeita $w$.
     \item $A_{\text{MT}}$ pergunta se $M$ para sobre $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ aceita $w$.
     \item $A_{\text{MT}}$ pergunta se $M$ rejeita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ aceita $w$.
-    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ rejeita $w$.
+    \item $A_{\text{MT}}$ pergunta se $M$ aceita $w$; $\mathit{HALT}_{\text{MT}}$ pergunta se $M$ para sobre $w$.
 \end{enumerate}
-% R: a
+\end{samepage}
+% R: d
 
 % ------------------------------------------------------------------
 % Q3 — Medium (role of R in the HALT proof)
 % ------------------------------------------------------------------
-\item Na prova da indecidibilidade de $\mathit{HALT}_{\text{MT}}$, o decisor hipotético $R$ é consultado antes de o decisor construído $S$ simular $M$ sobre $w$. Qual é o papel dessa consulta na construção?
+\item \begin{samepage}Na prova da indecidibilidade de $\mathit{HALT}_{\text{MT}}$, o decisor hipotético $R$ é consultado antes de o decisor construído $S$ simular $M$ sobre $w$. Qual é o papel dessa consulta na construção?
 
 \begin{enumerate}[a)]
     \item Substituir a simulação de $M$ sobre $w$ por uma resposta direta.
@@ -55,25 +58,55 @@
     \item Garantir que a simulação de $M$ sobre $w$ sempre termina.
     \item Reduzir o número de passos da simulação de $M$ sobre $w$.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
 % Q4 — Medium (the auxiliary machine M_w)
 % ------------------------------------------------------------------
-\item Na redução que prova a indecidibilidade de $E_{\text{MT}}$, constrói-se a máquina $M_w$ a partir de $\langle M, w \rangle$: sobre a entrada $x$, $M_w$ rejeita se $x \neq w$ e, se $x = w$, executa $M$ sobre $w$ e aceita se $M$ aceitar. Se $M$ não aceita $w$, qual é a linguagem $L(M_w)$?
+\item \begin{samepage}Na redução que prova a indecidibilidade de $E_{\text{MT}}$, constrói-se a máquina $M_w$ a partir de $\langle M, w \rangle$: sobre a entrada $x$, $M_w$ rejeita se $x \neq w$ e, se $x = w$, executa $M$ sobre $w$ e aceita se $M$ aceitar. Se $M$ não aceita $w$, qual é a linguagem $L(M_w)$?
 
 \begin{enumerate}[a)]
     \item $\{w\}$
     \item $\emptyset$
     \item $\Sigma^{*}$
-    \item $\{\epsilon\}$
+    \item $\{\varepsilon\}$
 \end{enumerate}
+\end{samepage}
 % R: b
 
 % ------------------------------------------------------------------
-% Q5 — Medium (definition of mapping reducibility)
+% Q5 — Medium (answer of S in the E_MT proof)
 % ------------------------------------------------------------------
-\item Pela definição de redutibilidade por mapeamento, $A \leq_m B$ exige a existência de uma função computável $f$ satisfazendo qual condição?
+\item \begin{samepage}Na prova da indecidibilidade de $E_{\text{MT}}$, supõe-se um decisor $R$ para $E_{\text{MT}}$ e constrói-se um decisor $S$ para $A_{\text{MT}}$ que, sobre a entrada $\langle M, w \rangle$, executa $R$ sobre $\langle M_w \rangle$. Como $S$ deve responder?
+
+\begin{enumerate}[a)]
+    \item $S$ aceita se $R$ rejeita, e $S$ rejeita se $R$ aceita.
+    \item $S$ aceita se $R$ aceita, e $S$ rejeita se $R$ rejeita.
+    \item $S$ simula $M$ sobre $w$ se $R$ aceita, e $S$ rejeita se $R$ rejeita.
+    \item $S$ simula $M$ sobre $w$ se $R$ rejeita, e $S$ aceita se $R$ aceita.
+\end{enumerate}
+\end{samepage}
+% R: a
+
+% ------------------------------------------------------------------
+% Q6 — Medium (input given to R in the EQ_MT proof)
+% ------------------------------------------------------------------
+\item \begin{samepage}Sejam $M_{\emptyset}$ uma MT fixa que rejeita toda entrada e $M_{\Sigma^{*}}$ uma MT fixa que aceita toda entrada. Na prova da indecidibilidade de $EQ_{\text{MT}}$, supõe-se um decisor $R$ para $EQ_{\text{MT}}$ e constrói-se um decisor $S$ para $E_{\text{MT}}$ que responde o mesmo que $R$. Sobre a entrada $\langle M \rangle$, com qual entrada $S$ executa $R$?
+
+\begin{enumerate}[a)]
+    \item $\langle M, M \rangle$.
+    \item $\langle M_{\emptyset}, M_{\Sigma^{*}} \rangle$.
+    \item $\langle M, M_{\Sigma^{*}} \rangle$.
+    \item $\langle M, M_{\emptyset} \rangle$.
+\end{enumerate}
+\end{samepage}
+% R: d
+
+% ------------------------------------------------------------------
+% Q7 — Medium (definition of mapping reducibility)
+% ------------------------------------------------------------------
+\item \begin{samepage}Pela definição de redutibilidade por mapeamento, $A \leq_m B$ exige a existência de uma função computável $f$ satisfazendo qual condição?
 
 \begin{enumerate}[a)]
     \item $w \in A \implies f(w) \in B$, para toda cadeia $w$.
@@ -81,25 +114,27 @@
     \item $w \in A \iff f(w) \in B$, para toda cadeia $w$.
     \item $w \in B \iff f(w) \in A$, para toda cadeia $w$.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
-% Q6 — Medium (what follows from A_MT ≤m B)
+% Q8 — Medium (what follows from A_MT ≤m B)
 % ------------------------------------------------------------------
-\item Sabe-se que $A_{\text{MT}} \leq_m B$ para uma certa linguagem $B$. O que se pode concluir sobre $B$?
+\item \begin{samepage}Sabe-se que $A_{\text{MT}} \leq_m B$ para uma certa linguagem $B$. O que se pode concluir sobre $B$?
 
 \begin{enumerate}[a)]
-    \item $B$ é indecidível.
     \item $B$ é decidível.
+    \item $B$ é indecidível.
     \item $B$ é Turing-reconhecível.
     \item $B$ é co-Turing-reconhecível.
 \end{enumerate}
-% R: a
+\end{samepage}
+% R: b
 
 % ------------------------------------------------------------------
-% Q7 — Easy (rec + co-rec)
+% Q9 — Easy (rec + co-rec)
 % ------------------------------------------------------------------
-\item Uma linguagem $L$ é Turing-reconhecível e também co-Turing-reconhecível. O que o teorema visto em aula permite concluir sobre $L$?
+\item \begin{samepage}Uma linguagem $L$ é Turing-reconhecível e também co-Turing-reconhecível. O que o teorema visto em aula permite concluir sobre $L$?
 
 \begin{enumerate}[a)]
     \item $L$ é regular.
@@ -107,12 +142,13 @@
     \item $L$ é decidível.
     \item $L$ é indecidível.
 \end{enumerate}
+\end{samepage}
 % R: c
 
 % ------------------------------------------------------------------
-% Q8 — Hard (why complement of A_MT is not recognizable)
+% Q10 — Hard (why complement of A_MT is not recognizable)
 % ------------------------------------------------------------------
-\item Qual alternativa apresenta o argumento correto para o fato de $\overline{A_{\text{MT}}}$ não ser Turing-reconhecível?
+\item \begin{samepage}Qual alternativa apresenta o argumento correto para o fato de $\overline{A_{\text{MT}}}$ não ser Turing-reconhecível?
 
 \begin{enumerate}[a)]
     \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $A_{\text{MT}}$ deixaria de ser reconhecível, contradizendo a aula anterior.
@@ -120,6 +156,7 @@
     \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $EQ_{\text{MT}}$ seria decidível, contradizendo esta aula.
     \item Se $\overline{A_{\text{MT}}}$ fosse reconhecível, $\mathit{HALT}_{\text{MT}}$ seria reconhecível, contradizendo esta aula.
 \end{enumerate}
+\end{samepage}
 % R: b
 
 \end{enumerate}
@@ -132,15 +169,19 @@
 
 \item (a). Quando $A$ se reduz a $B$, uma solução para $B$ produz uma solução para $A$, então a decidibilidade de $B$ é transferida para $A$. A alternativa (b) inverte o sentido da transferência: saber resolver $A$ não diz nada sobre $B$. A alternativa (c) é a contrapositiva escrita ao contrário: a indecidibilidade se propaga de $A$ para $B$, não de $B$ para $A$. A alternativa (d) mistura as duas direções e não corresponde a nenhuma consequência válida da redução.
 
-\item (a). Por definição, $A_{\text{MT}}$ trata de \emph{aceitação} e $\mathit{HALT}_{\text{MT}}$ trata de \emph{parada}. Uma máquina pode parar rejeitando, então parar não implica aceitar; e uma máquina que aceita necessariamente parou. As alternativas (b), (c) e (d) trocam ou distorcem as duas perguntas.
+\item (d). Por definição, $A_{\text{MT}}$ trata de \emph{aceitação} e $\mathit{HALT}_{\text{MT}}$ trata de \emph{parada}. Uma máquina pode parar rejeitando, então parar não implica aceitar; e uma máquina que aceita necessariamente parou. As alternativas (a), (b) e (c) trocam ou distorcem as duas perguntas.
 
 \item (c). A simulação de $M$ sobre $w$ pode não terminar. A consulta prévia a $R$ separa os casos: se $R$ rejeita, $M$ entra em loop e a simulação nunca é feita; se $R$ aceita, a parada de $M$ sobre $w$ está garantida e a simulação termina em tempo finito. A alternativa (a) está errada porque $R$ informa apenas se $M$ para, não se aceita: a simulação continua necessária para descobrir a resposta. A alternativa (b) confunde parar com aceitar. A alternativa (d) atribui a $R$ um papel de desempenho que não existe na prova.
 
 \item (b). Pela construção, $M_w$ rejeita toda entrada diferente de $w$, e aceita $w$ apenas no caso de $M$ aceitar $w$. Se $M$ não aceita $w$ (rejeitando ou entrando em loop), nenhuma entrada é aceita por $M_w$ e $L(M_w) = \emptyset$. A alternativa (a) descreve o caso oposto, em que $M$ aceita $w$. As alternativas (c) e (d) não são possíveis na hipótese da questão: se $M$ não aceita $w$, a máquina $M_w$ não aceita entrada alguma, então sua linguagem não pode conter cadeia nenhuma.
 
+\item (a). Pela construção, $L(M_w) \neq \emptyset$ se e somente se $M$ aceita $w$. Se $R$ aceita $\langle M_w \rangle$, então $L(M_w) = \emptyset$ e $M$ não aceita $w$, logo $S$ rejeita. Se $R$ rejeita, então $L(M_w) \neq \emptyset$ e $M$ aceita $w$, logo $S$ aceita. A resposta de $S$ é a de $R$ invertida. A alternativa (b) copia a resposta de $R$ e decidiria o complemento de $A_{\text{MT}}$. As alternativas (c) e (d) reproduzem o esquema da prova de $\mathit{HALT}_{\text{MT}}$, em que a simulação de $M$ é necessária; aqui a resposta de $R$ já determina se $M$ aceita $w$, e a simulação poderia não terminar.
+
+\item (d). Como $L(M_{\emptyset}) = \emptyset$, vale $L(M) = \emptyset$ se e somente se $L(M) = L(M_{\emptyset})$, isto é, $\langle M \rangle \in E_{\text{MT}} \iff \langle M, M_{\emptyset} \rangle \in EQ_{\text{MT}}$. A alternativa (a) leva a uma resposta sempre positiva, pois $L(M) = L(M)$. A alternativa (b) não depende de $M$ e leva a uma resposta sempre negativa. A alternativa (c) testa se $L(M) = \Sigma^{*}$, pergunta diferente da vacuidade.
+
 \item (c). A definição exige a equivalência $w \in A \iff f(w) \in B$ para \textbf{toda} cadeia $w$: membros vão em membros e não-membros vão em não-membros. A alternativa (a) só cobre a ida, permitindo que um não-membro de $A$ caia dentro de $B$. A alternativa (b) exige a implicação para apenas uma cadeia, enquanto a definição exige equivalência para toda cadeia. A alternativa (d) inverte os papéis de $A$ e $B$ em relação à direção da função.
 
-\item (a). Como $A_{\text{MT}}$ é indecidível, o corolário visto em aula (se $A \leq_m B$ e $A$ é indecidível, então $B$ é indecidível) dá imediatamente a indecidibilidade de $B$. A alternativa (b) contraria esse corolário. As alternativas (c) e (d) não seguem da hipótese: a redução transfere reconhecibilidade de $B$ para $A_{\text{MT}}$, e não o contrário, então nada se conclui sobre $B$ ser reconhecível ou co-reconhecível.
+\item (b). Como $A_{\text{MT}}$ é indecidível, o corolário visto em aula (se $A \leq_m B$ e $A$ é indecidível, então $B$ é indecidível) dá imediatamente a indecidibilidade de $B$. A alternativa (a) contraria esse corolário. As alternativas (c) e (d) não seguem da hipótese: a redução transfere reconhecibilidade de $B$ para $A_{\text{MT}}$, e não o contrário, então nada se conclui sobre $B$ ser reconhecível ou co-reconhecível.
 
 \item (c). É exatamente o enunciado do teorema da aula: decidível $\iff$ reconhecível e co-reconhecível. A alternativa (d) contraria o teorema. As alternativas (a) e (b) concluem mais do que as hipóteses permitem: toda linguagem regular ou livre de contexto é decidível, mas a recíproca é falsa, então saber que $L$ é decidível não a coloca nessas classes menores.
 
@@ -159,18 +200,19 @@
 % ------------------------------------------------------------------
 % Diss-I — Informal reduction: acceptance of the empty string
 % ------------------------------------------------------------------
-\item Considere a linguagem $A_{\epsilon} = \{\langle M \rangle \mid M \text{ é uma MT e } \epsilon \in L(M)\}$, o problema de decidir se uma máquina aceita a cadeia vazia. Prove que $A_{\epsilon}$ é indecidível por redução a partir de $A_{\text{MT}}$, seguindo os passos:
+\item \begin{samepage}Considere a linguagem $A_{\varepsilon} = \{\langle M \rangle \mid M \text{ é uma MT e } \varepsilon \in L(M)\}$, o problema de decidir se uma máquina aceita a cadeia vazia. Prove que $A_{\varepsilon}$ é indecidível por redução a partir de $A_{\text{MT}}$, seguindo os passos:
 
 \begin{enumerate}[(a)]
-    \item Dada uma entrada $\langle M, w \rangle$, descreva a construção de uma máquina auxiliar $M'$ tal que $\epsilon \in L(M')$ se e somente se $M$ aceita $w$.
-    \item Supondo um decisor $R$ para $A_{\epsilon}$, descreva um decisor $S$ para $A_{\text{MT}}$ que usa $R$ como subrotina.
+    \item Dada uma entrada $\langle M, w \rangle$, descreva a construção de uma máquina auxiliar $M'$ tal que $\varepsilon \in L(M')$ se e somente se $M$ aceita $w$.
+    \item Supondo um decisor $R$ para $A_{\varepsilon}$, descreva um decisor $S$ para $A_{\text{MT}}$ que usa $R$ como subrotina.
     \item Conclua o argumento, explicitando onde aparece a contradição.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-II — Mapping reduction A_MT ≤m HALT_MT in full detail
 % ------------------------------------------------------------------
-\item Em aula esboçamos a redução por mapeamento $A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$. Complete os detalhes:
+\item \begin{samepage}Em aula esboçamos a redução por mapeamento $A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$. Complete os detalhes:
 
 \begin{enumerate}[(a)]
     \item Descreva a máquina $M'$ obtida a partir de $M$ na construção da redução.
@@ -179,39 +221,43 @@
     \item Prove a volta: se $f(\langle M, w \rangle) \in \mathit{HALT}_{\text{MT}}$, então $\langle M, w \rangle \in A_{\text{MT}}$.
     \item Justifique por que $f$ é computável.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-III — Reductions and complements
 % ------------------------------------------------------------------
-\item Resolva os itens a seguir.
+\item \begin{samepage}Resolva os itens a seguir.
 
 \begin{enumerate}[(a)]
     \item Prove que se $A \leq_m B$, então $\overline{A} \leq_m \overline{B}$.
     \item Use o item anterior e a redução da questão II para concluir que $\overline{A_{\text{MT}}} \leq_m \overline{\mathit{HALT}_{\text{MT}}}$.
     \item O que o resultado do item (b), combinado com o fato de $\overline{A_{\text{MT}}}$ não ser Turing-reconhecível, permite concluir sobre $\overline{\mathit{HALT}_{\text{MT}}}$? Justifique citando o teorema apropriado.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-IV — Reconstruct the rec + co-rec theorem
 % ------------------------------------------------------------------
-\item Reconstrua a demonstração do teorema: \emph{uma linguagem $A$ é decidível se e somente se $A$ é Turing-reconhecível e co-Turing-reconhecível}.
+\item \begin{samepage}Reconstrua a demonstração do teorema: \emph{uma linguagem $A$ é decidível se e somente se $A$ é Turing-reconhecível e co-Turing-reconhecível}.
 
 \begin{enumerate}[(a)]
     \item Prove a ida: se $A$ é decidível, então $A$ é reconhecível e co-reconhecível.
     \item Prove a volta: dados reconhecedores $M_1$ para $A$ e $M_2$ para $\overline{A}$, construa um decisor para $A$ e argumente por que ele sempre para.
     \item Na construção do item (b), explique por que executar $M_1$ até o fim e só depois executar $M_2$ não funciona, e por que a execução em paralelo resolve o problema.
 \end{enumerate}
+\end{samepage}
 
 % ------------------------------------------------------------------
 % Diss-V — E_MT is co-recognizable (skull)
 % ------------------------------------------------------------------
-\item \emoji{skull-and-crossbones} Mostre que $E_{\text{MT}}$ é co-Turing-reconhecível, isto é, que $\overline{E_{\text{MT}}} = \{\langle M \rangle \mid L(M) \neq \emptyset\}$ é Turing-reconhecível.
+\item \begin{samepage}\emoji{skull-and-crossbones} Mostre que $E_{\text{MT}}$ é co-Turing-reconhecível, isto é, que $\overline{E_{\text{MT}}} = \{\langle M \rangle \mid L(M) \neq \emptyset\}$ é Turing-reconhecível.
 
 \begin{enumerate}[(a)]
     \item Descreva, em alto nível, um reconhecedor para $\overline{E_{\text{MT}}}$. Sua descrição deve deixar claro como todas as cadeias de $\Sigma^{*}$ são consideradas sem que a máquina fique presa em uma simulação infinita.
     \item Explique por que a simulação sequencial de $M$ até o fim sobre cada cadeia $s_1, s_2, s_3, \ldots$ pode falhar em reconhecer um $\langle M \rangle$ com $L(M) \neq \emptyset$.
     \item Seu reconhecedor para quando $L(M) = \emptyset$? Explique por que isso não impede $\overline{E_{\text{MT}}}$ de ser Turing-reconhecível.
 \end{enumerate}
+\end{samepage}
 
 \end{enumerate}
 
@@ -225,12 +271,12 @@
 % ------------------------------------------------------------------
 % Diss-I — A_epsilon is undecidable
 % ------------------------------------------------------------------
-\item \textbf{$A_{\epsilon}$ é indecidível.}
+\item \textbf{$A_{\varepsilon}$ é indecidível.}
 
 \begin{enumerate}[(a)]
-    \item A partir de $\langle M, w \rangle$, construímos a descrição da máquina $M'$ = ``Sobre a entrada $x$: (1) ignore $x$; (2) execute $M$ sobre $w$; (3) aceite se $M$ aceitar.'' Como $M'$ ignora a própria entrada, seu comportamento é o mesmo sobre toda cadeia, em particular sobre $\epsilon$. Se $M$ aceita $w$, então $M'$ aceita toda entrada e $L(M') = \Sigma^{*}$, logo $\epsilon \in L(M')$. Se $M$ não aceita $w$, então $M'$ não aceita entrada alguma e $L(M') = \emptyset$, logo $\epsilon \notin L(M')$. Portanto $\epsilon \in L(M') \iff M$ aceita $w$. Note que apenas \emph{escrevemos} a descrição de $M'$, não a executamos: a construção é uma transformação mecânica de descrições.
-    \item Supondo um decisor $R$ para $A_{\epsilon}$, definimos $S$ = ``Sobre a entrada $\langle M, w \rangle$: (1) construa a descrição de $M'$ como no item (a); (2) execute $R$ sobre $\langle M' \rangle$; (3) se $R$ aceita, aceite; se $R$ rejeita, rejeite.'' Como $R$ sempre para, $S$ sempre para, e pelo item (a) a resposta de $S$ coincide com a pergunta ``$M$ aceita $w$?''.
-    \item $S$ seria um decisor para $A_{\text{MT}}$, mas provamos na aula anterior, por diagonalização, que $A_{\text{MT}}$ é indecidível. A contradição mostra que o decisor $R$ não pode existir, logo $A_{\epsilon}$ é indecidível. \qed
+    \item A partir de $\langle M, w \rangle$, construímos a descrição da máquina $M'$ = ``Sobre a entrada $x$: (1) ignore $x$; (2) execute $M$ sobre $w$; (3) aceite se $M$ aceitar.'' Como $M'$ ignora a própria entrada, seu comportamento é o mesmo sobre toda cadeia, em particular sobre $\varepsilon$. Se $M$ aceita $w$, então $M'$ aceita toda entrada e $L(M') = \Sigma^{*}$, logo $\varepsilon \in L(M')$. Se $M$ não aceita $w$, então $M'$ não aceita entrada alguma e $L(M') = \emptyset$, logo $\varepsilon \notin L(M')$. Portanto $\varepsilon \in L(M') \iff M$ aceita $w$. Note que apenas \emph{escrevemos} a descrição de $M'$, não a executamos: a construção é uma transformação mecânica de descrições.
+    \item Supondo um decisor $R$ para $A_{\varepsilon}$, definimos $S$ = ``Sobre a entrada $\langle M, w \rangle$: (1) construa a descrição de $M'$ como no item (a); (2) execute $R$ sobre $\langle M' \rangle$; (3) se $R$ aceita, aceite; se $R$ rejeita, rejeite.'' Como $R$ sempre para, $S$ sempre para, e pelo item (a) a resposta de $S$ coincide com a pergunta ``$M$ aceita $w$?''.
+    \item $S$ seria um decisor para $A_{\text{MT}}$, mas provamos na aula anterior, por diagonalização, que $A_{\text{MT}}$ é indecidível. A contradição mostra que o decisor $R$ não pode existir, logo $A_{\varepsilon}$ é indecidível. \qed
 \end{enumerate}
 
 % ------------------------------------------------------------------
@@ -239,11 +285,11 @@
 \item \textbf{$A_{\text{MT}} \leq_m \mathit{HALT}_{\text{MT}}$, detalhes.}
 
 \begin{enumerate}[(a)]
-    \item $M'$ é a máquina $M$ com o estado de rejeição neutralizado: toda transição que em $M$ levaria a $q_{\text{reject}}$ é redirecionada em $M'$ para um novo estado $q_{\text{loop}}$, no qual a máquina permanece para sempre (por exemplo, movendo a cabeça para a direita sem alterar a fita, para qualquer símbolo lido). O estado de aceitação permanece intacto. Assim, $M'$ só para aceitando.
-    \item $f$ recebe uma cadeia que codifica um par $\langle M, w \rangle$ e devolve a cadeia $\langle M', w \rangle$, sendo $M'$ a máquina do item (a). Cadeias de entrada que não codificam um par válido $\langle M, w \rangle$ são levadas em uma cadeia fixa fora de $\mathit{HALT}_{\text{MT}}$, por exemplo $\langle M_{\circlearrowleft}, \epsilon \rangle$ para uma máquina fixa $M_{\circlearrowleft}$ que entra em loop sobre toda entrada.
-    \item Se $\langle M, w \rangle \in A_{\text{MT}}$, então $M$ aceita $w$. A computação de $M'$ sobre $w$ é idêntica à de $M$ até o aceite, pois nenhuma transição para $q_{\text{reject}}$ é usada. Logo $M'$ aceita $w$ e, em particular, para sobre $w$, ou seja, $\langle M', w \rangle \in \mathit{HALT}_{\text{MT}}$.
+    \item $M'$ é a máquina $M$ com o estado de rejeição neutralizado: toda transição que em $M$ levaria a $q_r$ é redirecionada em $M'$ para um novo estado $q_{\text{loop}}$, no qual a máquina permanece para sempre (por exemplo, movendo a cabeça para a direita sem alterar a fita, para qualquer símbolo lido). O estado de aceitação permanece intacto. Assim, $M'$ só para aceitando.
+    \item $f$ recebe uma cadeia que codifica um par $\langle M, w \rangle$ e devolve a cadeia $\langle M', w \rangle$, sendo $M'$ a máquina do item (a). Cadeias de entrada que não codificam um par válido $\langle M, w \rangle$ são levadas em uma cadeia fixa fora de $\mathit{HALT}_{\text{MT}}$, por exemplo $\langle M_{\circlearrowleft}, \varepsilon \rangle$ para uma máquina fixa $M_{\circlearrowleft}$ que entra em loop sobre toda entrada.
+    \item Se $\langle M, w \rangle \in A_{\text{MT}}$, então $M$ aceita $w$. A computação de $M'$ sobre $w$ é idêntica à de $M$ até o aceite, pois nenhuma transição para $q_r$ é usada. Logo $M'$ aceita $w$ e, em particular, para sobre $w$, ou seja, $\langle M', w \rangle \in \mathit{HALT}_{\text{MT}}$.
     \item Se $\langle M', w \rangle \in \mathit{HALT}_{\text{MT}}$, então $M'$ para sobre $w$. Por construção, a única forma de $M'$ parar é aceitando, e $M'$ aceita exatamente quando $M$ aceita. Logo $M$ aceita $w$ e $\langle M, w \rangle \in A_{\text{MT}}$.
-    \item A transformação opera sobre a \emph{descrição} de $M$: basta percorrer a tabela de transições, substituir as ocorrências de $q_{\text{reject}}$ por $q_{\text{loop}}$ e acrescentar as transições do novo estado. É um procedimento finito e mecânico sobre cadeias, logo existe uma MT que o realiza e $f$ é computável. \qed
+    \item A transformação opera sobre a \emph{descrição} de $M$: basta percorrer a tabela de transições, substituir as ocorrências de $q_r$ por $q_{\text{loop}}$ e acrescentar as transições do novo estado. É um procedimento finito e mecânico sobre cadeias, logo existe uma MT que o realiza e $f$ é computável. \qed
 \end{enumerate}
 
 % ------------------------------------------------------------------
