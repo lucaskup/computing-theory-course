@@ -57,6 +57,7 @@
   color: var(--comment);
   border: none;
   padding: .35rem .8rem;
+  font-family: inherit;
   font-size: .85rem;
   cursor: pointer;
 }
@@ -68,12 +69,16 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: .35rem .8rem;
+  font-family: inherit;
   font-size: .85rem;
   cursor: pointer;
   transition: border-color .15s, color .15s;
 }
-.btn-ctl:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.btn-ctl:hover:not(:disabled) { border-color: var(--purple); color: var(--purple); }
 .btn-ctl:disabled { opacity: .45; cursor: not-allowed; }
+/* Ícone de linha dentro de um botão ou de uma dica: alinhado à linha do texto. */
+.demo-section .icon { vertical-align: -.17em; }
+.btn-ctl:has(> .icon) { display: inline-flex; align-items: center; gap: .35em; }
 .btn-ctl.primary { border-color: var(--purple); }
 
 .slider-label {

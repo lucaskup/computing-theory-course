@@ -255,7 +255,7 @@
       if (atEnd()) elVerdict.innerHTML = verdictHTML();
       else {
         elVerdict.textContent = 'passo ' + k + ' de ' + (sim.path.length - 1) +
-          ' · clique ⏭ Passo';
+          ' · clique "Passo"';
       }
     }
 
@@ -285,7 +285,7 @@
     function updateButtons() {
       btnStep.disabled = atEnd();
       btnRun.disabled = atEnd() && !running;
-      btnRun.textContent = running ? '⏸ Pausar' : '▶ Rodar';
+      TC.btnLabel(btnRun, running ? 'pause' : 'play', running ? 'Pausar' : 'Rodar');
     }
 
     function render() {

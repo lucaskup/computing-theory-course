@@ -8,9 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -51,6 +57,18 @@
 </head>
 <body>
 
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
@@ -59,7 +77,7 @@
       <li><a href="#s1">Simular AFD</a></li>
       <li><a href="#s2">Não determinismo</a></li>
       <li><a href="#s3">AFN → AFD</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -109,9 +127,9 @@
           <button class="btn-ctl" id="s1-preset-b" type="button">00101 (rejeita)</button>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s1-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s1-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s1-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s1-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s1-rule"></span>
         </div>
         <div class="canvas-row">
@@ -124,7 +142,7 @@
         <p class="trace" id="s1-trace"></p>
         <p class="verdict" id="s1-verdict"></p>
         <p class="demo-text small">
-          💡 Experimente <span class="formula">0110</span> e <span class="formula">0101</span>:
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Experimente <span class="formula">0110</span> e <span class="formula">0101</span>:
           elas diferem por um único símbolo, mas só a primeira contém
           <span class="formula">11</span> e é aceita. Teste strings sem nenhum
           <span class="formula">1</span>, strings que terminam exatamente em
@@ -171,9 +189,9 @@
           <button class="btn-ctl" id="s2-preset-abb" type="button">abb (rejeita)</button>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s2-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s2-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s2-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s2-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s2-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s2-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s2-rule"></span>
         </div>
         <div class="canvas-row">
@@ -187,7 +205,7 @@
         <p class="trace" id="s2-trace"></p>
         <p class="verdict" id="s2-verdict"></p>
         <p class="demo-text small">
-          💡 Rode os quatro exemplos da aula e observe o papel do
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Rode os quatro exemplos da aula e observe o papel do
           <span class="formula">ε</span>: ao ler <span class="formula">b</span> em
           <span class="formula">q₂</span>, o conjunto passa por <span class="formula">q₃</span>
           e ganha <span class="formula">q₄</span> de graça. Teste também
@@ -232,9 +250,9 @@
           <button class="btn-ctl" id="s3-preset-bab" type="button">bab (rejeita)</button>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s3-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s3-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s3-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s3-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s3-map"></span>
         </div>
         <div class="canvas-row">
@@ -251,7 +269,7 @@
         <p class="trace" id="s3-trace"></p>
         <p class="verdict" id="s3-verdict"></p>
         <p class="demo-text small">
-          💡 Compare <span class="formula">baa</span> (aceita, termina em
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Compare <span class="formula">baa</span> (aceita, termina em
           <span class="formula">{1,2,3}</span>) com <span class="formula">bab</span>
           (rejeita, termina em <span class="formula">{3}</span>). A string vazia já é aceita:
           o estado inicial <span class="formula">{1,3}</span> contém
@@ -274,6 +292,7 @@
   <script defer src="js/section1-afd.js"></script>
   <script defer src="js/section2-afn.js"></script>
   <script defer src="js/section3-subconjuntos.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

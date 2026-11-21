@@ -6,7 +6,7 @@
   --card:     #2d2f3f;
   --line:     #44475a;
   --fg:       #f8f8f2;
-  --comment:  #6272a4;
+  --comment:  #8b96c0;
   --cyan:     #8be9fd;
   --green:    #50fa7b;
   --orange:   #ffb86c;
@@ -36,13 +36,17 @@
   color-scheme: light;
 }
 
+/* ── Fontes (servidas pelo próprio site, iguais em qualquer sistema) ── */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 100 900; font-display: swap; src: url('fonts/inter-latin-wght-italic.woff2') format('woff2'); }
+
 /* ── Reset & Base ────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   background-color: var(--bg);
   color: var(--fg);
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.7;
 }
@@ -140,10 +144,9 @@ section + section { border-top: 1px solid var(--line); }
   white-space: nowrap;
   cursor: pointer;
 }
-.btn-github { border-color: var(--cyan); color: var(--cyan); }
-.btn-github:hover { background: var(--line); color: var(--fg); border-color: var(--fg); }
-.btn-pdf { border-color: var(--cyan); color: var(--cyan); }
-.btn-pdf:hover { background: var(--line); color: var(--fg); border-color: var(--fg); }
+/* Os botões têm o mesmo contorno neutro; a cor de destaque aparece no hover. */
+.btn-github, .btn-pdf { border-color: var(--line); color: var(--fg); }
+.btn-github:hover, .btn-pdf:hover { background: transparent; color: var(--purple); border-color: var(--purple); }
 .btn-video {
   border-color: var(--line);
   color: var(--comment);
@@ -152,6 +155,18 @@ section + section { border-top: 1px solid var(--line); }
   font-family: inherit;
   font-size: .82rem;
   font-weight: 600;
+}
+
+/* Ícones de linha: tamanho do texto ao redor e desenhados na cor dele. */
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* ── Theme Toggle ────────────────────────────────────────── */
@@ -170,8 +185,11 @@ section + section { border-top: 1px solid var(--line); }
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
   font-family: inherit;
+  position: relative;
 }
-.theme-toggle:hover { background: var(--line); border-color: var(--fg); }
+/* Margem invisível em volta do botão, para facilitar o toque no celular. */
+.theme-toggle::after { content: ''; position: absolute; inset: -.4rem; }
+.theme-toggle:hover { color: var(--purple); border-color: var(--purple); }
 
 /* ── Badges ──────────────────────────────────────────────── */
 .badge {
@@ -284,9 +302,9 @@ section + section { border-top: 1px solid var(--line); }
   transition: background .15s, border-color .15s, color .15s, transform .15s;
 }
 .exercise-chip:hover {
-  border-color: var(--green);
-  color: var(--green);
-  background: rgba(80,250,123,.08);
+  border-color: var(--purple);
+  color: var(--purple);
+  background: color-mix(in srgb, var(--purple) 8%, transparent);
   transform: translateY(-1px);
 }
 .chip-lista { border-left: 3px solid var(--orange); }
@@ -303,6 +321,21 @@ footer {
   color: var(--comment);
 }
 footer span { color: var(--purple); }
+
+/* Seletor de paleta no rodapé (criado por shared/js/toggles.js) */
+.palette-switch { margin-top: .9rem; font-size: .72rem; opacity: .7; transition: opacity .2s; }
+.palette-switch:hover, .palette-switch:focus-within { opacity: 1; }
+.palette-switch button {
+  background: none;
+  border: 0;
+  padding: 0 .15rem;
+  color: var(--comment);
+  font: inherit;
+  cursor: pointer;
+  transition: color .2s;
+}
+.palette-switch button:hover { color: var(--cyan); }
+.palette-switch button[aria-pressed="true"] { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Recommended Reading ─────────────────────────────────── */
 .reading-details {
@@ -327,7 +360,7 @@ footer span { color: var(--purple); }
 }
 .reading-summary::-webkit-details-marker { display: none; }
 .reading-summary::after {
-  content: "▶";
+  content: "▶\FE0E";
   font-size: .7rem;
   color: var(--comment);
   transition: transform .2s;
@@ -365,8 +398,87 @@ footer span { color: var(--purple); }
 /* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 620px) {
   .course-title { font-size: 2.2rem; }
-  .nav-links { gap: 1rem; }
+  .nav-links { gap: .3rem 1rem; }
   .nav-brand { display: none; }
+  /* Os menus das demos têm mais links do que cabem em uma linha: a barra cresce
+     e os links quebram entre si, sem partir um link no meio. */
+  nav { height: auto; min-height: 56px; padding: .45rem 1rem; }
+  .nav-links { flex-wrap: wrap; align-items: center; justify-content: flex-end; margin-left: auto; }
+  .nav-links a { white-space: nowrap; }
   .lecture-card { gap: .75rem; }
   .lecture-actions { justify-content: flex-end; width: 100%; }
+}
+
+/* ── Paleta Omarchy (Tokyo Night) ────────────────────────────
+   Escolhida no seletor do rodapé, que grava data-palette em <html>.
+   Um único azul de destaque, cantos retos, bordas finas e JetBrains Mono
+   nos títulos e rótulos de interface. Vale só em tela (@media screen).
+   As regras das demos (shared/demo.css) também ficam aqui, para a paleta
+   inteira estar em um bloco só. */
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: italic; font-weight: 400; font-display: swap; src: url('fonts/jetbrains-mono-latin-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+
+@media screen {
+  :root[data-palette="omarchy"] {
+    --bg: #1a1b26; --surface: #13141c; --card: #1e202e; --line: #33384f;
+    --fg: #c0caf5; --comment: #7f89b3;
+    --purple: #7aa2f7; --cyan: #7dcfff; --green: #9ece6a; --orange: #ff9e64;
+    --pink: #bb9af7; --red: #f7768e; --yellow: #e0af68;
+    --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+  :root[data-palette="omarchy"][data-theme="light"] {
+    --bg: #e1e2e7; --surface: #d5d6db; --card: #f3f4f8; --line: #b4b8cc;
+    --fg: #343b58; --comment: #4f5880;
+    --purple: #2854c5; --cyan: #005f80; --green: #48622d; --orange: #8f4a00;
+    --pink: #6f3fc8; --red: #b23326; --yellow: #6d5126;
+  }
+
+  [data-palette="omarchy"] *, [data-palette="omarchy"] *::before, [data-palette="omarchy"] *::after { border-radius: 0 !important; }
+  [data-palette="omarchy"] body { font-size: 15.5px; line-height: 1.65; }
+  [data-palette="omarchy"] :is(h1, h2, h3, h4, nav, .btn, .badge, .course-subtitle, .unit-num, .unit-name,
+    .lecture-num, .exercises-label, .exercise-chip, .reading-label, .reading-summary, .reading-group-title,
+    .tab, .btn-ctl, .slider-label, .readout, .canvas-caption, footer) { font-family: var(--mono); }
+
+  [data-palette="omarchy"] nav { border-bottom-width: 1px; }
+  [data-palette="omarchy"] footer { border-top-width: 1px; }
+  /* Os links em fonte monoespaçada são mais largos; o ajuste mantém a linha do menu. */
+  [data-palette="omarchy"] .nav-links { gap: 1.1rem; }
+  [data-palette="omarchy"] .nav-links a { font-size: .76rem; letter-spacing: 0; }
+  [data-palette="omarchy"] .nav-brand { font-size: .92rem; }
+  [data-palette="omarchy"] section { padding: 56px 0; }
+  [data-palette="omarchy"] .section-title { font-size: 1.05rem; text-transform: lowercase; letter-spacing: .5px; margin-bottom: 1.6rem; }
+  /* A segunda declaração dá ao "#" decorativo um texto alternativo vazio, e os
+     leitores de tela o ignoram; navegadores sem essa sintaxe ficam com a primeira. */
+  [data-palette="omarchy"] .section-title::before { content: '#'; content: '#' / ''; color: var(--comment); }
+  /* Nas demos os títulos de seção trazem notação (AFD, MT, A_MT), que perderia o sentido em minúsculas. */
+  [data-palette="omarchy"] .demo-section .section-title { text-transform: none; }
+
+  [data-palette="omarchy"] .course-title { font-size: 2.1rem; }
+  [data-palette="omarchy"] .course-subtitle { font-size: .88rem; }
+  [data-palette="omarchy"] .btn { border-width: 1px; font-weight: 500; font-size: .78rem; }
+
+  [data-palette="omarchy"] :is(.lecture-card, .exercise-chip, .reading-details) { border-left-width: 1px; border-left-color: var(--line); }
+  [data-palette="omarchy"] .lecture-card:hover { border-color: var(--purple); transform: none; }
+  [data-palette="omarchy"] .lecture-title { font-size: .92rem; }
+  /* Sem a faixa lateral colorida, o tipo do material fica na cor do ícone. */
+  [data-palette="omarchy"] .chip-lista .icon { color: var(--orange); }
+  [data-palette="omarchy"] .chip-lab .icon   { color: var(--cyan); }
+  [data-palette="omarchy"] .chip-demo .icon  { color: var(--purple); }
+  [data-palette="omarchy"] .exercise-chip { background: transparent; font-size: .76rem; }
+  [data-palette="omarchy"] .exercise-chip:hover {
+    border-color: var(--purple);
+    background: color-mix(in srgb, var(--purple) 10%, transparent);
+    transform: none;
+  }
+  [data-palette="omarchy"] .badge { background: color-mix(in srgb, currentColor 12%, transparent) !important; font-weight: 500; }
+
+  /* Demos interativas */
+  [data-palette="omarchy"] :is(.tab, .btn-ctl) { font-size: .78rem; }
+
+  @media (max-width: 620px) {
+    [data-palette="omarchy"] .course-title { font-size: 1.6rem; }
+    [data-palette="omarchy"] .nav-links { gap: .3rem .8rem; }
+  }
 }

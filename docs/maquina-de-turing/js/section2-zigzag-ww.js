@@ -98,18 +98,18 @@
 
     function updateStatus() {
       readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
-        (config.steps === 0 && !config.halted ? ' · clique ▶ Rodar ou ⏭ Um passo' : '');
+        (config.steps === 0 && !config.halted ? ' · clique "Rodar" ou "Um passo"' : '');
       if (!config.halted) {
         verdictEl.textContent = '';
         verdictEl.className = 'verdict';
       } else if (config.limit) {
-        verdictEl.textContent = '⏸ limite de ' + MAX_STEPS + ' passos atingido';
-        verdictEl.className = 'verdict';
+        verdictEl.innerHTML = TC.icon('pause') + ' limite de ' + MAX_STEPS + ' passos atingido';
+        verdictEl.className = 'verdict limit';
       } else if (config.state === MT1.accept) {
-        verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
+        verdictEl.innerHTML = TC.icon('check') + ' aceita em ' + config.steps + ' passos';
         verdictEl.className = 'verdict accept';
       } else {
-        verdictEl.textContent = '✘ rejeita em ' + config.steps + (config.steps === 1 ? ' passo' : ' passos') +
+        verdictEl.innerHTML = TC.icon('x') + ' rejeita em ' + config.steps + (config.steps === 1 ? ' passo' : ' passos') +
           (lastRule && lastRule.implicit ? ' (transição implícita para qᵣ)' : '');
         verdictEl.className = 'verdict reject';
       }
@@ -141,7 +141,7 @@
 
     function stopRun() {
       running = false;
-      btnRun.textContent = '▶ Rodar';
+      TC.btnLabel(btnRun, 'play', 'Rodar');
       TC.stopTicker(tick);
     }
 
@@ -182,7 +182,7 @@
       if (config.halted) resetMachine();
       running = true;
       acc = 0;
-      btnRun.textContent = '⏸ Pausar';
+      TC.btnLabel(btnRun, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
     btnReset.addEventListener('click', resetMachine);

@@ -228,7 +228,7 @@
 
     function stopPlay() {
       playing = false;
-      btnPlay.textContent = '▶ Animar';
+      TC.btnLabel(btnPlay, 'play', 'Animar');
       TC.stopTicker(tick);
     }
 
@@ -269,7 +269,7 @@
       if (pos >= word.length) pos = 0;
       playing = true;
       acc = 0;
-      btnPlay.textContent = '⏸ Pausar';
+      TC.btnLabel(btnPlay, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
 

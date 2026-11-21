@@ -14,7 +14,9 @@ Estrutura:
 ```text
 docs/
 ├── index.html                  Página principal (aulas, listas, demos e provas)
-├── style.css                   Estilos (paleta Dracula, temas escuro e claro)
+├── style.css                   Estilos (paletas Dracula e Omarchy, temas escuro e claro)
+├── favicon-omarchy.svg         Ícone da aba na paleta Omarchy
+├── fonts/                      Inter e JetBrains Mono (woff2, servidas pelo próprio site)
 ├── assets/
 │   ├── og-image.png            Preview social (Open Graph / Twitter Card)
 │   └── generate_og_image.py    Script Python que regenera og-image.png
@@ -23,7 +25,8 @@ docs/
 │   └── js/
 │       ├── plot.js             Helpers de canvas e cores do tema
 │       ├── automata.js         Desenho de diagramas de estados
-│       └── boot.js             Tema, laço de animação e inicialização (último script)
+│       ├── toggles.js          Botão claro/escuro e seletor de paleta no rodapé
+│       └── boot.js             Laço de animação e inicialização (último script)
 ├── linguagens-regulares/       Demo: AFD, AFN e construção de subconjuntos
 ├── expressoes-regulares/       Demo: ER, ER → AFN e lema do bombeamento
 ├── linguagens-livres-contexto/ Demo: derivações, ambiguidade e autômato de pilha

@@ -8,9 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -187,6 +193,18 @@
 </head>
 <body>
 
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
@@ -195,7 +213,7 @@
       <li><a href="#s1">Codificação ⟨M⟩</a></li>
       <li><a href="#s2">Diagonalização</a></li>
       <li><a href="#s3">Paradoxo D(⟨D⟩)</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -296,7 +314,7 @@
         <div class="tm-full" id="s1-full"></div>
         <p class="demo-text small" id="s1-count"></p>
         <p class="demo-text small">
-          💡 Toda MT vira uma cadeia binária finita como essa, e toda cadeia binária pode ser
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Toda MT vira uma cadeia binária finita como essa, e toda cadeia binária pode ser
           lida como um número natural: o conjunto de todas as MTs é contável. Esse é o
           primeiro ingrediente da diagonalização da seção 2, onde comparamos a quantidade
           de MTs com a quantidade de linguagens em <span class="formula">2<sup>Σ*</sup></span>.
@@ -325,7 +343,7 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl" id="s2-shuffle" type="button">🎲 Sortear tabela</button>
+          <button class="btn-ctl" id="s2-shuffle" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg> Sortear tabela</button>
           <button class="btn-ctl primary" id="s2-build" type="button">Construir d</button>
           <span class="readout" id="s2-caption"></span>
         </div>
@@ -344,7 +362,7 @@
           Turing-reconhecível.
         </p>
         <p class="demo-text small">
-          💡 Aqui a tabela mostra só um canto 8 × 8, mas o argumento real usa a matriz
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Aqui a tabela mostra só um canto 8 × 8, mas o argumento real usa a matriz
           infinita inteira: para qualquer enumeração <span class="formula">M₁, M₂, …</span>
           (contável, pela seção 1), a cadeia <span class="formula">d</span> definida por
           <span class="formula">sᵢ ∈ d ⟺ sᵢ ∉ L(Mᵢ)</span> é uma linguagem legítima de
@@ -374,8 +392,8 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl primary" id="s3-next" type="button">⏭ Próximo passo</button>
-          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl primary" id="s3-next" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Próximo passo</span></button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s3-status"></span>
         </div>
 
@@ -433,7 +451,7 @@
         </div>
 
         <p class="demo-text small">
-          💡 A autorreferência <span class="formula">D(⟨D⟩)</span> só é possível porque a
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> A autorreferência <span class="formula">D(⟨D⟩)</span> só é possível porque a
           seção 1 mostrou que toda MT tem uma descrição binária finita
           <span class="formula">⟨D⟩</span>, que pode ser usada como entrada de qualquer MT,
           inclusive da própria <span class="formula">D</span>. O argumento é a mesma
@@ -452,6 +470,7 @@
   <script defer src="js/section1-encoding.js"></script>
   <script defer src="js/section2-diagonalization.js"></script>
   <script defer src="js/section3-paradox.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

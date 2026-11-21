@@ -24,7 +24,7 @@
   function redrawAll() { for (const cb of redrawCallbacks) cb(); }
 
   new MutationObserver(() => { themeCache = null; redrawAll(); })
-    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette'] });
 
   /* Converte cor CSS (#rgb, #rrggbb ou rgb(...)) em [r, g, b]. */
   function rgb(color) {
@@ -256,6 +256,16 @@
       Math.round(a[2] + f * (b[2] - a[2])),
     ];
   }
+
+  /* Ícones de linha do sprite inline de cada página (<symbol id="i-nome">). */
+  TC.icon = function (name) {
+    return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  };
+  /* Troca ícone e rótulo de um botão com a estrutura <svg><use/></svg> <span>rótulo</span>. */
+  TC.btnLabel = function (btn, icon, text) {
+    btn.querySelector('use').setAttribute('href', '#i-' + icon);
+    btn.querySelector('span').textContent = text;
+  };
 
   TC.plot = { theme, onRedraw, redrawAll, rgb, setup, observeResize, frame, clear, axes, line, scatter, histogram, heatmap, label, mathText, viridis };
 })();

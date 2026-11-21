@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1a1b26"/>
+  <rect x="1.5" y="1.5" width="61" height="61" fill="none" stroke="#7aa2f7" stroke-width="3"/>
+  <!-- Sigma (alphabet symbol) drawn as a path, so it does not depend on installed fonts. -->
+  <path d="M44 21v-5H20l13 16-13 16h24v-5" fill="none" stroke="#7aa2f7" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

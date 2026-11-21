@@ -130,8 +130,8 @@
       btnDStep.disabled = done;
       let cue;
       if (done) cue = ' · duas derivações mais à esquerda distintas ✓';
-      else if (dstep === 1) cue = ' · elas divergem já neste passo · clique ⏭ Próximo passo';
-      else cue = ' · clique ⏭ Próximo passo';
+      else if (dstep === 1) cue = ' · elas divergem já neste passo · clique "Próximo passo"';
+      else cue = ' · clique "Próximo passo"';
       elDReadout.textContent = 'passo ' + dstep + ' de ' + total + cue;
     }
 

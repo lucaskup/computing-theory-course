@@ -17,7 +17,7 @@
   const SUP = { '0': '⁰', '1': '¹' };
   const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
-  const HINT = 'Pressione ⏭ Um passo para consumir um símbolo, ou ▶ Rodar.';
+  const HINT = 'Pressione "Um passo" para consumir um símbolo, ou "Rodar".';
 
   /* Arestas fixas; bend negativo arqueia o par q₁↔q₂ para fora da linha. */
   const EDGES = [
@@ -112,7 +112,7 @@
 
     function stopRun() {
       running = false;
-      btnRun.textContent = '▶ Rodar';
+      TC.btnLabel(btnRun, 'play', 'Rodar');
       TC.stopTicker(tick);
     }
 
@@ -158,7 +158,7 @@
       if (i >= w.length) { i = 0; cur = 'q1'; lastEdge = null; hist = ['q1']; }
       running = true;
       acc = 0;
-      btnRun.textContent = '⏸ Pausar';
+      TC.btnLabel(btnRun, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
     btnReset.addEventListener('click', resetSim);
