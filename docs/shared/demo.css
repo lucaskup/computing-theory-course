@@ -51,7 +51,10 @@
   margin-bottom: .7rem;
 }
 
-.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+/* Em tela estreita as abas passam para a linha de baixo inteiras; o rótulo de
+   uma aba ou de um botão fica sempre em uma linha só. */
+.tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tab, .btn-ctl { white-space: nowrap; }
 .tab {
   background: transparent;
   color: var(--comment);
@@ -87,8 +90,11 @@
   gap: .5rem;
   color: var(--comment);
   font-size: .85rem;
+  /* Quando rótulo e controle não cabem lado a lado, o controle desce de linha. */
+  flex-wrap: wrap;
+  max-width: 100%;
 }
-.slider-label input[type="range"] { accent-color: var(--purple); width: 160px; }
+.slider-label input[type="range"] { accent-color: var(--purple); width: 160px; max-width: 100%; }
 .slider-label select {
   background: var(--card);
   color: var(--fg);
