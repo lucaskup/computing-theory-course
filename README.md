@@ -15,7 +15,7 @@ A disciplina é pensada para estudantes de graduação em Ciência da Computaç�
 
 Se você vai ministrar uma disciplina de Teoria da Computação, fique à vontade para usar esse material! 🤓👌
 
-Uma versão navegável do material (slides, listas e provas em PDF) está disponível em [`docs/`](docs/) e pode ser publicada via GitHub Pages.
+Os slides, as listas, as provas em PDF e as demonstrações interativas estão disponíveis no [site da disciplina](https://lucaskup.github.io/computing-theory-course/).
 
 ## 🧠 Conteúdo Abordado
 

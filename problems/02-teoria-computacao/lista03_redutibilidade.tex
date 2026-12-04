@@ -25,13 +25,13 @@
 \item \begin{samepage}Suponha que o problema $A$ se reduz ao problema $B$. Qual das afirmações é uma consequência correta dessa relação?
 
 \begin{enumerate}[a)]
-    \item Se $B$ é decidível, então $A$ é decidível.
     \item Se $A$ é decidível, então $B$ é decidível.
-    \item Se $B$ é indecidível, então $A$ é indecidível.
     \item Se $A$ é decidível, então $B$ é indecidível.
+    \item Se $B$ é decidível, então $A$ é decidível.
+    \item Se $A$ é indecidível, então $B$ é decidível.
 \end{enumerate}
 \end{samepage}
-% R: a
+% R: c
 
 % ------------------------------------------------------------------
 % Q2 — Easy (A_MT vs HALT_MT)
@@ -167,7 +167,7 @@
 
 \begin{enumerate}[I)]
 
-\item (a). Quando $A$ se reduz a $B$, uma solução para $B$ produz uma solução para $A$, então a decidibilidade de $B$ é transferida para $A$. A alternativa (b) inverte o sentido da transferência: saber resolver $A$ não diz nada sobre $B$. A alternativa (c) é a contrapositiva escrita ao contrário: a indecidibilidade se propaga de $A$ para $B$, não de $B$ para $A$. A alternativa (d) mistura as duas direções e não corresponde a nenhuma consequência válida da redução.
+\item (c). Um decisor para $B$, usado na redução, fornece um decisor para $A$. Para descartar (a), tome $A=\emptyset$ e $B=A_{\text{MT}}$. A função constante que devolve a codificação de uma máquina que rejeita e sua entrada reduz $A$ a $B$. Para (b) e (d), a redução identidade permite escolher $A=B$, ambos decidíveis em (b) ou ambos indecidíveis em (d).
 
 \item (d). Por definição, $A_{\text{MT}}$ trata de \emph{aceitação} e $\mathit{HALT}_{\text{MT}}$ trata de \emph{parada}. Uma máquina pode parar rejeitando, então parar não implica aceitar; e uma máquina que aceita necessariamente parou. As alternativas (a), (b) e (c) trocam ou distorcem as duas perguntas.
 

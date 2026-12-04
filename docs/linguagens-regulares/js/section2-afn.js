@@ -17,7 +17,6 @@
   const ACCEPT = new Set(['q4']);
   const SUB = { q1: 'q₁', q2: 'q₂', q3: 'q₃', q4: 'q₄' };
   const SUP = { a: 'ᵃ', b: 'ᵇ' };
-  const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
   const HINT = 'Pressione "Um passo" para consumir um símbolo, ou "Rodar".';
 
@@ -110,6 +109,13 @@
 
     function renderVerdict() {
       const v = $('s2-verdict');
+      const error = TC.wordError(inp, 'ab');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        v.textContent = error;
+        v.className = 'verdict bad';
+        return;
+      }
       if (i < w.length) { v.textContent = ''; v.className = 'verdict'; return; }
       const inter = ORDER.filter((q) => S.has(q) && ACCEPT.has(q));
       const ok = inter.length > 0;
@@ -177,12 +183,7 @@
       resetSim();
     }
 
-    inp.addEventListener('input', () => {
-      const clean = inp.value.toLowerCase().replace(/[^ab]/g, '').slice(0, MAXLEN);
-      if (clean !== inp.value) inp.value = clean;
-      w = clean;
-      resetSim();
-    });
+    inp.addEventListener('input', () => setInput(inp.value));
     $('s2-preset-ab').addEventListener('click', () => setInput('ab'));
     $('s2-preset-aa').addEventListener('click', () => setInput('aa'));
     $('s2-preset-aba').addEventListener('click', () => setInput('aba'));

@@ -328,18 +328,10 @@
     <div class="container">
       <h2 class="section-title">2 · Diagonalização: existe linguagem que nenhuma MT reconhece</h2>
       <p class="demo-text">
-        Como <span class="formula">⟨M⟩ ∈ {0,1}*</span>, o conjunto de MTs é contável e
-        podemos enumerá-las: <span class="formula">M₁, M₂, M₃, …</span>
-        As cadeias de <span class="formula">Σ* = {ε, 0, 1, 00, 01, 10, 11, 000, …}</span>
-        também são enumeráveis na ordem canônica:
-        <span class="formula">s₁, s₂, s₃, …</span>
-        Cada linguagem <span class="formula">L(Mᵢ) ⊆ Σ*</span> vira então uma linha de uma
-        matriz binária: a célula <span class="formula">(i, j)</span> vale
-        <span class="formula">1</span> se <span class="formula">sⱼ ∈ L(Mᵢ)</span> e
-        <span class="formula">0</span> caso contrário. Suponha, com intuito de contradição,
-        que essa lista cobre todas as linguagens. Construa a cadeia
-        <span class="formula">d</span> tomando o complemento da diagonal principal e veja
-        que ela não pode ser linha nenhuma da tabela.
+        Considere uma lista de linguagens <span class="formula">L₁, L₂, …</span> sobre o alfabeto binário.
+        Cada coluna representa uma cadeia na ordem <span class="formula">s₁ = ε, s₂ = 0, s₃ = 1, s₄ = 00, …</span>.
+        A célula <span class="formula">(i, j)</span> vale 1 se <span class="formula">sⱼ ∈ Lᵢ</span> e 0 caso contrário.
+        Inverta os bits da diagonal para construir uma linguagem <span class="formula">d</span> e compare sua linha com cada linha da lista.
       </p>
       <div class="panel">
         <div class="controls">
@@ -349,25 +341,20 @@
         </div>
         <div class="diag-wrap" id="s2-table"></div>
         <p class="demo-text diag-done hidden" id="s2-done">
-          ✓ <span class="formula">d</span> difere de todas as 8 linhas:
-          <span class="formula">d</span> não está na tabela, e o argumento vale para
-          qualquer enumeração de MTs.
+          A linha de <span class="formula">d</span> difere de cada uma das oito linhas exibidas.
         </p>
         <p class="demo-text" id="s2-conclusion">
-          A tabela tem uma linha por MT, mas <span class="formula">d</span> não é linha
-          nenhuma: ela difere de <span class="formula">L(Mᵢ)</span> exatamente na posição
-          <span class="formula">i</span>. Como o argumento vale para qualquer enumeração
-          de MTs, nenhuma lista contável cobre <span class="formula">2<sup>Σ*</sup></span>:
-          o conjunto de todas as linguagens é incontável e existe linguagem que não é
-          Turing-reconhecível.
+          Para qualquer lista infinita <span class="formula">L₁, L₂, …</span>, defina
+          <span class="formula">sᵢ ∈ d ⟺ sᵢ ∉ Lᵢ</span>. Para cada índice <span class="formula">i</span>,
+          a linha de <span class="formula">d</span> difere da linha de <span class="formula">Lᵢ</span>
+          pelo menos na posição <span class="formula">i</span>. Assim, toda lista deixa uma linguagem de fora,
+          e o conjunto de todas as linguagens binárias é incontável.
         </p>
         <p class="demo-text small">
-          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Aqui a tabela mostra só um canto 8 × 8, mas o argumento real usa a matriz
-          infinita inteira: para qualquer enumeração <span class="formula">M₁, M₂, …</span>
-          (contável, pela seção 1), a cadeia <span class="formula">d</span> definida por
-          <span class="formula">sᵢ ∈ d ⟺ sᵢ ∉ L(Mᵢ)</span> é uma linguagem legítima de
-          <span class="formula">2<sup>Σ*</sup></span> que escapa da lista. Sorteie outra
-          tabela e construa <span class="formula">d</span> de novo: o truque funciona sempre.
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Agora enumere todas as MTs
+          <span class="formula">M₁, M₂, …</span> e tome <span class="formula">Lᵢ = L(Mᵢ)</span>.
+          A linguagem construída para essa lista difere de cada <span class="formula">L(Mᵢ)</span>.
+          Logo, nenhuma MT a reconhece.
         </p>
       </div>
     </div>

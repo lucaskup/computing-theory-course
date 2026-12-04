@@ -257,6 +257,15 @@
     ];
   }
 
+  TC.wordError = function (input, alphabet) {
+    const symbol = Array.from(input.value).find((ch) => !alphabet.includes(ch));
+    const message = symbol === undefined ? '' :
+      'O símbolo ' + JSON.stringify(symbol) + ' está fora do alfabeto {' + Array.from(alphabet).join(', ') + '}.';
+    input.setCustomValidity(message);
+    input.setAttribute('aria-invalid', String(Boolean(message)));
+    return message;
+  };
+
   /* Ícones de linha do sprite inline de cada página (<symbol id="i-nome">). */
   TC.icon = function (name) {
     return '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';

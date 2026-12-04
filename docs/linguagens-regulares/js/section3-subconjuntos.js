@@ -19,7 +19,6 @@
   const NACCEPT = new Set(['1']);
   const SYMS = ['a', 'b'];
   const SUP = { a: 'ᵃ', b: 'ᵇ' };
-  const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
 
   function closure(set) {
@@ -215,6 +214,13 @@
 
     function renderVerdict() {
       const v = $('s3-verdict');
+      const error = TC.wordError(inp, 'ab');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        v.textContent = error;
+        v.className = 'verdict bad';
+        return;
+      }
       if (i < w.length) { v.textContent = ''; v.className = 'verdict'; return; }
       const ok = setOf(D).has('1');
       v.textContent = ok
@@ -276,12 +282,7 @@
       resetSim();
     }
 
-    inp.addEventListener('input', () => {
-      const clean = inp.value.toLowerCase().replace(/[^ab]/g, '').slice(0, MAXLEN);
-      if (clean !== inp.value) inp.value = clean;
-      w = clean;
-      resetSim();
-    });
+    inp.addEventListener('input', () => setInput(inp.value));
     $('s3-preset-baa').addEventListener('click', () => setInput('baa'));
     $('s3-preset-bab').addEventListener('click', () => setInput('bab'));
 

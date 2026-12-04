@@ -97,6 +97,14 @@
     }
 
     function updateStatus() {
+      const error = TC.wordError(inp, '01#');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        readoutEl.textContent = '';
+        verdictEl.textContent = error;
+        verdictEl.className = 'verdict reject';
+        return;
+      }
       readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
         (config.steps === 0 && !config.halted ? ' · clique "Rodar" ou "Um passo"' : '');
       if (!config.halted) {
@@ -153,15 +161,9 @@
       if (config.halted) stopRun();
     }
 
-    function sanitize() {
-      const clean = inp.value.replace(/[^01#]/g, '');
-      if (clean !== inp.value) inp.value = clean;
-      return clean;
-    }
-
     function resetMachine() {
       stopRun();
-      config = TC.tm.create(MT1, sanitize());
+      config = TC.tm.create(MT1, inp.value);
       lastRule = null;
       traceEl.innerHTML = '';
       table.clear();

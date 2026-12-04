@@ -15,7 +15,6 @@
   const ACCEPT = new Set(['q3']);
   const SUB = { q1: 'q₁', q2: 'q₂', q3: 'q₃' };
   const SUP = { '0': '⁰', '1': '¹' };
-  const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
   const HINT = 'Pressione "Um passo" para consumir um símbolo, ou "Rodar".';
 
@@ -83,6 +82,13 @@
 
     function renderVerdict() {
       const v = $('s1-verdict');
+      const error = TC.wordError(inp, '01');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        v.textContent = error;
+        v.className = 'verdict bad';
+        return;
+      }
       if (i < w.length) { v.textContent = ''; v.className = 'verdict'; return; }
       const ok = ACCEPT.has(cur);
       v.textContent = ok
@@ -139,12 +145,7 @@
       resetSim();
     }
 
-    inp.addEventListener('input', () => {
-      const clean = inp.value.replace(/[^01]/g, '').slice(0, MAXLEN);
-      if (clean !== inp.value) inp.value = clean;
-      w = clean;
-      resetSim();
-    });
+    inp.addEventListener('input', () => setInput(inp.value));
     $('s1-preset-a').addEventListener('click', () => setInput('01101'));
     $('s1-preset-b').addEventListener('click', () => setInput('00101'));
 

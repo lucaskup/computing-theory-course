@@ -200,6 +200,13 @@
         verdictEl.innerHTML = '';
         return;
       }
+      const error = TC.wordError(input, 'ab');
+      if (error) {
+        btnStep.disabled = btnPlay.disabled = true;
+        readout.textContent = '';
+        verdictEl.textContent = error;
+        return;
+      }
       const consumed = pos === 0 ? 'ε' : word.slice(0, pos);
       const rest = pos >= word.length ? 'ε' : word.slice(pos);
       const active = activeAfter(word, pos);
@@ -243,7 +250,7 @@
     }
 
     function setWord(w) {
-      word = w.replace(/[^ab]/g, '');
+      word = w;
       if (input.value !== word) input.value = word;
       pos = 0;
       stopPlay();

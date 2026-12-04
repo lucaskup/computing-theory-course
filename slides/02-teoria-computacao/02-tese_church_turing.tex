@@ -338,10 +338,11 @@
         \item Considere o conjunto dos racionais positivos $\mathbb{Q}^{+} = \left\{ \tfrac{m}{n} \mid m, n \in \mathbb{N}^{+} \right\}$.
         \item Apesar de parecer maior que $\mathbb{N}$, eles possuem exatamente o mesmo tamanho.
         \item Pareamento: organize $\mathbb{Q}^{+}$ em uma matriz e percorra suas \alert{diagonais secundárias}, pulando frações de valor repetido (como $\tfrac{2}{2} = \tfrac{1}{1}$).
+        \item Se $r_1,r_2,\ldots$ lista os racionais positivos, então $0,r_1,-r_1,r_2,-r_2,\ldots$ lista todo $\mathbb{Q}$.
     \end{itemize}
     \vspace{0.2em}
     \begin{center}
-        \begin{tikzpicture}[x=1.5cm, y=1.05cm, every node/.style={font=\normalsize}]
+        \begin{tikzpicture}[x=1.5cm, y=0.94cm, every node/.style={font=\normalsize}]
             \foreach \i in {1,...,4} {
                 \foreach \j in {1,...,4} {
                     \node[inner sep=2pt] (n\i\j) at (\j*1.4, -\i*1.0) {$\frac{\i}{\j}$};

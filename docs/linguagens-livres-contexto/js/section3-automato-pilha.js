@@ -182,7 +182,7 @@
     let k = 0; /* índice da configuração atual em sim.path */
     let running = false, acc = 0;
 
-    const atEnd = () => k >= sim.path.length - 1;
+    const atEnd = () => !sim || k >= sim.path.length - 1;
     const stackStr = (c) => c.stack.slice().reverse().join('') || 'ε';
     const cfgStr = (c) => '(' + SUB[c.state] + ', ' + stackStr(c) + ')';
 
@@ -190,6 +190,10 @@
       const { ctx, w, h } = P.setup(cv);
       P.clear(ctx, w, h);
       const spec = machine.layout(w, h);
+      if (!sim) {
+        TC.automata.draw(ctx, spec, {});
+        return;
+      }
       const via = sim.path[k].via;
       TC.automata.draw(ctx, spec, {
         active: [sim.path[k].cfg.state],
@@ -299,6 +303,17 @@
 
     function rebuild() {
       stopRun();
+      const error = TC.wordError(elInput, '01');
+      if (error) {
+        sim = null;
+        elTrace.replaceChildren();
+        elCells.replaceChildren();
+        elStack.replaceChildren();
+        elVerdict.textContent = error;
+        drawDiagram();
+        updateButtons();
+        return;
+      }
       sim = simulate(machine, input);
       k = 0;
       render();
@@ -364,9 +379,7 @@
     });
     btnReset.addEventListener('click', rebuild);
     elInput.addEventListener('input', () => {
-      const clean = elInput.value.replace(/[^01]/g, '').slice(0, 10);
-      if (clean !== elInput.value) elInput.value = clean;
-      input = clean;
+      input = elInput.value;
       rebuild();
     });
 

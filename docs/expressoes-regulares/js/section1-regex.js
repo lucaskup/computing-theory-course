@@ -234,12 +234,6 @@
         : '<span class="verdict-bad">não pertence à linguagem ✗</span>';
     }
 
-    function cleanBinary(input) {
-      const v = input.value.replace(/[^01]/g, '');
-      if (v !== input.value) input.value = v;
-      return v;
-    }
-
     function renderGallery() {
       const item = GALLERY[+sel.value];
       desc.innerHTML = '<span class="formula">' + prettyER(item.er) + '</span> = <span class="formula">' +
@@ -257,7 +251,9 @@
 
     function renderTest() {
       const item = GALLERY[+sel.value];
-      const w = cleanBinary(inTest);
+      const error = TC.wordError(inTest, '01');
+      if (error) { verdict.textContent = error; return; }
+      const w = inTest.value;
       verdict.innerHTML = (w === '' ? 'w = ε: ' : '') + verdictHTML(accepts(item.nfa, w));
     }
 
@@ -274,7 +270,9 @@
 
     function renderCustomTest() {
       if (!customNfa) { customVerdict.textContent = ''; return; }
-      const w = cleanBinary(inCustomTest);
+      const error = TC.wordError(inCustomTest, '01');
+      if (error) { customVerdict.textContent = error; return; }
+      const w = inCustomTest.value;
       customVerdict.innerHTML = (w === '' ? 'w = ε: ' : '') + verdictHTML(accepts(customNfa, w));
     }
 
