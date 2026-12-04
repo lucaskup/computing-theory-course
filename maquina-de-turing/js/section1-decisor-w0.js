@@ -1,4 +1,4 @@
-/* Seção 1: a MT M da lista 02, que decide {w0 | w ∈ {0,1}*}.
+/* Seção 1: a MT M da lista 01, que decide {w0 | w ∈ {0,1}*}.
    δ é total (todas as combinações estão definidas), então M é um decisor. */
 (function () {
   'use strict';
@@ -6,16 +6,16 @@
   TC.sections = TC.sections || [];
 
   const M = {
-    states: ['q₁', 'q₄', 'q_accept', 'q_reject'],
+    states: ['q₁', 'q₂', 'qₐ', 'qᵣ'],
     sigma: ['0', '1'],
     gamma: ['0', '1', '⊔'],
     blank: '⊔',
     start: 'q₁',
-    accept: 'q_accept',
-    reject: 'q_reject',
+    accept: 'qₐ',
+    reject: 'qᵣ',
     delta: {
-      'q₁': { '0': ['q₁', '0', 'R'], '1': ['q₁', '1', 'R'], '⊔': ['q₄', '⊔', 'L'] },
-      'q₄': { '0': ['q_accept', '0', 'R'], '1': ['q_reject', '1', 'R'], '⊔': ['q_reject', '⊔', 'R'] },
+      'q₁': { '0': ['q₁', '0', 'D'], '1': ['q₁', '1', 'D'], '⊔': ['q₂', '⊔', 'E'] },
+      'q₂': { '0': ['qₐ', '0', 'D'], '1': ['qᵣ', '1', 'D'], '⊔': ['qᵣ', '⊔', 'D'] },
     },
   };
   const MAX_STEPS = 500;
@@ -47,15 +47,27 @@
     }
 
     function updateStatus() {
-      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      const error = TC.wordError(inp, '01');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        readoutEl.textContent = '';
+        verdictEl.textContent = error;
+        verdictEl.className = 'verdict reject';
+        return;
+      }
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
+        (config.steps === 0 && !config.halted ? ' · clique "Rodar" ou "Um passo"' : '');
       if (!config.halted) {
         verdictEl.textContent = '';
         verdictEl.className = 'verdict';
+      } else if (config.limit) {
+        verdictEl.innerHTML = TC.icon('pause') + ' limite de ' + MAX_STEPS + ' passos atingido';
+        verdictEl.className = 'verdict limit';
       } else if (config.state === M.accept) {
-        verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos';
+        verdictEl.innerHTML = TC.icon('check') + ' aceita em ' + config.steps + ' passos';
         verdictEl.className = 'verdict accept';
       } else {
-        verdictEl.textContent = '✘ rejeita em ' + config.steps + ' passos';
+        verdictEl.innerHTML = TC.icon('x') + ' rejeita em ' + config.steps + ' passos';
         verdictEl.className = 'verdict reject';
       }
     }
@@ -63,7 +75,8 @@
     function redraw() { TC.tm.drawTape(cv, M, config); }
 
     function stepOnce() {
-      if (config.halted || config.steps >= MAX_STEPS) return;
+      if (config.halted) return;
+      if (config.steps >= MAX_STEPS) { config.halted = true; config.limit = true; return; }
       const rule = TC.tm.step(M, config);
       table.highlight(rule);
       pushTrace();
@@ -71,7 +84,7 @@
 
     function stopRun() {
       running = false;
-      btnRun.textContent = '▶ Rodar';
+      TC.btnLabel(btnRun, 'play', 'Rodar');
       TC.stopTicker(tick);
     }
 
@@ -83,15 +96,9 @@
       if (config.halted) stopRun();
     }
 
-    function sanitize() {
-      const clean = inp.value.replace(/[^01]/g, '');
-      if (clean !== inp.value) inp.value = clean;
-      return clean;
-    }
-
     function resetMachine() {
       stopRun();
-      config = TC.tm.create(M, sanitize());
+      config = TC.tm.create(M, inp.value);
       traceEl.innerHTML = '';
       table.clear();
       acc = 0;
@@ -111,7 +118,7 @@
       if (config.halted) resetMachine();
       running = true;
       acc = 0;
-      btnRun.textContent = '⏸ Pausar';
+      TC.btnLabel(btnRun, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
     btnReset.addEventListener('click', resetMachine);

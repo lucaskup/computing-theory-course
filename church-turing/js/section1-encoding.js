@@ -59,7 +59,17 @@
       };
     }
 
+    /* Revelação escalonada: os grupos aparecem um a um, da esquerda para a
+       direita. Timers pendentes são cancelados a cada nova renderização para
+       que trocas rápidas de seletor não pintem por cima do render mais novo. */
+    let revealTimers = [];
+    function cancelReveal() {
+      revealTimers.forEach((id) => clearTimeout(id));
+      revealTimers = [];
+    }
+
     function renderEncoder() {
+      cancelReveal();
       const t = currentTransition();
       $('s1-enc-delta').innerHTML = '';
       const head = el('span', null, 'Transição escolhida: ');
@@ -68,26 +78,38 @@
 
       const groups = $('s1-enc-groups');
       groups.innerHTML = '';
+      const staged = [];
       GROUPS.forEach((g, idx) => {
-        const box = el('span', 'enc-group ' + g.cls);
+        const box = el('span', 'enc-group ' + g.cls + ' enc-pending');
         box.appendChild(el('span', 'enc-bits', zeros(t[g.key])));
         box.appendChild(el('span', 'enc-tag', g.tag + ' = ' + t[g.key] + ' (' + g.show(t) + ')'));
         groups.appendChild(box);
+        staged.push(box);
         if (idx < GROUPS.length - 1) {
-          const sep = el('span', 'enc-group gsep');
+          const sep = el('span', 'enc-group gsep enc-pending');
           sep.appendChild(el('span', 'enc-bits', '1'));
           sep.appendChild(el('span', 'enc-tag', 'sep'));
           groups.appendChild(sep);
+          staged.push(sep);
         }
       });
 
       const T = encode(t);
-      $('s1-enc-str').innerHTML = '';
-      $('s1-enc-str').append(
+      const str = $('s1-enc-str');
+      str.innerHTML = '';
+      str.classList.add('enc-pending');
+      str.append(
         el('span', null, 'T = '),
         el('span', 'enc-mono', T),
         el('span', null, ' · ' + T.length + ' caracteres'),
       );
+      staged.push(str);
+
+      staged.forEach((node, idx) => {
+        revealTimers.push(setTimeout(() => {
+          node.classList.remove('enc-pending');
+        }, 120 * idx));
+      });
     }
 
     Object.values(sels).forEach((s) => s.addEventListener('change', renderEncoder));

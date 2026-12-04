@@ -1,5 +1,6 @@
-/* Cola compartilhada: tema, laço de animação e inicialização das seções.
-   Deve ser o ÚLTIMO script carregado na página da demo. */
+/* Cola compartilhada: laço de animação e inicialização das seções.
+   Deve ser o ÚLTIMO script carregado na página da demo.
+   O botão de tema e o seletor de paleta ficam em toggles.js. */
 (function () {
   'use strict';
   window.TC = window.TC || {};
@@ -22,18 +23,6 @@
     if (rafId === null) rafId = requestAnimationFrame(loop);
   };
   TC.stopTicker = function (fn) { tickers.delete(fn); };
-
-  /* Botão de tema (mesmo mecanismo da página inicial do curso). */
-  const root = document.documentElement;
-  const btn = document.getElementById('theme-toggle');
-  function syncIcon() { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀'; }
-  btn.addEventListener('click', function () {
-    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    syncIcon();
-  });
-  syncIcon();
 
   /* Inicializa as seções registradas (scripts defer rodam em ordem). */
   TC.sections = TC.sections || [];

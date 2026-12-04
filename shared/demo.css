@@ -31,6 +31,8 @@
   white-space: nowrap;
 }
 .formula-lines { white-space: normal; line-height: 1.8; }
+/* Em telas estreitas uma fórmula longa quebra de linha em vez de alargar a página. */
+@media (max-width: 600px) { .formula { white-space: normal; } }
 .demo-text .formula { font-size: .98em; }
 
 .panel {
@@ -49,12 +51,16 @@
   margin-bottom: .7rem;
 }
 
-.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+/* Em tela estreita as abas passam para a linha de baixo inteiras; o rótulo de
+   uma aba ou de um botão fica sempre em uma linha só. */
+.tabs { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.tab, .btn-ctl { white-space: nowrap; }
 .tab {
   background: transparent;
   color: var(--comment);
   border: none;
   padding: .35rem .8rem;
+  font-family: inherit;
   font-size: .85rem;
   cursor: pointer;
 }
@@ -66,12 +72,16 @@
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: .35rem .8rem;
+  font-family: inherit;
   font-size: .85rem;
   cursor: pointer;
   transition: border-color .15s, color .15s;
 }
-.btn-ctl:hover:not(:disabled) { border-color: var(--cyan); color: var(--cyan); }
+.btn-ctl:hover:not(:disabled) { border-color: var(--purple); color: var(--purple); }
 .btn-ctl:disabled { opacity: .45; cursor: not-allowed; }
+/* Ícone de linha dentro de um botão ou de uma dica: alinhado à linha do texto. */
+.demo-section .icon { vertical-align: -.17em; }
+.btn-ctl:has(> .icon) { display: inline-flex; align-items: center; gap: .35em; }
 .btn-ctl.primary { border-color: var(--purple); }
 
 .slider-label {
@@ -80,8 +90,11 @@
   gap: .5rem;
   color: var(--comment);
   font-size: .85rem;
+  /* Quando rótulo e controle não cabem lado a lado, o controle desce de linha. */
+  flex-wrap: wrap;
+  max-width: 100%;
 }
-.slider-label input[type="range"] { accent-color: var(--purple); width: 160px; }
+.slider-label input[type="range"] { accent-color: var(--purple); width: 160px; max-width: 100%; }
 .slider-label select {
   background: var(--card);
   color: var(--fg);

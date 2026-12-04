@@ -1,7 +1,7 @@
 /* Motor compartilhado de Máquina de Turing determinística de fita única.
    Especificação de máquina:
      { states, sigma, gamma, blank: '⊔', start, accept, reject,
-       delta: { estado: { símbolo: [novoEstado, escreve, 'L' | 'R'] } } }
+       delta: { estado: { símbolo: [novoEstado, escreve, 'E' | 'D'] } } }
    Convenções da aula: a fita é infinita à direita; se a cabeça tentar mover
    para a esquerda do início, ela não se move; combinações (estado, símbolo)
    sem entrada em delta levam implicitamente ao estado de rejeição. */
@@ -38,11 +38,11 @@
     const entry = row ? row[read] : null;
     const rule = entry
       ? { from: config.state, read, to: entry[0], write: entry[1], move: entry[2], implicit: false }
-      : { from: config.state, read, to: machine.reject, write: read, move: 'R', implicit: true };
+      : { from: config.state, read, to: machine.reject, write: read, move: 'D', implicit: true };
     while (config.tape.length <= config.head) config.tape.push(machine.blank);
     if (rule.write !== read) config.written.add(config.head);
     config.tape[config.head] = rule.write;
-    config.head = rule.move === 'L' ? Math.max(0, config.head - 1) : config.head + 1;
+    config.head = rule.move === 'E' ? Math.max(0, config.head - 1) : config.head + 1;
     config.state = rule.to;
     config.steps += 1;
     if (config.state === machine.accept || config.state === machine.reject) {
@@ -61,7 +61,7 @@
   /* Notação uqv da aula: o estado aparece imediatamente antes do símbolo sob
      a cabeça. Os ⊔ à direita são aparados, mas o símbolo sob a cabeça é
      mostrado quando a célula anterior ainda não exibe um ⊔ (mesma convenção
-     dos traços dos slides e da lista 02, por exemplo 11 q_reject ⊔). */
+     dos traços dos slides e da lista 01, por exemplo 11 qᵣ ⊔). */
   function configString(machine, config) {
     const lastNB = lastNonBlank(machine, config);
     let u = '';

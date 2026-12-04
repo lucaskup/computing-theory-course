@@ -15,14 +15,14 @@
   <meta property="og:image" content="https://lucaskup.github.io/computing-theory-course/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Teoria da Computação — curso de graduação, Escola Politécnica, PUCRS." />
+  <meta property="og:image:alt" content="Teoria da Computação, curso de graduação, Escola Politécnica, PUCRS." />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Teoria da Computação" />
   <meta name="twitter:description" content="Slides, listas e provas do curso de Teoria da Computação." />
   <meta name="twitter:image" content="https://lucaskup.github.io/computing-theory-course/assets/og-image.png" />
-  <meta name="twitter:image:alt" content="Teoria da Computação — curso de graduação, Escola Politécnica, PUCRS." />
+  <meta name="twitter:image:alt" content="Teoria da Computação, curso de graduação, Escola Politécnica, PUCRS." />
 
   <!-- Favicon (inline SVG, sigma as alphabet symbol from formal languages) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
@@ -30,14 +30,28 @@
   <title>Teoria da Computação</title>
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  </svg>
 
   <!-- Navigation -->
   <nav>
@@ -46,7 +60,7 @@
       <li><a href="#aulas">Aulas</a></li>
       <li><a href="#provas">Provas</a></li>
       <li><a href="https://github.com/lucaskup/computing-theory-course" target="_blank" rel="noopener">GitHub ↗</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -80,7 +94,7 @@
           <span class="unit-name">Introdução</span>
         </div>
         <p class="unit-reading">
-          <span class="reading-label">📖 Leitura recomendada</span>
+          <span class="reading-label"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Leitura recomendada</span>
           <span>Capítulo 0 de Sipser, <cite>Introduction to the Theory of Computation</cite> (3.&nbsp;ed., Cengage Learning, 2013).</span>
         </p>
 
@@ -90,12 +104,12 @@
             <span class="lecture-title">Introdução à Teoria da Computação</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/01-introducao.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/00-intro/lista01_introducao.pdf">📝 Lista 01</a>
+            <a class="exercise-chip chip-lista" href="problems/00-intro/lista01_introducao.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 01</a>
           </div>
         </div>
 
@@ -105,7 +119,7 @@
           <span class="unit-name">Linguagens e Autômatos</span>
         </div>
         <p class="unit-reading">
-          <span class="reading-label">📖 Leitura recomendada</span>
+          <span class="reading-label"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Leitura recomendada</span>
           <span>Capítulos 1 e 2 de Sipser, <cite>Introduction to the Theory of Computation</cite> (3.&nbsp;ed., Cengage Learning, 2013).</span>
         </p>
 
@@ -115,13 +129,13 @@
             <span class="lecture-title">Linguagens Regulares</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/01-linguagens_regulares.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista01_linguagens_regulares.pdf">📝 Lista 01</a>
-            <a class="exercise-chip chip-demo" href="linguagens-regulares/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista01_linguagens_regulares.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 01</a>
+            <a class="exercise-chip chip-demo" href="linguagens-regulares/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -131,13 +145,13 @@
             <span class="lecture-title">Expressões Regulares e Lema do Bombeamento</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/02-expressoes_regulares_lema_bombeamento.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista02_expressoes_regulares_lema_bombeamento.pdf">📝 Lista 02</a>
-            <a class="exercise-chip chip-demo" href="expressoes-regulares/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista02_expressoes_regulares_lema_bombeamento.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 02</a>
+            <a class="exercise-chip chip-demo" href="expressoes-regulares/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -147,13 +161,13 @@
             <span class="lecture-title">Linguagens Livres de Contexto</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/03-linguagens_livres_de_contexto.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista03_linguagens_livres_de_contexto.pdf">📝 Lista 03</a>
-            <a class="exercise-chip chip-demo" href="linguagens-livres-contexto/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/01-linguagens-automatos/lista03_linguagens_livres_de_contexto.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 03</a>
+            <a class="exercise-chip chip-demo" href="linguagens-livres-contexto/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -163,7 +177,7 @@
           <span class="unit-name">Teoria da Computação</span>
         </div>
         <p class="unit-reading">
-          <span class="reading-label">📖 Leitura recomendada</span>
+          <span class="reading-label"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg> Leitura recomendada</span>
           <span>Capítulos 3, 4 e 5 de Sipser, <cite>Introduction to the Theory of Computation</cite> (3.&nbsp;ed., Cengage Learning, 2013).</span>
         </p>
 
@@ -173,14 +187,13 @@
             <span class="lecture-title">Máquina de Turing</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/01-teoria_computabilidade.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista01_teoria_computabilidade.pdf">📝 Lista 01</a>
-            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista02_exercicios.pdf">📝 Lista 02</a>
-            <a class="exercise-chip chip-demo" href="maquina-de-turing/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista01_maquina_turing.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 01</a>
+            <a class="exercise-chip chip-demo" href="maquina-de-turing/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -190,12 +203,13 @@
             <span class="lecture-title">Tese de Church-Turing e Decidibilidade</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/02-tese_church_turing.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-demo" href="church-turing/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista02_tese_church_turing.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 02</a>
+            <a class="exercise-chip chip-demo" href="church-turing/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -205,13 +219,13 @@
             <span class="lecture-title">Redutibilidade</span>
           </div>
           <div class="lecture-actions">
-            <button class="btn btn-video" disabled>▶ Vídeo em breve</button>
+            <button class="btn btn-video" disabled><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Vídeo em breve</button>
             <a class="btn btn-pdf" href="slides/03-redutibilidade.pdf">PDF</a>
           </div>
           <div class="lecture-exercises">
             <span class="exercises-label">Exercícios:</span>
-            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista03_redutibilidade.pdf">📝 Lista 03</a>
-            <a class="exercise-chip chip-demo" href="redutibilidade/">🎛️ Demo Interativa</a>
+            <a class="exercise-chip chip-lista" href="problems/02-teoria-computacao/lista03_redutibilidade.pdf"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg> Lista 03</a>
+            <a class="exercise-chip chip-demo" href="redutibilidade/"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Demo Interativa</a>
           </div>
         </div>
 
@@ -224,6 +238,27 @@
     <div class="container">
       <h2 class="section-title">Provas</h2>
       <div class="lecture-list">
+
+        <div class="lecture-card">
+          <div class="lecture-info">
+            <span class="lecture-num">2026/1</span>
+            <span class="lecture-title">Prova das Unidades 0 e 1</span>
+          </div>
+          <div class="lecture-actions">
+            <a class="btn btn-pdf" href="exams/2026_1_unidades_0_e_1.pdf">PDF</a>
+          </div>
+        </div>
+
+        <div class="lecture-card">
+          <div class="lecture-info">
+            <span class="lecture-num">2026/1</span>
+            <span class="lecture-title">Prova da Unidade 2</span>
+          </div>
+          <div class="lecture-actions">
+            <a class="btn btn-pdf" href="exams/2026_1_unidade_2.pdf">PDF</a>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -237,20 +272,7 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var btn = document.getElementById('theme-toggle');
-      function syncIcon() { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀'; }
-      syncIcon();
-      btn.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        syncIcon();
-      });
-    })();
-  </script>
+  <script src="shared/js/toggles.js"></script>
 
 </body>
 </html>

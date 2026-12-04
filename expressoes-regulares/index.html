@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Demonstrações interativas de Expressões Regulares e Lema do Bombeamento: teste de expressões regulares sobre {0,1}, construção do AFN de (ab ∪ a)* por indução estrutural e o jogo do bombeamento para A = {aⁿbⁿ}." />
-  <title>Expressões Regulares e Lema do Bombeamento — Demo Interativa</title>
+  <meta name="description" content="Demonstrações interativas de Expressões Regulares e Lema do Bombeamento: teste de expressões regulares sobre {0,1}, construção do AFN de (ab ∪ a)* por indução estrutural e o jogo do bombeamento para B = {0ⁿ1ⁿ}." />
+  <title>Expressões Regulares e Lema do Bombeamento: Demo Interativa</title>
 
   <!-- Favicon (inline SVG, sigma as alphabet symbol from formal languages) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
 
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -111,6 +117,18 @@
 </head>
 <body>
 
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
@@ -119,7 +137,7 @@
       <li><a href="#s1">Expressões regulares</a></li>
       <li><a href="#s2">ER → AFN</a></li>
       <li><a href="#s3">Bombeamento</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -128,11 +146,11 @@
       <h1 class="course-title">Expressões Regulares e <span>Lema do Bombeamento</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de expressões regulares e lema do bombeamento</p>
       <p class="course-desc">
-        Três visualizações que acompanham os slides: um testador de expressões regulares sobre
+        A demonstração reúne três visualizações que acompanham os slides: um testador de expressões regulares sobre
         <span class="formula">Σ = {0, 1}</span> com os nove exemplos vistos em aula, a construção do AFN de
         <span class="formula">(ab ∪ a)<sup>*</sup></span> por indução estrutural (base, concatenação, união e
         fechamento de Kleene) e o jogo do bombeamento que prova que
-        <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span> não é regular.
+        <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span> não é regular.
         Notação dos slides: <span class="formula">∪</span> para união,
         <span class="formula">E<sup>*</sup></span> para o fechamento de Kleene,
         <span class="formula">ε</span>, <span class="formula">∅</span> e
@@ -153,7 +171,7 @@
         <span class="formula">{0, 1}</span>, e <span class="formula">E⁺</span> abrevia uma ou mais repetições
         de <span class="formula">E</span>. Escolha uma das expressões do exercício da aula, digite uma string
         e veja na hora se ela pertence à linguagem. Por trás dos panos, cada expressão é convertida em um AFN
-        (pela construção de Thompson da Seção 2) e simulada por conjuntos de estados.
+        (pela construção da Seção 2) e simulada por conjuntos de estados.
       </p>
       <div class="panel">
         <div class="controls">
@@ -191,7 +209,7 @@
           <span class="readout" id="s1-custom-verdict"></span>
         </div>
         <p class="demo-text small">
-          💡 Compare <span class="formula">1<sup>*</sup>(01⁺)<sup>*</sup></span> com as strings
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Compare <span class="formula">1<sup>*</sup>(01⁺)<sup>*</sup></span> com as strings
           <span class="formula">011</span> e <span class="formula">100</span>: a primeira pertence
           (todo 0 é seguido por ao menos um 1) e a segunda não. Repare também que
           <span class="formula">(0 ∪ ε)1<sup>*</sup></span> aceita a string vazia
@@ -204,7 +222,7 @@
   <!-- ════════ Seção 2: Da expressão ao autômato ════════ -->
   <section id="s2" class="demo-section">
     <div class="container">
-      <h2 class="section-title">2 · Da expressão ao autômato: <span class="formula">(ab ∪ a)<sup>*</sup></span></h2>
+      <h2 class="section-title"><span>2 · Da expressão ao autômato: <span class="formula">(ab ∪ a)<sup>*</sup></span></span></h2>
       <p class="demo-text">
         ER e autômatos finitos reconhecem exatamente a mesma classe de linguagens. Uma das direções
         dessa equivalência é construtiva: toda ER vira um AFN por indução estrutural. Partimos dos
@@ -217,8 +235,8 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl" id="s2-prev" type="button">⏮ Etapa anterior</button>
-          <button class="btn-ctl primary" id="s2-next" type="button">⏭ Próxima etapa</button>
+          <button class="btn-ctl" id="s2-prev" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step-back"/></svg> <span>Etapa anterior</span></button>
+          <button class="btn-ctl primary" id="s2-next" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Próxima etapa</span></button>
           <span class="readout" id="s2-stage-label"></span>
         </div>
         <div class="canvas-row">
@@ -242,14 +260,14 @@
           <button class="btn-ctl" id="s2-preset-abb" type="button">abb</button>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s2-sim-reset" type="button">⏮ Início</button>
-          <button class="btn-ctl" id="s2-sim-step" type="button">⏭ Símbolo</button>
-          <button class="btn-ctl primary" id="s2-sim-play" type="button">▶ Animar</button>
+          <button class="btn-ctl" id="s2-sim-reset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step-back"/></svg> <span>Início</span></button>
+          <button class="btn-ctl" id="s2-sim-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Símbolo</span></button>
+          <button class="btn-ctl primary" id="s2-sim-play" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Animar</span></button>
           <span class="readout" id="s2-readout"></span>
           <span id="s2-verdict"></span>
         </div>
         <p class="demo-text small">
-          💡 Repare nos papéis das transições <span class="formula">ε</span>: na concatenação elas
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Repare nos papéis das transições <span class="formula">ε</span>: na concatenação elas
           colam o aceite de um AFN no início do outro; na união elas deixam o novo estado inicial
           "apostar" nos dois ramos ao mesmo tempo; no fechamento de Kleene elas devolvem o autômato
           ao começo após cada repetição. Teste <span class="formula">aba</span> e veja o conjunto de
@@ -262,7 +280,7 @@
   <!-- ════════ Seção 3: O jogo do bombeamento ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · O jogo do bombeamento: <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span></h2>
+      <h2 class="section-title"><span>3 · O jogo do bombeamento: <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span></span></h2>
       <p class="demo-text">
         O Lema do Bombeamento, como enunciado em aula: se <span class="formula">A</span> é uma linguagem
         regular, então existe um número <span class="formula">p</span>, chamado tamanho do bombeamento,
@@ -270,8 +288,8 @@
         pode ser separada em três pedaços <span class="formula">w = xyz</span> satisfazendo:
         para todo <span class="formula">i ≥ 0</span>, <span class="formula">xyⁱz ∈ A</span>;
         <span class="formula">|xy| ≤ p</span>; e <span class="formula">|y| ≥ 1</span>.
-        Para provar que <span class="formula">A = {aⁿbⁿ | n ≥ 0}</span> não é regular, supomos que ela
-        é regular, tomamos <span class="formula">w = aᵖbᵖ</span> e mostramos que nenhuma decomposição
+        Para provar que <span class="formula">B = {0ⁿ1ⁿ | n ≥ 0}</span> não é regular, supomos que ela
+        é regular, tomamos <span class="formula">w = 0ᵖ1ᵖ</span> e mostramos que nenhuma decomposição
         válida sobrevive ao bombeamento. Escolha a decomposição com os sliders (ou deixe o adversário
         escolher) e bombeie <span class="formula">y</span> variando <span class="formula">i</span>.
       </p>
@@ -286,9 +304,9 @@
           <label class="slider-label">|y| = <span id="s3-y-val">2</span>
             <input type="range" id="s3-y" min="1" max="3" value="2" step="1" />
           </label>
-          <button class="btn-ctl" id="s3-adversary" type="button">🎲 Decomposição do adversário</button>
+          <button class="btn-ctl" id="s3-adversary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg> Decomposição do adversário</button>
         </div>
-        <p class="canvas-caption">w = aᵖbᵖ com a decomposição w = xyz (restrições |xy| ≤ p e |y| ≥ 1):</p>
+        <p class="canvas-caption">w = 0ᵖ1ᵖ com a decomposição w = xyz (restrições |xy| ≤ p e |y| ≥ 1):</p>
         <div class="pump-cells" id="s3-w"></div>
         <p class="pump-legend" id="s3-legend"></p>
         <div class="controls">
@@ -304,17 +322,17 @@
         <p class="demo-text callout">
           <strong>Por que a prova funciona:</strong> como <span class="formula">|xy| ≤ p</span> e os
           primeiros <span class="formula">p</span> símbolos de <span class="formula">w</span> são todos
-          <span class="formula">a</span>, o pedaço <span class="formula">y</span> contém apenas
-          <span class="formula">a</span>. Logo <span class="formula">i = 2</span> produz mais
-          <span class="formula">a</span> do que <span class="formula">b</span>, e
-          <span class="formula">xy²z ∉ A</span>: contradição. Com <span class="formula">w = aᵖbᵖ</span>,
+          <span class="formula">0</span>, o pedaço <span class="formula">y</span> contém apenas
+          <span class="formula">0</span>. Logo <span class="formula">i = 2</span> produz mais
+          <span class="formula">0</span>s do que <span class="formula">1</span>s, e
+          <span class="formula">xy²z ∉ B</span>: contradição. Com <span class="formula">w = 0ᵖ1ᵖ</span>,
           toda decomposição válida falha para qualquer <span class="formula">i ≠ 1</span>: o adversário
           não tem escapatória, e é exatamente por isso que a prova funciona.
         </p>
         <p class="demo-text small">
-          💡 Note que <span class="formula">i = 0</span> também gera contradição (bombear para baixo
-          remove símbolos <span class="formula">a</span> e deixa menos <span class="formula">a</span>
-          do que <span class="formula">b</span>). O lema só vale na direção "regular implica bombeável":
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Note que <span class="formula">i = 0</span> também gera contradição (bombear para baixo
+          remove símbolos <span class="formula">0</span> e deixa menos <span class="formula">0</span>
+          do que <span class="formula">1</span>). O lema só vale na direção "regular implica bombeável":
           ele serve para provar que uma linguagem não é regular, nunca para provar que ela é regular.
         </p>
       </div>
@@ -330,6 +348,7 @@
   <script defer src="js/section1-regex.js"></script>
   <script defer src="js/section2-thompson.js"></script>
   <script defer src="js/section3-bombeamento.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

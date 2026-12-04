@@ -1,6 +1,8 @@
 /* Seção 2: ambiguidade. As duas árvores de parse de G₄ para a + a × a
    (estruturas fixas, conforme o slide) e a árvore única de G₃, com um
-   widget de interpretação que avalia cada árvore para a = 1..9.
+   widget de interpretação que avalia cada árvore para a = 2..9, mais um
+   passo a passo das duas derivações mais à esquerda de a + a × a em G₄
+   (linhas fixas, um passo ⇒ por clique, lado a lado).
    Reutiliza TC.tree definido na seção 1. */
 (function () {
   'use strict';
@@ -31,6 +33,27 @@
     N('+'),
     N(T, N(T, N(F, N('a'))), N('×'), N(F, N('a'))));
 
+  /* As duas derivações mais à esquerda de a + a × a em G₄, uma linha por
+     forma sentencial; cada linha resulta de uma única substituição da
+     variável ⟨EXPR⟩ mais à esquerda da linha anterior. D1 gera a árvore 1
+     (× no topo) e D2 gera a árvore 2 (+ no topo). */
+  const D1 = [
+    [E],
+    [E, '×', E],
+    [E, '+', E, '×', E],
+    ['a', '+', E, '×', E],
+    ['a', '+', 'a', '×', E],
+    ['a', '+', 'a', '×', 'a'],
+  ];
+  const D2 = [
+    [E],
+    [E, '+', E],
+    ['a', '+', E],
+    ['a', '+', E, '×', E],
+    ['a', '+', 'a', '×', E],
+    ['a', '+', 'a', '×', 'a'],
+  ];
+
   function init() {
     const P = TC.plot;
     const $ = (id) => document.getElementById(id);
@@ -40,9 +63,14 @@
     const slider = $('s2-a'), sliderVal = $('s2-a-val');
     const elEval = $('s2-eval');
     const tabG4 = $('s2-tab-g4'), tabG3 = $('s2-tab-g3');
+    const derivBox = $('s2-deriv-box');
+    const elD1 = $('s2-deriv-1'), elD2 = $('s2-deriv-2');
+    const btnDStep = $('s2-deriv-step'), btnDReset = $('s2-deriv-reset');
+    const elDReadout = $('s2-deriv-readout');
 
     let mode = 'g4';
     let a = +slider.value;
+    let dstep = 0; /* passos revelados no par de derivações */
 
     function drawOne(cv, mk) {
       const { ctx, w, h } = P.setup(cv);
@@ -75,11 +103,44 @@
       }
     }
 
+    /* Uma linha da derivação: destaca a variável mais à esquerda, que é a
+       substituída no passo seguinte. */
+    function derivLine(tokens, first) {
+      let pending = true;
+      const parts = tokens.map((s) => {
+        if (s === E && pending) {
+          pending = false;
+          return '<span class="lv">' + s + '</span>';
+        }
+        return s;
+      });
+      return '<div>' + (first ? '' : '⇒ ') + parts.join(' ') + '</div>';
+    }
+
+    function renderDeriv() {
+      let h1 = '', h2 = '';
+      for (let i = 0; i <= dstep; i++) {
+        h1 += derivLine(D1[i], i === 0);
+        h2 += derivLine(D2[i], i === 0);
+      }
+      elD1.innerHTML = h1;
+      elD2.innerHTML = h2;
+      const total = D1.length - 1;
+      const done = dstep >= total;
+      btnDStep.disabled = done;
+      let cue;
+      if (done) cue = ' · duas derivações mais à esquerda distintas ✓';
+      else if (dstep === 1) cue = ' · elas divergem já neste passo · clique "Próximo passo"';
+      else cue = ' · clique "Próximo passo"';
+      elDReadout.textContent = 'passo ' + dstep + ' de ' + total + cue;
+    }
+
     function setMode(m) {
       mode = m;
       tabG4.classList.toggle('active', m === 'g4');
       tabG3.classList.toggle('active', m === 'g3');
       boxB.classList.toggle('hidden', m !== 'g4');
+      derivBox.classList.toggle('hidden', m !== 'g4');
       if (m === 'g4') {
         capA.textContent = 'Árvore 1 de G₄: agrupa (a + a) primeiro, leitura (a + a) × a';
         capB.textContent = 'Árvore 2 de G₄: agrupa (a × a) primeiro, leitura a + (a × a)';
@@ -97,8 +158,13 @@
       sliderVal.textContent = String(a);
       renderEval();
     });
+    btnDStep.addEventListener('click', () => {
+      if (dstep < D1.length - 1) { dstep++; renderDeriv(); }
+    });
+    btnDReset.addEventListener('click', () => { dstep = 0; renderDeriv(); });
 
     setMode('g4');
+    renderDeriv();
     P.onRedraw(redraw);
     P.observeResize(cvA, redraw);
     P.observeResize(cvB, redraw);

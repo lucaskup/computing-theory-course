@@ -8,9 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -42,6 +48,10 @@
       overflow-wrap: anywhere;
     }
     .prod-btns { display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+    .deriv-cols { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: .4rem 0 .4rem; }
+    .deriv-col { flex: 1 1 280px; min-width: 240px; }
+    .deriv-col .deriv-history { margin: 0; }
+    .deriv-history .lv { color: var(--orange); font-weight: 700; }
     .text-input {
       background: var(--card);
       color: var(--fg);
@@ -107,6 +117,18 @@
 </head>
 <body>
 
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
@@ -115,7 +137,7 @@
       <li><a href="#s1">Derivações</a></li>
       <li><a href="#s2">Ambiguidade</a></li>
       <li><a href="#s3">Autômato de pilha</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -124,7 +146,7 @@
       <h1 class="course-title">Linguagens <span>Livres de Contexto</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de linguagens livres de contexto</p>
       <p class="course-desc">
-        Três visualizações que acompanham os slides: derivações mais à esquerda com a
+        A demonstração reúne três visualizações que acompanham os slides: derivações mais à esquerda com a
         árvore de parse crescendo passo a passo em
         <span class="formula">G₁</span> e <span class="formula">G₂</span>,
         a ambiguidade de <span class="formula">G₄</span> comparada com a gramática
@@ -165,8 +187,8 @@
             <button class="tab active" id="s1-tab-g1" type="button">G₁: A → 0A1 | B, B → #</button>
             <button class="tab" id="s1-tab-g2" type="button">G₂: S → aSb | SS | ε</button>
           </div>
-          <button class="btn-ctl primary" id="s1-preset" type="button">▶ Derivar 000#111</button>
-          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl primary" id="s1-preset" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Derivar 000#111</span></button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s1-readout"></span>
         </div>
         <p class="canvas-caption">Forma sentencial atual (a variável mais à esquerda aparece sublinhada em laranja)</p>
@@ -184,11 +206,11 @@
           </div>
         </div>
         <p class="demo-text small">
-          💡 O botão <span class="formula">▶ Derivar 000#111</span> reproduz a derivação
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> O botão "Derivar 000#111" reproduz a derivação
           dos slides: <span class="formula">A ⇒ 0A1 ⇒ 00A11 ⇒ 000A111 ⇒ 000B111 ⇒ 000#111</span>.
           Em <span class="formula">G₂</span>, experimente <span class="formula">S → SS</span>
           para gerar <span class="formula">abab</span>: a forma sentencial pode crescer sem
-          limite, por isso a demo trava os botões em 24 símbolos.
+          limite, por isso a demo bloqueia em 24 símbolos as produções que aumentam a forma.
         </p>
       </div>
     </div>
@@ -219,7 +241,7 @@
             <button class="tab" id="s2-tab-g3" type="button">ver árvore única de G₃</button>
           </div>
           <label class="slider-label">a = <span id="s2-a-val">2</span>
-            <input type="range" id="s2-a" min="1" max="9" value="2" step="1" />
+            <input type="range" id="s2-a" min="2" max="9" value="2" step="1" />
           </label>
         </div>
         <div class="canvas-row">
@@ -233,8 +255,33 @@
           </div>
         </div>
         <div class="demo-text" id="s2-eval"></div>
+        <div id="s2-deriv-box">
+          <p class="demo-text">
+            Pela definição da aula, <span class="formula">a + a × a</span> é derivada de
+            maneira ambígua em <span class="formula">G₄</span> porque admite
+            <em>duas derivações mais à esquerda distintas</em> para a mesma cadeia.
+            Avance as duas em paralelo, um passo <span class="formula">⇒</span> por
+            clique, e observe onde elas divergem (a variável substituída no passo
+            seguinte aparece em laranja).
+          </p>
+          <div class="controls">
+            <button class="btn-ctl primary" id="s2-deriv-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Próximo passo</span></button>
+            <button class="btn-ctl" id="s2-deriv-reset" type="button">↺&#xFE0E; Reiniciar</button>
+            <span class="readout" id="s2-deriv-readout"></span>
+          </div>
+          <div class="deriv-cols">
+            <div class="deriv-col">
+              <p class="canvas-caption">Derivação mais à esquerda 1 (gera a árvore 1)</p>
+              <div class="deriv-history" id="s2-deriv-1"></div>
+            </div>
+            <div class="deriv-col">
+              <p class="canvas-caption">Derivação mais à esquerda 2 (gera a árvore 2)</p>
+              <div class="deriv-history" id="s2-deriv-2"></div>
+            </div>
+          </div>
+        </div>
         <p class="demo-text small">
-          💡 A ambiguidade muda o <em>significado</em>: se a árvore guia a avaliação da
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> A ambiguidade muda o <em>significado</em>: se a árvore guia a avaliação da
           expressão, a mesma cadeia produz dois valores diferentes em
           <span class="formula">G₄</span>, enquanto em <span class="formula">G₃</span> a
           estrutura força <span class="formula">×</span> antes de
@@ -285,9 +332,9 @@
           <div class="prod-btns" id="s3-presets"></div>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s3-step" type="button">⏭ Passo</button>
-          <button class="btn-ctl primary" id="s3-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s3-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Passo</span></button>
+          <button class="btn-ctl primary" id="s3-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s3-verdict"></span>
         </div>
         <p class="canvas-caption">Entrada (a célula roxa é o próximo símbolo a ler)</p>
@@ -305,7 +352,7 @@
         <p class="canvas-caption">Traço de execução (estado, pilha, entrada restante), como nos slides</p>
         <div class="trace-box" id="s3-trace"></div>
         <p class="demo-text small">
-          💡 Em <span class="formula">M₁</span> o estado
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Em <span class="formula">M₁</span> o estado
           <span class="formula">q₁</span> pertence a <span class="formula">F</span>, então
           a cadeia vazia <span class="formula">ε</span> é aceita sem ler nada (apague a
           entrada e veja). No AP de <span class="formula">wwᴿ</span> o não determinismo é
@@ -327,6 +374,7 @@
   <script defer src="js/section1-derivacoes.js"></script>
   <script defer src="js/section2-ambiguidade.js"></script>
   <script defer src="js/section3-automato-pilha.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

@@ -50,11 +50,6 @@
     return cur;
   }
 
-  function acceptsWord(str) {
-    const cur = activeAfter(str, str.length);
-    return NFA5.accepts.some((a) => cur.has(a));
-  }
-
   /* ───────── etapas da construção ───────── */
   const STAGES = [
     {
@@ -102,7 +97,7 @@
     {
       title: 'Etapa 4 de 5: união ab ∪ a',
       rule: 'União: um novo estado inicial conecta-se via transições ε aos estados iniciais ' +
-        'dos AFNs de ab (ramo de cima) e de a (ramo de baixo). O não-determinismo "aposta" nos ' +
+        'dos AFNs de ab (ramo de cima) e de a (ramo de baixo). O não determinismo "aposta" nos ' +
         'dois ramos ao mesmo tempo.',
       layout: (w, h, X) => ({
         states: [
@@ -184,7 +179,7 @@
       const X = (f) => margin + f * (w - 2 * margin);
       const spec = STAGES[stage - 1].layout(w, h, X);
       const opts = { radius: 16 };
-      if (stage === 5 && word.length >= 0) {
+      if (stage === 5) {
         opts.active = Array.from(activeAfter(word, pos));
       }
       TC.automata.draw(ctx, spec, opts);
@@ -205,16 +200,31 @@
         verdictEl.innerHTML = '';
         return;
       }
+      const error = TC.wordError(input, 'ab');
+      if (error) {
+        btnStep.disabled = btnPlay.disabled = true;
+        readout.textContent = '';
+        verdictEl.textContent = error;
+        return;
+      }
       const consumed = pos === 0 ? 'ε' : word.slice(0, pos);
       const rest = pos >= word.length ? 'ε' : word.slice(pos);
       const active = activeAfter(word, pos);
       readout.textContent = 'w = ' + (word === '' ? 'ε' : word) +
         ' · consumido: ' + consumed + ' · restante: ' + rest +
         ' · estados ativos: ' + active.size;
-      const ok = acceptsWord(word);
-      verdictEl.innerHTML = ok
-        ? '<span class="verdict-ok">w ∈ L((ab ∪ a)*) ✓</span>'
-        : '<span class="verdict-bad">w ∉ L((ab ∪ a)*) ✗</span>';
+      const hasAccept = NFA5.accepts.some((a) => active.has(a));
+      if (pos === word.length) {
+        verdictEl.innerHTML = hasAccept
+          ? '<span class="verdict-ok">w ∈ L((ab ∪ a)*) ✓</span>'
+          : '<span class="verdict-bad">w ∉ L((ab ∪ a)*) ✗</span>';
+      } else {
+        verdictEl.textContent = 'Simulação em andamento: ' +
+          (hasAccept
+            ? 'o conjunto ativo contém um estado de aceitação.'
+            : 'nenhum estado de aceitação ativo no momento.') +
+          ' Avance os símbolos restantes para obter o veredicto.';
+      }
     }
 
     function redraw() {
@@ -225,7 +235,7 @@
 
     function stopPlay() {
       playing = false;
-      btnPlay.textContent = '▶ Animar';
+      TC.btnLabel(btnPlay, 'play', 'Animar');
       TC.stopTicker(tick);
     }
 
@@ -240,7 +250,7 @@
     }
 
     function setWord(w) {
-      word = w.replace(/[^ab]/g, '');
+      word = w;
       if (input.value !== word) input.value = word;
       pos = 0;
       stopPlay();
@@ -266,7 +276,7 @@
       if (pos >= word.length) pos = 0;
       playing = true;
       acc = 0;
-      btnPlay.textContent = '⏸ Pausar';
+      TC.btnLabel(btnPlay, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
 

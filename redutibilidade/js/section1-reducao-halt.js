@@ -57,6 +57,7 @@
     const note = $('s1-note');
     const conclusion = $('s1-conclusion');
     const verdict = $('s1-verdict');
+    const rFlag = $('s1-r-flag');
     const boxes = {
       input: $('s1-input'),
       r: $('s1-box-r'),
@@ -84,7 +85,7 @@
     function updateStatus() {
       const done = Object.values(explored).filter(Boolean).length;
       if (done < 3) status.textContent = 'explore os três cenários (' + done + ' de 3)';
-      else status.textContent = 'S para nos três cenários: S decide A_MT';
+      else status.innerHTML = 'S para nos três cenários: S decide A<sub>MT</sub>';
     }
 
     function play(key) {
@@ -122,6 +123,8 @@
             buttons[key].classList.add('explored');
             if (explored.aceita && explored.rejeita && explored.loop) {
               conclusion.classList.remove('hidden');
+              boxes.r.classList.add('refuted');
+              rFlag.classList.remove('hidden');
             }
             updateStatus();
           }
@@ -139,6 +142,8 @@
       explored = { aceita: false, rejeita: false, loop: false };
       Object.values(buttons).forEach((b) => b.classList.remove('explored'));
       conclusion.classList.add('hidden');
+      boxes.r.classList.remove('refuted');
+      rFlag.classList.add('hidden');
       updateStatus();
     }
 

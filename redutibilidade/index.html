@@ -8,9 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -62,6 +68,16 @@
     }
     .conclusion-panel strong { color: var(--green); }
     .btn-ctl.explored { border-color: var(--green); color: var(--green); }
+    .verdict-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+      margin-bottom: .7rem;
+    }
+    .verdict-arrow { font-size: 1.25rem; color: var(--fg); }
+    .chain-chip.verdict { border-color: var(--green); color: var(--green); font-weight: 700; }
+    /* Quando os três cenários confirmam a contradição, R é marcado como refutado. */
+    .mbox.refuted { border-color: var(--red); border-style: dashed; }
+    .mbox.refuted .mbox-title { color: var(--red); }
+    .refuted-tag { color: var(--red); font-size: .78rem; font-weight: 700; margin-left: .25rem; }
 
     /* ── Seção 2: tabela do exemplo concreto A_MT ≤m HALT_MT ── */
     .map-rows { margin: .5rem 0 .2rem; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
@@ -70,6 +86,7 @@
       padding: .45rem .7rem; border-bottom: 1px solid var(--line);
     }
     .map-row:last-child { border-bottom: none; }
+    .map-rows:empty { display: none; }
     .map-key { min-width: 230px; color: var(--comment); font-size: .88rem; }
     .map-val { font-size: .92rem; }
     .yes { color: var(--green); font-weight: 600; }
@@ -101,6 +118,18 @@
 </head>
 <body>
 
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
+
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
@@ -109,7 +138,7 @@
       <li><a href="#s1">Redução e HALT</a></li>
       <li><a href="#s2">A ≤ₘ B</a></li>
       <li><a href="#s3">O mapa completo</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -118,7 +147,7 @@
       <h1 class="course-title"><span>Redutibilidade</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de Redutibilidade</p>
       <p class="course-desc">
-        Três visualizações que acompanham os slides: a construção do decisor
+        A demonstração reúne três visualizações que acompanham os slides: a construção do decisor
         <span class="formula">S</span> que usa um decisor hipotético do problema da parada
         para decidir <span class="formula">A<sub>MT</sub></span> (provando que
         <span class="formula">HALT<sub>MT</sub></span> é indecidível), a definição de
@@ -134,7 +163,7 @@
   <!-- ════════ Seção 1: Redução de A_MT para HALT_MT ════════ -->
   <section id="s1" class="demo-section">
     <div class="container">
-      <h2 class="section-title">1 · Redução: decidindo A<sub>MT</sub> com um decisor da parada</h2>
+      <h2 class="section-title"><span>1 · Redução: decidindo A<sub>MT</sub> com um decisor da parada</span></h2>
       <p class="demo-text">
         Na aula passada provamos por diagonalização que
         <span class="formula">A<sub>MT</sub> = {⟨M, w⟩ | M é uma MT e M aceita w}</span>
@@ -155,7 +184,7 @@
           <button class="btn-ctl" id="s1-sc-aceita" type="button">Cenário: M aceita w</button>
           <button class="btn-ctl" id="s1-sc-rejeita" type="button">Cenário: M rejeita w</button>
           <button class="btn-ctl" id="s1-sc-loop" type="button">Cenário: M entra em loop</button>
-          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s1-status"></span>
         </div>
 
@@ -166,7 +195,7 @@
             <p class="sbox-title">S, decisor para A<sub>MT</sub></p>
             <div class="s-inner">
               <div class="mbox" id="s1-box-r">
-                <div class="mbox-title">R</div>
+                <div class="mbox-title">R <span class="refuted-tag hidden" id="s1-r-flag">✗ não pode existir</span></div>
                 <p class="mbox-desc">decisor hipotético de HALT<sub>MT</sub>, sempre para</p>
               </div>
               <div class="feed-arrow" id="s1-arrow-rs">⟶</div>
@@ -184,7 +213,16 @@
         <p class="chain-note" id="s1-note"></p>
 
         <div class="conclusion-panel hidden" id="s1-conclusion">
-          <strong>Conclusão.</strong> Em todos os cenários <span class="formula">S</span> para
+          <div class="verdict-flow">
+            <span class="chain-chip ok">S para e decide A<sub>MT</sub> nos três cenários</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip bad">contradição: A<sub>MT</sub> é indecidível</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">a suposição "existe o decisor R" é falsa</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">HALT<sub>MT</sub> é indecidível</span>
+          </div>
+          Em todos os cenários <span class="formula">S</span> para
           e responde corretamente se <span class="formula">M</span> aceita
           <span class="formula">w</span>, ou seja, <span class="formula">S</span> decide
           <span class="formula">A<sub>MT</sub></span>. Mas
@@ -195,7 +233,7 @@
         </div>
 
         <p class="demo-text small">
-          💡 O caso decisivo é o do loop: sem <span class="formula">R</span>, a simulação de
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> O caso decisivo é o do loop: sem <span class="formula">R</span>, a simulação de
           <span class="formula">M</span> sobre <span class="formula">w</span> ficaria presa
           para sempre. É <span class="formula">R</span> quem permite a
           <span class="formula">S</span> desviar da simulação exatamente quando ela não
@@ -210,7 +248,7 @@
   <!-- ════════ Seção 2: Redutibilidade por mapeamento ════════ -->
   <section id="s2" class="demo-section">
     <div class="container">
-      <h2 class="section-title">2 · Redutibilidade por mapeamento: A ≤<sub>m</sub> B</h2>
+      <h2 class="section-title"><span>2 · Redutibilidade por mapeamento: A ≤<sub>m</sub> B</span></h2>
       <p class="demo-text">
         A forma rigorosa da redução: <span class="formula">A ≤<sub>m</sub> B</span> quando
         existe uma <strong>função computável</strong>
@@ -226,8 +264,8 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl primary" id="s2-member" type="button">▶ Sortear w ∈ A</button>
-          <button class="btn-ctl primary" id="s2-nonmember" type="button">▶ Sortear w ∉ A</button>
+          <button class="btn-ctl primary" id="s2-member" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Sortear w ∈ A</span></button>
+          <button class="btn-ctl primary" id="s2-nonmember" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Sortear w ∉ A</span></button>
           <button class="btn-ctl" id="s2-invalid" type="button">✗ f que quebra a regra</button>
           <button class="btn-ctl" id="s2-clear" type="button">Limpar</button>
         </div>
@@ -240,7 +278,7 @@
           </div>
         </div>
         <p class="demo-text small">
-          💡 Para decidir se <span class="formula">w ∈ A</span> tendo um decisor de
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Para decidir se <span class="formula">w ∈ A</span> tendo um decisor de
           <span class="formula">B</span>: calcule <span class="formula">f(w)</span> e
           pergunte se <span class="formula">f(w) ∈ B</span>. Por isso, se
           <span class="formula">B</span> é decidível e <span class="formula">A ≤<sub>m</sub> B</span>,
@@ -248,7 +286,7 @@
           <span class="formula">A</span> é indecidível, <span class="formula">B</span> também é.
         </p>
 
-        <h3 class="sub-title">Exemplo concreto: A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></h3>
+        <h3 class="sub-title">Redução de A<sub>MT</sub> a HALT<sub>MT</sub></h3>
         <p class="demo-text">
           A redução da seção 1 vira um mapeamento: definimos
           <span class="formula">f(⟨M, w⟩) = ⟨M′, w⟩</span>, sendo
@@ -261,17 +299,33 @@
           vale nos três casos.
         </p>
         <div class="controls">
-          <label class="slider-label">Comportamento de M sobre w
-            <select id="s2-behavior">
-              <option value="aceita" selected>M aceita w</option>
-              <option value="rejeita">M rejeita w</option>
-              <option value="loop">M entra em loop sobre w</option>
-            </select>
-          </label>
+          <button class="btn-ctl" id="s2-case-aceita" type="button">Caso: M aceita w</button>
+          <button class="btn-ctl" id="s2-case-rejeita" type="button">Caso: M rejeita w</button>
+          <button class="btn-ctl" id="s2-case-loop" type="button">Caso: M entra em loop</button>
+          <button class="btn-ctl" id="s2-concrete-reset" type="button">↺&#xFE0E; Reiniciar</button>
+          <span class="readout" id="s2-concrete-status"></span>
         </div>
         <div class="map-rows" id="s2-concrete"></div>
+        <div class="conclusion-panel hidden" id="s2-conclusion">
+          <div class="verdict-flow">
+            <span class="chain-chip ok">a equivalência vale nos três casos</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">f é uma redução: A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">como A<sub>MT</sub> é indecidível, HALT<sub>MT</sub> é indecidível</span>
+          </div>
+          Os três comportamentos possíveis de
+          <span class="formula">M</span> sobre <span class="formula">w</span> foram
+          verificados e em todos vale
+          <span class="formula">⟨M, w⟩ ∈ A<sub>MT</sub> ⟺ ⟨M′, w⟩ ∈ HALT<sub>MT</sub></span>.
+          Como <span class="formula">f</span> é computável, ela é uma redução por mapeamento
+          e <span class="formula">A<sub>MT</sub> ≤<sub>m</sub> HALT<sub>MT</sub></span>.
+          Se <span class="formula">HALT<sub>MT</sub></span> fosse decidível,
+          <span class="formula">A<sub>MT</sub></span> também seria: logo
+          <span class="formula">HALT<sub>MT</sub></span> é indecidível.
+        </div>
         <p class="demo-text small">
-          💡 A transformação de <span class="formula">⟨M⟩</span> em
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> A transformação de <span class="formula">⟨M⟩</span> em
           <span class="formula">⟨M′⟩</span> é um procedimento mecânico sobre a descrição da
           máquina (reescrever transições), então <span class="formula">f</span> é computável.
           Note que <span class="formula">f</span> nunca executa <span class="formula">M</span>,
@@ -290,20 +344,20 @@
         <strong>co-Turing-reconhecível</strong> quando o complemento
         <span class="formula">A̅</span> é Turing-reconhecível: existe um procedimento que
         confirma, em tempo finito, os não-membros de <span class="formula">A</span>.
-        O teorema central da seção diz que
+        O teorema estabelece que
         <span class="formula">A</span> é decidível <span class="formula">⟺</span>
         <span class="formula">A</span> é reconhecível <strong>e</strong> co-reconhecível.
-        A direção interessante é a volta: com um reconhecedor
+        Para provar a volta, executamos um reconhecedor
         <span class="formula">M₁</span> de <span class="formula">A</span> e um reconhecedor
-        <span class="formula">M₂</span> de <span class="formula">A̅</span> rodando
-        <strong>em paralelo</strong> (um passo de cada, alternadamente), um dos dois sempre
+        <span class="formula">M₂</span> de <span class="formula">A̅</span>
+        <strong>em paralelo</strong> (um passo de cada, alternadamente). Um dos dois sempre
         aceita em tempo finito, porque toda cadeia pertence a
         <span class="formula">A</span> ou a <span class="formula">A̅</span>.
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl primary" id="s3-run-in" type="button">▶ Executar com w ∈ A</button>
-          <button class="btn-ctl primary" id="s3-run-out" type="button">▶ Executar com w ∉ A</button>
+          <button class="btn-ctl primary" id="s3-run-in" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Executar com w ∈ A</span></button>
+          <button class="btn-ctl primary" id="s3-run-out" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Executar com w ∉ A</span></button>
           <span class="readout" id="s3-par-status"></span>
         </div>
         <div class="par-row">
@@ -316,7 +370,7 @@
         </div>
         <p class="par-verdict" id="s3-par-verdict"></p>
         <p class="demo-text small">
-          💡 Nenhuma das duas máquinas precisa parar sozinha em toda entrada: enquanto uma
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Nenhuma das duas máquinas precisa parar sozinha em toda entrada: enquanto uma
           delas pode rodar para sempre, a outra aceita e o decisor responde. A cadeia
           <span class="formula">w</span> sempre pertence a exatamente um dos dois conjuntos,
           então o decisor combinado <strong>sempre</strong> para.
@@ -332,7 +386,8 @@
       </p>
       <div class="panel">
         <div class="lang-chips">
-          <button class="btn-ctl" id="s3-l-anbncn" type="button">{aⁿbⁿcⁿ}</button>
+          <button class="btn-ctl" id="s3-l-0n1n2n" type="button">{0ⁿ1ⁿ2ⁿ}</button>
+          <button class="btn-ctl" id="s3-l-pot2" type="button">{0<sup>2ⁿ</sup>}</button>
           <button class="btn-ctl" id="s3-l-amt" type="button">A<sub>MT</sub></button>
           <button class="btn-ctl" id="s3-l-halt" type="button">HALT<sub>MT</sub></button>
           <button class="btn-ctl" id="s3-l-coamt" type="button">A̅<sub>MT</sub></button>
@@ -352,12 +407,12 @@
           <strong>Mapa.</strong> Escolha uma linguagem acima para ver onde ela mora e por quê.
         </div>
         <p class="demo-text small">
-          💡 Uma única diagonalização (a de <span class="formula">A<sub>MT</sub></span>, na
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Uma única diagonalização (a de <span class="formula">A<sub>MT</sub></span>, na
           aula passada) sustenta tudo isso: as reduções espalham a indecidibilidade para
           <span class="formula">HALT<sub>MT</sub></span>,
           <span class="formula">E<sub>MT</sub></span> e
           <span class="formula">EQ<sub>MT</sub></span>, e o teorema da co-reconhecibilidade
-          entrega <span class="formula">A̅<sub>MT</sub></span> como primeiro exemplo concreto
+          entrega <span class="formula">A̅<sub>MT</sub></span> como primeiro exemplo
           de linguagem que nenhuma MT reconhece.
         </p>
       </div>
@@ -372,6 +427,7 @@
   <script defer src="js/section1-reducao-halt.js"></script>
   <script defer src="js/section2-mapeamento.js"></script>
   <script defer src="js/section3-mapa.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

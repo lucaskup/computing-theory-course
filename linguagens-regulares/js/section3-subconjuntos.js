@@ -19,7 +19,6 @@
   const NACCEPT = new Set(['1']);
   const SYMS = ['a', 'b'];
   const SUP = { a: 'ᵃ', b: 'ᵇ' };
-  const MAXLEN = 20;
   const STEPS_PER_SEC = 2;
 
   function closure(set) {
@@ -114,6 +113,18 @@
     });
   })();
 
+  /* Índice em DEDGES da aresta usada por (estado do AFD, símbolo). */
+  const DEDGE_OF = (function () {
+    const map = {};
+    for (const k of Object.keys(DFA.table)) {
+      for (const sym of SYMS) {
+        const to = DFA.table[k][sym];
+        map[k + '|' + sym] = DEDGES.findIndex((e) => e.from === k && e.to === to);
+      }
+    }
+    return map;
+  })();
+
   /* Arestas do AFN, no triângulo do slide: 1 no topo, 2 e 3 embaixo. */
   const NEDGES = [
     { from: '1', to: '2', label: 'b', bend: 12 },
@@ -134,6 +145,7 @@
     let i = 0;
     let S = closure(new Set([NSTART]));
     let D = DFA.start;
+    let lastEdge = null;
     let hist = [fmtKey(D)];
     let running = false, acc = 0;
 
@@ -165,7 +177,7 @@
         };
       });
       TC.automata.draw(ctx, { states, edges: DEDGES },
-        { active: [D], radius: 27 });
+        { active: [D], activeEdge: lastEdge, radius: 27 });
       P.label(ctx, 12, 20, 'AFD', P.theme().comment, 'left');
     }
 
@@ -202,6 +214,13 @@
 
     function renderVerdict() {
       const v = $('s3-verdict');
+      const error = TC.wordError(inp, 'ab');
+      btnStep.disabled = btnRun.disabled = Boolean(error);
+      if (error) {
+        v.textContent = error;
+        v.className = 'verdict bad';
+        return;
+      }
       if (i < w.length) { v.textContent = ''; v.className = 'verdict'; return; }
       const ok = setOf(D).has('1');
       v.textContent = ok
@@ -223,6 +242,7 @@
       if (i >= w.length) return false;
       const sym = w[i];
       S = closure(move(S, sym));
+      lastEdge = DEDGE_OF[D + '|' + sym];
       D = DFA.table[D][sym];
       hist.push(fmtKey(D));
       i++;
@@ -231,7 +251,7 @@
 
     function stopRun() {
       running = false;
-      btnRun.textContent = '▶ Rodar';
+      TC.btnLabel(btnRun, 'play', 'Rodar');
       TC.stopTicker(tick);
     }
 
@@ -246,6 +266,7 @@
       i = 0;
       S = closure(new Set([NSTART]));
       D = DFA.start;
+      lastEdge = null;
       hist = [fmtKey(D)];
     }
 
@@ -261,12 +282,7 @@
       resetSim();
     }
 
-    inp.addEventListener('input', () => {
-      const clean = inp.value.toLowerCase().replace(/[^ab]/g, '').slice(0, MAXLEN);
-      if (clean !== inp.value) inp.value = clean;
-      w = clean;
-      resetSim();
-    });
+    inp.addEventListener('input', () => setInput(inp.value));
     $('s3-preset-baa').addEventListener('click', () => setInput('baa'));
     $('s3-preset-bab').addEventListener('click', () => setInput('bab'));
 
@@ -280,7 +296,7 @@
       if (i >= w.length) resetState();
       running = true;
       acc = 0;
-      btnRun.textContent = '⏸ Pausar';
+      TC.btnLabel(btnRun, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
     btnReset.addEventListener('click', resetSim);

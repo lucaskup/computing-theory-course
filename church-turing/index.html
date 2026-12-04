@@ -8,9 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -67,6 +73,10 @@
     }
     .tm-full .sep11 { color: var(--red); font-weight: 700; }
 
+    /* Revelação escalonada da codificação: grupos aparecem um a um */
+    #s1-enc-groups .enc-group, #s1-enc-str { transition: opacity .25s ease; }
+    .enc-pending { opacity: 0; }
+
     /* ── Seção 2: tabela de diagonalização ── */
     .diag-wrap { overflow-x: auto; }
     .diag-table { border-collapse: collapse; margin: .4rem 0 .6rem; }
@@ -90,6 +100,20 @@
     .d-row th { color: var(--green); padding: .34rem .4rem; }
     .d-row td { color: var(--green); font-family: monospace; padding: .34rem .4rem; }
     td.hl-pair, .d-row td.hl-pair { background: var(--purple); color: var(--bg); font-weight: 700; }
+    td.hl-pair .diag-cell { color: var(--bg); font-weight: 700; }
+
+    /* Marca suave da diagonal depois que d foi construída */
+    td.hl-diag-soft .diag-cell { background: color-mix(in srgb, var(--red) 18%, transparent); }
+    td.hl-diag-soft .diag-cell:hover { background: var(--line); }
+    /* O destaque forte da comparação vence a marca suave (regra posterior, mesma especificidade) */
+    td.hl-pair .diag-cell { background: transparent; }
+    /* Linhas já comparadas com d */
+    .diag-rowbtn.checked { color: var(--green); }
+    /* Conclusão exibida quando todas as linhas foram verificadas */
+    .diag-done {
+      border: 1px solid var(--green); border-radius: 8px; background: var(--bg);
+      padding: .55rem .8rem; margin: .45rem 0 .2rem;
+    }
 
     /* ── Seção 3: caixas aninhadas e cadeia de consequências ── */
     .machine-diagram {
@@ -109,6 +133,18 @@
     .mbox-desc { margin: .15rem 0 0; font-size: .82rem; color: var(--comment); max-width: 330px; }
     .ghost { opacity: .15; transition: opacity .35s; }
     .revealed { opacity: 1; transition: opacity .35s; }
+    /* Uma mbox fantasma esmaece apenas a própria moldura e texto, sem
+       propagar opacidade aos filhos: H (aninhada em D) precisa aparecer
+       no passo 1 mesmo com D ainda fantasma. */
+    .mbox.ghost {
+      opacity: 1;
+      border-color: color-mix(in srgb, var(--orange) 15%, transparent);
+      transition: border-color .35s;
+    }
+    .mbox .mbox.ghost { border-color: color-mix(in srgb, var(--cyan) 15%, transparent); }
+    .mbox.ghost > .mbox-title, .mbox.ghost > .mbox-desc { opacity: .15; transition: opacity .35s; }
+    .mbox.revealed { transition: border-color .35s; }
+    .mbox.revealed > .mbox-title, .mbox.revealed > .mbox-desc { opacity: 1; transition: opacity .35s; }
 
     .proof-steps { margin: .2rem 0 .6rem; }
     .proof-step {
@@ -120,26 +156,54 @@
     .hyp-box { margin: .6rem 0; }
     .branch { margin: .55rem 0 .9rem; }
     .branch-title { font-size: .9rem; color: var(--comment); margin: 0 0 .3rem; }
-    .chain { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; }
     .chain-chip {
       border: 1px solid var(--line); border-radius: 6px; padding: .3rem .6rem;
       font-size: .9rem; background: var(--bg);
     }
-    .chain-arrow { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; }
-    .chain-arrow .why { font-size: .68rem; color: var(--comment); }
-    .chain-arrow .arr { color: var(--fg); font-size: 1.05rem; }
     .chain-chip.contradiction {
       border-color: var(--red); color: var(--red); font-weight: 700; font-size: 1rem;
     }
+    /* Trace de execução de D(⟨D⟩): um passo por linha, revelados em sequência. */
+    .trace { display: flex; flex-direction: column; gap: .35rem; }
+    .trace-step {
+      border-left: 3px solid var(--cyan); padding: .3rem .7rem;
+      font-size: .9rem; line-height: 1.5;
+    }
+    .trace-step .t-num { color: var(--cyan); font-weight: 700; margin-right: .35rem; }
+    .trace-step.contradiction { border-left-color: var(--red); color: var(--red); font-weight: 600; }
+    .trace-step.contradiction .t-num { color: var(--red); }
     .conclusion-panel {
       border: 1px solid var(--green); border-radius: 8px; background: var(--bg);
       padding: .7rem .9rem; margin-top: .8rem; font-size: .92rem; line-height: 1.55;
     }
     .conclusion-panel strong { color: var(--green); }
     .btn-ctl.explored { border-color: var(--green); color: var(--green); }
+    .verdict-flow {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+      margin-bottom: .7rem;
+    }
+    .verdict-cases { display: flex; flex-direction: column; gap: .35rem; }
+    .verdict-arrow { font-size: 1.25rem; color: var(--fg); }
+    .chain-chip.verdict { border-color: var(--green); color: var(--green); font-weight: 700; }
+    /* Depois que os dois casos contradizem, a suposição H é marcada como refutada. */
+    .mbox.refuted { border-color: var(--red); border-style: dashed; }
+    .mbox.refuted > .mbox-title { color: var(--red); }
+    .refuted-tag { color: var(--red); font-size: .78rem; font-weight: 700; margin-left: .25rem; }
   </style>
 </head>
 <body>
+
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
 
   <!-- ── Navigation ── -->
   <nav>
@@ -149,7 +213,7 @@
       <li><a href="#s1">Codificação ⟨M⟩</a></li>
       <li><a href="#s2">Diagonalização</a></li>
       <li><a href="#s3">Paradoxo D(⟨D⟩)</a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -158,7 +222,7 @@
       <h1 class="course-title">Tese de <span>Church-Turing</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de Tese de Church-Turing e Decidibilidade</p>
       <p class="course-desc">
-        Três visualizações que acompanham os slides: a codificação de uma Máquina de Turing
+        A demonstração reúne três visualizações que acompanham os slides: a codificação de uma Máquina de Turing
         como cadeia binária <span class="formula">⟨M⟩ ∈ {0,1}*</span>,
         a diagonalização de Cantor mostrando que
         <span class="formula">2<sup>Σ*</sup></span> é incontável (logo existem linguagens
@@ -177,12 +241,12 @@
         Convenções da aula: <span class="formula">q₁</span> é o estado inicial,
         <span class="formula">q₂</span> é o estado de aceite,
         <span class="formula">q₃</span> é o de rejeição e os demais estados
-        <span class="formula">q_r</span> usam <span class="formula">r ≥ 4</span>.
+        <span class="formula">q<sub>r</sub></span> usam <span class="formula">r ≥ 4</span>.
         Os símbolos da fita viram inteiros (<span class="formula">0 → 1</span>,
         <span class="formula">1 → 2</span>, <span class="formula">⊔ → 3</span>)
         e as direções também (<span class="formula">E → 1</span>,
         <span class="formula">D → 2</span>). Uma transição
-        <span class="formula">δ(q_i, X_j) = (q_k, X_l, D_m)</span> é codificada em unário:
+        <span class="formula">δ(q<sub>i</sub>, X<sub>j</sub>) = (q<sub>k</sub>, X<sub>l</sub>, D<sub>m</sub>)</span> é codificada em unário:
         <span class="formula">T = 0<sup>i</sup> 1 0<sup>j</sup> 1 0<sup>k</sup> 1 0<sup>l</sup> 1 0<sup>m</sup></span>.
         Como <span class="formula">i, j, k, l, m ≥ 1</span>, a cadeia nunca contém dois
         <span class="formula">1</span>s consecutivos, então <span class="formula">11</span>
@@ -191,7 +255,7 @@
       </p>
       <div class="panel">
         <div class="controls">
-          <label class="slider-label">q<sub>i</sub>
+          <label class="slider-label"><span>q<sub>i</sub></span>
             <select id="s1-sel-i">
               <option value="1" selected>q₁ (inicial)</option>
               <option value="2">q₂ (aceita)</option>
@@ -200,14 +264,14 @@
               <option value="5">q₅</option>
             </select>
           </label>
-          <label class="slider-label">X<sub>j</sub>
+          <label class="slider-label"><span>X<sub>j</sub></span>
             <select id="s1-sel-j">
               <option value="1" selected>0</option>
               <option value="2">1</option>
               <option value="3">⊔</option>
             </select>
           </label>
-          <label class="slider-label">q<sub>k</sub>
+          <label class="slider-label"><span>q<sub>k</sub></span>
             <select id="s1-sel-k">
               <option value="1" selected>q₁ (inicial)</option>
               <option value="2">q₂ (aceita)</option>
@@ -216,14 +280,14 @@
               <option value="5">q₅</option>
             </select>
           </label>
-          <label class="slider-label">X<sub>l</sub>
+          <label class="slider-label"><span>X<sub>l</sub></span>
             <select id="s1-sel-l">
               <option value="1" selected>0</option>
               <option value="2">1</option>
               <option value="3">⊔</option>
             </select>
           </label>
-          <label class="slider-label">D<sub>m</sub>
+          <label class="slider-label"><span>D<sub>m</sub></span>
             <select id="s1-sel-m">
               <option value="1">E (esquerda)</option>
               <option value="2" selected>D (direita)</option>
@@ -250,7 +314,7 @@
         <div class="tm-full" id="s1-full"></div>
         <p class="demo-text small" id="s1-count"></p>
         <p class="demo-text small">
-          💡 Toda MT vira uma cadeia binária finita como essa, e toda cadeia binária pode ser
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Toda MT vira uma cadeia binária finita como essa, e toda cadeia binária pode ser
           lida como um número natural: o conjunto de todas as MTs é contável. Esse é o
           primeiro ingrediente da diagonalização da seção 2, onde comparamos a quantidade
           de MTs com a quantidade de linguagens em <span class="formula">2<sup>Σ*</sup></span>.
@@ -264,41 +328,33 @@
     <div class="container">
       <h2 class="section-title">2 · Diagonalização: existe linguagem que nenhuma MT reconhece</h2>
       <p class="demo-text">
-        Como <span class="formula">⟨M⟩ ∈ {0,1}*</span>, o conjunto de MTs é contável e
-        podemos enumerá-las: <span class="formula">M₁, M₂, M₃, …</span>
-        As cadeias de <span class="formula">Σ* = {ε, 0, 1, 00, 01, 10, 11, 000, …}</span>
-        também são enumeráveis na ordem canônica:
-        <span class="formula">s₁, s₂, s₃, …</span>
-        Cada linguagem <span class="formula">L(Mᵢ) ⊆ Σ*</span> vira então uma linha de uma
-        matriz binária: a célula <span class="formula">(i, j)</span> vale
-        <span class="formula">1</span> se <span class="formula">sⱼ ∈ L(Mᵢ)</span> e
-        <span class="formula">0</span> caso contrário. Suponha, com intuito de contradição,
-        que essa lista cobre todas as linguagens. Construa a cadeia
-        <span class="formula">d</span> tomando o complemento da diagonal principal e veja
-        que ela não pode ser linha nenhuma da tabela.
+        Considere uma lista de linguagens <span class="formula">L₁, L₂, …</span> sobre o alfabeto binário.
+        Cada coluna representa uma cadeia na ordem <span class="formula">s₁ = ε, s₂ = 0, s₃ = 1, s₄ = 00, …</span>.
+        A célula <span class="formula">(i, j)</span> vale 1 se <span class="formula">sⱼ ∈ Lᵢ</span> e 0 caso contrário.
+        Inverta os bits da diagonal para construir uma linguagem <span class="formula">d</span> e compare sua linha com cada linha da lista.
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl" id="s2-shuffle" type="button">🎲 Sortear tabela</button>
+          <button class="btn-ctl" id="s2-shuffle" type="button"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg> Sortear tabela</button>
           <button class="btn-ctl primary" id="s2-build" type="button">Construir d</button>
           <span class="readout" id="s2-caption"></span>
         </div>
         <div class="diag-wrap" id="s2-table"></div>
+        <p class="demo-text diag-done hidden" id="s2-done">
+          A linha de <span class="formula">d</span> difere de cada uma das oito linhas exibidas.
+        </p>
         <p class="demo-text" id="s2-conclusion">
-          A tabela tem uma linha por MT, mas <span class="formula">d</span> não é linha
-          nenhuma: ela difere de <span class="formula">L(Mᵢ)</span> exatamente na posição
-          <span class="formula">i</span>. Como o argumento vale para qualquer enumeração
-          de MTs, nenhuma lista contável cobre <span class="formula">2<sup>Σ*</sup></span>:
-          o conjunto de todas as linguagens é incontável e existe linguagem que não é
-          Turing-reconhecível.
+          Para qualquer lista infinita <span class="formula">L₁, L₂, …</span>, defina
+          <span class="formula">sᵢ ∈ d ⟺ sᵢ ∉ Lᵢ</span>. Para cada índice <span class="formula">i</span>,
+          a linha de <span class="formula">d</span> difere da linha de <span class="formula">Lᵢ</span>
+          pelo menos na posição <span class="formula">i</span>. Assim, toda lista deixa uma linguagem de fora,
+          e o conjunto de todas as linguagens binárias é incontável.
         </p>
         <p class="demo-text small">
-          💡 Aqui a tabela mostra só um canto 8 × 8, mas o argumento real usa a matriz
-          infinita inteira: para qualquer enumeração <span class="formula">M₁, M₂, …</span>
-          (contável, pela seção 1), a cadeia <span class="formula">d</span> definida por
-          <span class="formula">sᵢ ∈ d ⟺ sᵢ ∉ L(Mᵢ)</span> é uma linguagem legítima de
-          <span class="formula">2<sup>Σ*</sup></span> que escapa da lista. Sorteie outra
-          tabela e construa <span class="formula">d</span> de novo: o truque funciona sempre.
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Agora enumere todas as MTs
+          <span class="formula">M₁, M₂, …</span> e tome <span class="formula">Lᵢ = L(Mᵢ)</span>.
+          A linguagem construída para essa lista difere de cada <span class="formula">L(Mᵢ)</span>.
+          Logo, nenhuma MT a reconhece.
         </p>
       </div>
     </div>
@@ -307,7 +363,7 @@
   <!-- ════════ Seção 3: O paradoxo de D(⟨D⟩) ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · O paradoxo de D(⟨D⟩): A<sub>MT</sub> não é decidível</h2>
+      <h2 class="section-title"><span>3 · O paradoxo de D(⟨D⟩): A<sub>MT</sub> não é decidível</span></h2>
       <p class="demo-text">
         A linguagem <span class="formula">A<sub>MT</sub> = {⟨M, w⟩ | M é uma MT e M aceita w}</span>
         é Turing-reconhecível: a MT universal <span class="formula">U</span> simula
@@ -318,12 +374,13 @@
         o decisor hipotético <span class="formula">H</span>, a máquina
         <span class="formula">D</span> que inverte <span class="formula">H</span>, e a
         entrada <span class="formula">⟨D⟩</span> alimentada à própria
-        <span class="formula">D</span>. Avance os passos e explore as duas hipóteses.
+        <span class="formula">D</span>. Avance os passos e explore as duas únicas respostas
+        que <span class="formula">H</span> poderia dar.
       </p>
       <div class="panel">
         <div class="controls">
-          <button class="btn-ctl primary" id="s3-next" type="button">⏭ Próximo passo</button>
-          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl primary" id="s3-next" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Próximo passo</span></button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s3-status"></span>
         </div>
 
@@ -334,7 +391,7 @@
             <div class="mbox-title">D</div>
             <p class="mbox-desc">com entrada ⟨M⟩, chama H(⟨M, ⟨M⟩⟩) e inverte a resposta</p>
             <div class="mbox ghost" id="s3-box-h">
-              <div class="mbox-title">H</div>
+              <div class="mbox-title">H <span class="refuted-tag hidden" id="s3-h-flag">✗ não pode existir</span></div>
               <p class="mbox-desc">decisor hipotético de A<sub>MT</sub>, sempre para</p>
             </div>
           </div>
@@ -344,24 +401,36 @@
 
         <div class="hyp-box hidden" id="s3-hyp">
           <div class="controls">
-            <button class="btn-ctl" id="s3-acc" type="button">Hipótese: D aceita ⟨D⟩</button>
-            <button class="btn-ctl" id="s3-rej" type="button">Hipótese: D rejeita ⟨D⟩</button>
+            <button class="btn-ctl" id="s3-acc" type="button">Hipótese: H aceita ⟨D, ⟨D⟩⟩</button>
+            <button class="btn-ctl" id="s3-rej" type="button">Hipótese: H rejeita ⟨D, ⟨D⟩⟩</button>
           </div>
           <div class="branch hidden" id="s3-branch-acc">
-            <p class="branch-title">Caso 1: suponha que D aceita ⟨D⟩</p>
-            <div class="chain" id="s3-chain-acc"></div>
+            <p class="branch-title">Caso 1: suponha que H aceita ⟨D, ⟨D⟩⟩</p>
+            <div class="trace" id="s3-chain-acc"></div>
           </div>
           <div class="branch hidden" id="s3-branch-rej">
-            <p class="branch-title">Caso 2: suponha que D rejeita ⟨D⟩</p>
-            <div class="chain" id="s3-chain-rej"></div>
+            <p class="branch-title">Caso 2: suponha que H rejeita ⟨D, ⟨D⟩⟩</p>
+            <div class="trace" id="s3-chain-rej"></div>
           </div>
         </div>
 
         <div class="conclusion-panel hidden" id="s3-conclusion">
-          <strong>Conclusão.</strong> Nem aceitar nem rejeitar é consistente: não importa o
-          que <span class="formula">D</span> tenha como saída, ela é forçada a fazer o
-          oposto. Logo <span class="formula">D</span> não existe e, portanto,
-          <span class="formula">H</span> também não existe:
+          <div class="verdict-flow">
+            <div class="verdict-cases">
+              <span class="chain-chip contradiction">caso 1 (H aceita): contradição</span>
+              <span class="chain-chip contradiction">caso 2 (H rejeita): contradição</span>
+            </div>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">a suposição "existe o decisor H" é falsa</span>
+            <span class="verdict-arrow">⟹</span>
+            <span class="chain-chip verdict">A<sub>MT</sub> não é Turing-decidível</span>
+          </div>
+          A análise esgotou todas as possibilidades: por ser um
+          decisor, <span class="formula">H</span> sempre para, então teria que aceitar ou
+          rejeitar <span class="formula">⟨D, ⟨D⟩⟩</span>, e as duas respostas levam a
+          contradição. O erro só pode estar na única suposição feita no passo 1, a
+          existência do decisor <span class="formula">H</span>. Logo
+          <span class="formula">H</span> não existe e
           <span class="formula">A<sub>MT</sub></span> não é Turing-decidível.
           Ela continua Turing-reconhecível: a MT universal
           <span class="formula">U</span> simula <span class="formula">M</span> sobre
@@ -369,7 +438,7 @@
         </div>
 
         <p class="demo-text small">
-          💡 A autorreferência <span class="formula">D(⟨D⟩)</span> só é possível porque a
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> A autorreferência <span class="formula">D(⟨D⟩)</span> só é possível porque a
           seção 1 mostrou que toda MT tem uma descrição binária finita
           <span class="formula">⟨D⟩</span>, que pode ser usada como entrada de qualquer MT,
           inclusive da própria <span class="formula">D</span>. O argumento é a mesma
@@ -388,6 +457,7 @@
   <script defer src="js/section1-encoding.js"></script>
   <script defer src="js/section2-diagonalization.js"></script>
   <script defer src="js/section3-paradox.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

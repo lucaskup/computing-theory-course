@@ -3,14 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Demonstrações interativas de Máquina de Turing: um decisor simples para {w0}, o ziguezague de MT₁ em {w#w} e o decisor MT₂ para cadeias de 0 com comprimento potência de 2." />
-  <title>Máquina de Turing — Demo Interativa</title>
+  <meta name="description" content="Demonstrações interativas de Máquina de Turing: um decisor para cadeias terminadas em 0, {w0}, o ziguezague de MT₁ em {w#w} e o decisor MT₂ para cadeias de 0 com comprimento potência de 2." />
+  <title>Máquina de Turing: Demo Interativa</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' text-anchor='middle' x='50'%3E%CE%A3%3C/text%3E%3C/svg%3E" />
   <script>
     (function () {
-      var saved = localStorage.getItem('theme');
-      var preferred = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', preferred);
+      var d = document.documentElement;
+      var light = window.matchMedia('(prefers-color-scheme: light)').matches;
+      try {
+        d.setAttribute('data-theme', localStorage.getItem('theme') || (light ? 'light' : 'dark'));
+        var p = localStorage.getItem('palette');
+        if (p === 'omarchy') d.setAttribute('data-palette', p);
+      } catch (e) {
+        d.setAttribute('data-theme', light ? 'light' : 'dark');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../style.css" />
@@ -78,19 +84,32 @@
     .verdict { font-size: .9rem; font-weight: 600; }
     .verdict.accept { color: var(--green); }
     .verdict.reject { color: var(--red); }
+    .verdict.limit { color: var(--yellow); }
   </style>
 </head>
 <body>
+
+  <!-- Ícones de linha, definidos uma vez e reusados com <use href="#i-...">. Herdam a cor do texto. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16"/><path d="M16 4v16"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-step-back" viewBox="0 0 24 24"><path d="m19 20-10-8 10-8z"/><path d="M5 19V5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M16 8h.01"/><path d="M8 8h.01"/><path d="M8 16h.01"/><path d="M16 16h.01"/><path d="M12 12h.01"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  </svg>
 
   <!-- ── Navigation ── -->
   <nav>
     <span class="nav-brand">Teoria da Computação</span>
     <ul class="nav-links">
       <li><a href="../index.html">← Voltar ao curso</a></li>
-      <li><a href="#s1">MT simples</a></li>
+      <li><a href="#s1">MT para cadeias terminadas em 0</a></li>
       <li><a href="#s2">w#w</a></li>
       <li><a href="#s3">0<sup>2ⁿ</sup></a></li>
-      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">🌙</button></li>
+      <li><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Mudar para o tema claro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button></li>
     </ul>
   </nav>
 
@@ -99,15 +118,15 @@
       <h1 class="course-title">Máquina de <span>Turing</span></h1>
       <p class="course-subtitle">Demonstrações interativas da aula de Máquina de Turing</p>
       <p class="course-desc">
-        Três máquinas dos slides executando passo a passo sobre a fita: o decisor simples da
-        lista 02 para <span class="formula">{w0 | w ∈ {0,1}*}</span>, a
+        A demonstração executa três máquinas dos slides passo a passo sobre a fita: o decisor da
+        lista 01 para <span class="formula">{w0 | w ∈ {0,1}*}</span>, a
         <span class="formula">MT₁</span> que reconhece
         <span class="formula">B = {w#w | w ∈ {0,1}*}</span> por ziguezague e a
         <span class="formula">MT₂</span> que decide
         <span class="formula">A = {0<sup>2ⁿ</sup> | n ≥ 0}</span>.
-        Notação da aula: <span class="formula">M = (Q, Σ, Γ, δ, q₀, q<sub>accept</sub>, q<sub>reject</sub>)</span>,
+        Notação da aula: <span class="formula">M = (Q, Σ, Γ, δ, q₀, q<sub>a</sub>, q<sub>r</sub>)</span>,
         símbolo em branco <span class="formula">⊔</span>, função de transição
-        <span class="formula">δ : Q × Γ → Q × Γ × {L, R}</span> e configurações escritas como
+        <span class="formula">δ : Q × Γ → Q × Γ × {E, D}</span> e configurações escritas como
         <span class="formula">uqv</span>, com o estado imediatamente antes do símbolo sob a
         cabeça (por exemplo <span class="formula">x1 q₆ #x1</span>).
       </p>
@@ -117,19 +136,17 @@
   <!-- ════════ Seção 1: decisor simples para {w0} ════════ -->
   <section id="s1" class="demo-section">
     <div class="container">
-      <h2 class="section-title">1 · Uma MT simples: decidir {w0 | w ∈ {0,1}*}</h2>
+      <h2 class="section-title">1 · Uma MT para decidir {w0 | w ∈ {0,1}*}</h2>
       <p class="demo-text">
-        A máquina <span class="formula">M</span> abaixo é a da lista de exercícios 02. Ela decide
+        A máquina <span class="formula">M</span> abaixo é a da lista de exercícios 01. Ela decide
         a linguagem <span class="formula">{w0 | w ∈ {0,1}*}</span>, as cadeias binárias que
         terminam em 0. A estratégia: no estado <span class="formula">q₁</span> a cabeça percorre
         a entrada para a direita sem alterar nada até encontrar o primeiro
         <span class="formula">⊔</span>, que marca o fim da cadeia; a transição
-        <span class="formula">δ(q₁, ⊔) = (q₄, ⊔, L)</span> volta uma célula e
-        <span class="formula">q₄</span> inspeciona o último símbolo: 0 leva a
-        <span class="formula">q<sub>accept</sub></span>, enquanto 1 ou <span class="formula">⊔</span>
-        (cadeia vazia) leva a <span class="formula">q<sub>reject</sub></span>.
-        Os movimentos seguem a convenção da aula, <span class="formula">L</span> (esquerda) e
-        <span class="formula">R</span> (direita); a lista 02 escreve E e D com o mesmo significado.
+        <span class="formula">δ(q₁, ⊔) = (q₂, ⊔, E)</span> volta uma célula e
+        <span class="formula">q₂</span> inspeciona o último símbolo: 0 leva a
+        <span class="formula">qₐ</span>, enquanto 1 ou <span class="formula">⊔</span>
+        (cadeia vazia) leva a <span class="formula">qᵣ</span>.
       </p>
       <div class="panel">
         <div class="controls">
@@ -143,9 +160,9 @@
           <button class="btn-ctl preset-btn" data-preset="0" type="button">0</button>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s1-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s1-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s1-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s1-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s1-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s1-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s1-readout"></span>
           <span class="verdict" id="s1-verdict"></span>
         </div>
@@ -166,8 +183,8 @@
           </div>
         </div>
         <p class="demo-text small">
-          💡 Rode o preset <span class="formula">11</span> e compare com o traço da lista:
-          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₄ 1 → 11 q<sub>reject</sub> ⊔</span>,
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Rode o preset <span class="formula">11</span> e compare com o traço da lista:
+          <span class="formula">q₁ 11 → 1 q₁ 1 → 11 q₁ ⊔ → 1 q₂ 1 → 11 qᵣ ⊔</span>,
           quatro passos até a rejeição. Como toda entrada leva a cabeça ao primeiro
           <span class="formula">⊔</span> em <span class="formula">|w|</span> passos e depois a
           máquina para em no máximo dois passos, <span class="formula">M</span> para sobre
@@ -208,9 +225,9 @@
           </label>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s2-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s2-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s2-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s2-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s2-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s2-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s2-readout"></span>
           <span class="verdict" id="s2-verdict"></span>
         </div>
@@ -237,7 +254,7 @@
           </div>
         </div>
         <p class="demo-text small">
-          💡 O preset <span class="formula">01#01</span> reproduz exatamente a sequência de
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> O preset <span class="formula">01#01</span> reproduz exatamente a sequência de
           configurações dos slides, de <span class="formula">q₁ 01#01</span> até
           <span class="formula">xx#xx⊔ qₐ</span>. Já em <span class="formula">01#00</span> a
           rejeição acontece por uma transição implícita: <span class="formula">q₅</span> procura
@@ -251,7 +268,7 @@
   <!-- ════════ Seção 3: MT₂ decide A = {0^(2ⁿ)} ════════ -->
   <section id="s3" class="demo-section">
     <div class="container">
-      <h2 class="section-title">3 · MT₂ decide A = {0<sup>2ⁿ</sup> | n ≥ 0}</h2>
+      <h2 class="section-title"><span>3 · MT₂ decide A = {0<sup>2ⁿ</sup> | n ≥ 0}</span></h2>
       <p class="demo-text">
         <span class="formula">MT₂</span> decide se a quantidade de zeros da entrada é uma
         potência de 2 cortando essa quantidade pela metade em varreduras sucessivas: em cada
@@ -263,11 +280,6 @@
         O primeiro 0 é apagado para <span class="formula">⊔</span> por
         <span class="formula">δ(q₁, 0)</span> e serve de sentinela do início da fita:
         <span class="formula">q₅</span> rebobina a cabeça até ele antes de cada nova varredura.
-      </p>
-      <p class="demo-text small">
-        Observação: o laço <span class="formula">δ(q₃, x) = (q₃, x, R)</span> não aparece no
-        diagrama dos slides, mas é exigido pela própria sequência de configurações da aula
-        (<span class="formula">⊔xx q₃ x → ⊔xxx q₃ ⊔</span>); aqui ele está incluído na tabela.
       </p>
       <div class="panel">
         <div class="controls">
@@ -286,9 +298,9 @@
           </label>
         </div>
         <div class="controls">
-          <button class="btn-ctl" id="s3-step" type="button">⏭ Um passo</button>
-          <button class="btn-ctl primary" id="s3-run" type="button">▶ Rodar</button>
-          <button class="btn-ctl" id="s3-reset" type="button">↺ Reiniciar</button>
+          <button class="btn-ctl" id="s3-step" type="button"><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg> <span>Um passo</span></button>
+          <button class="btn-ctl primary" id="s3-run" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> <span>Rodar</span></button>
+          <button class="btn-ctl" id="s3-reset" type="button">↺&#xFE0E; Reiniciar</button>
           <span class="readout" id="s3-readout"></span>
           <span class="verdict" id="s3-verdict"></span>
         </div>
@@ -312,7 +324,7 @@
           </div>
         </div>
         <p class="demo-text small">
-          💡 Com <span class="formula">0000</span> o contador registra
+          <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg> Com <span class="formula">0000</span> o contador registra
           <span class="formula">4 → 2 → 1</span> e a máquina aceita, reproduzindo o traço dos
           slides; com <span class="formula">000</span> a primeira varredura encontra 3 zeros
           (ímpar e maior que 1) e <span class="formula">q₄</span> atinge o
@@ -335,6 +347,7 @@
   <script defer src="js/section1-decisor-w0.js"></script>
   <script defer src="js/section2-zigzag-ww.js"></script>
   <script defer src="js/section3-potencia2.js"></script>
+  <script defer src="../shared/js/toggles.js"></script>
   <script defer src="../shared/js/boot.js"></script>
 </body>
 </html>

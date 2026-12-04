@@ -1,7 +1,5 @@
 /* Seção 3: MT₂ decide A = {0^(2ⁿ) | n ≥ 0} marcando metade dos zeros a cada
-   varredura. O laço δ(q₃, x) = (q₃, x, R) não aparece no diagrama dos slides,
-   mas é exigido pela própria sequência de configurações da aula
-   (⊔xx q₃ x → ⊔xxx q₃ ⊔); aqui ele está incluído explicitamente. */
+   varredura, com a mesma tabela de transições do diagrama dos slides. */
 (function () {
   'use strict';
   window.TC = window.TC || {};
@@ -16,11 +14,11 @@
     accept: 'qₐ',
     reject: 'qᵣ',
     delta: {
-      'q₁': { '0': ['q₂', '⊔', 'R'], '⊔': ['qᵣ', '⊔', 'R'], 'x': ['qᵣ', 'x', 'R'] },
-      'q₂': { 'x': ['q₂', 'x', 'R'], '0': ['q₃', 'x', 'R'], '⊔': ['qₐ', '⊔', 'R'] },
-      'q₃': { '0': ['q₄', '0', 'R'], 'x': ['q₃', 'x', 'R'], '⊔': ['q₅', '⊔', 'L'] },
-      'q₄': { '0': ['q₃', 'x', 'R'], 'x': ['q₄', 'x', 'R'], '⊔': ['qᵣ', '⊔', 'R'] },
-      'q₅': { '0': ['q₅', '0', 'L'], 'x': ['q₅', 'x', 'L'], '⊔': ['q₂', '⊔', 'R'] },
+      'q₁': { '0': ['q₂', '⊔', 'D'], '⊔': ['qᵣ', '⊔', 'D'], 'x': ['qᵣ', 'x', 'D'] },
+      'q₂': { 'x': ['q₂', 'x', 'D'], '0': ['q₃', 'x', 'D'], '⊔': ['qₐ', '⊔', 'D'] },
+      'q₃': { '0': ['q₄', '0', 'D'], 'x': ['q₃', 'x', 'D'], '⊔': ['q₅', '⊔', 'E'] },
+      'q₄': { '0': ['q₃', 'x', 'D'], 'x': ['q₄', 'x', 'D'], '⊔': ['qᵣ', '⊔', 'D'] },
+      'q₅': { '0': ['q₅', '0', 'E'], 'x': ['q₅', 'x', 'E'], '⊔': ['q₂', '⊔', 'D'] },
     },
   };
   const MAX_STEPS = 5000;
@@ -66,17 +64,21 @@
     }
 
     function updateStatus() {
-      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state;
+      readoutEl.textContent = 'passo ' + config.steps + ' · estado ' + config.state +
+        (config.steps === 0 && !config.halted ? ' · clique "Rodar" ou "Um passo"' : '');
       passesEl.textContent = 'varredura nº ' + pass +
         ' · zeros não marcados por varredura: ' + chain.join(' → ');
       if (!config.halted) {
         verdictEl.textContent = '';
         verdictEl.className = 'verdict';
+      } else if (config.limit) {
+        verdictEl.innerHTML = TC.icon('pause') + ' limite de ' + MAX_STEPS + ' passos atingido';
+        verdictEl.className = 'verdict limit';
       } else if (config.state === MT2.accept) {
-        verdictEl.textContent = '✔ aceita em ' + config.steps + ' passos: |w| = ' + n + ' é potência de 2';
+        verdictEl.innerHTML = TC.icon('check') + ' aceita em ' + config.steps + ' passos: |w| = ' + n + ' é potência de 2';
         verdictEl.className = 'verdict accept';
       } else {
-        verdictEl.textContent = '✘ rejeita em ' + config.steps + ' passos: |w| = ' + n + ' não é potência de 2';
+        verdictEl.innerHTML = TC.icon('x') + ' rejeita em ' + config.steps + ' passos: |w| = ' + n + ' não é potência de 2';
         verdictEl.className = 'verdict reject';
       }
     }
@@ -84,7 +86,8 @@
     function redraw() { TC.tm.drawTape(cv, MT2, config); }
 
     function stepOnce() {
-      if (config.halted || config.steps >= MAX_STEPS) return;
+      if (config.halted) return;
+      if (config.steps >= MAX_STEPS) { config.halted = true; config.limit = true; return; }
       lastRule = TC.tm.step(MT2, config);
       table.highlight(lastRule);
       pushTrace();
@@ -98,7 +101,7 @@
 
     function stopRun() {
       running = false;
-      btnRun.textContent = '▶ Rodar';
+      TC.btnLabel(btnRun, 'play', 'Rodar');
       TC.stopTicker(tick);
     }
 
@@ -143,7 +146,7 @@
       if (config.halted) resetMachine();
       running = true;
       acc = 0;
-      btnRun.textContent = '⏸ Pausar';
+      TC.btnLabel(btnRun, 'pause', 'Pausar');
       TC.startTicker(tick);
     });
     btnReset.addEventListener('click', resetMachine);
