@@ -100,8 +100,9 @@
         challengeEl.innerHTML = inA
           ? 'Desafio: o adversário escolheu esta decomposição. Mova o slider de ' +
             '<span class="formula">i</span> e encontre um valor que produza uma string fora de B.'
-          : '<span class="celebrate">' + TC.icon('check') + ' Contradição encontrada! B não é regular.</span> ' +
-            'A decomposição do adversário não resistiu ao bombeamento, e nenhuma outra resistiria.';
+          : '<span class="celebrate">' + TC.icon('check') + ' Com i = ' + i + ', a cadeia sai de B.</span> ' +
+            'Em qualquer decomposição válida, |xy| ≤ p mantém y no bloco de zeros e |y| ≥ 1 garante que ele contém pelo menos um zero. ' +
+            'Escolher i = 0 sempre remove zeros e preserva os p uns. Logo, B não é regular.';
       } else if (inA) {
         challengeEl.textContent = 'Com i = ' + i + ' a string continua em B, mas isso não basta: ' +
           'experimente i = 0 ou i = 2 para ver xyⁱz sair da linguagem.';

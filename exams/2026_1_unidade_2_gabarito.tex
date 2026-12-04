@@ -40,7 +40,7 @@ Prof. Lucas S. Kupssinskü
 \begin{tabular}{|c|c|c|c|c|c|}
 \hline
 1 & 2 & 3 & 4 & 5 & 6 \\\hline
-c & a & d & b & b & d \\\hline
+c & a & c & b & b & d \\\hline
 \end{tabular}
 \end{center}
 
@@ -64,18 +64,14 @@ A nova configuração é, portanto, $11\,q_3\,01$.\\
 \textbf{(c)} desloca a cabeça para a esquerda em vez de para a direita.
 \textbf{(d)} omite a escrita de $1$ na célula sob a cabeça, mas registra o movimento.
 
-\subsection*{Questão 3: resposta (d)}
-$M$ varre a fita da esquerda para a direita. Em $q_1$ a máquina permanece enquanto lê $1$ (autolaço) e transita para $q_2$ ao ler $0$, registrando assim que ``acabou de ver um $0$''. Em $q_2$, autolaço em $0$ mantém o registro até que se leia $1$, momento em que $M$ aceita (existe um $0$ imediatamente seguido de $1$ na fita). Se em $q_1$ ou $q_2$ a cabeça atinge $\sqcup$, a entrada terminou sem que a substring $01$ aparecesse e $M$ rejeita.
+\subsection*{Questão 3: resposta (c)}
+A função $f$ recebe $\langle M,w\rangle$ e escreve a descrição $\langle N\rangle$, incorporando $M$ e $w$ às instruções de $N$. Essa construção termina mesmo quando $M$ entra em loop sobre $w$, pois a simulação só ocorre quando $N$ é executada sobre $1$. Para uma codificação inválida, $f$ devolve a descrição de uma máquina que rejeita toda entrada.
 
-Verificações de borda:
-\begin{itemize}
-    \item $\mathtt{010}$: $q_1 \to q_2$ (pelo $0$) $\to q_a$ (pelo $1$). Aceita.
-    \item $\mathtt{10}$: $q_1$ (pelo $1$) $\to q_2$ (pelo $0$) $\to q_r$ (lê $\sqcup$). Rejeita.
-    \item $\mathtt{1111}$: $q_1$ permanece, lê $\sqcup$, vai a $q_r$. Rejeita.
-\end{itemize}
-\textbf{(a)} é falsa: a cadeia $\mathtt{0}$ começa com $0$ mas $M$ rejeita (sem $1$ depois do $0$).
-\textbf{(b)} é falsa: a cadeia $\mathtt{1}$ termina em $1$ mas $M$ rejeita (não há $0$ que precede o $1$).
-\textbf{(c)} é falsa: a cadeia $\mathtt{10}$ contém ao menos um $0$ e ao menos um $1$, mas $M$ rejeita.
+Como $N$ sempre aceita $0$, ela aceita as duas cadeias exatamente quando aceita $1$. Isso ocorre se, e somente se, $M$ aceita $w$. Logo,
+\[
+    \langle M,w\rangle \in A_{\text{MT}} \iff f(\langle M,w\rangle) \in B.
+\]
+Portanto, $A_{\text{MT}} \leq_m B$. Se existisse um decisor para $B$, bastaria calcular $f$ e executar esse decisor sobre o resultado para decidir $A_{\text{MT}}$. Como $A_{\text{MT}}$ é indecidível, $B$ também é.
 
 \subsection*{Questão 4: resposta (b)}
 As variantes (I), (II) e (III) foram tratadas em aula como equivalentes em poder à MT padrão, sendo possível simular cada uma delas com uma MT determinística de uma fita:

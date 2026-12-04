@@ -381,11 +381,11 @@
 
     \textbf{Descrição informal de $\mathit{MT}_2$:}
     \begin{enumerate}
-        \item Faça uma varredura em toda a fita, marcando um $0$ sim e um $0$ não, alternadamente.
-        \item Caso, no Passo 1, a fita tenha apenas um $0$, \alert{aceite}.
-        \item Caso, no Passo 1, a fita tenha mais de um $0$ e o número de $0$s seja ímpar, \alert{rejeite}.
-        \item Volte a cabeça de leitura para a esquerda.
-        \item Vá para o Passo 1.
+        \item Se a entrada for $\varepsilon$, \alert{rejeite}.
+        \item Varra a entrada da esquerda para a direita. Entre os $0$s ainda não marcados, marque o primeiro, o terceiro e assim por diante.
+        \item Se a varredura encontrou um único $0$ não marcado, \alert{aceite}.
+        \item Se encontrou uma quantidade ímpar maior que um, \alert{rejeite}.
+        \item Volte ao início da fita e repita a partir do passo 2.
     \end{enumerate}
 \end{frame}
 

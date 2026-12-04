@@ -598,10 +598,10 @@ A máquina deve verificar dois símbolos consecutivos no fim da fita, exigindo u
     \item \textbf{Estratégia para $L_3 = \{a^n b^n c^n\}$.} A MT primeiro confere o formato e depois cancela em trios.
     \begin{enumerate}
         \item Varra a fita da esquerda para a direita verificando que ela tem o formato $a^{*} b^{*} c^{*}$, ou seja, todo $a$ aparece antes de todo $b$, e todo $b$ antes de todo $c$. Se não, \textbf{rejeite}.
-        \item Volte ao início. Marque o primeiro $a$ não marcado, depois o primeiro $b$ não marcado, depois o primeiro $c$ não marcado, em uma única passagem da esquerda para a direita.
-        \item Se em algum desses três passos não houver símbolo correspondente disponível, \textbf{rejeite}.
-        \item Volte ao início e repita o passo 2 até que todos os $a$s estejam marcados.
-        \item Após marcar todos os $a$s, verifique se algum $b$ ou $c$ permaneceu não marcado. Se sim, \textbf{rejeite}; caso contrário, \textbf{aceite}.
+        \item Volte ao início e procure o primeiro $a$ não marcado. Se não houver, vá para o passo 5.
+        \item Marque esse $a$. Continue à direita e marque o primeiro $b$ não marcado e, em seguida, o primeiro $c$ não marcado. Se faltar algum dos dois, \textbf{rejeite}.
+        \item Repita a partir do passo 2.
+        \item Varra a fita inteira. Se restar algum $b$ ou $c$ não marcado, \textbf{rejeite}. Caso contrário, \textbf{aceite}. A entrada $\varepsilon$ chega a este passo sem símbolos restantes e é aceita.
     \end{enumerate}
 \end{enumerate}
 

@@ -82,34 +82,17 @@ Qual afirmação é \textbf{incorreta}?
 
 \newpage
 
-%% ---------- Q3: Identify L(M) for a given TM diagram ----------
-\item (1{,}0) Considere a MT $M$ com $\Sigma = \{0, 1\}$, $\Gamma = \{0, 1, \sqcup\}$, estado inicial $q_1$, estado de aceite $q_a$ e estado de rejeição $q_r$, definida pelo diagrama abaixo.
+%% ---------- Q3: Mapping reduction ----------
+\item (1{,}0) Considere $B = \{\langle N\rangle \mid N \text{ é uma MT que aceita as duas cadeias } 0 \text{ e } 1\}$. A partir de $\langle M,w\rangle$, construímos uma máquina $N$ que aceita $0$ imediatamente. Na entrada $1$, $N$ simula $M$ sobre $w$ e reproduz seu comportamento. Nas demais entradas, $N$ rejeita.
 
-\begin{center}
-\begin{tikzpicture}[->, >=stealth, shorten >=1pt, every node/.style={font=\small}]
-    \node[circle, draw, minimum size=11mm] (q1) at (0, 0) {$q_1$};
-    \node[circle, draw, minimum size=11mm] (q2) at (4, 0) {$q_2$};
-    \node[circle, draw, double, double distance=1.2pt, minimum size=10mm] (qa) at (8, 0) {$q_a$};
-    \node[circle, draw, minimum size=11mm] (qr) at (2, -2.6) {$q_r$};
-    \draw[->] ($(q1.west)+(-0.5,0)$) -- (q1.west);
-    \path
-        (q1) edge[loop above] node[font=\scriptsize] {$1 \to 1, D$} ()
-        (q1) edge node[above, font=\scriptsize] {$0 \to 0, D$} (q2)
-        (q1) edge node[left, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr)
-        (q2) edge[loop above] node[font=\scriptsize] {$0 \to 0, D$} ()
-        (q2) edge node[above, font=\scriptsize] {$1 \to 1, D$} (qa)
-        (q2) edge node[right, font=\scriptsize, pos=0.45] {$\sqcup \to \sqcup, D$} (qr);
-\end{tikzpicture}
-\end{center}
-
-Qual é a linguagem $L(M)$?
+Sabendo que $A_{\text{MT}} = \{\langle M,w\rangle \mid M \text{ aceita } w\}$ é indecidível, qual alternativa identifica a direção da redução construída e o que ela permite concluir sobre $B$?
 \begin{enumerate}[a)]
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ começa com } 0\}$.
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ termina com } 1\}$.
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém pelo menos um } 0 \text{ e pelo menos um } 1\}$.
-    \item $\{w \in \{0, 1\}^{*} \mid w \text{ contém a substring } 01\}$.
+    \item $B \leq_m A_{\text{MT}}$, e a redução demonstra que $B$ é indecidível.
+    \item $A_{\text{MT}} \leq_m B$, e a redução deixa em aberto se $B$ é decidível.
+    \item $A_{\text{MT}} \leq_m B$, e a redução demonstra que $B$ é indecidível.
+    \item $B \leq_m A_{\text{MT}}$, e a redução deixa em aberto se $B$ é decidível.
 \end{enumerate}
-%R: d
+%R: c
 
 %% ---------- Q4: TM variants ----------
 \item (1{,}0) Considere as seguintes variantes da Máquina de Turing padrão (determinística, com uma fita):
@@ -151,7 +134,7 @@ Quais dessas variantes reconhecem exatamente a mesma classe de linguagens da MT 
 
 \end{enumerate}
 
-\rule{\linewidth}{0.4pt}
+\newpage
 
 %% =============================================================
 %%  Dissertative questions  (4,0 pts)
