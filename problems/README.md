@@ -17,7 +17,7 @@ problems/
 
 Algumas listas têm um arquivo `*_gabarito.tex` correspondente com o gabarito
 completo. O CI compila os gabaritos localmente, mas os exclui do site público
-publicado em `gh-pages`.
+publicado no GitHub Pages.
 
 ## Como compilar
 

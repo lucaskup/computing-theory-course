@@ -3,8 +3,9 @@
 Este diretório contém o site estático servido em
 [lucaskup.github.io/computing-theory-course](https://lucaskup.github.io/computing-theory-course/).
 A CI (`.github/workflows/latex-ci.yml`) compila o material a cada push
-para `main` e a cada pull request, e publica na branch `gh-pages`
-somente quando uma release do GitHub é publicada. Na publicação, todo
+para `main` e a cada pull request, e publica no GitHub Pages quando
+uma release do GitHub é publicada ou quando o workflow é disparado
+manualmente. Na publicação, todo
 o conteúdo de `docs/` (exceto `*.py`) é copiado para a raiz do site,
 junto com os PDFs compilados: slides em `slides/`, listas em
 `problems/<módulo>/` e provas em `exams/` (os `_gabarito` ficam fora).
@@ -99,7 +100,7 @@ tamanho 1200x630. Após a substituição:
 3. teste o preview em
    [opengraph.xyz](https://www.opengraph.xyz/) ou no
    [Validador do Facebook](https://developers.facebook.com/tools/debug/)
-   após o deploy para `gh-pages`.
+   após o deploy para o GitHub Pages.
 
 Se o autor (`og:image:alt`) também mudar, atualize o atributo `alt`
 nas tags `og:image:alt` e `twitter:image:alt` em `docs/index.html`

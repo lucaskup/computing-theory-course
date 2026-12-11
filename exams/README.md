@@ -18,8 +18,8 @@ exams/
 ```
 
 Convenção de nomes: `<ano>_<semestre>_<unidades>.tex`. O CI compila os
-gabaritos localmente, mas os **exclui** do site público publicado em
-`gh-pages`, para que apenas os enunciados fiquem acessíveis.
+gabaritos localmente, mas os **exclui** do site público publicado no
+GitHub Pages, para que apenas os enunciados fiquem acessíveis.
 
 ## Como compilar
 
